@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.5 — 2026-12-20 — F1 Play layout
+Chat: bundle 1 "feel", main chat Claude Sonnet 5.5 (thin); row F1 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §8 "Play layout")
+- In Play the "Pattern change" card slides out (24 px to the left and fades, 200 ms) and its row folds to nothing (320 ms). The stage takes the space; the pan grows with it to its limit, the stage width (screen less the 22 px side padding). On return to Listen the row opens and the card slides back (fade starts after 120 ms, so the whole change is 320 ms).
+- The fold is the one size change (`grid-template-rows` 1fr to 0fr, and the flex gap taken back by a negative margin). The card itself moves by transform and opacity only. It fades faster than the row closes, so it is gone before it can lie over the mood chips. In Play it is also `visibility:hidden`, so it cannot be tabbed to.
+- `prefers-reduced-motion`: no slide and no animated fold; the card only fades.
+- Before, Play left the card on screen at 45 % opacity and not touchable.
+- Markup: the card is wrapped in `#cardbox > .fold`. `main` has a `--gap` variable for the same gap as before.
+
+Measured, headless Chrome, 390 × 844, playing, Calm (`docs/archive/2026-12-20-f1-play-layout/measure.py`)
+| | Listen | Play before | Play after |
+|---|---|---|---|
+| Tone field diameter | 61.5 px | 61.5 px | 65.4 px |
+| Ding diameter | 97.1 px | 97.1 px | 103.2 px |
+| Pan diameter | 325.6 px | 325.6 px | 346 px |
+| Stage (w × h) | 346 × 325.6 | 346 × 325.6 | 346 × 425.9 |
+- At 390 × 844 the pan stops at the width limit, so the field grows 6 %. The stage is 80 px taller than the pan; that space stays empty above and below it. On a taller or wider screen the gain is different.
+- Back in Listen every value returns to the Listen column.
+
+Checked
+- `npm test`: 5 of 5 pass. `tools/look.py`: no script error, peaks 0.435 to 0.507.
+- Screenshots looked at once each: Listen unchanged, Play with the larger pan.
+
+Not verified
+- The motion itself: only end states were measured and looked at. How the slide and fold feel on a phone is for Pedro.
+- Whether the frame rate holds on a phone during the 320 ms fold (it changes layout each frame, the one exception the spec allows).
+
+Rejected
+- `overflow:hidden` on the fold to clip the card while it closes: it cuts the card's raised shadow. The faster fade does the same job.
+- Growing the pan past the stage width to use the 80 px left over: the spec sets the width as the limit.
+
+Archive: `docs/archive/2026-12-20-v04-before-feel/` (version 0.4 files and its screenshot), `docs/archive/2026-12-20-f1-play-layout/` (Play screenshot, measuring script).
+
 ## Deploy — 2026-12-20, 16:26 — GitHub Pages
 Chat: Learning Project, model Fable 5.2, no agents. No row: Pedro's direct instruction ("deploy the app to github pages").
 

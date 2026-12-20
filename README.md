@@ -5,7 +5,7 @@ esc, from "escape". An instant anxiety relief source for the phone. Four channel
 Live: https://apcanario.github.io/esc/
 
 ## State
-Version 0.4 plays: six melody moods (one handpan scale each), six ambient layers in any mix, two pads, slow-breath pacing in the music. Breathing guide, settings, palettes and visuals are specified in `docs/SPEC.md` and queued in `docs/BACKLOG.md` as the v1 MVP. The Play Store kit is the last build row of v1.
+Version 0.5 plays: six melody moods (one handpan scale each), six ambient layers in any mix, two pads (in Play the pattern card slides away and the pan grows), slow-breath pacing in the music. Breathing guide, settings, palettes and visuals are specified in `docs/SPEC.md` and queued in `docs/BACKLOG.md` as the v1 MVP. The Play Store kit is the last build row of v1.
 
 ## Why and how it was built
 - Why, in Pedro's words (`portfolio/why.md`): "i love handpan music and it relaxes me in my panic moments, and playing music also helps. I wanted something free, and always available that i could use for those moments." And to share it free: "Mental health help should be available to everyone."

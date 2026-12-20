@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b3558">
+<title>esc</title>
+<meta name="claude:search" content="esc is a generative handpan soundscape for relaxation. Press play to hear slow handpan melodies with ambient layers such as waves, rain, forest and brown noise, pick a mood, set how often the pattern changes, and tap the pan to play notes. Dark blue, aqua and green gradient with glass controls. Similar to an ambient music or calm sound app.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><span class="wm">esc</span><span id="breath" class="pill raise">6 breaths · min</span></header>
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+  <section id="stage">
+    <div id="halo"></div>
+    <div id="pan" class="raise"><button id="ding" class="raise" data-n="-1">D</button></div>
+    <div id="slide" class="raise"></div>
+  </section>
+  <div class="card raise">
+    <div class="row"><b>Pattern change</b><span><i id="rateWord"></i><button id="next" class="sink" aria-label="Next pattern">next</button></span></div>
+    <input id="rate" type="range" min="0" max="100" value="30" style="--p:30%" aria-label="Pattern change rate">
+  </div>
+  <nav id="moods" class="chips" aria-label="Melody mood"></nav>
+  <nav id="amb" class="chips" aria-label="Ambient sounds"></nav>
+  <footer>
+    <div id="mode" class="seg sink"><button data-mode="listen">Listen</button><button data-mode="play">Play</button></div>
+    <button id="layout" class="pill raise">Slide</button>
+    <button id="go" class="raise" aria-label="Play or pause"><span></span></button>
+  </footer>
+</main>
+<script type="module" src="engine/main.js"></script>
+</body>
+</html>

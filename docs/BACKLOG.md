@@ -20,7 +20,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 ## Queue (v1 MVP)
 
 ### Bundle 1 — feel
-- **F1. Play layout.** SPEC §8 "Play layout": in Play the pattern card slides out and the pan grows into the space. Measure and write in the changelog the tone-field diameter in CSS pixels before and after, at 390 × 844.
 - **F2. Motion, light and haptics on what exists.** SPEC §8 in full for every control of version 0.4: `engine/haptic.js` with the table, the press and release motion, the chip sweep, the sliding switch thumb, the slider, the play morph and ring, the title change, the pad ring, the CSS bokeh layer. The Haptics setting itself comes with row S1; until then haptics are full.
 
 ### Bundle 2 — breath
