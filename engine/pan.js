@@ -1,8 +1,13 @@
 // Handpan voice: modal synthesis. One note = fundamental + octave + fifth above the octave
 // (the three partials that a handpan tone field is tuned to), plus a short hand noise.
+// Scales: ding (low centre note) + 8 tone fields, as MIDI numbers. Sources: docs/scales.md.
 export const SCALES = {
-  'D Kurd':  { ding: 50, notes: [57, 58, 60, 62, 64, 65, 67, 69] },
-  'E Amara': { ding: 52, notes: [59, 62, 64, 66, 67, 69, 71, 74] },
+  'D Kurd':      { ding: 50, notes: [57, 58, 60, 62, 64, 65, 67, 69], kind: 'natural minor' },
+  'D Celtic':    { ding: 50, notes: [57, 60, 62, 64, 65, 67, 69, 72], kind: 'minor, six notes' },
+  'D SaBye':     { ding: 50, notes: [55, 57, 59, 61, 62, 64, 66, 69], kind: 'major' },
+  'D Hijaz':     { ding: 50, notes: [57, 60, 62, 63, 66, 67, 69, 72], kind: 'Middle Eastern' },
+  'D Akebono':   { ding: 50, notes: [57, 58, 62, 64, 65, 69, 70, 74], kind: 'Japanese, five notes' },
+  'F Low Pygmy': { ding: 53, notes: [55, 56, 60, 63, 65, 67, 68, 72], kind: 'five notes' },
 };
 export const hz = m => 440 * 2 ** ((m - 69) / 12);
 export const NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];

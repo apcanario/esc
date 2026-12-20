@@ -1,8 +1,9 @@
-// A mood = one button. It sets the scale, the melody shape, the tone and the ambient mix.
+// A mood = one button. It sets the scale and the shape of the melody. The ambient layers are separate.
 export const MOODS = {
-  calm:   { name: 'Calm',   title: ['Slow', 'water'],  scale: 'D Kurd',  steps: 16, density: 0.42, span: 8, bright: 1.0, tone: 7000, pan: 0.85, mix: { waves: 0.5, rain: 0.18 }, text: 'waves, light rain', bg: ['#2a7fd0', '#19b3b0', '#35c48e'] },
-  focus:  { name: 'Focus',  title: ['Deep', 'ground'], scale: 'D Kurd',  steps: 16, density: 0.5,  span: 6, bright: 0.8, tone: 5200, pan: 0.7,  mix: { brown: 0.55 }, text: 'brown noise', bg: ['#2b6fb8', '#1a9aa8', '#2aa07c'] },
-  drift:  { name: 'Drift',  title: ['Low', 'tide'],    scale: 'E Amara', steps: 12, density: 0.36, span: 8, bright: 1.1, tone: 7500, pan: 0.8,  mix: { waves: 0.42, rain: 0.3 }, text: 'low tide, far rain', bg: ['#3a8fe0', '#22c0c4', '#4fd0a8'] },
-  forest: { name: 'Forest', title: ['Green', 'shade'], scale: 'E Amara', steps: 16, density: 0.4,  span: 8, bright: 1.0, tone: 7000, pan: 0.8,  mix: { forest: 0.6, rain: 0.08 }, text: 'leaves, birds', bg: ['#2a86b0', '#27b59a', '#5ccb7c'] },
-  sleep:  { name: 'Sleep',  title: ['Night', 'swell'], scale: 'D Kurd',  steps: 8,  density: 0.34, span: 5, bright: 0.55, tone: 3200, pan: 0.6, mix: { waves: 0.34, brown: 0.3 }, text: 'slow waves, brown noise', bg: ['#1f4f9a', '#167f8f', '#1f8a6c'] },
+  calm:   { name: 'Calm',   title: ['Slow', 'water'],   scale: 'D Kurd',      steps: 16, density: 0.42, span: 8, bright: 1.0,  tone: 7000, pan: 0.85, bg: ['#2a7fd0', '#19b3b0', '#35c48e'] },
+  relax:  { name: 'Relax',  title: ['Low', 'tide'],     scale: 'D Celtic',    steps: 12, density: 0.36, span: 8, bright: 1.05, tone: 7200, pan: 0.8,  bg: ['#3a8fe0', '#22c0c4', '#4fd0a8'] },
+  happy:  { name: 'Happy',  title: ['First', 'light'],  scale: 'D SaBye',     steps: 16, density: 0.5,  span: 8, bright: 1.15, tone: 8000, pan: 0.8,  bg: ['#3f9be0', '#2cc7b8', '#7ad88a'] },
+  energy: { name: 'Energy', title: ['Desert', 'wind'],  scale: 'D Hijaz',     steps: 16, density: 0.62, span: 8, bright: 1.25, tone: 9000, pan: 0.85, bg: ['#2f78c8', '#18b0a0', '#56c070'] },
+  mystic: { name: 'Mystic', title: ['Quiet', 'dawn'],   scale: 'D Akebono',   steps: 12, density: 0.34, span: 8, bright: 0.95, tone: 6500, pan: 0.8,  bg: ['#2b6fb8', '#1a9aa8', '#2aa07c'] },
+  sleep:  { name: 'Sleep',  title: ['Night', 'swell'],  scale: 'F Low Pygmy', steps: 8,  density: 0.34, span: 5, bright: 0.55, tone: 3200, pan: 0.6,  bg: ['#1f4f9a', '#167f8f', '#1f8a6c'] },
 };

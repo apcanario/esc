@@ -1,14 +1,16 @@
 // Ambient layers. Each layer plays a recording from audio/ if audio/files.json names one.
 // If not, a synthesised stand-in plays, so the app works with no files.
 import { noise } from './pan.js';
-export const LAYERS = ['rain', 'forest', 'waves', 'brown'];
+export const LAYERS = ['rain', 'leaves', 'birds', 'river', 'waves', 'brown'];
+// Level of one layer alone. With several layers on, each gets quieter (1 / sqrt(count)).
+export const LEVEL = { rain: 0.3, leaves: 0.5, birds: 0.6, river: 0.4, waves: 0.5, brown: 0.5 };
 
 export class Ambient {
   constructor(ctx, out, breathSec = 10) {
     this.ctx = ctx; this.breathSec = breathSec; this.buffers = {}; this.live = {}; this.timers = [];
     this.gain = {}; for (const n of LAYERS) { const g = ctx.createGain(); g.gain.value = 0; g.connect(out); this.gain[n] = g; }
   }
-  // audio/files.json lists the recordings that exist, for example {"rain":"rain.ogg"}.
+  // audio/files.json lists the recordings that exist, for example {"rain":"rain.ogg","river":"river.ogg"}.
   async load(base = 'audio/') {
     let list = {}; try { const r = await fetch(base + 'files.json'); if (r.ok) list = await r.json(); } catch { /* no files */ }
     await Promise.all(Object.entries(list).filter(([n]) => LAYERS.includes(n)).map(async ([n, file]) => {
@@ -16,10 +18,11 @@ export class Ambient {
     }));
     return Object.keys(this.buffers);
   }
-  set(levels, sec = 3) {
-    const t = this.ctx.currentTime;
+  // on = the names of the layers that play. Any mix is allowed.
+  set(on, sec = 3) {
+    const t = this.ctx.currentTime, list = [...on], k = 1 / Math.sqrt(Math.max(1, list.length));
     for (const n of LAYERS) {
-      const v = levels[n] || 0; if (v > 0 && !this.live[n]) this.#start(n);
+      const v = list.includes(n) ? LEVEL[n] * k : 0; if (v > 0 && !this.live[n]) this.#start(n);
       this.gain[n].gain.setTargetAtTime(v, t, sec / 3);
     }
   }
@@ -53,21 +56,30 @@ export class Ambient {
     this.#src('brown', 3).connect(this.#filt('lowpass', 300)).connect(low).connect(this.gain.rain);
     this.#lfo(0.13, 0.03, g.gain);
   }
-  _forest() { // leaves in wind, plus a few soft bird calls
-    const g = this.ctx.createGain(); g.gain.value = 0.3;
-    this.#src('brown', 2).connect(this.#filt('bandpass', 700, 0.4)).connect(g).connect(this.gain.forest);
-    this.#lfo(0.07, 0.18, g.gain);
+  _leaves() { // wind in leaves
+    const g = this.ctx.createGain(), hi = this.ctx.createGain(); g.gain.value = 0.3; hi.gain.value = 0.02;
+    this.#src('brown', 2).connect(this.#filt('bandpass', 700, 0.4)).connect(g).connect(this.gain.leaves);
+    this.#src('white', 1).connect(this.#filt('bandpass', 4200, 0.6)).connect(hi).connect(this.gain.leaves);
+    this.#lfo(0.07, 0.18, g.gain); this.#lfo(0.11, 0.015, hi.gain);
+  }
+  _river() { // steady water with a little bubbling
+    const g = this.ctx.createGain(), b = this.ctx.createGain(); g.gain.value = 0.1; b.gain.value = 0.05;
+    this.#src('white', 3).connect(this.#filt('highpass', 350)).connect(this.#filt('lowpass', 2600)).connect(g).connect(this.gain.river);
+    this.#src('white', 5).connect(this.#filt('bandpass', 1500, 3)).connect(b).connect(this.gain.river);
+    this.#lfo(5.3, 0.02, b.gain); this.#lfo(7.9, 0.015, b.gain); this.#lfo(0.21, 0.02, g.gain);
+  }
+  _birds() { // a few soft calls, left and right
     const bird = () => {
       const ctx = this.ctx, t0 = ctx.currentTime + 0.1, base = 2400 + Math.random() * 1800, n = 2 + Math.floor(Math.random() * 3);
-      const pan = ctx.createStereoPanner(); pan.pan.value = Math.random() * 1.6 - 0.8; pan.connect(this.gain.forest);
+      const pan = ctx.createStereoPanner(); pan.pan.value = Math.random() * 1.6 - 0.8; pan.connect(this.gain.birds);
       for (let i = 0; i < n; i++) {
         const t = t0 + i * 0.17, o = ctx.createOscillator(), e = ctx.createGain();
         o.frequency.setValueAtTime(base, t); o.frequency.linearRampToValueAtTime(base * 1.3, t + 0.05); o.frequency.linearRampToValueAtTime(base * 1.05, t + 0.11);
-        e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(0.05, t + 0.02); e.gain.linearRampToValueAtTime(0, t + 0.12);
+        e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(0.06, t + 0.02); e.gain.linearRampToValueAtTime(0, t + 0.12);
         o.connect(e); e.connect(pan); o.start(t); o.stop(t + 0.14);
       }
-      this.timers.push(setTimeout(bird, 3000 + Math.random() * 9000));
+      this.timers.push(setTimeout(bird, 2500 + Math.random() * 8000));
     };
-    this.timers.push(setTimeout(bird, 2000));
+    this.timers.push(setTimeout(bird, 1200));
   }
 }

@@ -1,11 +1,11 @@
 import { SCALES, NAMES, makeBus, strike, tap } from './pan.js';
 import { Stream } from './gen.js';
-import { Ambient } from './ambient.js';
+import { Ambient, LAYERS } from './ambient.js';
 import { MOODS } from './moods.js';
 
 const BREATH = 10;            // seconds per breath cycle = 6 breaths a minute
 const $ = s => document.querySelector(s);
-const S = { mood: 'calm', mode: 'listen', layout: 'circle', rate: 0.3, playing: false };
+const S = { mood: 'calm', mode: 'listen', layout: 'circle', rate: 0.3, playing: false, amb: new Set(['waves', 'rain']) };
 let ctx, bus, panGain, amb, stream, timer, step = 0, cycleT = 0, events = [], wake;
 const mood = () => MOODS[S.mood], scale = () => SCALES[mood().scale];
 const midiOf = n => (n === -1 ? scale().ding : scale().notes[n]);
@@ -15,13 +15,14 @@ async function boot() {
   ctx = new AudioContext({ latencyHint: 'playback' }); bus = makeBus(ctx);
   panGain = ctx.createGain(); panGain.connect(bus.input);
   amb = new Ambient(ctx, bus.pre, BREATH); stream = new Stream(Date.now(), mood());
-  amb.load().then(found => { document.body.dataset.files = found.join(' '); if (S.playing) applyMood(0.5); });
+  amb.load().then(found => { document.body.dataset.files = found.join(' '); applyAmb(0.5); });
 }
 function applyMood(sec = 3) {
   const m = mood(), t = ctx.currentTime;
   bus.tone.frequency.setTargetAtTime(m.tone, t, 0.5); panGain.gain.setTargetAtTime(m.pan, t, 0.5);
-  amb.set(S.playing ? m.mix : {}, sec); stream.set(m);
+  stream.set(m); applyAmb(sec);
 }
+function applyAmb(sec = 2) { if (amb) amb.set(S.playing ? S.amb : [], sec); }
 function hit(n, t, v) {
   if (n === -2) tap(ctx, panGain, t, v); else strike(ctx, panGain, midiOf(n), t, v, { ding: n === -1, bright: mood().bright });
   setTimeout(() => flash(n), Math.max(0, (t - ctx.currentTime) * 1000));
@@ -43,7 +44,7 @@ async function play() {
   render();
 }
 function pause() {
-  S.playing = false; clearInterval(timer); amb.set({}, 0.6); bus.master.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
+  S.playing = false; clearInterval(timer); amb.set([], 0.6); bus.master.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
   setTimeout(() => !S.playing && ctx.suspend(), 1500); wake?.release?.(); render();
 }
 async function touch(n, v = 0.8) { // a note from the pad
@@ -85,16 +86,20 @@ function render() {
   const m = mood(), b = document.body;
   b.dataset.mood = S.mood; b.dataset.mode = S.mode; b.dataset.layout = S.layout; b.classList.toggle('playing', S.playing);
   m.bg.forEach((c, i) => b.style.setProperty('--c' + (i + 1), c));
-  $('#title').innerHTML = `${m.title[0]} <i>${m.title[1]}</i>`; $('#sub').textContent = `${m.scale} · ${m.text}`;
+  $('#title').innerHTML = `${m.title[0]} <i>${m.title[1]}</i>`; $('#sub').textContent = `${m.scale} · ${scale().kind}`;
   $('#ding').textContent = NAMES[scale().ding % 12]; $('#rateWord').textContent = rateWord(S.rate);
   if (!S.playing) { $('#breath').textContent = '6 breaths · min'; $('#halo').className = ''; }
   document.querySelectorAll('#moods button').forEach(x => x.classList.toggle('on', x.dataset.mood === S.mood));
+  document.querySelectorAll('#amb button').forEach(x => x.classList.toggle('on', S.amb.has(x.dataset.amb)));
   document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x.dataset.mode === S.mode));
   $('#layout').textContent = S.layout === 'circle' ? 'Slide' : 'Circle';
 }
 function init() {
   const moods = $('#moods');
   for (const [k, m] of Object.entries(MOODS)) { const b = document.createElement('button'); b.className = 'raise'; b.dataset.mood = k; b.textContent = m.name; moods.append(b); }
+  const ambRow = $('#amb');
+  for (const n of LAYERS) { const b = document.createElement('button'); b.className = 'raise'; b.dataset.amb = n; b.textContent = n[0].toUpperCase() + n.slice(1); ambRow.append(b); }
+  ambRow.addEventListener('click', e => { const n = e.target.dataset.amb; if (!n) return; S.amb.has(n) ? S.amb.delete(n) : S.amb.add(n); applyAmb(1.5); render(); });
   buildPan();
   moods.addEventListener('click', e => { const k = e.target.dataset.mood; if (!k) return; S.mood = k; if (ctx) applyMood(); render(); });
   $('#mode').addEventListener('click', e => { const k = e.target.dataset.mode; if (!k) return; S.mode = k; render(); });

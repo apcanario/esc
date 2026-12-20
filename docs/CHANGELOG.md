@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.2 — 2026-12-20 — moods as scales, cumulative ambient
+Chat: Learning Project, model Fable 5.2 (one chat, no agents).
+
+Decided by Pedro
+- The mixed look "looks great". It stays.
+- Ambient sounds are cumulative: any mix (leaves and a river, birds and a beach, birds and brown noise). This replaces "mood buttons only" for the ambient side.
+- Moods belong to the melody and tie into scales: happy, relaxing, calm, energizing and so on.
+- The Eastern scales must be researched and verified.
+
+Built
+- Six melody moods, one scale each: Calm (D Kurd), Relax (D Celtic), Happy (D SaBye), Energy (D Hijaz), Mystic (D Akebono), Sleep (F Low Pygmy). Sources and gaps: `docs/scales.md`.
+- Six ambient layers as toggles, any mix: rain, leaves, birds, river, waves, brown. Each layer gets quieter as more play.
+- E Amara removed; D Celtic is the same scale type, verified as written.
+
+Checked
+- `npm test`: 5 of 5 pass. Offline render of each mood with all six layers on: peak 0.40 to 0.48, no clipping.
+
+Not done
+- Recordings: still none. The workspace cannot reach the sound archives and no tool can change that from the chat.
+- D Akebono is not fully verified (see `docs/scales.md`).
+
 ## 0.1 — 2026-12-20 — first engine
 Chat: Learning Project, model Fable 5.2 (one chat, no agents).
 
