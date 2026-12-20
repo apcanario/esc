@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-20, 21:52 — P1 Portfolio folder (no app change)
+Chat: Claude Fable 5.2, in the Learning Project, on Pedro's direct order ("Let's get the portfolio page ready for this one"). No agent ran. Contract: `apcanario/portfolio` `docs/CONTRACT.md`, `docs/TONE.md`, `docs/CASE-PROMPT.md`, read at commit `a250448`.
+
+Done
+- `portfolio/case.toml`, `portfolio/case.md`, `portfolio/diagrams/loop.json`, six shots in `portfolio/shots/` (720 px wide, from the app as it is at 0.27: Listen, Breathe, See, Play, a card running, Settings).
+- `portfolio/why.md`: his two dictated statements of 21:48 and 21:52, word for word, and what the case takes from them.
+- `docs/RUN.md`: the run-rule line of the case prompt (a row that changes anything stated in `portfolio/` updates it in the same commit).
+- Row P1 left the queue. The queue is empty.
+
+Decided, and against a rule on his order
+- The case prompt and the row say no chat writes `why` or `[outcome].use`. He ordered the opposite at 21:48: "how I use it and the why, you can try to extract it from this, right?". Both are his sentences, cut and joined; each changed word is listed in `portfolio/why.md`. Both are marked as not yet approved word for word.
+- `use` says what he does in a hard moment (breath work, moving pictures, something to fidget with). It is not a line on weeks of use: the app is one day old.
+- Stats: 27 versions on the first day, 62 minutes to a first version, 73 tests, 0 price. Each names where it is recorded.
+- The three changes of course: the purpose named late, Breathe made simple, the melody built three times.
+- Gemini is named in `[role].ai` (not shown on a page) and as "a second AI" in the text.
+
+Check: `python3 tools/check.py content/esc` in `apcanario/portfolio`: 0 errors, 0 warnings. `npm test` 73 of 73.
+
+Not verified: that the story reads as his. He is the judge of it.
+
 ## 0.27 — 2026-12-20 — U1 "done" and "next" are raised buttons
 Chat: Claude Fable 5.2, in the Learning Project, on Pedro's direct order. No agent ran. His words: "The done and next button look like they are pressed"; then "Yes correct the buttons".
 - `index.html`: `#done` and `#next` have the class `raise` (was `sink`). They now look like the unselected chips and sink only while pressed. The press motion and the haptics are unchanged.

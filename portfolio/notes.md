@@ -1,6 +1,6 @@
 # Notes for the case study
 
-Dated lines from build chats: who said what, what was cut, what went wrong and who caught it. Not published. The folder gets its `case.toml` and `case.md` in row P1.
+Dated lines from build chats: who said what, what was cut, what went wrong and who caught it. Not published. The folder got its `case.toml` and `case.md` in row P1 (20 Dec 2026).
 
 - 2026-12-20: esc started as a research question about Malte Marten and "frequency activation", in a Fable 5.2 chat in the Learning Project, no agents. Pedro asked to be grilled before anything was built. Eight questions in two rounds set the scope.
 - 2026-12-20: the research removed features before they were built. Pedro had asked for frequency therapy "if proven". Binaural beats: small to medium effects, mixed studies. 432 Hz: small pilot trials. "1111 Hz": no trial found. He kept only slow-breath pacing.
@@ -122,3 +122,5 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-20: Pedro, after he heard 0.26 on the phone: "Melody sounds great". The second Gemini brief is the one that worked; M1 and M2 went to the archive on his word.
 - 2026-12-20: Pedro, of the settings sheet: the "done" and "next" buttons "look like they are pressed". They were drawn sunk, the same as a chosen chip.
 - 2026-12-20: "done" and "next" made raised on his order (0.27). Caught by Pedro on the phone, not by any agent: a sunk idle button looked like a chosen chip.
+- 2026-12-20: P1, the case folder. Pedro dictated how he uses it and why, and then what all his apps are for: "tools of creativity without a specific goal", made "to be present in the moment", a suite where "at least one" may reach somebody. Both statements are saved word for word in `portfolio/why.md`.
+- 2026-12-20: P1, a rule changed by its owner: no chat was to write `why` or `use`. He asked the chat to extract both from his words. They are his sentences, cut; the changed words are listed, and both wait for his approval.

@@ -20,12 +20,11 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 - After bundle 10: use See on the phone for 5 minutes on each scene. Report any that stutters, heats the phone or does not hold the eye.
 - Now: listen to 0.24 (the voice: thump, twang, longer tail). Say what is too much or too little: thump, twang, tail.
 - Now: listen to 0.25. Is the Background slider at a good default (70)? Does any crackle remain? If yes: say which sounds were on, and try once with all sounds off.
-- Before bundle 14: your own words for how you use esc (the `why` is given: `portfolio/why.md`). No chat writes that line.
+- Read `why` and `[outcome].use` in `portfolio/case.toml`. They are your words of 20 Dec 2026, cut and joined by a chat. Change any word that is not yours.
 
 ## Queue (v1 MVP)
 
-### Bundle 14 — case study
-- **P1. Portfolio folder.** `portfolio/case.toml`, `case.md`, `shots/`, from `docs/HISTORY.md`, `portfolio/notes.md` and the changelog, to the contract in `apcanario/portfolio` (`docs/CASE-PROMPT.md`, `docs/CONTRACT.md`, `docs/TONE.md`). `why` comes from `portfolio/why.md`, cleaned only of typing noise and marked for his approval. `[outcome].use` is his own words; if he has not given it, leave it marked pending.
+The queue is empty.
 
 ## Carried
 

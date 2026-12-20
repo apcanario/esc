@@ -21,8 +21,9 @@ RULE: record everything in the repo. Changelog entry in the same commit; every a
 3. Make the change. Follow `docs/SPEC.md` to the letter where it gives numbers or words.
 4. `npm test` must pass. `python3 tools/look.py` must print no script error and no peak over 0.9. Look at the screenshot once. That is the whole check.
 5. In the same commit: a short entry in `docs/CHANGELOG.md` (what, why, what was rejected, the model), the row out of `docs/BACKLOG.md`, `README.md` if what the app does changed, dated lines in `portfolio/notes.md`.
-6. One commit, pushed to `main`.
-7. Return at most ten lines: what was done, the commit, what could not be verified.
+6. A row that changes anything stated in portfolio/ updates it in the same commit; a decision worth telling goes into portfolio/notes.md.
+7. One commit, pushed to `main`.
+8. Return at most ten lines: what was done, the commit, what could not be verified.
 
 ## Not allowed
 Propose rows or next steps. Bring in a process from outside this repo. Claim that a sound or a scene is good. Add a dependency without a changelog line. Reopen a decision of `docs/SPEC.md`. Leave a version unarchived. Change a recording without its row in `audio/README.md`.
