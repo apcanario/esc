@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4 — 2026-12-20 — Freesound files, voice tuned to a real note
+Chat: Learning Project, model Fable 5.2.
+
+- Pedro allowed cdn.freesound.org. Freesound preview files download. Its site answered 403 after about ten page requests; one retry after 75 s worked. Kept the request count low.
+- Leaves: a real CC0 recording replaces the synthesised layer.
+- Waves: a CC0 ocean recording replaces the river-wave file of 0.3, so "Waves" is a beach now.
+- Handpan: one CC0 single note found (C#3, a Shaktipan). No CC0 set of notes found. The note was measured: partials at 1, 2, 3, 4 and 6 times the fundamental, the 3rd and 4th strong, plus a low body tone at 0.55 times. The synthesised voice now has a stronger 3rd partial, a new 4th partial and a short body tone on the ding. This is tuning against one recording, by measurement, not by ear.
+- Checked: `npm test` 5 of 5; render of each mood with all layers on, no clipping.
+
 ## Plan — 2026-12-20 — breath, visuals, themes (nothing built)
 Chat: Learning Project, model Fable 5.2.
 

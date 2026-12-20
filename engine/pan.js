@@ -59,17 +59,21 @@ export function makeBus(ctx, dest = ctx.destination) {
 export function strike(ctx, out, midi, t, vel = 0.7, { ding = false, bright = 1 } = {}) {
   const f = hz(midi), v = Math.max(0.05, Math.min(1, vel));
   const g = ctx.createGain(); g.gain.value = 1; g.connect(out);
+  // Partial levels and decays follow a measured real note (audio/pan/c-sharp-3.mp3): strong fifth-above
+  // and double octave, which also carry the note on a phone speaker; a short low body tone on the ding.
   const parts = [
     [1, 1, ding ? 5.5 : 3.8],
     [1.0025, 0.28, ding ? 4.5 : 3.0],              // slow beat = shimmer
-    [2, (ding ? 0.5 : 0.4) * bright * (0.6 + 0.4 * v), ding ? 3.2 : 2.3],
-    [3, 0.24 * bright * v, 1.5],
+    [2, (ding ? 0.5 : 0.42) * bright * (0.6 + 0.4 * v), ding ? 3.2 : 2.3],
+    [3, 0.42 * bright * (0.5 + 0.5 * v), 2.0],
+    [4, 0.2 * bright * v, 3.0],
   ];
+  if (ding) parts.push([0.55, 0.3, 0.7]);
   let end = 0;
   for (const [ratio, amp, dec] of parts) {
     const o = ctx.createOscillator(), e = ctx.createGain();
     o.frequency.value = f * ratio; e.gain.setValueAtTime(0, t);
-    e.gain.linearRampToValueAtTime(0.2 * v * amp, t + 0.004);
+    e.gain.linearRampToValueAtTime(0.17 * v * amp, t + 0.004);
     e.gain.exponentialRampToValueAtTime(0.0001, t + dec);
     o.connect(e); e.connect(g); o.start(t); o.stop(t + dec + 0.05); end = Math.max(end, dec);
   }
