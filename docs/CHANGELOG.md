@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.25 — 2026-12-20 — X1 Background level, X2 Crackles and pops
+Chat: Claude Fable 5.2, in the Learning Project, on Pedro's direct order ("Implement the other rows now since you're at it before we change the melody engine. Don't do apk and portfolio"). No agent ran. Rows M1 and M2 (the melody) were left, as he said.
+
+X1 done (SPEC §14.1)
+- `index.html`, `style.css`, `engine/main.js`: the Background slider under the sound chips, with its word; the slider styles are now a class (`.slider`) for both sliders.
+- `engine/store.js`: `bg`, 0 to 100, default 70. `engine/ambient.js`: one gain for all layers, `level()`, `bgGain`.
+- Changed from the row: the row said 100 = the level of 0.22 and default 60. The layers now go past the limiter (see X2), which takes about 5 dB from them, so 100 is about 5 dB under 0.22 and the default is 70 (about 11 dB under 0.22). More than that would clip the leaves recording.
+
+X2: measured first
+- Recordings (ffmpeg, numpy): no clipped sample in any of the five; peaks 0.33 to 0.70. Leaves has the largest step between two samples (0.53) and three blocks with click-like jumps; waves has one.
+- Layers through the limiter against past it (offline render, 40 s each): the limiter raised each layer by 4.5 to 5 dB and pressed the peaks (leaves: peak 0.672 against 0.562, level 0.066 against 0.039). The layers drove the limiter that the pan also passes.
+- Each mood for 60 s, all layers, Background 100, new voice: peaks 0.376 to 0.552, 0 samples over 0.98, 0 steps over 0.3, at most 11 notes alive (Energy).
+- Load (offline render on the build machine, 12 notes at once, 8 s): the bus alone 1.4 % of real time, with 12 notes 5 %, with 12 notes and no reverb 2 %. So the reverb is the largest cost and the notes are cheap. A phone is slower; the number is not a phone's number.
+- Not found: a fault in the signal that makes a crackle. No clipping and no click was measured in 0.22's signal either (peaks 0.44 to 0.50).
+
+X2 done (SPEC §14.2), each a guard against a suspect, none proven as the cause
+- `engine/main.js`: the layers enter at `bus.master`; notes are scheduled 0.6 s ahead and never before now + 20 ms.
+- `engine/ambient.js`: a loop never starts in the past.
+- `engine/pan.js`: at most 16 live notes; the oldest fades in 30 ms.
+- `tools/look.py`: the peak line is replaced by the 60 s sound check; it fails on clipping or a click.
+
+Rejected: a second limiter after the sum (cost, and it would pump again); a shorter reverb (it changes the sound he has not judged yet); a render-cost number in `look.py` (an offline context keeps every future note alive from the start, so the number was wrong; removed).
+
+Not done, by his order: `store/README.md`, screenshots, any APK or Play Store work, the portfolio. The debug APK workflow still runs by itself on each push.
+
+Check: `npm test` 64 of 64. `tools/look.py --see`: no script error, sound check clean, scenes within budget. The sheet looked at once: `docs/archive/2026-12-20-x1-x2/`. Archived first: `docs/archive/2026-12-20-v24-before-x1/`.
+
+Not verified: that the crackles are gone. Only his phone can say. If they remain, the next facts needed are: which sounds were on, and whether it happens with all sounds off.
+
 ## 0.24 — 2026-12-20 — T1 The voice: thump, twang, tail
 Chat: Claude Fable 5.2, in the Learning Project, on Pedro's direct order while he tested 0.23. No agent ran. His words: SPEC §13.
 

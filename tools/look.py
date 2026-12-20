@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serve the repo, load the page in headless Chrome, press play, save a phone screenshot, print errors and peaks.
+"""Serve the repo, load the page in headless Chrome, press play, save a phone screenshot, print errors and the sound check.
 python3 tools/look.py [OUT.jpg] [--see]: with --see it also presses the eye, waits 4 s and shoots See to OUT-see.jpg,
 then taps once to bring the controls back. It prints whether the canvas holds a drawn frame at each step (SPEC 11.4:
 nothing is drawn while the controls are visible). It also prints the mean draw time of each scene (SPEC 11.6): the
@@ -23,24 +23,31 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 url = f'http://127.0.0.1:{srv.server_address[1]}/index.html'
 
-PEAKS = '''async () => {
-  const { SCALES, makeBus, strike, tap } = await import('./engine/pan.js');
+# The sound check (SPEC 14): each mood for 60 s as engine/main.js plays it, all six layers on, Background at 100 (the
+# loudest case), rendered offline. For each mood: the peak, samples over 0.98 (clipping), steps over 0.3 between two
+# samples (a click), the most notes alive at once.
+# It cannot show a phone's own faults (a slow processor, the speaker); it shows faults that are in the signal.
+SOUND = '''async () => {
+  const { SCALES, makeBus, strike, tap, liveVoices } = await import('./engine/pan.js');
   const { Stream } = await import('./engine/gen.js');
   const { Ambient, LAYERS } = await import('./engine/ambient.js');
   const { MOODS } = await import('./engine/moods.js');
-  const out = {};
+  const SEC = 60, out = {};
   for (const [k, m] of Object.entries(MOODS)) {
-    const ctx = new OfflineAudioContext(2, 44100 * 30, 44100), bus = makeBus(ctx), g = ctx.createGain();
+    const ctx = new OfflineAudioContext(2, 44100 * SEC, 44100), bus = makeBus(ctx), g = ctx.createGain();
     g.gain.value = m.pan; g.connect(bus.input); bus.tone.frequency.value = m.tone;
-    const amb = new Ambient(ctx, bus.pre, 10); await amb.load(); amb.set(LAYERS, 0.3);
-    const st = new Stream(5, m), sc = SCALES[m.scale];
-    for (let c = 0; c < 3; c++) for (const e of st.nextCycle(1)) {
-      const t = c * 10 + e.s * 10 / m.steps + 0.05;
-      if (e.n === -2) tap(ctx, g, t, e.v); else strike(ctx, g, e.n === -1 ? sc.ding : sc.notes[e.n], t, e.v, { ding: e.n === -1, bright: m.bright });
+    const amb = new Ambient(ctx, bus.master); amb.level(100, 0); await amb.load(); amb.set(LAYERS, 0.3);
+    const sc = SCALES[m.scale], f = m.formula, st = new Stream(5, { ...m, ...f, id: k, midiNotes: sc.notes, breath: 'settle' }); let voices = 0;
+    for (let c = 0; c < SEC / 10; c++) for (const e of st.nextCycle(0.5)) {
+      const t = c * 10 + e.s * 10 / m.steps + 0.05 + (e.off ?? 0);
+      if (e.n === -2) tap(ctx, g, t, e.v);
+      else strike(ctx, g, e.n === -1 ? sc.ding : sc.notes[e.n], t, e.v, { ding: e.n === -1, bright: m.bright, pan: e.n < 0 ? 0 : (e.n % 2 ? 1 : -1) * 0.32, attack: f.attack, tapGain: f.tapGain });
+      voices = Math.max(voices, liveVoices(ctx, t));
     }
-    const d = (await ctx.startRendering()).getChannelData(0); let p = 0;
-    for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a > p) p = a; }
-    out[k] = +p.toFixed(3);
+    const buf = await ctx.startRendering(); let p = 0, over = 0, steps = 0;
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch);
+      for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a > p) p = a; if (a > 0.98) over++; if (i && Math.abs(d[i] - d[i - 1]) > 0.3) steps++; } }
+    out[k] = { peak: +p.toFixed(3), over, steps, voices };
   }
   return out;
 }'''
@@ -79,10 +86,16 @@ with sync_playwright() as p:
         pg.mouse.click(195, 420); pg.wait_for_timeout(600)
         print('canvas after a tap (controls back): opacity %s' % pg.evaluate(CANVAS)[1])
     print('recordings loaded:', pg.evaluate('document.body.dataset.files'))
-    print('peaks (all layers on):', json.dumps(pg.evaluate(PEAKS)))
+    snd = pg.evaluate(SOUND)
+    print('sound, 60 s a mood, all layers, Background 100 (peak, samples over 0.98, steps over 0.3, notes alive):')
+    for k, v in snd.items():
+        print('  %-7s peak %.3f  over %d  steps %d  notes %d' % (k, v['peak'], v['over'], v['steps'], v['voices']))
+    bad_sound = [k for k, v in snd.items() if v['over'] or v['steps'] or v['peak'] > 0.9]
     w, h, ms = pg.evaluate(DRAWTIME)
     over = [k for k, v in ms.items() if v > BUDGET]
     print('draw time, mean ms a frame at %dx%d (budget %d):' % (w, h, BUDGET), json.dumps(ms), 'OVER: ' + ', '.join(over) if over else 'all within')
     print('script errors:', errors)
+    if bad_sound:
+        print('SOUND FAULT (peak over 0.9, clipping or a click):', ', '.join(bad_sound))
     b.close()
-sys.exit(1 if errors or over else 0)
+sys.exit(1 if errors or over or bad_sound else 0)

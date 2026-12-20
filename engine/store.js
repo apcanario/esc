@@ -11,9 +11,10 @@ export const CHOICES = {
   scene: ['mood', 'tide', 'rings', 'light', 'wind', 'ink', 'drift'], // Visuals: the scene follows the mood, or one fixed scene
   motion: ['normal', 'low'],             // Visuals: low halves the speeds and stops the bokeh drift
   autohide: [true, false],               // See: the controls hide again 5 s after a tap brings them back
+  bg: Array.from({ length: 101 }, (_, i) => i), // Background: the level of all ambient layers together, 0 to 100 (SPEC §14)
 };
 export const DEFAULTS = { start: 'sound', haptics: 'full', end: 0, colour: 'mood',
-  scene: 'mood', motion: 'normal', autohide: true };
+  scene: 'mood', motion: 'normal', autohide: true, bg: 70 };
 
 // Renamed values: a saved old name reads as the new one (SPEC §11.6: Ripples is now Rings, Dunes is now Wind).
 export const RENAMED = { scene: { ripples: 'rings', dunes: 'wind' } };

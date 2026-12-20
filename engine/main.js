@@ -20,6 +20,7 @@ let origin = 0, sess0 = 0, sleepFade = false; // where the current pattern's cyc
 let notes = [], vis, lastT = 0, hideT = 0; // the scenes' recent notes (at most 24), the canvas loop, the frame time, the See auto-hide
 let play0 = 0, stopAt = 0, fading = false; // End setting: where play started, where the sound stops (0 = never), fade begun
 const FADE = 20; // seconds of the End fade (SPEC §5)
+const AHEAD = 0.6; // seconds of notes scheduled ahead of the clock, so a late timer does not reach the sound (SPEC §14)
 const running = () => S.mode === 'breathe' && S.need && !S.done; // a Breathe card is running
 const sessEnd = () => sess0 + B.NEEDS[S.need].min * 60;
 // The mood as the melody engine reads it: its formula's fields beside its own, the steps of this breath pattern, the scale's notes.
@@ -31,7 +32,7 @@ const midiOf = n => (n === -1 ? scale().ding : scale().notes[n]);
 async function boot() {
   ctx = new AudioContext({ latencyHint: 'playback' }); bus = makeBus(ctx);
   panGain = ctx.createGain(); panGain.connect(bus.input);
-  amb = new Ambient(ctx, bus.pre); stream = new Stream(Date.now(), mood());
+  amb = new Ambient(ctx, bus.master); amb.level(C.bg, 0); stream = new Stream(Date.now(), mood());
   amb.load().then(found => { document.body.dataset.files = found.join(' '); applyAmb(0.5); });
 }
 function applyMood(sec = 3) {
@@ -49,10 +50,10 @@ function hit(n, t, v) {
 }
 function tick() {
   const m = mood(), cyc = B.cycle(S.breath), dur = cyc / m.steps;
-  while (cycleT + step * dur < ctx.currentTime + 0.3) {
+  while (cycleT + step * dur < ctx.currentTime + AHEAD) {
     if (step === 0) { events = S.mode !== 'play' ? stream.nextCycle(S.rate) : []; breathe(cycleT); }
     const t = cycleT + step * dur;
-    for (const e of events) if (e.s === step) hit(e.n, t + (e.off ?? 0), e.v);
+    for (const e of events) if (e.s === step) hit(e.n, Math.max(t + (e.off ?? 0), ctx.currentTime + 0.02), e.v); // never in the past: a cut attack clicks
     if (++step >= m.steps) { step = 0; cycleT += cyc; }
   }
   if (running()) { // the session end is checked here, so it never waits for a frame
@@ -265,6 +266,7 @@ function endSession() { // the ring rests and shows "again"; the sound continues
   render();
 }
 const rateWord = r => (r < 0.2 ? 'still' : r < 0.45 ? 'unhurried' : r < 0.7 ? 'moving' : 'restless');
+const bgWord = v => (v === 0 ? 'off' : v < 35 ? 'faint' : v < 60 ? 'soft' : v < 85 ? 'present' : 'full');
 function render() {
   const m = mood(), b = document.body;
   b.dataset.mood = S.mood; b.dataset.mode = S.mode; b.dataset.layout = S.layout; b.classList.toggle('playing', S.playing);
@@ -281,7 +283,7 @@ function render() {
   b.dataset.need = S.need ? (S.done ? 'done' : 'run') : '';
   if (ready && shownMood !== head) fx($('#title'), still.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 300);
   shownMood = head; $('#sub').textContent = `${m.scale} · ${scale().kind}`;
-  $('#ding span').textContent = NAMES[scale().ding % 12]; $('#rateWord').textContent = rateWord(S.rate);
+  $('#ding span').textContent = NAMES[scale().ding % 12]; $('#rateWord').textContent = rateWord(S.rate); $('#bgWord').textContent = bgWord(C.bg);
   if (!S.playing) $('#halo').className = '';
   const select = (x, on) => { const was = x.classList.contains('on'); x.classList.toggle('on', on); if (on && !was && ready) sweep(x); };
   document.querySelectorAll('#moods button').forEach(x => select(x, x.dataset.mood === S.mood));
@@ -315,10 +317,14 @@ function init() {
     if (moved) stopNeed(); // Breathe always opens on the four cards; leaving it ends a card
     render(); buzz(moved ? 'state' : 'tap'); });
   // slider: the thumb grows and the fill glows while held; one short vibration for each 10 % crossed
-  const slider = $('#slider'); let tenth = Math.floor($('#rate').value / 10);
-  $('#rate').addEventListener('input', e => { const v = +e.target.value; S.rate = v / 100; slider.style.setProperty('--p', v + '%'); render();
-    if (Math.floor(v / 10) !== tenth) { tenth = Math.floor(v / 10); buzz('step'); } });
-  $('#rate').addEventListener('pointerdown', () => slider.classList.add('held'));
+  const bind = (box, input, on) => { let tenth = Math.floor(input.value / 10);
+    input.addEventListener('input', e => { const v = +e.target.value; box.style.setProperty('--p', v + '%'); on(v); render();
+      if (Math.floor(v / 10) !== tenth) { tenth = Math.floor(v / 10); buzz('step'); } });
+    input.addEventListener('pointerdown', () => box.classList.add('held')); };
+  bind($('#slider'), $('#rate'), v => { S.rate = v / 100; });
+  // Background (SPEC §14): one level for all ambient layers; saved
+  $('#bg').value = C.bg; $('#bgSlider').style.setProperty('--p', C.bg + '%');
+  bind($('#bgSlider'), $('#bg'), v => { C.bg = v; save(C); amb?.level(v); });
   $('#next').addEventListener('click', () => { stream?.skip(); buzz('tap'); });
   $('#go').addEventListener('click', () => { const was = S.playing; was ? pause() : play(true); buzz(was ? 'pause' : 'play'); ring($('#go')); });
   // See (SPEC §7): the eye turns it on and off. While the controls are hidden, a tap anywhere brings them back; in See,
@@ -334,7 +340,7 @@ function init() {
   // press and release: the pressed control sinks; it springs back on release (style.css)
   const held = new Map();
   addEventListener('pointerdown', e => { const b = e.target.closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
-  for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); slider.classList.remove('held'); }, true);
+  for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); document.querySelectorAll('.slider.held').forEach(x => x.classList.remove('held')); }, true);
   document.addEventListener('visibilitychange', async () => { if (S.playing && document.visibilityState === 'visible') try { wake = await navigator.wakeLock?.request('screen'); } catch {} });
   try { vis = new Visual($('#scene'), look); } catch { /* no canvas: the sound goes on */ }
   render(); ready = true;

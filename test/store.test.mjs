@@ -2,9 +2,12 @@ import test from 'node:test'; import assert from 'node:assert/strict';
 import { KEY, DEFAULTS, CHOICES, clean, load, save } from '../engine/store.js';
 
 const mem = () => { const m = new Map(); return { m, getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) }; };
-test('defaults: sound, haptics full, end off, colour follows mood, scene follows mood, motion normal, auto-hide on', () =>
+test('defaults: sound, haptics full, end off, colour follows mood, scene follows mood, motion normal, auto-hide on, background 70', () =>
   assert.deepEqual(DEFAULTS, { start: 'sound', haptics: 'full', end: 0, colour: 'mood',
-    scene: 'mood', motion: 'normal', autohide: true }));
+    scene: 'mood', motion: 'normal', autohide: true, bg: 70 }));
+test('SPEC §14: the background level is a whole number from 0 to 100; anything else reads as 70', () => {
+  for (const v of [0, 1, 70, 100]) assert.equal(clean({ bg: v }).bg, v);
+  for (const v of [-1, 101, 55.5, '60', null]) assert.equal(clean({ bg: v }).bg, 70); });
 test('choices are SPEC §5 and §8', () => { assert.deepEqual(CHOICES.end, [0, 10, 20, 30, 60]); assert.deepEqual(CHOICES.haptics, ['off', 'light', 'full']);
   assert.deepEqual(CHOICES.start, ['sound', 'breathe', 'see']); });
 test('SPEC §11.3: the breath keys are gone, and saved values of them are ignored', () => {

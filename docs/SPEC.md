@@ -149,7 +149,7 @@ His words: "Someone in panic needs a simple fix, not a circuit board." Mock-ups 
 - The stage takes the freed space in all three states. The Play layout of §8 stays.
 
 ### 11.2 Settings sheet
-Order: Sounds (six chips, any mix) · Pace of change (slider, word, "next") · Colour (swatches, 11.5) · Scene. Then one row "More" that unfolds: Pad (Tap, Slide), Haptics, Stop after, Play starts, Motion, Auto-hide in See. Removed: Breath pattern, Breath length, Breath guide. The medical-device line stays as the last line.
+Order: Sounds (six chips, any mix) · Background (slider, its word; §14) · Pace of change (slider, word, "next") · Colour (swatches, 11.5) · Scene. Then one row "More" that unfolds: Pad (Tap, Slide), Haptics, Stop after, Play starts, Motion, Auto-hide in See. Removed: Breath pattern, Breath length, Breath guide. The medical-device line stays as the last line.
 
 ### 11.3 Breathe by need
 Breathe shows one question, "What do you need?", and four cards. One tap on a card starts it. No pattern names, no length choice.
@@ -214,4 +214,21 @@ A strike in `engine/pan.js` has three parts, in this order:
 - Twang: two short tones that are not in tune with the note (5.4 × the note, kept between 1,800 and 5,200 Hz, and 1.47 × that), 10 ms after the thump, gone in 0.24 s and 0.15 s. Harder hits and brighter moods ring more.
 - Tail: the two body tones last 6.5 s (9 s for the ding), were 3.8 s (5.5 s); they drop to 0.38 in the first 0.3 s and then ring out slowly. The upper tones last 3 to 3.6 s, were 2 to 3 s.
 The numbers are a first setting from his words, not from a measurement. His ears decide.
+
+## 14. Background level and clean sound (Pedro, 20 Dec 2026, 20:23 and 21:04)
+His words after the phone test of 0.22: "either the ambient sounds are lower because they are very loud on the mix, or there should be a mix fader"; "I've noticed some crackles and pops". Both are built.
+
+### 14.1 Background
+- One slider "Background" in the settings sheet, under the sound chips, with a word: off, faint, soft, present, full. It is the one fader of the app; "no faders" stays for the rest.
+- Value 0 to 100, saved (`bg` in `engine/store.js`). Gain of all layers together = (value / 100)². Default 70.
+- The layers now enter after the limiter (`bus.master`), not through it. Measured in 0.24: the limiter raised the layers by about 5 dB and pressed their peaks (leaves: peak × 1.2 for level × 1.7), so the layers and the pan pumped each other.
+- So 100 is about 5 dB under the level of 0.22 and the default 70 is about 11 dB under it. Louder than 100 is not offered: with no limiter the leaves recording would clip.
+- Feel as the other slider (§8): the thumb grows, the fill glows, one short vibration for each 10 % crossed.
+
+### 14.2 Clean sound
+- A note of the engine never starts in the past: its time is at least 20 ms after the clock's now. The engine schedules 0.6 s ahead (was 0.3 s).
+- A recording's loop never starts in the past.
+- At most 16 notes are alive at once (`MAX_VOICES`); the oldest fades in 30 ms and stops.
+- `tools/look.py` renders each mood for 60 s with all layers at Background 100 and fails on a peak over 0.9, a sample over 0.98 or a step over 0.3 between two samples.
+- What the check cannot show: a fault that only a phone has (a slow processor, its speaker, its audio driver). Rain and leaves are also sounds that crackle by nature.
 

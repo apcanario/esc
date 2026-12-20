@@ -44,7 +44,8 @@ function impulse(ctx, sec) {
   return b;
 }
 
-// Signal path: voices -> tone (lowpass) -> dry + reverb -> limiter -> master.
+// Signal path: voices -> tone (lowpass) -> dry + reverb -> limiter -> master. The ambient layers enter at master, after
+// the limiter (SPEC §14): through it they drove it and it pumped the pan and the layers together.
 export function makeBus(ctx, dest = ctx.destination) {
   const input = ctx.createGain(), tone = ctx.createBiquadFilter(), dry = ctx.createGain(), wet = ctx.createGain();
   const conv = ctx.createConvolver(), comp = ctx.createDynamicsCompressor(), master = ctx.createGain();
@@ -55,6 +56,12 @@ export function makeBus(ctx, dest = ctx.destination) {
   dry.connect(comp); wet.connect(comp); comp.connect(master); master.connect(dest);
   return { input, tone, wet, master, pre: comp };
 }
+
+// Live notes of a context, oldest first. Over MAX_VOICES the oldest fades in 30 ms and stops, so a phone never carries
+// more than MAX_VOICES tails at once (SPEC §14). At 6.5 s a tail that is taken is far down already.
+export const MAX_VOICES = 16;
+const voices = new WeakMap();
+export const liveVoices = (ctx, t = ctx.currentTime) => (voices.get(ctx) ?? []).filter(v => v.end > t).length;
 
 // One struck note. vel 0..1. ding = the low centre note (longer, rounder). pan: -1 left to 1 right (the hand's side).
 // attack: seconds of the rise. tapGain: level of the hand noise. The mood's formula gives the last two (engine/moods.js).
@@ -75,15 +82,20 @@ export function strike(ctx, out, midi, t, vel = 0.7, { ding = false, bright = 1,
     [4, 0.2 * bright * v * high, 3.6],
   ];
   if (ding) parts.push([0.55, 0.3, 0.7]);
-  let end = 0;
+  let end = 0; const oscs = [];
   for (const [ratio, amp, dec, body] of parts) {
     const o = ctx.createOscillator(), e = ctx.createGain(), peak = 0.17 * v * amp;
     o.frequency.value = f * ratio; e.gain.setValueAtTime(0, t);
     e.gain.linearRampToValueAtTime(peak, t + attack);
     if (body) e.gain.exponentialRampToValueAtTime(peak * 0.38, t + attack + 0.3);
     e.gain.exponentialRampToValueAtTime(0.0001, t + dec);
-    o.connect(e); e.connect(g); o.start(t); o.stop(t + dec + 0.05); end = Math.max(end, dec);
+    o.connect(e); e.connect(g); o.start(t); o.stop(t + dec + 0.05); end = Math.max(end, dec); oscs.push(o);
   }
+  let list = voices.get(ctx); if (!list) voices.set(ctx, list = []);
+  for (let i = list.length - 1; i >= 0; i--) if (list[i].end <= t) list.splice(i, 1);
+  while (list.length >= MAX_VOICES) { const old = list.shift(); old.g.gain.setValueAtTime(1, t); old.g.gain.linearRampToValueAtTime(0, t + 0.03);
+    for (const o of old.oscs) try { o.stop(t + 0.04); } catch { /* already stopped */ } }
+  list.push({ g, oscs, end: t + end });
   // Twang: two short tones that are not in tune with the note, 10 ms after the hand lands, so the metal cuts through
   // after the thump. Harder hits ring more. They are gone in a quarter of a second.
   const tw = Math.max(1800, Math.min(5200, f * 5.4));

@@ -7,12 +7,16 @@ export const LAYERS = ['rain', 'leaves', 'birds', 'river', 'waves', 'brown'];
 export const LEVEL = { rain: 0.3, leaves: 0.5, birds: 0.6, river: 0.4, waves: 0.5, brown: 0.5 };
 
 const FILE_GAIN = 2; // recordings are stored at -24 LUFS
+// Background (SPEC §14): one level for all layers together. value 0 to 100; the gain is its square, so the low half is fine.
+export const bgGain = v => (Math.max(0, Math.min(100, v)) / 100) ** 2;
 
 export class Ambient {
   constructor(ctx, out) {
     this.ctx = ctx; this.buffers = {}; this.live = {}; this.timers = []; this.swell = [];
-    this.gain = {}; for (const n of LAYERS) { const g = ctx.createGain(); g.gain.value = 0; g.connect(out); this.gain[n] = g; }
+    this.out = ctx.createGain(); this.out.gain.value = bgGain(70); this.out.connect(out);
+    this.gain = {}; for (const n of LAYERS) { const g = ctx.createGain(); g.gain.value = 0; g.connect(this.out); this.gain[n] = g; }
   }
+  level(v, sec = 0.15) { this.out.gain.setTargetAtTime(bgGain(v), this.ctx.currentTime, Math.max(0.001, sec / 3)); }
   // audio/files.json lists the recordings that exist, for example {"rain":"rain.ogg","river":"river.ogg"}.
   async load(base = 'audio/') {
     let list = {}; try { const r = await fetch(base + 'files.json'); if (r.ok) list = await r.json(); } catch { /* no files */ }
@@ -46,7 +50,8 @@ export class Ambient {
   // Recording, looped with a 2 s crossfade so the seam is not audible.
   #file(n) {
     const ctx = this.ctx, buf = this.buffers[n], xf = Math.min(2, buf.duration / 4), hop = buf.duration - xf;
-    const play = at => {
+    const play = at0 => {
+      const at = Math.max(at0, ctx.currentTime + 0.05); // a late timer never starts a file in the past (that would cut its fade-in)
       const s = ctx.createBufferSource(), e = ctx.createGain(); s.buffer = buf;
       e.gain.setValueAtTime(0, at); e.gain.linearRampToValueAtTime(FILE_GAIN, at + xf);
       e.gain.setValueAtTime(FILE_GAIN, at + hop); e.gain.linearRampToValueAtTime(0, at + buf.duration);
