@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.8 — 2026-12-20 — B2 Breathe state
+Chat: bundle 2 "breath", main chat Claude Sonnet 5.5 (thin); row B2 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §4)
+- Third state of the bottom switch: Listen · Play · Breathe. The thumb slides over three equal positions (`--n` 3). The switch buttons are now `minmax(0,1fr)` columns with 4 px side padding and 13 px text, and the play button no longer shrinks (`flex:none`): with a third button the footer was wider than the screen and the play button was squeezed from 66 to 36 px.
+- Stage in Breathe: the pan (tone fields and ding) fades out (320 ms, as the Slide cross-fade), the halo is hidden, `#guide` fades in. One ring (glass and relief, pan size) is scaled each frame to 0.5 + 0.5 × "size" of the clock (transform only). In its centre the word of the phase (Instrument Serif italic) and the count of its seconds: 1, 2, 3 … up to the phase length rounded up.
+- `engine/breath.js`: `at()` also returns `count`; `ORDER`, the SPEC table order for the chips (`'478'` is an integer-like key, so object order put 4-7-8 first; caught in the first screenshot). Tests: count steps by one inside a phase, starts at 1 in each phase, never passes the rounded-up length; ORDER. `npm test` 22 of 22.
+- Breathe card: in Breathe the "Pattern change" card slides out and a second card slides in on the same row (`#cardbox` rows 1fr 0fr / 0fr 1fr / 0fr 0fr for Listen / Breathe / Play). Row 1: five pattern chips, Box and 4-7-8 with a small "optional" line. Row 2: 1, 3, 5, 10 min, open, and a Sound chip (on or off). Chips: press motion, sweep on select, vibration 10 (pattern, length), Sound on 12 / off 8.
+- The guide reads the one breath clock (`ctx.currentTime` against the clock's cycle origin); it keeps no timer. The frame loop only draws. A vibration (`buzz('phase')`, 15 ms) at each phase change after the first, while `S.vibrate` is on (on until the Breath settings of S1).
+- Entering Breathe starts a session: if the sound is paused it starts (play); if it plays, the clock's cycles restart from now, so the guide begins with "in" at count 1. A pattern change restarts the cycles too (the melody already resets its motif on a pattern change) and keeps the session time.
+- Sound off: the melody gain and every ambient layer fade to 0 (time constants 0.5 s and 2/3 s); the clock, the scheduler and the guide go on. Sound on fades them back. The melody keeps playing in Breathe (events in every state but Play).
+- Session end: checked in `tick()` (the scheduler, every 60 ms), not in a frame. At the length the guide stops, the state returns to Listen, the sound continues. The header pill shows the time left ("2:39 left"), or the time run for open; outside Breathe it shows the phase again, and when paused the pattern's pace ("6 breaths · min", "3.8 breaths · min" for Box; until now the text was fixed at 6).
+- Pause in Breathe: the state stays Breathe; the ring rests at 0.5 with the pattern's name and phases ("Box", "in 4 · hold 4 · out 4 · hold 4"). Play starts a new session.
+- Mood row and ambient row stay usable in Breathe.
+
+Checked
+- `npm test`: 22 of 22. `tools/look.py`: no script error, peaks 0.429 to 0.507.
+- `docs/archive/2026-12-20-b2-breathe/check.py` (headless Chrome, `navigator.vibrate` and `AudioParam.setTargetAtTime` logged; output beside it): footer fits, play button 66 px in Listen and Play. Settle: words in / out every 4 and 6 s, counts 1–4 and 1–6, ring 0.5 to 1, one 15 ms vibration at each phase change and none other. Box: in / hold / out / hold every 4 s, ring stays at 1 and at 0.5 in the holds, four vibrations. Sound off: pan and all six ambient targets 0, the word still changing; sound on: 0.85 and the two layer levels back. Length 1 min chosen 46 s into a session: it ended 13 s later, state Listen, still playing, pill "breathe out". Paused in Breathe: "Box", its phases, "3.8 breaths · min". No script error.
+- Screenshots looked at once: Breathe with Settle and with Box, sound off, paused, Listen.
+
+Not verified
+- How any of it sounds or looks on a phone; whether the ring's speed reads as a breath; the vibration on a real phone (Android needs a tap on the page first; iPhone has none).
+- Sigh, Small and 4-7-8 were not run in the browser; their words and counts come from the same `at()` that the tests cover.
+- The frame loop runs at the display rate while Breathe plays; its cost with the sound on was not measured (row V1 measures frames).
+
+Decided
+- Default length 3 minutes (SPEC gives the choices, not the default; the S1 setting will).
+- Sound off belongs to Breathe: leaving Breathe, by the switch or at the end, brings the sound back with a fade. So "the sound continues" at the end is true even after a silent session.
+- The ring keeps its size motion under `prefers-reduced-motion`: it is the guide, slow, and not decoration. The card slide and pan scale follow the reduced-motion rules.
+- No vibration at the session end: the SPEC table has none for it.
+- `aria-live` on the word only, not on the count (one announcement each second would be noise).
+
+Rejected
+- Starting the guide where the music's cycle already is: the user would start in the middle of a phase.
+- Stacking both cards in one grid cell: Listen's card row would grow to the Breathe card's height.
+- A separate session timer: the end is read from the audio clock in the scheduler.
+
+Archive: `docs/archive/2026-12-20-v07-before-b2/` (version 0.7 files and screenshot), `docs/archive/2026-12-20-b2-breathe/` (check script, its output, screenshots).
+
 ## 0.7 — 2026-12-20 — B1 Breath clock
 Chat: bundle 2 "breath", main chat Claude Sonnet 5.5 (thin); row B1 by one fresh Claude Opus 5.5 agent.
 

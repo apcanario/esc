@@ -1,11 +1,11 @@
 # esc
 
-esc, from "escape". An instant anxiety relief source for the phone. Four channels: a generative handpan over ambient recordings (ears), a pad to fidget on (hands), guided breathing (breath, planned), calm generative visuals (eyes, planned). Sibling of rdr. Lean: plain HTML, CSS and ES modules, Web Audio, no build step, no dependencies.
+esc, from "escape". An instant anxiety relief source for the phone. Four channels: a generative handpan over ambient recordings (ears), a pad to fidget on (hands), guided breathing (breath), calm generative visuals (eyes, planned). Sibling of rdr. Lean: plain HTML, CSS and ES modules, Web Audio, no build step, no dependencies.
 
 Live: https://apcanario.github.io/esc/
 
 ## State
-Version 0.7 plays: six melody moods (one handpan scale each), six ambient layers in any mix, two pads (in Play the pattern card slides away and the pan grows), slow-breath pacing in the music, from one breath clock (`engine/breath.js`, five patterns; the app uses Settle until the Breathe state exists). Every control has a press motion and a vibration where the phone supports it (only the user's touch vibrates, never the engine's notes); soft bokeh drifts behind the glass. Breathing guide, settings, palettes and visuals are specified in `docs/SPEC.md` and queued in `docs/BACKLOG.md` as the v1 MVP. The Play Store kit is the last build row of v1.
+Version 0.8 plays: six melody moods (one handpan scale each), six ambient layers in any mix, two pads (in Play the pattern card slides away and the pan grows), slow-breath pacing in the music, from one breath clock (`engine/breath.js`, five patterns). Version 0.8 adds Breathe, the third state of the bottom switch: one ring grows and shrinks with the breath, the word and a count of the phase in its centre, five patterns (Box and 4-7-8 marked optional), a length (1, 3, 5, 10 minutes or open, time left in the header), sound on or off, a short vibration at each phase change; at the end it returns to Listen and the sound goes on. Every control has a press motion and a vibration where the phone supports it (only the user's touch vibrates, never the engine's notes); soft bokeh drifts behind the glass. Settings, palettes and visuals are specified in `docs/SPEC.md` and queued in `docs/BACKLOG.md` as the v1 MVP. The Play Store kit is the last build row of v1.
 
 ## Why and how it was built
 - Why, in Pedro's words (`portfolio/why.md`): "i love handpan music and it relaxes me in my panic moments, and playing music also helps. I wanted something free, and always available that i could use for those moments." And to share it free: "Mental health help should be available to everyone."

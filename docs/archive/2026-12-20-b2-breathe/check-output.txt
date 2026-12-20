@@ -1,0 +1,16 @@
+footer (id, left, width, top, height): [["mode", 22, 191, 764, 50], ["on", 28, 60, 770, 38], ["BUTTON", 88, 60, 770, 38], ["BUTTON", 148, 60, 770, 38], ["layout", 225, 65, 771, 36], ["go", 302, 66, 756, 66]]
+footer in Play: [["mode", 22, 191, 764, 50], ["BUTTON", 28, 60, 770, 38], ["on", 88, 60, 770, 38], ["BUTTON", 148, 60, 770, 38], ["layout", 225, 65, 771, 36], ["go", 302, 66, 756, 66]]
+stage listen: [["stage", 22, 346, 161, 330], ["pan", 30, 330, 161, 330]]
+mode: breathe | playing: True
+stage breathe: [["stage", 22, 346, 161, 300], ["gring", 96, 199, 212, 199], ["bcard", 22, 346, 475, 112], ["raise on", 35, 59, 487, 46], ["raise", 100, 59, 487, 46], ["raise", 165, 59, 487, 46], ["raise", 231, 59, 487, 46], ["raise", 296, 59, 487, 46], ["raise", 35, 48, 541, 33], ["raise on", 89, 48, 541, 33], ["raise", 144, 48, 541, 33], ["raise", 198, 48, 541, 33], ["raise", 252, 48, 541, 33], ["sound", 307, 48, 541, 33]]
+settle, word changes (ms, word, count, ring, pill): [[702, "in", "2", "scale(0.6264)", "2:59 left"], [3702, "out", "1", "scale(0.9995)", "2:56 left"], [9704, "in", "1", "scale(0.5015)", "2:50 left"], [13701, "out", "1", "scale(0.9988)", "2:46 left"], [19701, "in", "1", "scale(0.5006)", "2:40 left"]]
+settle, counts seen: ["2", "3", "4", "1", "2", "3", "4", "5", "6", "1", "2", "3", "4", "1", "2", "3", "4", "5", "6", "1", "2"]
+settle, vibrations since watch (ms, pattern): [[6205, 15], [12206, 15], [16204, 15], [22204, 15]]
+box, phase starts: [[22851, "in", "2", "scale(0.6264)", "2:37 left"], [25851, "hold", "1", "scale(1)", "2:34 left"], [29853, "out", "1", "scale(1)", "2:30 left"], [33853, "hold", "1", "scale(0.5)", "2:26 left"], [37850, "in", "1", "scale(0.5014)", "2:22 left"]]
+box, vibrations: [[28354, 15], [32356, 15], [36356, 15], [40353, 15]]
+sound off: gain targets set (tone, pan, six ambient layers): [7000, 0, 0, 0, 0, 0, 0, 0] | breathe word still changing: hold
+sound on: gain targets set: [7000, 0.85, 0.2121, 0, 0, 0, 0.3536, 0]
+pill with 1 min: 0:14 left
+1 min session, mode changes after 1 min chosen (ms, mode): [[13190, "listen"]] | playing: True | pill: breathe out
+paused in Breathe: word, count, pill: Box | in 4 · hold 4 · out 4 · hold 4 | 3.8 breaths · min
+script errors: []

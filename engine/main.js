@@ -6,8 +6,14 @@ import { buzz } from './haptic.js';
 import * as B from './breath.js';
 
 const $ = s => document.querySelector(s);
-const S = { breath: B.DEFAULT, mood: 'calm', mode: 'listen', layout: 'circle', rate: 0.3, playing: false, amb: new Set(['waves', 'rain']) };
+// len: Breathe session length in minutes, 0 = open. sound: Breathe's sound on or off. vibrate: the guide's vibration at each
+// phase change (SPEC §4); the Breath settings of row S1 will set breath, len and vibrate.
+const S = { breath: B.DEFAULT, mood: 'calm', mode: 'listen', layout: 'circle', rate: 0.3, playing: false, amb: new Set(['waves', 'rain']),
+  len: 3, sound: true, vibrate: true };
 let ctx, bus, panGain, amb, stream, timer, step = 0, cycleT = 0, events = [], wake, ready = false, shownMood;
+let origin = 0, sess0 = 0; // the clock time where the current pattern's cycles start, and where the Breathe session started
+const LENS = [1, 3, 5, 10, 0];
+const quiet = () => S.mode === 'breathe' && !S.sound; // Breathe with sound off: melody and ambient fade out, the guide stays
 const mood = () => ({ ...MOODS[S.mood], steps: B.steps(MOODS[S.mood].steps, S.breath), breath: S.breath }), scale = () => SCALES[mood().scale];
 const midiOf = n => (n === -1 ? scale().ding : scale().notes[n]);
 
@@ -20,10 +26,10 @@ async function boot() {
 }
 function applyMood(sec = 3) {
   const m = mood(), t = ctx.currentTime;
-  bus.tone.frequency.setTargetAtTime(m.tone, t, 0.5); panGain.gain.setTargetAtTime(m.pan, t, 0.5);
+  bus.tone.frequency.setTargetAtTime(m.tone, t, 0.5); panGain.gain.setTargetAtTime(quiet() ? 0 : m.pan, t, 0.5);
   stream.set(m); applyAmb(sec);
 }
-function applyAmb(sec = 2) { if (amb) amb.set(S.playing ? S.amb : [], sec); }
+function applyAmb(sec = 2) { if (amb) amb.set(S.playing && !quiet() ? S.amb : [], sec); }
 function hit(n, t, v) {
   if (n === -2) tap(ctx, panGain, t, v); else strike(ctx, panGain, midiOf(n), t, v, { ding: n === -1, bright: mood().bright });
   setTimeout(() => flash(n), Math.max(0, (t - ctx.currentTime) * 1000));
@@ -31,15 +37,18 @@ function hit(n, t, v) {
 function tick() {
   const m = mood(), cyc = B.cycle(S.breath), dur = cyc / m.steps;
   while (cycleT + step * dur < ctx.currentTime + 0.3) {
-    if (step === 0) { events = S.mode === 'listen' ? stream.nextCycle(S.rate) : []; breathe(cycleT); }
+    if (step === 0) { events = S.mode !== 'play' ? stream.nextCycle(S.rate) : []; breathe(cycleT); }
     const t = cycleT + step * dur;
     for (const e of events) if (e.s === step) hit(e.n, t + (e.s ? Math.random() * 0.024 : 0), e.v);
     if (++step >= m.steps) { step = 0; cycleT += cyc; }
   }
+  if (S.mode === 'breathe' && S.len && ctx.currentTime >= sess0 + S.len * 60) endSession();
 }
+// Start the clock's cycles again from now (a new pattern, or a new Breathe session): the guide begins with the first phase.
+function restart() { step = 0; cycleT = origin = ctx.currentTime + 0.15; tick(); }
 async function play() {
   if (!ctx) await boot(); await ctx.resume();
-  S.playing = true; step = 0; cycleT = ctx.currentTime + 0.15; bus.master.gain.setTargetAtTime(0.9, ctx.currentTime, 0.05);
+  S.playing = true; step = 0; cycleT = origin = sess0 = ctx.currentTime + 0.15; bus.master.gain.setTargetAtTime(0.9, ctx.currentTime, 0.05);
   applyMood(2); timer = setInterval(tick, 60); tick();
   try { wake = await navigator.wakeLock?.request('screen'); } catch { /* screen may dim */ }
   render();
@@ -94,8 +103,35 @@ function breathe(t0) { // one cycle of the breath clock from t0: the ambient swe
   const halo = $('#halo'), pill = $('#breath');
   for (const [t] of B.curve(S.breath).slice(0, -1)) {
     const { kind } = B.at(S.breath, t); if (kind === 'hold') continue;
-    setTimeout(() => { if (!S.playing) return; halo.className = kind; pill.textContent = 'breathe ' + kind; }, Math.max(0, (t0 + t - ctx.currentTime) * 1000));
+    setTimeout(() => { if (!S.playing) return; halo.className = kind; if (S.mode !== 'breathe') pill.textContent = 'breathe ' + kind; }, Math.max(0, (t0 + t - ctx.currentTime) * 1000));
   }
+}
+// ---------- Breathe (SPEC §4): the guide reads the one breath clock; it keeps no timer of its own ----------
+// The frame loop only draws: ring, word, count, the time left in the pill, and the vibration at each phase change.
+// The session end is checked in tick(), so it does not wait for a frame; a guide that fails stops nothing else.
+let raf = 0, lastKey = null, shownLeft = '';
+const clockText = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const pace = () => `${+(60 / B.cycle(S.breath)).toFixed(1)} breaths · min`;
+function guide() {
+  raf = 0;
+  try {
+    const ring = $('#guide .gring'), word = $('#gword'), count = $('#gcount');
+    if (S.mode !== 'breathe' || !S.playing || !ctx) { // at rest: the pattern's name and phases
+      lastKey = null; shownLeft = ''; ring.style.transform = 'scale(.5)';
+      const p = B.pattern(S.breath); word.textContent = p.name; count.textContent = p.phases.map(x => x.kind + ' ' + x.sec).join(' · ');
+      return;
+    }
+    const t = Math.max(0, ctx.currentTime - origin), a = B.at(S.breath, t), key = Math.floor(t / B.cycle(S.breath)) + ':' + a.index;
+    ring.style.transform = `scale(${(0.5 + 0.5 * a.size).toFixed(4)})`;
+    if (key !== lastKey) { if (lastKey !== null && S.vibrate) buzz('phase'); lastKey = key; word.textContent = a.word; }
+    if (count.textContent !== String(a.count)) count.textContent = a.count;
+    const run = Math.max(0, ctx.currentTime - sess0), left = S.len ? clockText(Math.max(0, S.len * 60 - run) + 0.999) + ' left' : clockText(run);
+    if (left !== shownLeft) { shownLeft = left; $('#breath').textContent = left; }
+  } catch { return; }
+  raf = requestAnimationFrame(guide);
+}
+function endSession() { // the guide stops, the state returns to Listen, the sound continues (and comes back if it was off)
+  S.mode = 'listen'; applyMood(3); render();
 }
 const rateWord = r => (r < 0.2 ? 'still' : r < 0.45 ? 'unhurried' : r < 0.7 ? 'moving' : 'restless');
 function render() {
@@ -106,10 +142,17 @@ function render() {
   if (ready && shownMood !== S.mood) fx($('#title'), still.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 300);
   shownMood = S.mood; $('#sub').textContent = `${m.scale} · ${scale().kind}`;
   $('#ding span').textContent = NAMES[scale().ding % 12]; $('#rateWord').textContent = rateWord(S.rate);
-  if (!S.playing) { $('#breath').textContent = '6 breaths · min'; $('#halo').className = ''; }
+  if (!S.playing || S.mode !== 'breathe') shownLeft = '';
+  if (!S.playing) { $('#breath').textContent = pace(); $('#halo').className = ''; }
+  else if (S.mode !== 'breathe' && /:/.test($('#breath').textContent)) { // back from Breathe: the pill shows the phase again
+    const a = B.at(S.breath, Math.max(0, ctx.currentTime - origin)); $('#breath').textContent = 'breathe ' + (a.kind === 'out' || (a.kind === 'hold' && a.size < 0.5) ? 'out' : 'in'); }
   const select = (x, on) => { const was = x.classList.contains('on'); x.classList.toggle('on', on); if (on && !was && ready) sweep(x); };
   document.querySelectorAll('#moods button').forEach(x => select(x, x.dataset.mood === S.mood));
   document.querySelectorAll('#amb button').forEach(x => select(x, S.amb.has(x.dataset.amb)));
+  document.querySelectorAll('#pats button').forEach(x => select(x, x.dataset.pat === S.breath));
+  document.querySelectorAll('#lens button[data-len]').forEach(x => select(x, +x.dataset.len === S.len));
+  select($('#sound'), S.sound);
+  if (!raf) guide();
   const modes = [...document.querySelectorAll('#mode button')];
   modes.forEach(x => x.classList.toggle('on', x.dataset.mode === S.mode));
   $('#mode').style.setProperty('--n', modes.length); $('#mode').style.setProperty('--i', modes.findIndex(x => x.dataset.mode === S.mode));
@@ -125,8 +168,21 @@ function init() {
   const key = (e, k) => e.target.closest('button')?.dataset[k];
   ambRow.addEventListener('click', e => { const n = key(e, 'amb'); if (!n) return; S.amb.has(n) ? S.amb.delete(n) : S.amb.add(n); applyAmb(1.5); render(); buzz(S.amb.has(n) ? 'on' : 'off'); });
   buildPan();
+  // Breathe card: five pattern chips (Box and 4-7-8 marked optional), the lengths, sound on or off
+  const pats = $('#pats'), lens = $('#lens');
+  for (const id of B.ORDER) { const p = B.PATTERNS[id]; chip(pats, 'pat', id, p.name); if (p.optional) pats.lastChild.insertAdjacentHTML('beforeend', '<small>optional</small>'); }
+  for (const n of LENS) chip(lens, 'len', n, n ? n + ' min' : 'open');
+  chip(lens, 'snd', 1, 'Sound'); lens.lastChild.id = 'sound';
+  pats.addEventListener('click', e => { const id = key(e, 'pat'); if (!id) return; const moved = id !== S.breath; S.breath = id;
+    if (moved && ctx) { applyMood(1); if (S.playing) { restart(); lastKey = null; } } render(); buzz('tap'); });
+  lens.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'sound') { S.sound = !S.sound; if (ctx) applyMood(2); render(); buzz(S.sound ? 'on' : 'off'); return; }
+    S.len = +b.dataset.len; render(); buzz('tap'); });
   moods.addEventListener('click', e => { const k = key(e, 'mood'); if (!k) return; S.mood = k; if (ctx) applyMood(); render(); buzz('tap'); });
-  $('#mode').addEventListener('click', e => { const k = key(e, 'mode'); if (!k) return; const moved = k !== S.mode; S.mode = k; render(); buzz(moved ? 'state' : 'tap'); });
+  $('#mode').addEventListener('click', e => { const k = key(e, 'mode'); if (!k) return; const moved = k !== S.mode; S.mode = k;
+    if (moved && k === 'breathe') { if (!S.playing) play(); else { restart(); sess0 = origin; lastKey = null; } } // a new session starts with an in
+    if (moved && ctx) applyMood(2); // sound off in Breathe fades out; leaving Breathe brings it back
+    render(); buzz(moved ? 'state' : 'tap'); });
   $('#layout').addEventListener('click', () => { S.layout = S.layout === 'circle' ? 'slide' : 'circle'; render(); buzz('tap'); });
   // slider: the thumb grows and the fill glows while held; one short vibration for each 10 % crossed
   const slider = $('#slider'); let tenth = Math.floor($('#rate').value / 10);

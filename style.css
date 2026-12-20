@@ -91,8 +91,8 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bor
 .chips button.on{background:linear-gradient(145deg,rgba(3,35,50,.42),rgba(255,255,255,.12));border-color:rgba(255,255,255,.18);color:#c6ffee;
   text-shadow:0 0 12px rgba(160,255,230,.7)}
 footer{display:flex;align-items:center;gap:12px;margin-bottom:4px}
-.seg{--n:2;--i:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:relative;border-radius:99px;padding:5px;font-size:13.5px}
-.seg button{position:relative;padding:11px 18px;border-radius:99px;font-weight:500;opacity:.75;transition:opacity .28s ease,scale .26s cubic-bezier(.2,.9,.3,1.2)}
+.seg{--n:2;--i:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:relative;border-radius:99px;padding:5px;font-size:13px;flex:1 1 auto;min-width:0}
+.seg button{position:relative;padding:11px 4px;border-radius:99px;font-weight:500;opacity:.75;transition:opacity .28s ease,scale .26s cubic-bezier(.2,.9,.3,1.2)}
 .seg button.on{opacity:1}
 /* one thumb slides between the positions, 280 ms; the buttons are equal width so it never changes size */
 .seg .thumb{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px) / var(--n));border-radius:99px;pointer-events:none;
@@ -101,7 +101,7 @@ footer{display:flex;align-items:center;gap:12px;margin-bottom:4px}
   transform:translateX(calc(100% * var(--i)));transition:transform .28s cubic-bezier(.3,.8,.3,1)}
 #layout{min-width:0;opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s,scale .26s cubic-bezier(.2,.9,.3,1.2)}
 body[data-mode=play] #layout{opacity:1;visibility:visible;transition:opacity .32s ease,visibility 0s,scale .26s cubic-bezier(.2,.9,.3,1.2)}
-#go{margin-left:auto;width:66px;height:66px;border-radius:50%;display:grid;place-items:center}
+#go{margin-left:auto;flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center}
 #go>i{grid-area:1/1;pointer-events:none}
 /* the triangle and the bars morph into each other, 220 ms, transform and opacity only */
 #go .tri{width:0;height:0;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px;
@@ -159,3 +159,28 @@ main{position:relative;z-index:1}
   .playing #go .tri,#go .bars{transform:none}
   #bokeh i{animation:none}
 }
+
+/* Breathe (SPEC §4): the tone fields leave the stage; one ring grows and shrinks with the clock's "size" (main.js sets
+   its scale each frame, transform only), the word and the count of the phase in its centre. The pattern card gives its
+   row to the Breathe card. */
+#guide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none;
+  opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s}
+#guide .gring{position:absolute;left:50%;top:50%;width:min(100cqw,100cqh);aspect-ratio:1;margin:calc(min(100cqw,100cqh) / -2) 0 0 calc(min(100cqw,100cqh) / -2);
+  border-radius:50%;border:2px solid rgba(220,255,245,.8);transform:scale(.5);will-change:transform;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.26),rgba(255,255,255,.07) 58%,rgba(3,40,55,.14));
+  box-shadow:-8px -8px 22px rgba(190,255,245,.14),12px 18px 36px rgba(3,30,45,.5),inset 0 2px 1px rgba(255,255,255,.5)}
+#gword{position:relative;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:30px;line-height:1.05;text-align:center}
+#gcount{position:relative;font-size:15px;font-weight:500;opacity:.85;font-variant-numeric:tabular-nums}
+body[data-mode=breathe] #guide{opacity:1;visibility:visible;transition:opacity .32s ease,visibility 0s}
+body[data-mode=breathe] #pan{opacity:0;scale:.96;visibility:hidden;transition:opacity .32s ease,scale .32s ease,visibility 0s .32s}
+body[data-mode=breathe] #halo{visibility:hidden}
+#cardbox{grid-template-rows:1fr 0fr}
+body[data-mode=breathe] #cardbox{grid-template-rows:0fr 1fr}
+body[data-mode=play] #cardbox{grid-template-rows:0fr 0fr}
+body[data-mode=breathe] .card:not(#bcard),body:not([data-mode=breathe]) #bcard{opacity:0;transform:translateX(-24px);pointer-events:none;visibility:hidden;
+  transition:transform .2s ease,opacity .2s ease,visibility 0s .2s}
+#bcard{display:flex;flex-direction:column;gap:7px;padding:11px 12px 12px}
+#bcard .chips button{padding:9px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+#bcard small{font-family:'Instrument Serif',serif;font-style:italic;font-size:11px;font-weight:400;opacity:.75}
+#lens button{font-size:11.5px}
+@media (prefers-reduced-motion:reduce){body[data-mode=breathe] .card,body:not([data-mode=breathe]) #bcard{transform:none}body[data-mode=breathe] #pan{scale:1}}

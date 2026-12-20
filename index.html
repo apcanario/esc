@@ -18,15 +18,19 @@
     <div id="halo"></div>
     <div id="pan" class="raise"><button id="ding" class="raise" data-n="-1"><span>D</span><i class="ring"></i></button></div>
     <div id="slide" class="raise"></div>
+    <div id="guide"><i class="gring"></i><b id="gword" aria-live="polite"></b><span id="gcount"></span></div>
   </section>
   <div id="cardbox"><div class="fold"><div class="card raise">
     <div class="row"><b>Pattern change</b><span><i id="rateWord"></i><button id="next" class="sink" aria-label="Next pattern">next</button></span></div>
     <div id="slider" style="--p:30%"><input id="rate" type="range" min="0" max="100" value="30" aria-label="Pattern change rate"><i class="glow"></i></div>
+  </div></div><div class="fold"><div class="card raise" id="bcard">
+    <nav id="pats" class="chips" aria-label="Breath pattern"></nav>
+    <nav id="lens" class="chips" aria-label="Session length"></nav>
   </div></div></div>
   <nav id="moods" class="chips" aria-label="Melody mood"></nav>
   <nav id="amb" class="chips" aria-label="Ambient sounds"></nav>
   <footer>
-    <div id="mode" class="seg sink"><i class="thumb"></i><button data-mode="listen">Listen</button><button data-mode="play">Play</button></div>
+    <div id="mode" class="seg sink"><i class="thumb"></i><button data-mode="listen">Listen</button><button data-mode="play">Play</button><button data-mode="breathe">Breathe</button></div>
     <button id="layout" class="pill raise">Slide</button>
     <button id="go" class="raise" aria-label="Play or pause"><i class="tri"></i><i class="bars"></i><i class="ring"></i></button>
   </footer>

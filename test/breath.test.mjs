@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { PATTERNS, DEFAULT, cycle, at, size, curve, steps, marks } from '../engine/breath.js';
+import { PATTERNS, ORDER, DEFAULT, cycle, at, size, curve, steps, marks } from '../engine/breath.js';
 import { rng, newMotif, Stream } from '../engine/gen.js';
 
 const close = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} != ${b}`);
@@ -94,4 +94,24 @@ test('with settle the melody is the same as before the clock', () => {
       }
     }
   });
+});
+
+test('count: the second of the phase, 1 up to the phase length rounded up', () => {
+  assert.deepEqual([0, 0.99, 1, 3.99, 4, 9.99].map(t => at('settle', t).count), [1, 1, 2, 4, 1, 6]);
+  assert.deepEqual([0, 1, 2, 2.49, 2.5, 3.49, 3.5].map(t => at('sigh', t).count), [1, 2, 3, 3, 1, 1, 1]);
+  for (const id of Object.keys(PATTERNS)) {
+    const c = cycle(id); let last = null;
+    for (let t = 0; t < c; t += 0.01) {
+      const a = at(id, t), n = Math.ceil(PATTERNS[id].phases[a.index].sec);
+      assert.ok(a.count >= 1 && a.count <= n, `${id} ${t}`);
+      if (last && last.index === a.index) assert.ok(a.count === last.count || a.count === last.count + 1, `${id} ${t} steps by one`);
+      if (last && last.index !== a.index) assert.equal(a.count, 1, `${id} ${t} a new phase starts at 1`);
+      last = a;
+    }
+  }
+});
+
+test('ORDER is the SPEC table order and holds every pattern once', () => {
+  assert.deepEqual(ORDER, ['settle', 'sigh', 'small', 'box', '478']);
+  assert.deepEqual([...ORDER].sort(), Object.keys(PATTERNS).sort());
 });

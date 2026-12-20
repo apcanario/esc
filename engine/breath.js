@@ -8,6 +8,8 @@ export const PATTERNS = {
   box:    P('Box', [['in', 4, 'in'], ['hold', 4, 'hold'], ['out', 4, 'out'], ['hold', 4, 'hold']], true),
   478:    P('4-7-8', [['in', 4, 'in'], ['hold', 7, 'hold'], ['out', 8, 'out']], true),
 };
+// The order of the SPEC table, for the chips ('478' is an integer-like key, so object order would put it first).
+export const ORDER = ['settle', 'sigh', 'small', 'box', '478'];
 export const DEFAULT = 'settle';
 export const pattern = id => PATTERNS[id] ?? PATTERNS[DEFAULT];
 export const cycle = id => pattern(id).phases.reduce((a, p) => a + p.sec, 0);
@@ -32,12 +34,14 @@ function plan(id) {
   cache.set(p, out); return out;
 }
 
-// For a pattern and a time in seconds (any value; it wraps by the cycle): phase index, progress 0..1, kind, word, size 0..1.
+// For a pattern and a time in seconds (any value; it wraps by the cycle): phase index, progress 0..1, kind, word, size 0..1,
+// and count: the second of the phase the guide shows, 1, 2, 3 … up to the phase length rounded up (2.5 s counts 1, 2, 3).
 export function at(id, time) {
   const c = cycle(id), t = ((time % c) + c) % c, ph = plan(id);
   let i = ph.length - 1; while (i > 0 && t < ph[i].start) i--;
   const p = ph[i], progress = Math.min(1, (t - p.start) / p.sec);
-  return { index: i, progress, kind: p.kind, word: p.word, size: p.from + (p.to - p.from) * progress };
+  return { index: i, progress, kind: p.kind, word: p.word, size: p.from + (p.to - p.from) * progress,
+    count: Math.min(Math.ceil(p.sec), 1 + Math.floor(t - p.start)) };
 }
 export const size = (id, time) => at(id, time).size;
 
