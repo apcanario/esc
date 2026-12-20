@@ -119,4 +119,5 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-20: G2, what had to give: the brief said every old test must pass; four could not, because the brief itself changes what they checked (offsets, one note a step, equal step counts). They were rewritten, and the changelog says which.
 - 2026-12-20: G2, decided by the chat: one slider stays one slider. It now sets the speed of the notes as well as how often the phrase changes; its default is the mood's own speed.
 - 2026-12-20: G2, his earlier "two notes a second on the slowest setting" holds for four moods (2.0 to 4.9 at the slow end). Sleep and Mystic are slower on purpose in the brief. Measured, not heard.
-
+- 2026-12-20: Pedro, after he heard 0.26 on the phone: "Melody sounds great". The second Gemini brief is the one that worked; M1 and M2 went to the archive on his word.
+- 2026-12-20: Pedro, of the settings sheet: the "done" and "next" buttons "look like they are pressed". They were drawn sunk, the same as a chosen chip.

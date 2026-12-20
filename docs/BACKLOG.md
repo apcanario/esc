@@ -20,7 +20,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 - After bundle 10: use See on the phone for 5 minutes on each scene. Report any that stutters, heats the phone or does not hold the eye.
 - Now: listen to 0.24 (the voice: thump, twang, longer tail). Say what is too much or too little: thump, twang, tail.
 - Now: listen to 0.25. Is the Background slider at a good default (70)? Does any crackle remain? If yes: say which sounds were on, and try once with all sounds off.
-- Now: listen to 0.26 (three hands, 16th notes), each mood for 2 minutes, then move the pace slider from still to restless. Report for each mood: the speed, the groove, too many or too few notes, the room, the tail.
 - Before bundle 14: your own words for how you use esc (the `why` is given: `portfolio/why.md`). No chat writes that line.
 
 ## Queue (v1 MVP)

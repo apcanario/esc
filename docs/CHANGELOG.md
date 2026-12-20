@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20, 21:43 — Pedro's verdict on 0.26; rows M1 and M2 archived
+Chat: Claude Fable 5.2, in the Learning Project. No app change.
+- His words after he heard 0.26 on the phone: "Melody sounds great, m1 and m2 can go to the archive." The two rows are saved as they stood: `docs/archive/2026-12-20-rows-m1-m2.md`. The line that asked him to listen to 0.26 left the backlog.
+- He asked why "done" and "next" in the settings sheet look pressed. Cause: both have the class `sink`, the same sunk surface that a chosen chip has. Nothing was changed; he asked only why.
+
 ## 0.26 — 2026-12-20 — G2 Three hands, 16th-note grooves (Gemini's second brief)
 Chat: Claude Fable 5.2, in the Learning Project, on Pedro's direct order ("Lets go back to esc, bundle 13, coming from gemini, attached"). No agent ran. The brief, as he gave it: `docs/archive/2026-12-20-gemini-groove-brief.md`. Specification: SPEC §15.
 
