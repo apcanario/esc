@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.9 — 2026-12-20 — S1 Store, settings sheet, start routine
+Chat: bundle 3 "settings and colour", main chat Claude Sonnet 5.5 (thin); row S1 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §5, Haptics setting of SPEC §8)
+- `engine/store.js`, pure apart from the storage it is given: one `localStorage` key `esc`, read and written inside try/catch; `clean()` keeps only known keys with allowed values, anything else falls back to its default. Defaults: start Sound, pattern Settle, length 3 min, vibration on, words on, haptics Full, End off. No account; nothing leaves the phone. `test/store.test.mjs` (6): defaults, choices, clean, round trip under one key, broken storage, bad JSON. `npm test` 28 of 28.
+- Settings sheet, opened from the "esc" wordmark (now a button with press motion; open 12 ms, close 8 ms). It slides up from the bottom (320 ms, transform) over a scrim that fades in; closes by "done", the scrim, Escape or the wordmark. Glass and relief: the raised gradient over a darker mix of the mood's own three colours, so the page does not show through without a backdrop blur. Reduced motion: fades only. Every chip has the press motion, the sweep on select, and its vibration (tap 10, toggle on 12 / off 8). 554 px high on a 390 × 844 screen, no scroll.
+- Rows: Play starts (Sound · + Breathe · + See), Breath: pattern (five, Box and 4-7-8 optional), Breath: length (1, 3, 5, 10 min, open), Breath: guide (Vibration, Words), Haptics (Off, Light, Full), Stop after (Off, 10, 20, 30, 60 min), and the line "esc guides a pace. It is not a medical device."
+- Start routine: the play button applies it; "+ Breathe" starts the sound and a Breathe session. Entering Breathe by the switch is unchanged.
+- Default pattern and length: they set the Breathe card at load, and at once when chosen, unless a Breathe session is running (that session keeps its own).
+- Words off: the ring shows only the count. Vibration off: no vibration at the phase changes. Haptics: `setLevel()` at load and on change; the tap that changes it already feels the new level (Light gives 5 ms, Off nothing).
+- End: stops the sound N minutes after play was pressed, with a 20 s linear fade of the master gain to 0, then pause. Checked in `tick()` on the audio clock (no timer of its own). Chosen later than its time, the fade starts at once (the sound never cuts). Set to Off during the fade, the sound comes back. All master gain moves now go through one `master()` that drops any scheduled fade first.
+
+Checked
+- `npm test`: 28 of 28. `tools/look.py`: no script error, peaks 0.424 to 0.5.
+- `docs/archive/2026-12-20-s1-settings/check.py` (headless Chrome, `navigator.vibrate` and the master fades logged, the audio clock skewed forward for End; output beside it): defaults selected; the See chip disabled; one key in `localStorage` with every row's value, read back after a reload; haptics Light taps 5 ms, Off nothing, Full 10; sheet open 12, scrim close 8, Escape closes; play with "+ Breathe" enters Breathe with Box, 1 min, no word in the ring, and no phase vibration with Vibration off; End 30 at 29:45: fade to 0 scheduled to 30:00, paused 16 s later, no vibration; End 10 chosen at 15:00: fade at once, Off 5 s later brings the sound back and it keeps playing; End 10 again: paused within 21.5 s. No script error.
+- Screenshots looked at once: the sheet at defaults and set, Breathe without words, Listen.
+
+Not verified
+- How the sheet slides and how the fade sounds on a phone; the vibrations on a real phone.
+- A real 10-minute wait: End was run on a skewed clock. With the skew the scheduler caught up minutes of notes at once (a test artefact, not the app).
+
+Decided
+- Colour (SPEC §5) is left to row S2 and Visuals to row V1: the backlog names those settings in those rows. Their keys join `store.js` then.
+- "+ See" is shown and disabled ("with visuals") until V1 builds See; a stored "see" acts as "+ Breathe".
+- Words off hides the word only; the count stays, so the ring still says where the phase is.
+- End counts from the press of play, not from a Breathe session; a pause cancels it, the next play starts it again.
+
+Rejected
+- A `<dialog>` element: its own backdrop and focus rules differ between browsers; a section with a scrim does the same with the CSS already in use.
+- A backdrop blur behind the sheet (CLAUDE.md: none); a darker base of the mood colours instead.
+- Changing the running Breathe session when its default changes: the user would lose the place in a breath.
+
+Archive: `docs/archive/2026-12-20-v08-before-s1/` (version 0.8 files and screenshot), `docs/archive/2026-12-20-s1-settings/` (check script, its output, screenshots).
+
 ## 0.8 — 2026-12-20 — B2 Breathe state
 Chat: bundle 2 "breath", main chat Claude Sonnet 5.5 (thin); row B2 by one fresh Claude Opus 5.5 agent.
 

@@ -2,16 +2,20 @@ import { SCALES, NAMES, makeBus, strike, tap } from './pan.js';
 import { Stream } from './gen.js';
 import { Ambient, LAYERS } from './ambient.js';
 import { MOODS } from './moods.js';
-import { buzz } from './haptic.js';
+import { buzz, setLevel } from './haptic.js';
+import { load, save, CHOICES } from './store.js';
 import * as B from './breath.js';
 
 const $ = s => document.querySelector(s);
-// len: Breathe session length in minutes, 0 = open. sound: Breathe's sound on or off. vibrate: the guide's vibration at each
-// phase change (SPEC §4); the Breath settings of row S1 will set breath, len and vibrate.
-const S = { breath: B.DEFAULT, mood: 'calm', mode: 'listen', layout: 'circle', rate: 0.3, playing: false, amb: new Set(['waves', 'rain']),
-  len: 3, sound: true, vibrate: true };
+// C: the saved settings (SPEC §5, engine/store.js). S: the state now. len: Breathe session length in minutes, 0 = open;
+// breath and len start from the settings' defaults. sound: Breathe's sound on or off.
+const C = load(); setLevel(C.haptics);
+const S = { breath: C.breath, mood: 'calm', mode: 'listen', layout: 'circle', rate: 0.3, playing: false, amb: new Set(['waves', 'rain']),
+  len: C.len, sound: true };
 let ctx, bus, panGain, amb, stream, timer, step = 0, cycleT = 0, events = [], wake, ready = false, shownMood;
 let origin = 0, sess0 = 0; // the clock time where the current pattern's cycles start, and where the Breathe session started
+let play0 = 0, stopAt = 0, fading = false; // End setting: where play started, where the sound stops (0 = never), fade begun
+const FADE = 20; // seconds of the End fade (SPEC §5)
 const LENS = [1, 3, 5, 10, 0];
 const quiet = () => S.mode === 'breathe' && !S.sound; // Breathe with sound off: melody and ambient fade out, the guide stays
 const mood = () => ({ ...MOODS[S.mood], steps: B.steps(MOODS[S.mood].steps, S.breath), breath: S.breath }), scale = () => SCALES[mood().scale];
@@ -43,22 +47,36 @@ function tick() {
     if (++step >= m.steps) { step = 0; cycleT += cyc; }
   }
   if (S.mode === 'breathe' && S.len && ctx.currentTime >= sess0 + S.len * 60) endSession();
+  if (stopAt && !fading && ctx.currentTime >= stopAt - FADE) { fading = true; // End: one 20 s fade to silence, then pause
+    const g = bus.master.gain, t = ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, Math.max(stopAt, t + 0.05)); }
+  if (stopAt && ctx.currentTime >= stopAt) pause();
+}
+// The master gain moves to v from where it is now; any fade scheduled before is dropped.
+function master(v, tc) { const g = bus.master.gain, t = ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.setTargetAtTime(v, t, tc); }
+// End: stop N minutes after play was pressed. Chosen later than that, the fade starts now: the sound never cuts.
+function plan() {
+  if (!S.playing) return;
+  const was = fading; stopAt = C.end ? Math.max(play0 + C.end * 60, ctx.currentTime + FADE) : 0;
+  if (was && (!stopAt || ctx.currentTime < stopAt - FADE)) { fading = false; master(0.9, 0.5); } // the fade was cancelled: sound back
 }
 // Start the clock's cycles again from now (a new pattern, or a new Breathe session): the guide begins with the first phase.
 function restart() { step = 0; cycleT = origin = ctx.currentTime + 0.15; tick(); }
-async function play() {
+// routine: the play button applies the Start setting (SPEC §5): sound, or sound + Breathe. See arrives with row V1.
+async function play(routine = false) {
   if (!ctx) await boot(); await ctx.resume();
-  S.playing = true; step = 0; cycleT = origin = sess0 = ctx.currentTime + 0.15; bus.master.gain.setTargetAtTime(0.9, ctx.currentTime, 0.05);
+  S.playing = true; step = 0; cycleT = origin = sess0 = ctx.currentTime + 0.15; master(0.9, 0.05);
+  play0 = ctx.currentTime; fading = false; plan();
+  if (routine && C.start !== 'sound') S.mode = 'breathe';
   applyMood(2); timer = setInterval(tick, 60); tick();
   try { wake = await navigator.wakeLock?.request('screen'); } catch { /* screen may dim */ }
   render();
 }
 function pause() {
-  S.playing = false; clearInterval(timer); amb.set([], 0.6); bus.master.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
+  S.playing = false; clearInterval(timer); amb.set([], 0.6); stopAt = 0; fading = false; master(0, 0.25);
   setTimeout(() => !S.playing && ctx.suspend(), 1500); wake?.release?.(); render();
 }
 async function touch(n, v = 0.8) { // a note from the pad
-  if (!ctx) await boot(); if (ctx.state !== 'running') { await ctx.resume(); bus.master.gain.setTargetAtTime(0.9, ctx.currentTime, 0.05); }
+  if (!ctx) await boot(); if (ctx.state !== 'running') { await ctx.resume(); master(0.9, 0.05); }
   hit(n, ctx.currentTime + 0.005, v);
 }
 
@@ -123,12 +141,48 @@ function guide() {
     }
     const t = Math.max(0, ctx.currentTime - origin), a = B.at(S.breath, t), key = Math.floor(t / B.cycle(S.breath)) + ':' + a.index;
     ring.style.transform = `scale(${(0.5 + 0.5 * a.size).toFixed(4)})`;
-    if (key !== lastKey) { if (lastKey !== null && S.vibrate) buzz('phase'); lastKey = key; word.textContent = a.word; }
+    if (key !== lastKey) { if (lastKey !== null && C.vibrate) buzz('phase'); lastKey = key; word.textContent = C.words ? a.word : ''; }
     if (count.textContent !== String(a.count)) count.textContent = a.count;
     const run = Math.max(0, ctx.currentTime - sess0), left = S.len ? clockText(Math.max(0, S.len * 60 - run) + 0.999) + ' left' : clockText(run);
     if (left !== shownLeft) { shownLeft = left; $('#breath').textContent = left; }
   } catch { return; }
   raf = requestAnimationFrame(guide);
+}
+function setPattern(id) { // the breath pattern now: the melody and the guide restart their cycles from it
+  const moved = id !== S.breath; S.breath = id;
+  if (moved && ctx) { applyMood(1); if (S.playing) { restart(); lastKey = null; } }
+}
+// ---------- Settings sheet (SPEC §5), opened from the wordmark. Every change is saved at once. ----------
+const LABEL = { start: { sound: 'Sound', breathe: '+ Breathe', see: '+ See' }, haptics: { off: 'Off', light: 'Light', full: 'Full' } };
+function buildSheet(chip, key) {
+  const sheet = $('#sheet'), rows = { start: '#sStart', breath: '#sBreath', len: '#sLen', haptics: '#sHaptics', end: '#sEnd' };
+  for (const [k, sel] of Object.entries(rows)) for (const v of CHOICES[k]) {
+    const text = k === 'breath' ? B.PATTERNS[v].name : k === 'len' ? (v ? v + ' min' : 'open') : k === 'end' ? (v ? v + ' min' : 'Off') : LABEL[k][v];
+    chip($(sel), 'k', k, text); const b = $(sel).lastChild; b.dataset.v = String(v);
+    if (k === 'breath' && B.PATTERNS[v].optional) b.insertAdjacentHTML('beforeend', '<small>optional</small>');
+    if (k === 'start' && v === 'see') { b.disabled = true; b.insertAdjacentHTML('beforeend', '<small>with visuals</small>'); } // See: row V1
+  }
+  for (const [t, text] of [['vibrate', 'Vibration'], ['words', 'Words']]) chip($('#sGuide'), 't', t, text);
+  sheet.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.id === 'done') return close();
+    if (b.dataset.t) { const t = b.dataset.t; C[t] = !C[t]; save(C); render(); buzz(C[t] ? 'on' : 'off'); return; }
+    const k = b.dataset.k; if (!k) return;
+    const v = CHOICES[k].find(x => String(x) === b.dataset.v); C[k] = v; save(C);
+    if (k === 'haptics') setLevel(v); // the tap below already feels the new level
+    const inSession = S.playing && S.mode === 'breathe'; // a running Breathe session keeps its pattern and length
+    if (k === 'breath' && !inSession) setPattern(v);
+    if (k === 'len' && !inSession) S.len = v;
+    if (k === 'end') plan();
+    render(); buzz('tap');
+  });
+  const open = () => { document.body.classList.add('sheet'); sheet.setAttribute('aria-hidden', 'false'); $('#menu').setAttribute('aria-expanded', 'true');
+    buzz('open'); $('#done').focus({ preventScroll: true }); };
+  const close = () => { if (!document.body.classList.contains('sheet')) return; document.body.classList.remove('sheet');
+    sheet.setAttribute('aria-hidden', 'true'); $('#menu').setAttribute('aria-expanded', 'false'); buzz('close'); $('#menu').focus({ preventScroll: true }); };
+  $('#menu').addEventListener('click', () => (document.body.classList.contains('sheet') ? close() : open()));
+  $('#scrim').addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 }
 function endSession() { // the guide stops, the state returns to Listen, the sound continues (and comes back if it was off)
   S.mode = 'listen'; applyMood(3); render();
@@ -152,6 +206,8 @@ function render() {
   document.querySelectorAll('#pats button').forEach(x => select(x, x.dataset.pat === S.breath));
   document.querySelectorAll('#lens button[data-len]').forEach(x => select(x, +x.dataset.len === S.len));
   select($('#sound'), S.sound);
+  document.querySelectorAll('#sheet button[data-k]').forEach(x => select(x, String(C[x.dataset.k]) === x.dataset.v));
+  document.querySelectorAll('#sheet button[data-t]').forEach(x => select(x, C[x.dataset.t]));
   if (!raf) guide();
   const modes = [...document.querySelectorAll('#mode button')];
   modes.forEach(x => x.classList.toggle('on', x.dataset.mode === S.mode));
@@ -173,8 +229,7 @@ function init() {
   for (const id of B.ORDER) { const p = B.PATTERNS[id]; chip(pats, 'pat', id, p.name); if (p.optional) pats.lastChild.insertAdjacentHTML('beforeend', '<small>optional</small>'); }
   for (const n of LENS) chip(lens, 'len', n, n ? n + ' min' : 'open');
   chip(lens, 'snd', 1, 'Sound'); lens.lastChild.id = 'sound';
-  pats.addEventListener('click', e => { const id = key(e, 'pat'); if (!id) return; const moved = id !== S.breath; S.breath = id;
-    if (moved && ctx) { applyMood(1); if (S.playing) { restart(); lastKey = null; } } render(); buzz('tap'); });
+  pats.addEventListener('click', e => { const id = key(e, 'pat'); if (!id) return; setPattern(id); render(); buzz('tap'); });
   lens.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'sound') { S.sound = !S.sound; if (ctx) applyMood(2); render(); buzz(S.sound ? 'on' : 'off'); return; }
     S.len = +b.dataset.len; render(); buzz('tap'); });
@@ -190,7 +245,8 @@ function init() {
     if (Math.floor(v / 10) !== tenth) { tenth = Math.floor(v / 10); buzz('step'); } });
   $('#rate').addEventListener('pointerdown', () => slider.classList.add('held'));
   $('#next').addEventListener('click', () => { stream?.skip(); buzz('tap'); });
-  $('#go').addEventListener('click', () => { const was = S.playing; was ? pause() : play(); buzz(was ? 'pause' : 'play'); ring($('#go')); });
+  $('#go').addEventListener('click', () => { const was = S.playing; was ? pause() : play(true); buzz(was ? 'pause' : 'play'); ring($('#go')); });
+  buildSheet(chip, key);
   // press and release: the pressed control sinks; it springs back on release (style.css)
   const held = new Map();
   addEventListener('pointerdown', e => { const b = e.target.closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);

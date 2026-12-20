@@ -11,7 +11,7 @@
 <body>
 <div id="bokeh" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
 <main>
-  <header><span class="wm">esc</span><span id="breath" class="pill raise">6 breaths · min</span></header>
+  <header><button id="menu" class="wm" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false">esc</button><span id="breath" class="pill raise">6 breaths · min</span></header>
   <h1 id="title"></h1>
   <p id="sub"></p>
   <section id="stage">
@@ -35,6 +35,17 @@
     <button id="go" class="raise" aria-label="Play or pause"><i class="tri"></i><i class="bars"></i><i class="ring"></i></button>
   </footer>
 </main>
+<div id="scrim" aria-hidden="true"></div>
+<section id="sheet" class="raise" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="row"><b id="sheetTitle">Settings</b><button id="done" class="sink">done</button></div>
+  <h3>Play starts</h3><nav id="sStart" class="chips" aria-label="What play starts"></nav>
+  <h3>Breath: pattern</h3><nav id="sBreath" class="chips" aria-label="Default breath pattern"></nav>
+  <h3>Breath: length</h3><nav id="sLen" class="chips" aria-label="Default session length"></nav>
+  <h3>Breath: guide</h3><nav id="sGuide" class="chips" aria-label="Breath guide"></nav>
+  <h3>Haptics</h3><nav id="sHaptics" class="chips" aria-label="Haptics"></nav>
+  <h3>Stop after</h3><nav id="sEnd" class="chips" aria-label="Stop after"></nav>
+  <p class="note">esc guides a pace. It is not a medical device.</p>
+</section>
 <script type="module" src="engine/main.js"></script>
 </body>
 </html>

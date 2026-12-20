@@ -1,0 +1,25 @@
+storage before: None
+open: body.sheet True | aria-hidden false | vib [12]
+sheet box (id, left, width, top, height): [["sheet", 0, 390, 290, 554]] | scrolls: False
+chips (text, left, width, top, height): [["done", 312, 59, 307, 31], ["Sound", 19, 113, 376, 48], ["+ Breathe", 138, 113, 376, 48], ["+ Seewith visuals", 258, 113, 376, 48], ["Settle", 19, 66, 459, 48], ["Sigh", 91, 66, 459, 48], ["Small", 162, 66, 459, 48], ["Boxoptional", 234, 66, 459, 48], ["4-7-8optional", 305, 66, 459, 48], ["1 min", 19, 66, 543, 35], ["3 min", 91, 66, 543, 35], ["5 min", 162, 66, 543, 35], ["10 min", 234, 66, 543, 35], ["open", 305, 66, 543, 35], ["Vibration", 19, 173, 615, 35], ["Words", 198, 173, 615, 35], ["Off", 19, 113, 686, 35], ["Light", 138, 113, 686, 35], ["Full", 258, 113, 686, 35], ["Off", 19, 66, 757, 35], ["10 min", 91, 66, 757, 35], ["20 min", 162, 66, 757, 35], ["30 min", 234, 66, 757, 35], ["60 min", 305, 66, 757, 35]]
+selected at defaults: ['Sound', 'Settle', '3 min', 'Vibration', 'Words', 'Full', 'Off']
+see chip disabled: True
+haptics light tap: [5]
+words off: [4]
+haptics off tap: []
+haptics full tap: [10]
+taps (start, pattern, length, vibration off, end): [10, 10, 10, 8, 10]
+storage after: {"start":"breathe","breath":"box","len":1,"vibrate":false,"words":false,"haptics":"full","end":30} | keys: ['esc']
+scrim closes: body.sheet False | vib [8]
+Breathe card follows defaults now: ['Boxoptional', '1 min', 'Sound']
+after reload, selected: ['+ Breathe', 'Boxoptional', '1 min', 'Full', '30 min']
+Escape closes: True
+play with start "+ Breathe": mode breathe | playing True | word '' | count 2 | pill 0:51 left
+vibrations in 9.5 s of Box with vibration off (play only): [20]
+End 30, at 29:45: fades to 0 scheduled (page s, audio s): [[13.2, 1810.9]] | playing True
+End 30, 16 s later: playing False | vib after the play tap (none expected) []
+End 10 chosen at 15:00, page s 34.7 : fades to 0 scheduled (page s, audio s) [[35.2, 2737.4]]
+Off chosen 5 s into the fade: sound back to 0.9 at page s [41.2] | playing True
+25 s later: playing True
+End 10 again, 21.5 s later: playing False
+script errors: []

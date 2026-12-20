@@ -25,7 +25,7 @@ export function pattern(kind, level = 'full', v = 1) {
   return Array.isArray(p) ? p.map((x, i) => (i % 2 ? x : half(x))) : half(p);
 }
 
-let level = 'full'; // the Haptics setting arrives with row S1; until then full
+let level = 'full'; // set from the Haptics setting (engine/store.js) at start and on each change
 export const setLevel = l => { if (LEVELS.includes(l)) level = l; };
 export function buzz(kind, v) {
   try { const p = pattern(kind, level, v); if (p) globalThis.navigator?.vibrate?.(p); } catch { /* no vibration */ }

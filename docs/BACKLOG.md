@@ -20,7 +20,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 ## Queue (v1 MVP)
 
 ### Bundle 3 — settings and colour
-- **S1. Store, settings sheet, start routine.** SPEC §5 in full plus the Haptics setting of SPEC §8, `engine/store.js`. The sheet uses the glass and relief look.
 - **S2. Palettes.** SPEC §6, `engine/theme.js`, the Colour setting.
 
 ### Bundle 4 — visual engine
