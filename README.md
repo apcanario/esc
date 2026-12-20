@@ -5,7 +5,7 @@ esc, from "escape". An instant anxiety relief source for the phone. Four channel
 Live: https://apcanario.github.io/esc/
 
 ## State
-Version 0.6 plays: six melody moods (one handpan scale each), six ambient layers in any mix, two pads (in Play the pattern card slides away and the pan grows), slow-breath pacing in the music. Every control has a press motion and a vibration where the phone supports it (only the user's touch vibrates, never the engine's notes); soft bokeh drifts behind the glass. Breathing guide, settings, palettes and visuals are specified in `docs/SPEC.md` and queued in `docs/BACKLOG.md` as the v1 MVP. The Play Store kit is the last build row of v1.
+Version 0.7 plays: six melody moods (one handpan scale each), six ambient layers in any mix, two pads (in Play the pattern card slides away and the pan grows), slow-breath pacing in the music, from one breath clock (`engine/breath.js`, five patterns; the app uses Settle until the Breathe state exists). Every control has a press motion and a vibration where the phone supports it (only the user's touch vibrates, never the engine's notes); soft bokeh drifts behind the glass. Breathing guide, settings, palettes and visuals are specified in `docs/SPEC.md` and queued in `docs/BACKLOG.md` as the v1 MVP. The Play Store kit is the last build row of v1.
 
 ## Why and how it was built
 - Why, in Pedro's words (`portfolio/why.md`): "i love handpan music and it relaxes me in my panic moments, and playing music also helps. I wanted something free, and always available that i could use for those moments." And to share it free: "Mental health help should be available to everyone."
@@ -20,14 +20,15 @@ Run: serve the folder (`python3 -m http.server`) and open `index.html`. Test: `n
 | File | Job |
 |---|---|
 | `engine/pan.js` | Handpan voice (modal synthesis, tuned to one measured real note), six scales, reverb and limiter bus |
+| `engine/breath.js` | The breath clock (SPEC §3): five patterns; phase, word and "size" for any time. Pure, tested in node |
 | `engine/gen.js` | Generative melody: motif, mutation, phrase clock. Pure data, tested in node |
 | `engine/ambient.js` | Six ambient layers, any mix: recordings from `audio/`, or synthesised stand-ins |
 | `engine/moods.js` | The melody moods: one scale each, melody shape, tone |
-| `engine/main.js` | Clock, breath pacing, pad, screen |
+| `engine/main.js` | Wiring: scheduler, pad, screen |
 | `engine/haptic.js` | Vibration patterns (SPEC §8), one call inside try/catch. Tested in node |
 | `style.css` | The look: lagoon glass + soft relief; press, slide, sweep and bokeh motion |
 
 ## How the melody works
-One breath cycle is 10 s (6 breaths a minute): loudness rises for 4 s and falls for 6 s. A motif fills one cycle. It repeats, and sometimes one note changes. After N repeats the phrase clock makes a related motif (same rhythm or same notes). Each fourth change is a near-silent cycle and then a fully new motif. The "Pattern change" slider sets N from 30 repeats (5 minutes) to 2 repeats (20 seconds).
+A motif fills one cycle of the breath clock. With Settle (the default) a cycle is 10 s (6 breaths a minute) and loudness follows the clock's "size": it rises for 4 s and falls for 6 s. Another pattern changes the cycle length, the steps in a cycle (the mood's steps × cycle ÷ 10, even) and the loudness curve; in a hold only a ding at its start sounds. The synthesised waves stand-in swells with the same "size". It repeats, and sometimes one note changes. After N repeats the phrase clock makes a related motif (same rhythm or same notes). Each fourth change is a near-silent cycle and then a fully new motif. The "Pattern change" slider sets N from 30 repeats (5 minutes) to 2 repeats (20 seconds).
 
 Rules for agents: `CLAUDE.md`. Specification: `docs/SPEC.md`. Queue: `docs/BACKLOG.md`. Scales and their sources: `docs/scales.md`. Dated artifacts: `docs/archive/`.

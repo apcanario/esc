@@ -1,0 +1,59 @@
+// The breath clock (SPEC §3). Pure: no audio, no DOM, no clock of its own. The caller gives the time.
+// A pattern is a list of phases { kind: 'in' | 'hold' | 'out', sec, word }. One cycle = the sum of the phase lengths.
+const P = (name, list, optional = false) => ({ name, optional, phases: list.map(([kind, sec, word]) => ({ kind, sec, word })) });
+export const PATTERNS = {
+  settle: P('Settle', [['in', 4, 'in'], ['out', 6, 'out']]),
+  sigh:   P('Sigh', [['in', 2.5, 'in'], ['in', 1, 'a little more'], ['out', 6.5, 'long out']]),
+  small:  P('Small', [['in', 3, 'small in'], ['out', 5, 'slow out']]),
+  box:    P('Box', [['in', 4, 'in'], ['hold', 4, 'hold'], ['out', 4, 'out'], ['hold', 4, 'hold']], true),
+  478:    P('4-7-8', [['in', 4, 'in'], ['hold', 7, 'hold'], ['out', 8, 'out']], true),
+};
+export const DEFAULT = 'settle';
+export const pattern = id => PATTERNS[id] ?? PATTERNS[DEFAULT];
+export const cycle = id => pattern(id).phases.reduce((a, p) => a + p.sec, 0);
+
+// Each phase with its start and its "size" at start and end. "size" rises from 0 to 1 over a run of `in` phases,
+// stays in a hold, falls from 1 to 0 over a run of `out` phases, in proportion to time. Linear, so Settle gives
+// the curve the melody had before this module (up 4 s, down 6 s).
+const cache = new Map();
+function plan(id) {
+  const p = pattern(id); if (cache.has(p)) return cache.get(p);
+  const ph = p.phases, out = []; let t = 0, s = 0;
+  for (let i = 0; i < ph.length; i++) {
+    const { kind, sec } = ph[i]; let from = s, to = s;
+    if (kind !== 'hold') {
+      let a = i, b = i; while (a > 0 && ph[a - 1].kind === kind) a--; while (b < ph.length - 1 && ph[b + 1].kind === kind) b++;
+      let run = 0, before = 0; for (let k = a; k <= b; k++) { run += ph[k].sec; if (k < i) before += ph[k].sec; }
+      const goal = kind === 'in' ? 1 : 0, start = kind === 'in' ? 0 : 1;
+      from = start + (goal - start) * before / run; to = start + (goal - start) * (before + sec) / run;
+    }
+    out.push({ ...ph[i], start: t, from, to }); t += sec; s = to;
+  }
+  cache.set(p, out); return out;
+}
+
+// For a pattern and a time in seconds (any value; it wraps by the cycle): phase index, progress 0..1, kind, word, size 0..1.
+export function at(id, time) {
+  const c = cycle(id), t = ((time % c) + c) % c, ph = plan(id);
+  let i = ph.length - 1; while (i > 0 && t < ph[i].start) i--;
+  const p = ph[i], progress = Math.min(1, (t - p.start) / p.sec);
+  return { index: i, progress, kind: p.kind, word: p.word, size: p.from + (p.to - p.from) * progress };
+}
+export const size = (id, time) => at(id, time).size;
+
+// The breakpoints of "size" over one cycle, [[seconds, size], ...] from 0 to the cycle length. Between two points
+// "size" is a straight line, so audio code can follow it with linear ramps.
+export const curve = id => [...plan(id).map(p => [p.start, p.from]), [cycle(id), plan(id).at(-1).to]];
+
+// Melody steps in one cycle: the mood's steps × cycle ÷ 10, rounded to an even number.
+export const steps = (moodSteps, id) => 2 * Math.round(moodSteps * cycle(id) / 20);
+
+// What each step of a cycle may play: 'play' (anything), 'ding' (the first step of a hold: only a ding), 'rest' (silent, in a hold).
+export function marks(id, n) {
+  const c = cycle(id), out = []; let held = -1;
+  for (let s = 0; s < n; s++) {
+    const { kind, index } = at(id, s * c / n);
+    if (kind !== 'hold') { out.push('play'); held = -1; } else { out.push(held === index ? 'rest' : 'ding'); held = index; }
+  }
+  return out;
+}

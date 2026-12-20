@@ -1,6 +1,7 @@
 // Ambient layers. Each layer plays a recording from audio/ if audio/files.json names one.
 // If not, a synthesised stand-in plays, so the app works with no files.
 import { noise } from './pan.js';
+import { curve } from './breath.js';
 export const LAYERS = ['rain', 'leaves', 'birds', 'river', 'waves', 'brown'];
 // Level of one layer alone. With several layers on, each gets quieter (1 / sqrt(count)).
 export const LEVEL = { rain: 0.3, leaves: 0.5, birds: 0.6, river: 0.4, waves: 0.5, brown: 0.5 };
@@ -8,8 +9,8 @@ export const LEVEL = { rain: 0.3, leaves: 0.5, birds: 0.6, river: 0.4, waves: 0.
 const FILE_GAIN = 2; // recordings are stored at -24 LUFS
 
 export class Ambient {
-  constructor(ctx, out, breathSec = 10) {
-    this.ctx = ctx; this.breathSec = breathSec; this.buffers = {}; this.live = {}; this.timers = [];
+  constructor(ctx, out) {
+    this.ctx = ctx; this.buffers = {}; this.live = {}; this.timers = []; this.swell = [];
     this.gain = {}; for (const n of LAYERS) { const g = ctx.createGain(); g.gain.value = 0; g.connect(out); this.gain[n] = g; }
   }
   // audio/files.json lists the recordings that exist, for example {"rain":"rain.ogg","river":"river.ogg"}.
@@ -26,6 +27,15 @@ export class Ambient {
     for (const n of LAYERS) {
       const v = list.includes(n) ? LEVEL[n] * k : 0; if (v > 0 && !this.live[n]) this.#start(n);
       this.gain[n].gain.setTargetAtTime(v, t, sec / 3);
+    }
+  }
+  // The swell follows the breath clock's "size" for one cycle that starts at t0: value = lo + (hi - lo) × size.
+  // Only events after t0 are cancelled: the ramp of the cycle before ends exactly at t0 and must stay.
+  breathe(t0, id) {
+    const pts = curve(id);
+    for (const { param, lo, hi } of this.swell) {
+      param.cancelScheduledValues(t0 + 0.001); param.setValueAtTime(lo + (hi - lo) * pts[0][1], t0);
+      for (const [t, v] of pts.slice(1)) param.linearRampToValueAtTime(lo + (hi - lo) * v, t0 + t);
     }
   }
   stop() { this.timers.forEach(clearTimeout); this.timers = []; }
@@ -46,11 +56,11 @@ export class Ambient {
     play(ctx.currentTime + 0.05);
   }
   _brown() { const g = this.ctx.createGain(); g.gain.value = 0.9; this.#src('brown').connect(this.#filt('lowpass', 500)).connect(g).connect(this.gain.brown); }
-  _waves() { // swell follows the breath cycle
+  _waves() { // swell follows the breath clock (breathe): body 0.1 to 0.9, foam 0.005 to 0.065, the range of the old 10 s sine
     const body = this.ctx.createGain(), foam = this.ctx.createGain(); body.gain.value = 0.5; foam.gain.value = 0.035;
+    this.swell.push({ param: body.gain, lo: 0.1, hi: 0.9 }, { param: foam.gain, lo: 0.005, hi: 0.065 });
     this.#src('brown', 1).connect(this.#filt('lowpass', 900)).connect(body).connect(this.gain.waves);
     this.#src('white', 2).connect(this.#filt('bandpass', 2600, 0.5)).connect(foam).connect(this.gain.waves);
-    this.#lfo(1 / this.breathSec, 0.4, body.gain); this.#lfo(1 / this.breathSec, 0.03, foam.gain);
   }
   _rain() {
     const g = this.ctx.createGain(), low = this.ctx.createGain(); g.gain.value = 0.11; low.gain.value = 0.25;

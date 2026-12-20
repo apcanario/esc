@@ -3,19 +3,19 @@ import { Stream } from './gen.js';
 import { Ambient, LAYERS } from './ambient.js';
 import { MOODS } from './moods.js';
 import { buzz } from './haptic.js';
+import * as B from './breath.js';
 
-const BREATH = 10;            // seconds per breath cycle = 6 breaths a minute
 const $ = s => document.querySelector(s);
-const S = { mood: 'calm', mode: 'listen', layout: 'circle', rate: 0.3, playing: false, amb: new Set(['waves', 'rain']) };
+const S = { breath: B.DEFAULT, mood: 'calm', mode: 'listen', layout: 'circle', rate: 0.3, playing: false, amb: new Set(['waves', 'rain']) };
 let ctx, bus, panGain, amb, stream, timer, step = 0, cycleT = 0, events = [], wake, ready = false, shownMood;
-const mood = () => MOODS[S.mood], scale = () => SCALES[mood().scale];
+const mood = () => ({ ...MOODS[S.mood], steps: B.steps(MOODS[S.mood].steps, S.breath), breath: S.breath }), scale = () => SCALES[mood().scale];
 const midiOf = n => (n === -1 ? scale().ding : scale().notes[n]);
 
 // ---------- audio ----------
 async function boot() {
   ctx = new AudioContext({ latencyHint: 'playback' }); bus = makeBus(ctx);
   panGain = ctx.createGain(); panGain.connect(bus.input);
-  amb = new Ambient(ctx, bus.pre, BREATH); stream = new Stream(Date.now(), mood());
+  amb = new Ambient(ctx, bus.pre); stream = new Stream(Date.now(), mood());
   amb.load().then(found => { document.body.dataset.files = found.join(' '); applyAmb(0.5); });
 }
 function applyMood(sec = 3) {
@@ -29,12 +29,12 @@ function hit(n, t, v) {
   setTimeout(() => flash(n), Math.max(0, (t - ctx.currentTime) * 1000));
 }
 function tick() {
-  const m = mood(), dur = BREATH / m.steps;
+  const m = mood(), cyc = B.cycle(S.breath), dur = cyc / m.steps;
   while (cycleT + step * dur < ctx.currentTime + 0.3) {
     if (step === 0) { events = S.mode === 'listen' ? stream.nextCycle(S.rate) : []; breathe(cycleT); }
     const t = cycleT + step * dur;
     for (const e of events) if (e.s === step) hit(e.n, t + (e.s ? Math.random() * 0.024 : 0), e.v);
-    if (++step >= m.steps) { step = 0; cycleT += BREATH; }
+    if (++step >= m.steps) { step = 0; cycleT += cyc; }
   }
 }
 async function play() {
@@ -89,10 +89,13 @@ function ring(el) { // one ring of light leaves a pad field, a band or the play 
 }
 function sweep(chip) { if (!still.matches) fx(chip.querySelector('.sweep i'),
   [{ opacity: 0, transform: 'translateX(-100%)' }, { opacity: 1, offset: 0.3 }, { opacity: 0, transform: 'translateX(170%)' }], 400, 'ease-in-out'); }
-function breathe(t0) {
-  const wait = Math.max(0, (t0 - ctx.currentTime) * 1000), halo = $('#halo'), pill = $('#breath');
-  setTimeout(() => { if (!S.playing) return; halo.className = 'in'; pill.textContent = 'breathe in'; }, wait);
-  setTimeout(() => { if (!S.playing) return; halo.className = 'out'; pill.textContent = 'breathe out'; }, wait + BREATH * 400);
+function breathe(t0) { // one cycle of the breath clock from t0: the ambient swell, the halo and the pill
+  amb.breathe(t0, S.breath);
+  const halo = $('#halo'), pill = $('#breath');
+  for (const [t] of B.curve(S.breath).slice(0, -1)) {
+    const { kind } = B.at(S.breath, t); if (kind === 'hold') continue;
+    setTimeout(() => { if (!S.playing) return; halo.className = kind; pill.textContent = 'breathe ' + kind; }, Math.max(0, (t0 + t - ctx.currentTime) * 1000));
+  }
 }
 const rateWord = r => (r < 0.2 ? 'still' : r < 0.45 ? 'unhurried' : r < 0.7 ? 'moving' : 'restless');
 function render() {

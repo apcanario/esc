@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.7 — 2026-12-20 — B1 Breath clock
+Chat: bundle 2 "breath", main chat Claude Sonnet 5.5 (thin); row B1 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §3)
+- `engine/breath.js`, pure: the five patterns of the SPEC table (phases, lengths, words, names; Box and 4-7-8 marked optional), `cycle`, `at(pattern, time)` → phase index, progress 0..1, kind, word, "size" 0..1. Time wraps by the cycle. "Size" rises linearly from 0 to 1 over a run of `in` phases (Sigh's two ins form one run, 0 to 2.5/3.5 to 1), stays in a hold, falls linearly from 1 to 0 over a run of `out` phases. Also `curve` (the breakpoints of "size" in one cycle), `steps` (mood steps × cycle ÷ 10, rounded to an even number) and `marks` (for each melody step: play, ding at the first step of a hold, rest in the rest of a hold).
+- Melody (`gen.js`): `opts.breath` names the pattern. Loudness reads "size" in place of gen's own 40/60 curve (removed). In a hold no onset, no mutation note, no mid-cycle ding; the first step of each hold gets a ding at velocity 0.5 (the velocity of the existing mid-cycle ding). A pattern change resets the motif, as a steps or span change already did.
+- `main.js`: `S.breath` (Settle, fixed until B2), the step length and the cycle length read the clock, the `BREATH = 10` constant is gone. The halo and the pill change at each `in` and `out` phase start of the clock; holds leave them as they are (B2 draws the guide).
+- Ambient swell (`ambient.js`): the synthesised waves stand-in had a free-running 0.1 Hz sine on its body and foam gains. It now follows "size" with linear ramps, scheduled once a cycle by the clock, over the same range (body 0.1 to 0.9, foam 0.005 to 0.065). The `breathSec` constructor argument is gone.
+- Tests: `test/breath.test.mjs` (9): the SPEC table; phase order, lengths, words and progress for each pattern, wrap; "size" in 0..1, no jump over 1 ms steps, rises in in, flat in hold, falls in out, peak 1, back to 0; Settle's "size" equals the old 40/60 curve to 1e-12; curve; steps for 8, 12 and 16 mood steps; marks; for each pattern 300 cycles with nothing in a hold except the ding at its start; and with Settle, 500 cycles of four moods equal the archived version 0.6 `gen.js` (same steps and notes, velocity to 1e-12). `npm test` runs three files, 20 of 20 pass.
+
+Checked
+- `tools/look.py`: no script error, peaks 0.436 to 0.497. Screenshot looked at once: same screen as version 0.6.
+- `docs/archive/2026-12-20-b1-breath-clock/check.py` (output beside it): playing in headless Chrome, the pill reads "breathe in" at the cycle start and "breathe out" 4.0 s later, every 10 s, with recordings and with none, as in version 0.6. Offline render of the waves stand-in: its loudness rises for 4 s and falls for 6 s with Settle; with Box it rises 4 s, holds 4 s, falls 4 s, stays low 4 s.
+- Found by that render and fixed before the commit: cancelling the scheduled gain values at the cycle start also removed the ramp of the cycle before (it ends exactly there), so the swell stayed up through each out phase. Only values after the start are cancelled now.
+
+Not verified
+- How any of it sounds. With Settle the melody is equal to version 0.6 by test; the waves stand-in swell changed shape (linear rise and fall in step with the melody, not a free sine), so with the stand-in Settle does not sound exactly as before. Box, 4-7-8, Sigh and Small cannot be selected until B2.
+- The recorded waves have no swell, as in version 0.6: the recordings were never shaped by the breath. "The ambient swell follows size" therefore reaches only the stand-in.
+- Seen in `main.js`, not tested and not changed (outside the row): on the first play the recordings may not be decoded yet, so the default layers (rain, waves) start as synthesised stand-ins, and a layer once started is never restarted from its recording.
+
+Decided
+- Linear "size", so Settle equals the old curve exactly.
+- A hold's start always gets a ding (SPEC: "only a ding at its start may sound"), so a hold is marked in the music.
+- The pill keeps "breathe in / breathe out" and the halo keeps its two classes: B1 changes nothing on screen.
+
+Rejected
+- An eased (sine) "size": Settle would no longer equal the old melody.
+- Shaping the motif's velocities at play time: the motif already carries the curve, and the hold rule has to remove notes, which only the motif builder can do without spending the seed differently for Settle.
+- Adding a swell to the recorded layers: Settle would no longer sound as before.
+
+Archive: `docs/archive/2026-12-20-v06-before-b1/` (version 0.6 files and screenshot), `docs/archive/2026-12-20-b1-breath-clock/` (check script, its output, screenshot).
+
 ## 0.6 — 2026-12-20 — F2 Motion, light and haptics
 Chat: bundle 1 "feel", main chat Claude Sonnet 5.5 (thin); row F2 by one fresh Claude Opus 5.5 agent.
 
