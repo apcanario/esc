@@ -1,0 +1,5 @@
+saved "dunes" reads as: Mood Tide Rings Light Wind* Ink Drift
+wind (energy), See, sound on: {"fps": 30, "scriptMsMean": 2.288, "scriptMsMax": 8.6}
+ink (mystic), See, sound on: {"fps": 30, "scriptMsMean": 0.825, "scriptMsMax": 3}
+drift (sleep), See, sound on: {"fps": 30, "scriptMsMean": 1.002, "scriptMsMax": 10.7}
+script errors: []

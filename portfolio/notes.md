@@ -95,3 +95,8 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-20: V4, the budget made measurable: `tools/look.py` now times each scene on a phone-sized canvas and fails a row over 12 ms. The three new scenes draw in about a third of a millisecond on the build machine. A phone is slower; the number says nothing about a phone's heat.
 - 2026-12-20: V4, found by the agent while writing the rename: a phone that had saved "Ripples" as its scene would have dropped back to "follow mood". The saved name now reads as Rings.
 - 2026-12-20: V4, not checked: the look on a phone. The agent looked at one screenshot of each scene; only Pedro's eyes can say whether it is denser in the way he meant.
+- 2026-12-20: row V5, the last three denser scenes. Dunes became Wind: 240 streaks that slide along one slowly swaying wind field, each faint at both ends. Ink is five lines that draw themselves, rest and fade, a new one born as each ends, wider where the pen runs fast. Drift is about 150 stars and five aurora curtains that sway over minutes.
+- 2026-12-20: V5, cut by the agent: the dune ridges of Dunes and the four colour fields of Drift. They never faded, and the SPEC says every mark does.
+- 2026-12-20: V5, went wrong and caught by the agent in its first screenshot: the see-through lines of Wind and Ink were beaded at every joint, and the first aurora curtains read as hills with a hard bright edge. Fixed before the commit.
+- 2026-12-20: V5, decided by the agent: 240 streaks, not 250, because the bokeh shares the 4,000-segment budget.
+- 2026-12-20: V5, not checked: the look on a phone, and heat. Only Pedro's eyes can say whether it is denser in the way he meant.

@@ -4,7 +4,7 @@ import * as bokeh from '../engine/scenes/bokeh.js';
 import * as tide from '../engine/scenes/tide.js';
 import * as rings from '../engine/scenes/rings.js';
 import * as light from '../engine/scenes/light.js';
-import * as dunes from '../engine/scenes/dunes.js';
+import * as wind from '../engine/scenes/wind.js';
 import * as ink from '../engine/scenes/ink.js';
 import * as drift from '../engine/scenes/drift.js';
 import { hash, rgb, life } from '../engine/scenes/common.js';
@@ -25,15 +25,15 @@ const draw = (mod, f) => { const r = Math.random; Math.random = () => { throw ne
 
 test('limits: 30 frames a second, 24 notes', () => { assert.equal(FPS, 30); assert.equal(NOTES, 24); });
 test('each mood names its scene of SPEC §7', () =>
-  assert.deepEqual(Object.values(MOODS).map(m => m.scene), ['tide', 'rings', 'light', 'dunes', 'ink', 'drift']));
+  assert.deepEqual(Object.values(MOODS).map(m => m.scene), ['tide', 'rings', 'light', 'wind', 'ink', 'drift']));
 test('scene setting: follow mood or one of the six scenes; an unknown id falls back to Tide', () => {
   assert.deepEqual(CHOICES.scene, ['mood', ...Object.keys(SCENES)]);
-  assert.equal(sceneFor('mood', 'rings'), 'rings'); assert.equal(sceneFor('mood', 'light'), 'light'); assert.equal(sceneFor('mood', 'dunes'), 'dunes'); assert.equal(sceneFor('mood', 'ink'), 'ink'); assert.equal(sceneFor('mood', 'drift'), 'drift');
-  assert.deepEqual(Object.values(MOODS).map(m => sceneFor('mood', m.scene)), ['tide', 'rings', 'light', 'dunes', 'ink', 'drift']);
-  assert.equal(sceneFor('rings', 'tide'), 'rings'); assert.equal(sceneFor('nope', 'rings'), FALLBACK); assert.equal(sceneFor('ripples', 'rings'), FALLBACK); assert.equal(FALLBACK, 'tide'); });
+  assert.equal(sceneFor('mood', 'rings'), 'rings'); assert.equal(sceneFor('mood', 'light'), 'light'); assert.equal(sceneFor('mood', 'wind'), 'wind'); assert.equal(sceneFor('mood', 'ink'), 'ink'); assert.equal(sceneFor('mood', 'drift'), 'drift');
+  assert.deepEqual(Object.values(MOODS).map(m => sceneFor('mood', m.scene)), ['tide', 'rings', 'light', 'wind', 'ink', 'drift']);
+  assert.equal(sceneFor('rings', 'tide'), 'rings'); assert.equal(sceneFor('nope', 'rings'), FALLBACK); assert.equal(sceneFor('ripples', 'rings'), FALLBACK); assert.equal(sceneFor('dunes', 'rings'), FALLBACK); assert.equal(FALLBACK, 'tide'); });
 test('every layer draws with no blur, no shadow, no Math.random, and the same frame draws the same', () => {
   const notes = [{ n: 3, t: 18, v: 0.8 }, { n: -1, t: 19.5, v: 1 }, { n: -2, t: 19.9, v: 0.5 }];
-  for (const mod of [bokeh, tide, rings, light, dunes, ink, drift]) {
+  for (const mod of [bokeh, tide, rings, light, wind, ink, drift]) {
     const a = draw(mod, F({ notes })), b = draw(mod, F({ notes }));
     assert.ok(a.length > 0); assert.deepEqual(a, b);
   } });
@@ -61,7 +61,7 @@ test('life: the share of a life runs 0 to 1, then a new generation is born; the 
 const SEG = new Set(['lineTo', 'arc', 'ellipse', 'bezierCurveTo', 'quadraticCurveTo', 'rect', 'fillRect']);
 test('budget: every scene, with the bokeh, draws at most 4,000 segments and 80 gradients a frame', () => {
   const notes = Array.from({ length: 24 }, (_, i) => ({ n: i % 9 - 1, t: 100 - i * 0.4, v: 0.8 }));
-  for (const mod of [tide, rings, light, dunes, ink, drift]) for (const t of [3, 50, 100.1, 401]) {
+  for (const mod of [tide, rings, light, wind, ink, drift]) for (const t of [3, 50, 100.1, 401]) {
     const log = [...draw(bokeh, F({ t, notes })), ...draw(mod, F({ t, notes }))];
     assert.ok(log.filter(e => SEG.has(e[0])).length <= 4000, 'segments');
     assert.ok(log.filter(e => /^create.*Gradient$/.test(e[0])).length <= 80, 'gradients'); } });
@@ -127,53 +127,77 @@ test('light: the sun swells with "size"; 56 rays, 8 halo rings, 230 glints below
   assert.ok(r0.filter((r, i) => Math.abs(r.th - r1[i].th) < 0.002 && Math.abs(r.a - r1[i].a) < 0.02).length >= 55);
   const g0 = light.glints(F({ t: 30 })), g5 = light.glints(F({ t: 35 })); assert.ok(g0.filter((q, i) => q.x !== g5[i].x).length > 200); });
 
-test('dunes: particles drift slowly left to right, fade at the edges, lift with "size"; half speed is half time', () => {
-  const p = dunes.particles(F()); assert.ok(p.length > dunes.COUNT * 0.9 && p.length <= dunes.COUNT);
-  assert.deepEqual(dunes.particles(F({ t: 40, speed: 0.5 })), dunes.particles(F({ t: 20, speed: 1 })));
-  for (const t of [3, 50, 333]) for (const q of dunes.particles(F({ t, size: 1 }))) {
-    assert.ok(q.a >= 0 && q.a <= 0.42); assert.ok(q.pts[0][0] >= q.pts[1][0] && q.pts[1][0] >= q.pts[2][0]);
-    for (const [x, y] of q.pts) { assert.ok(x > -390 * dunes.EDGE - 1 && x < 390 * (1 + dunes.EDGE) + 1); assert.ok(y > 0 && y < 844); }
-    if (q.pts[0][0] < 0 || q.pts[0][0] > 390) assert.ok(q.a < 0.42 * 0.6); }
-  // a frame later each particle has moved under 1 % of the width (slow), and none jumps
-  const a = dunes.particles(F({ t: 12 })), b = dunes.particles(F({ t: 12 + 1 / 30 }));
-  const near = a.filter(q => b.some(r => Math.hypot(r.pts[0][0] - q.pts[0][0], r.pts[0][1] - q.pts[0][1]) < 0.01 * 390));
-  assert.ok(near.length >= a.length - 2);
-  const mean = f => { const ps = dunes.particles(f); return ps.reduce((s, q) => s + q.pts[0][1], 0) / ps.length; };
-  assert.ok(mean(F({ size: 0 })) - mean(F({ size: 1 })) > 0.02 * 844);
-  assert.equal(dunes.ridges(F()).length, 3); });
+test('wind: 240 streaks of 16 segments along one field; each fades along its length and over its life; half speed is half time', () => {
+  const ss = wind.streaks(F()); assert.equal(ss.length, 240); assert.ok(ss.every(s => s.p.length === 17 && s.a.length === 16));
+  assert.ok(wind.STREAKS * wind.STEPS + 7 <= 4000);
+  assert.deepEqual(wind.streaks(F({ t: 40, speed: 0.5 })), wind.streaks(F({ t: 20, speed: 1 })));
+  for (const t of [3, 50, 333]) for (const s of wind.streaks(F({ t, size: 1 }))) {
+    assert.ok(s.a.every(a => a >= 0 && a <= 0.75));
+    // brightest in the middle, faint at both ends
+    assert.ok(s.a[0] <= s.a[8] && s.a[15] <= s.a[8] && s.a[0] < 0.2 * s.a[8] + 1e-9);
+    // each step follows the field: a segment's direction is the field's at its start (the same step length throughout)
+    for (let j = 0; j < 15; j++) { const d0 = Math.hypot(s.p[j + 1][0] - s.p[j][0], s.p[j + 1][1] - s.p[j][1]); assert.ok(d0 > 0 && d0 < 0.02 * 844); } }
+  // a streak fades out before its next birth; the streaks spread over the whole screen
+  let low = 0; for (let t = 0; t < 30; t += 0.2) if (wind.streak(F({ t }), 9).a[8] < 0.01) low++; assert.ok(low > 0);
+  const mid = ss.map(s => s.p[8]); for (const [lo, hi] of [[0, 0.25], [0.75, 1]]) {
+    assert.ok(mid.some(([, y]) => y > lo * 844 && y < hi * 844)); assert.ok(mid.some(([x]) => x > lo * 390 && x < hi * 390)); }
+  // a frame later nothing jumps: each streak's middle moves under 1 % of the height, or it is reborn while unseen
+  for (const t0 of [12, 47.3, 205]) { const a = wind.streaks(F({ t: t0 })), b = wind.streaks(F({ t: t0 + 1 / 30 }));
+    a.forEach((s, i) => assert.ok(Math.hypot(s.p[8][0] - b[i].p[8][0], s.p[8][1] - b[i].p[8][1]) < 0.01 * 844 || (s.a[8] < 0.002 && b[i].a[8] < 0.002))); }
+  // "size" brightens
+  const br = f => wind.streaks(f).reduce((x, s) => x + s.a[8], 0); assert.ok(br(F({ size: 1 })) > br(F({ size: 0 }))); });
 
-test('ink: one line draws itself over a stroke, holds, fades; the next starts from nothing; half speed is half time', () => {
-  const P = ink.PERIOD, seg = t => ink.segments(F({ t }));
-  assert.equal(seg(0).length, 0); assert.equal(seg(P * 5).length, 0);
-  assert.ok(seg(P * 5 + 5).length > 0 && seg(P * 5 + 5).length < seg(P * 5 + 20).length);
-  assert.equal(seg(P * 5 + P * ink.DRAW).length, ink.POINTS); assert.equal(ink.stroke(F({ t: P * 5 + 10 })).a, 1);
-  assert.ok(ink.stroke(F({ t: P * 6 - 3 })).a < 0.2); assert.ok(ink.stroke(F({ t: P * 6 - 0.01 })).a < 1e-4);
-  assert.deepEqual(ink.segments(F({ t: 40, speed: 0.5 })), ink.segments(F({ t: 20, speed: 1 })));
-  // a frame later the line has grown by under 1.5 % of the width, and the drawn part has not moved
-  const a = seg(P * 5 + 12), b = seg(P * 5 + 12 + 1 / 30), end = s => s[s.length - 1].q;
-  assert.ok(Math.hypot(end(b)[0] - end(a)[0], end(b)[1] - end(a)[1]) < 0.015 * 390);
-  for (let i = 0; i < a.length - 1; i++) assert.deepEqual(a[i], b[i]);
-  // the tip sits at the line's end; strokes differ; all on screen; "size" widens and brightens
-  const tp = ink.tip(F({ t: P * 5 + 12 })); assert.ok(Math.hypot(tp.x - end(a)[0], tp.y - end(a)[1]) < 1e-6);
-  assert.notDeepEqual(ink.point(F(), 3, 0.5), ink.point(F(), 4, 0.5));
-  for (let k = 0; k < 40; k++) for (let s = 0; s <= 1; s += 0.01) { const [x, y] = ink.point(F(), k, s); assert.ok(x > 0.05 * 390 && x < 0.95 * 390 && y > 0.1 * 844 && y < 0.85 * 844); }
-  const lo = ink.segments(F({ t: P * 5 + 30, size: 0 })), hi = ink.segments(F({ t: P * 5 + 30, size: 1 }));
+test('ink: five lines; each draws itself for 60 % of its life, rests, fades; a new one is born as an old one ends', () => {
+  assert.equal(ink.strokes(F()).length, 5);
+  const born = new Set(); for (let t = 0; t < 300; t += 0.5) for (const s of ink.strokes(F({ t }))) born.add(s.i + ':' + s.g);
+  assert.ok(born.size > 5 + 20);
+  for (let i = 0; i < 5; i++) for (let t = 0; t < 200; t += 0.7) {
+    const s = ink.stroke(F({ t }), i), n = ink.segments(F({ t }), i).length;
+    if (s.u < ink.DRAW) { assert.equal(s.a, 1); assert.ok(n <= ink.POINTS); if (s.u > 0.05) assert.ok(s.drawn < 1 && s.drawn > 0); }
+    else if (s.u < ink.REST) { assert.equal(s.a, 1); assert.equal(n, ink.POINTS); }
+    else { assert.ok(s.a < 1 && s.a >= 0); assert.equal(n, s.a > 0 ? ink.POINTS : 0); } }
+  // a line near the end of its life is almost gone, and its slot's next line starts from nothing
+  for (let t = 0; t < 400; t += 0.1) { const s = ink.stroke(F({ t }), 2); if (s.u > 0.995) { assert.ok(s.a < 1e-3); break; } }
+  for (let t = 0.05; t < 400; t += 0.05) { const a = ink.stroke(F({ t: t - 0.05 }), 2), b = ink.stroke(F({ t }), 2);
+    if (b.g !== a.g) { assert.ok(b.drawn < 0.01); assert.ok(ink.segments(F({ t }), 2).length <= 2); break; } }
+  assert.deepEqual(ink.segments(F({ t: 40, speed: 0.5 }), 1), ink.segments(F({ t: 20, speed: 1 }), 1));
+  // width follows speed: wider where the path's step is longer
+  const t0 = (() => { for (let t = 0; ; t += 0.5) { const s = ink.stroke(F({ t }), 0); if (s.u > ink.DRAW && s.u < ink.REST) return t; } })();
+  const sg = ink.segments(F({ t: t0 }), 0), len = x => Math.hypot(x.q[0] - x.p[0], x.q[1] - x.p[1]);
+  const byLen = [...sg].sort((x, y) => len(x) - len(y)); assert.ok(byLen[byLen.length - 1].w > byLen[0].w * 1.5);
+  for (let j = 1; j < sg.length; j++) if (len(sg[j]) > len(sg[j - 1]) * 1.05) assert.ok(sg[j].w >= sg[j - 1].w);
+  // a frame later the drawn part has not moved
+  for (let i = 0; i < 5; i++) { const a = ink.segments(F({ t: 77 }), i), b = ink.segments(F({ t: 77 + 1 / 30 }), i);
+    for (let j = 0; j < Math.min(a.length, b.length) - 1; j++) { assert.deepEqual(a[j].p, b[j].p); assert.deepEqual(a[j].q, b[j].q); } }
+  // the heads glow at the lines' ends while they draw; all paths on screen; "size" widens and brightens
+  for (const tp of ink.tips(F({ t: 77 }))) { const sg2 = ink.segments(F({ t: 77 }), tp.c), e = sg2[sg2.length - 1].q; assert.ok(Math.hypot(tp.x - e[0], tp.y - e[1]) < 1e-6); }
+  assert.ok([0, 30, 60, 90, 120].some(t => ink.tips(F({ t })).length > 0));
+  assert.notDeepEqual(ink.point(F(), 3, 0, 0.5), ink.point(F(), 3, 1, 0.5));
+  for (let i = 0; i < 5; i++) for (let g = 0; g < 10; g++) for (let s = 0; s <= 1; s += 0.01) { const [x, y] = ink.point(F(), i, g, s); assert.ok(x > 0.05 * 390 && x < 0.95 * 390 && y > 0.05 * 844 && y < 0.95 * 844); }
+  const lo = ink.segments(F({ t: t0, size: 0 }), 0), hi = ink.segments(F({ t: t0, size: 1 }), 0);
   assert.ok(hi[50].w > lo[50].w && hi[50].a > lo[50].a); });
 
-test('drift: four dark fields move very slowly; they dim with the breath and over ten minutes; half speed is half time', () => {
-  assert.equal(drift.fields(F()).length, 4);
-  assert.deepEqual(drift.fields(F({ t: 40, speed: 0.5 })).map(d => [d.x, d.y]), drift.fields(F({ t: 20, speed: 1 })).map(d => [d.x, d.y]));
-  const a = drift.fields(F({ t: 50 })), b = drift.fields(F({ t: 50 + 1 / 30 }));
-  a.forEach((d, i) => assert.ok(Math.hypot(b[i].x - d.x, b[i].y - d.y) < 0.001 * 390));
-  assert.ok(drift.fields(F({ size: 1 }))[0].a > drift.fields(F({ size: 0 }))[0].a);
+test('drift: about 150 stars and five curtains, each born, living and fading; they sway very slowly and dim; half speed is half time', () => {
+  assert.equal(drift.stars(F()).length, 150); assert.equal(drift.curtains(F()).length, 5);
+  assert.deepEqual(drift.stars(F({ t: 40, speed: 0.5 })).map(s => [s.x, s.y]), drift.stars(F({ t: 20, speed: 1 })).map(s => [s.x, s.y]));
+  assert.deepEqual(drift.curtains(F({ t: 40, speed: 0.5 })).map(c => c.low), drift.curtains(F({ t: 20, speed: 1 })).map(c => c.low));
+  // very slow: a frame later no edge point moves more than 0.1 % of the height
+  const a = drift.curtains(F({ t: 50 })), b = drift.curtains(F({ t: 50 + 1 / 30 }));
+  a.forEach((c, k) => c.low.forEach((p, j) => { assert.ok(Math.abs(b[k].low[j][1] - p[1]) < 0.001 * 844); assert.ok(Math.abs(b[k].top[j][1] - c.top[j][1]) < 0.001 * 844); }));
+  // each star and curtain fades out before it is born again
+  let sl = 0, cl = 0; for (let t = 0; t < 300; t += 0.5) { if (drift.stars(F({ t }))[4].a < 0.01) sl++; if (drift.curtain(F({ t }), 1).a < 0.005) cl++; } assert.ok(sl > 0 && cl > 0);
+  for (let t = 0; t < 600; t += 13) { for (const s of drift.stars(F({ t }))) assert.ok(s.x > 0 && s.x < 390 && s.y > 0 && s.y < 844 && s.a >= 0 && s.a <= 0.75);
+    for (const c of drift.curtains(F({ t }))) { assert.ok(c.a >= 0 && c.a <= 0.34); c.low.forEach((p, j) => { assert.ok(p[1] > 0.3 * 844 && p[1] < 0.8 * 844); assert.ok(c.top[j][1] <= p[1] && c.top[j][1] > 0); }); } }
+  // dims with the breath and over ten minutes
+  const sum = f => drift.curtains(f).reduce((x, c) => x + c.a, 0) + drift.stars(f).reduce((x, s) => x + s.a, 0);
+  assert.ok(sum(F({ size: 1 })) > sum(F({ size: 0 })));
   assert.equal(drift.dim(0), 1); assert.ok(Math.abs(drift.dim(drift.SETTLE) - drift.DIM) < 1e-9); assert.ok(Math.abs(drift.dim(drift.SETTLE * 3) - drift.DIM) < 1e-9);
-  assert.ok(drift.dim(300) < drift.dim(200)); assert.ok(drift.fields(F({ t: 900 }))[0].a < drift.fields(F({ t: 10 }))[0].a * 0.5);
-  for (let t = 0; t < 400; t += 7) for (const d of drift.fields(F({ t }))) assert.ok(d.x > 0 && d.x < 390 && d.y > 0 && d.y < 844); });
+  assert.ok(drift.dim(300) < drift.dim(200)); });
 
 test('SPEC §11.5: with a four-colour palette every scene draws whole colours, and the fourth colour is used', () => {
   const four = ['#6a2c91', '#e8457a', '#ff9a4a', '#ffd27a'].map(rgb), notes = [0, 1, 2, 3, 4, 5, 6, 7].map(n => ({ n, t: 18 + n * 0.2, v: 0.8 }));
-  for (const mod of [bokeh, tide, rings, light, dunes, ink, drift])
+  for (const mod of [bokeh, tide, rings, light, wind, ink, drift])
     assert.ok(!/NaN|undefined|null/.test(JSON.stringify(draw(mod, F({ c: four, notes })))), 'whole colours');
-  assert.ok(dunes.particles(F({ c: four })).some(p => p.c === 3));
+  assert.ok(wind.streaks(F({ c: four })).some(p => p.c % 4 === 3));
   assert.ok(rings.rings(F({ c: four, notes })).some(r => r.c === 3));
-  assert.ok(drift.fields(F({ c: four })).some(d => d.c === four[3])); });
+  assert.ok(drift.curtains(F({ c: four })).some(d => d.c % 4 === 3)); });

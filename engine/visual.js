@@ -7,12 +7,12 @@ import * as bokeh from './scenes/bokeh.js';
 import * as tide from './scenes/tide.js';
 import * as rings from './scenes/rings.js';
 import * as light from './scenes/light.js';
-import * as dunes from './scenes/dunes.js';
+import * as wind from './scenes/wind.js';
 import * as ink from './scenes/ink.js';
 import * as drift from './scenes/drift.js';
 import { rgb, mix } from './scenes/common.js';
 
-export const SCENES = { tide, rings, light, dunes, ink, drift }; // the six scenes of SPEC §7 and §11.6 (Rings was Ripples)
+export const SCENES = { tide, rings, light, wind, ink, drift }; // the six scenes of SPEC §7 and §11.6 (Rings was Ripples, Wind was Dunes)
 export const FALLBACK = 'tide';                 // an unknown scene id (an old saved setting) shows Tide
 export const FPS = 30, FADE = 2.5;              // frame cap; seconds of a colour cross-fade (as the page's, style.css)
 export const NOTES = 24;                        // the scenes see at most the last 24 notes

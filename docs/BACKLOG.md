@@ -22,9 +22,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 
 ## Queue (v1 MVP)
 
-### Bundle 10 — scenes
-- **V5. Wind, Ink, Drift.** SPEC §11.6. Reference: `esc-mock-04.jpg`.
-
 ### Bundle 11 — ship again
 - **A3. Store kit again.** Run `tools/make_icon.py` and `tools/make_store.py` on the new app; new screenshots (Listen, Play, Breathe cards, See, settings); `store/README.md` text where the app changed; APK built as in row A1.
 

@@ -28,3 +28,6 @@ test('a saved scene "ripples" (before SPEC §11.6) reads as "rings"', async () =
   const { clean } = await import('../engine/store.js');
   assert.equal(clean({ scene: 'ripples' }).scene, 'rings'); assert.equal(clean({ scene: 'rings' }).scene, 'rings');
   assert.equal(clean({ scene: 'constructor' }).scene, 'mood'); });
+test('a saved scene "dunes" (before SPEC §11.6) reads as "wind"', async () => {
+  const { clean } = await import('../engine/store.js');
+  assert.equal(clean({ scene: 'dunes' }).scene, 'wind'); assert.equal(clean({ scene: 'wind' }).scene, 'wind'); });

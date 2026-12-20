@@ -13,9 +13,9 @@ from playwright.sync_api import sync_playwright
 # to its end.
 SHOTS = [
     ("01-listen", "calm", ["#go"], 6000),                                        # Listen: the pan, Tide behind the glass
-    ("02-play", "relax", ['#mode button[data-mode="play"]', "#go"], 5000),       # Play: the pan grows, Ripples
+    ("02-play", "relax", ['#mode button[data-mode="play"]', "#go"], 5000),       # Play: the pan grows, Rings
     ("03-breathe", "happy", ['#mode button[data-mode="breathe"]'], 2600),        # Breathe: the ring, the word, the count
-    ("04-see", "energy", ["#go", "#eye"], 7000),                                 # See: controls hidden, Dunes
+    ("04-see", "energy", ["#go", "#eye"], 7000),                                 # See: controls hidden, Wind
     ("05-settings", "mystic", ["#go", "#menu", "end:#sheet"], 2500),             # the sheet, scrolled to the medical-device line
 ]
 

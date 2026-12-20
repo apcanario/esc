@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.21 — 2026-12-20 — V5 Wind, Ink, Drift
+Chat: bundle 10 "scenes", main chat Claude Sonnet 5.5 (thin); row V5 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §11.6, reference `esc-mock-04.jpg`)
+- Wind, was Dunes (Energy): `engine/scenes/dunes.js` is now `wind.js`, scene id `wind`, label "Wind". One wind field (a drift to the right and up, bent by three slow sine waves of x, y and time). 240 streaks of 16 segments; each lives 5 to 11 s through `life()`, born at a seeded place; its path is the field's streamline from there, and over its life the streak slides 14 steps along it. Each segment's alpha follows sin along the streak's length, times the life's rise and fall. "size" brightens the streaks and lengthens their steps 15 %. The three dune ridges are gone.
+- Ink (Mystic): five lines, one per slot; each lives 40 to 56 s through `life()`, draws itself for the first 60 % of its life, rests to 80 %, then fades out; the slot's next line is born as it ends. Paths are larger loops than before (one to two turns in x and y) with a fainter wobble. Width follows the path's speed (the step's length against the path's mean step, 0.5 to 3.1 px, times 1 to 1.35 with "size"). Each drawing head glows (one radial gradient a head, at most five).
+- Drift (Sleep): 150 stars (20 to 60 s lives, fade in and out) and five aurora curtains (70 to 130 s lives, seeded place, width and height). A curtain is 64 thin columns above a wavy lower edge that sways on sine waves of 70 to 165 s; one vertical gradient a curtain, made in a unit column and placed on each column by a transform, so the light follows the edge; columns vary a little in brightness. The dimming with the breath and over the first ten minutes stays. The four colour fields are gone.
+- `engine/store.js`: a saved scene `dunes` reads as `wind`. `engine/moods.js`, `engine/visual.js`, `engine/main.js` follow the rename; `tools/make_store.py` comments name Rings and Wind.
+- Tests: Wind's 240 × 16 within the budget with the bokeh, fade along the length, fade before rebirth, spread over the screen, no jump between frames except an unseen rebirth, half speed, "size"; Ink's five lines, the draw, rest and fade phases, rebirth from nothing, width rising with the step's length, drawn part still between frames, heads at the line ends, paths on screen; Drift's 150 stars and five curtains, very slow sway, fade before rebirth, edges in place, dimming; the saved `dunes`.
+- `README.md` (0.21), `package.json` 0.21.0, the page's search description.
+- Archived first: `docs/archive/2026-12-20-v20-before-v5/` (0.20 with screenshot). This row's check `check.py`, its output, See shots of the three scenes on their mood palettes and on another palette each, the `look.py` output, the home screenshot: `docs/archive/2026-12-20-v5-wind-ink-drift/`.
+
+Decided by the agent
+- Wind has 240 streaks, not the SPEC's aim of 250: 250 × 16 = 4,000 segments, and the seven bokeh discs count in the same budget. 240 × 16 + 7 = 3,847.
+- "Width follows speed" read to the letter: wider where the path runs fast. The speed is the path's own (point spacing), not the pen's easing, so a line keeps its widths after it is drawn.
+- Caught in the agent's first screenshot: the see-through lines of Wind and Ink showed beads at every joint (round caps of separate segments overlapping). Wind now uses butt caps; Ink draws runs of nearly equal width (within 0.35 px) as one path. The first Drift curtains had a hard, bright lower edge that read as hills; the unit-column gradient fixed it.
+- Draw time on the build machine: Wind 2.09 ms, Ink 0.68, Drift 0.69 (budget 12). In the page with the sound on, 30 frames a second; mean script time a frame 2.3 ms (Wind), 0.8 (Ink), 1.0 (Drift).
+
+Rejected: one gradient per curtain column (320 gradients, budget 80); one polygon with a fixed gradient per curtain (its light could not follow the wavy edge); 250 streaks (over budget with the bokeh); keeping the dune ridges and the colour fields (they never fade; §11.6 says every mark does).
+
+Check: `npm test` 57 of 57. `tools/look.py`: no script error, peaks 0.439 to 0.543, all six scenes within the draw budget. Check script: a saved `dunes` shows Wind selected; Wind, Ink and Drift run at 30 frames a second in See; no script error. Not checked: how the three scenes look and feel on a phone, heat, and whether they are denser in the way the reference means. That is Pedro's.
+
 ## 0.20 — 2026-12-20 — V4 Tide, Rings, Light
 Chat: bundle 10 "scenes", main chat Claude Sonnet 5.5 (thin); row V4 by one fresh Claude Opus 5.5 agent.
 
