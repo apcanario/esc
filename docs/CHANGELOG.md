@@ -1,5 +1,11 @@
 # Changelog
 
+## Correction — 2026-12-20, 16:22 (no app change)
+Chat: Learning Project, model Fable 5.2, no agents.
+
+- The AI had written that esc is "made for Pedro first, published free for anyone". Pedro: "No, every app is 'made by one user, for everybody to use'". It is his rule for every app of his, not only esc.
+- Corrected in `CLAUDE.md` and `docs/SPEC.md` §1. Consequence for the rows: defaults, words and checks are made for any person and any phone, not for his.
+
 ## The why — 2026-12-20 (no app change)
 Chat: Learning Project, model Fable 5.2, no agents.
 

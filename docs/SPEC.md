@@ -7,7 +7,7 @@ Instant anxiety relief (Pedro, 20 Dec 2026): "it's not just the handpan. It's th
 
 Why (Pedro, 20 Dec 2026, full text in `portfolio/why.md`): handpan music relaxes him in panic moments and playing music helps; he wanted something free and always available; and he wants to share it free, because such apps "usually are expensive and they shouldn't be. Mental health help should be available to everyone."
 
-So esc is free: no price, no ads, no purchases, no account, no data leaving the phone. It is made for Pedro first and published for anyone.
+So esc is free: no price, no ads, no purchases, no account, no data leaving the phone. It is "made by one user, for everybody to use" (Pedro, 20 Dec 2026, his rule for every app of his). Every decision is made for any person who opens it, not for one phone.
 
 Four channels: ears (melody and ambient), hands (the pad), breath (the guide), eyes (the scene).
 

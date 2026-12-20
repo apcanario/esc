@@ -28,7 +28,7 @@ The story of how and why esc was built, for the case study. Times are Lisbon tim
 
 **16:18. The feel.** Four minutes later: "Haptics!! Haptics!!!" He wanted motion on every control, light and shadow, bokeh, and the pan to grow when he plays it. It went into the specification as a standing rule and became the first bundle of the build, ahead of the breath work.
 
-**16:21. The why.** "i love handpan music and it relaxes me in my panic moments, and playing music also helps. I wanted something free, and always available that i could use for those moments." And for other people, free: "Mental health help should be available to everyone." The app had been written as one user, one phone. From here it is his first and published free.
+**16:21. The why.** "i love handpan music and it relaxes me in my panic moments, and playing music also helps. I wanted something free, and always available that i could use for those moments." And for other people, free: "Mental health help should be available to everyone." The app had been written as one user, one phone. The AI corrected that to "his first, published for anyone", and he corrected the correction a minute later: "every app is 'made by one user, for everybody to use'".
 
 ## Numbers from part one
 - First question to a playing version 0.1 in the repo: about 62 minutes (14:27 to about 15:29).
