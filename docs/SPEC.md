@@ -136,3 +136,59 @@ engine/store.js    settings
 engine/haptic.js   vibration patterns
 engine/main.js     wiring only
 ```
+
+
+## 11. Simpler esc (Pedro, 20 Dec 2026, evening)
+His words: "Someone in panic needs a simple fix, not a circuit board." Mock-ups he approved ("Incredible!"): `docs/archive/2026-12-20-mock-simplify/`. Plan: `docs/archive/2026-12-20-plan-simplify/index.html`. Where this section and an earlier section disagree, this section applies.
+
+### 11.1 Home
+- Top row: the word "esc" (a label, not a button), a settings button (round raised glass, sliders icon, `aria-label="Settings"`), the eye button.
+- Then: title, scale line, the pan, the mood row, the bottom switch and the play button. Nothing else.
+- Moved into the settings sheet: the ambient chips, the Pattern change slider with its word and "next", the pad layout (Tap or Slide).
+- Removed from the screen: the breath pill in the top row.
+- The stage takes the freed space in all three states. The Play layout of §8 stays.
+
+### 11.2 Settings sheet
+Order: Sounds (six chips, any mix) · Pace of change (slider, word, "next") · Colour (swatches, 11.5) · Scene. Then one row "More" that unfolds: Pad (Tap, Slide), Haptics, Stop after, Play starts, Motion, Auto-hide in See. Removed: Breath pattern, Breath length, Breath guide. The medical-device line stays as the last line.
+
+### 11.3 Breathe by need
+Breathe shows one question, "What do you need?", and four cards. One tap on a card starts it. No pattern names, no length choice.
+
+| Card | Line on the card | Pattern (§3) | Length |
+|---|---|---|---|
+| Panic | Small, slow breaths through the nose. No deep breath. | `small` | 5 min |
+| Calm down | Two breaths in, one long breath out. | `sigh` | 5 min |
+| Unwind | In for 4, out for 6. Slow and even. | `settle` | 5 min |
+| Sleep | Long, slow out. The sound fades. | `settle` | 10 min |
+
+- While it runs: the ring, the word, the card's name and the time left. A tap on the ring stops it and returns to the cards.
+- At the end: the ring rests and shows one button, "again". It restarts the same card. The sound continues, except Sleep.
+- Sleep: the colours cross-fade to Night at the start; in the last 60 s the sound fades out, then stops.
+- `box` and `478` stay in `engine/breath.js` and its tests. No control reaches them.
+- Lengths: Balban et al. 2023 (5 minutes a day of cyclic sighing); Bentley et al. 2023 (sessions under 5 minutes were tied to no effect; longer than 5 minutes added nothing). The 10 minutes of Sleep is a design choice with no study behind it. No card makes a health claim.
+- Settings keys `breath`, `len`, `vibrate`, `words` leave `engine/store.js`; saved values of them are ignored. The guide's vibration follows the Haptics setting. The words are always shown.
+
+### 11.4 Scenes only in See; the note pulse
+- With the controls visible, the canvas does not draw and no bokeh drifts. The background is the still gradient.
+- The eye starts the scene and hides the controls. A tap brings the controls back and stops the scene (its last frame fades out in 320 ms).
+- In See during Breathe, the ring and the word stay over the scene.
+- Every note, from the engine or from a touch, sends one line ring out of its tone field: a 1.5 px white line, from the field's size to 2.4 times it, opacity 0.9 to 0, 700 ms, ease-out. Transform and opacity only. This is the one more exception to the 320 ms limit of §8. With low motion: opacity only, no growth. Haptics stay for the user's touch only.
+
+### 11.5 Colour
+- A palette has three or four colours. Scenes and CSS use `c[i % c.length]`; never a fixed 3.
+- New palettes: Sunset `#6a2c91 #e8457a #ff9a4a #ffd27a` (base `#2a1040` to `#5a1f2e`), Reef `#2f6fe0 #27c4c9 #f07fb0 #ff9e80` (base `#12285e` to `#17506a`), Aurora `#1f9c8f #5ad17a #8a5fd6` (base `#0a2433` to `#1a1f4a`). Each palette now carries its own two base colours; the fixed blue base under every palette goes.
+- Follow mood: Calm Lagoon, Relax Reef, Happy Sunset, Energy Dusk, Mystic Aurora, Sleep Night.
+- The Colour setting is a grid of swatches (the palette's gradient, its name under it), not text chips.
+- The look rule "blue, aqua and green gradients" becomes "the palette's gradient". `CLAUDE.md` is updated in the same row.
+
+### 11.6 Denser scenes
+Rule for all six: the scene fills the screen; every mark is born, lives and fades, so the scene never fills up and never stops; where a mark is born comes from the seed and the time, so the maths stays pure. Budget: at most 4,000 line segments and 80 gradients a frame at half resolution; `tools/look.py` prints the mean draw time of each scene and a row fails over 12 ms on the build machine. No blur. Reference frames: `esc-mock-04.jpg`.
+
+| Scene | What it draws now |
+|---|---|
+| Tide (Calm) | About 30 wave lines over the whole height, of varied weight and brightness, and about 70 short glints that fade in and out |
+| Rings, was Ripples (Relax) | Each note is a set of 4 to 7 rings that spread and fade, with a bright core at birth; with few notes, seeded drops keep at least 6 sets alive |
+| Light (Happy) | A sun with about 56 slow rays and 8 thin halo rings; below a horizon, about 230 glints on water that fade in and out |
+| Wind, was Dunes (Energy) | Streaks along a wind field, each fades in and out along its length; as many as the budget allows (aim 250 streaks of 16 segments) |
+| Ink (Mystic) | Five lines. Each draws itself for 60 % of its life, rests, then fades out; a new one is born as an old one ends. Width follows speed, like a brush; the head glows |
+| Drift (Sleep) | About 150 stars and five aurora curtains that sway very slowly |

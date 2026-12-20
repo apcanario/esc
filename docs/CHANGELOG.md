@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-20 — plan for a simpler esc: SPEC §11 and bundles 7 to 12 (no version change)
+Chat: the same planning chat with Pedro, Claude Fable 5.2. Nothing in the app changed.
+
+Pedro (19:13) on the mock-ups: "Incredible!" Added: "when a note plays in the pan, there should be a line ring pulse that pulses out from it"; "the visualizer animations appear when you click on visualizer, with the UI on, the animations should be off". "Make the plan!"
+
+Done
+- `docs/SPEC.md` §11: home, settings sheet, Breathe by need, scenes only in See and the note pulse, palettes of three or four colours, six denser scenes with a draw budget.
+- `docs/BACKLOG.md`: bundles 7 to 11 (H1, F3, B3, S3, V4, V5, A3) put before the case study, which is now bundle 12. Written on his "Make the plan!"; he vetoes.
+- `docs/archive/2026-12-20-plan-simplify/index.html`: the plan as he reads it, with the four mock-up sheets.
+
+Decided by the chat, open to his veto: Aurora as a third new palette; the mood-to-palette map; Sleep = `settle` for 10 minutes with Night and a fade (no study sets 10); box and 4-7-8 off the screen; the pad layout toggle into "More".
+Superseded: mock-up 01 shows a scene behind the controls; his 19:13 rule removes it.
+Found: a note ring already exists (`ring()` in `engine/main.js`); he did not see it, so F3 replaces it with a clearer one.
+
 ## 2026-12-20 — mock-ups for a simpler esc (no version change)
 Chat: planning chat with Pedro, Claude Fable 5.2. Nothing in the app changed.
 

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>esc: plan for a simpler app</title>
+<meta name="claude:search" content="A plan for the second round of esc, a generative handpan and breathing app. It lists what changes on the home screen, the settings sheet, the breathing cards, the colour palettes and the six visual scenes, then the build order in six bundles. Dark page with coral, teal and amber accents, cards and four mock-up images.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#0a0a0c;--card:#131316;--tx:#f2f0ea;--mu:#b9b6ad;--a:#ff6b6b;--b:#f4a261;--c:#2a9d8f;--d:#457b9d;--e:#9b5de5;--f:#e9c46a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.5 'DM Sans',system-ui,sans-serif;padding:20px 16px 48px;max-width:680px;margin:0 auto}
+.k{font:700 11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+section{background:var(--card);border-radius:16px;padding:18px 16px;margin-top:14px;border-left:3px solid var(--x,var(--a))}
+h2{font-size:19px;margin:4px 0 10px}ul{padding-left:18px}li{margin:6px 0}b{font-weight:700}
+img{width:100%;border-radius:10px;margin-top:12px;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{text-align:left;padding:7px 6px 7px 0;border-top:1px solid #26262b;vertical-align:top}th{color:var(--mu);font-weight:500}
+code{font:400 13px 'Space Mono',monospace;color:var(--f)}
+.mu{color:var(--mu);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p class="k" style="color:var(--a)">esc · plan · 20 Dec 2026</p>
+<h1 style="font-size:28px;line-height:1.15;margin-top:6px">A simple fix, not a circuit board</h1>
+<p class="mu" style="margin-top:8px">Six bundles. Seven build rows, then the portfolio. The rules are in the repo as SPEC §11. The rows are in the backlog. Veto what you do not want.</p>
+
+<section style="--x:var(--a)">
+<p class="k" style="color:var(--a)">01 · Home</p>
+<h2>Only the pan, the mood and play</h2>
+<ul>
+<li>"esc" becomes a label. Settings get a round glass button with a sliders icon.</li>
+<li>Sounds, pace of change, "next" and the pad layout move into Settings.</li>
+<li>The breath pill in the top row goes.</li>
+<li>The pan takes the free space.</li>
+<li><b>Cost:</b> a change of rain or waves is now two taps.</li>
+</ul>
+<img src="esc-mock-01.jpg" alt="Home screen mock-up in the Sunset and Reef palettes">
+<p class="mu">The mock-up shows a scene behind the pan. That is now out: see 03.</p>
+</section>
+
+<section style="--x:var(--c)">
+<p class="k" style="color:var(--c)">02 · Breathe</p>
+<h2>Choose by need. One tap starts.</h2>
+<table>
+<tr><th>Card</th><th>Breath</th><th>Length</th></tr>
+<tr><td><b>Panic</b></td><td>Small in 3, slow out 5. Nose. No deep breath.</td><td>5 min</td></tr>
+<tr><td><b>Calm down</b></td><td>Two breaths in, one long out.</td><td>5 min</td></tr>
+<tr><td><b>Unwind</b></td><td>In 4, out 6.</td><td>5 min</td></tr>
+<tr><td><b>Sleep</b></td><td>In 4, out 6. Colours go to Night. Sound fades at the end.</td><td>10 min</td></tr>
+</table>
+<ul style="margin-top:10px">
+<li>No pattern names. No length chips. At the end: one button, "again".</li>
+<li>A tap on the ring stops it.</li>
+<li>Box and 4-7-8 leave the screen. Their support in studies is thin.</li>
+<li><b>Why 5 minutes:</b> the Stanford trial used 5 minutes a day. A review of 72 programmes tied sessions under 5 minutes to no effect; more than 5 added nothing.</li>
+<li><b>Sleep, 10 minutes:</b> my choice. No study sets it. Sleep and Unwind use the same breath; they differ in length, colour and ending.</li>
+</ul>
+<img src="esc-mock-02.jpg" alt="Breathe mock-up: four need cards and the running ring">
+</section>
+
+<section style="--x:var(--b)">
+<p class="k" style="color:var(--b)">03 · See and the note pulse</p>
+<h2>Controls on: still. Eye on: alive.</h2>
+<ul>
+<li>With the controls visible, no scene and no bokeh. A still gradient.</li>
+<li>The eye hides the controls and starts the scene. A tap brings the controls back and stops it.</li>
+<li>In See during Breathe, the ring and the word stay over the scene.</li>
+<li><b>Note pulse:</b> each note sends one thin line ring out of its tone field. It grows to 2.4 times the field and fades in 700 ms. It applies to engine notes and to your touch.</li>
+<li>A ring exists today. It is too weak to see, so this row replaces it.</li>
+</ul>
+</section>
+
+<section style="--x:var(--e)">
+<p class="k" style="color:var(--e)">04 · Colour</p>
+<h2>Three new palettes, picked by swatch</h2>
+<ul>
+<li><b>Sunset:</b> violet, pink, orange, gold.</li>
+<li><b>Reef:</b> blue, aqua, pink, salmon.</li>
+<li><b>Aurora:</b> teal, green, violet. My addition.</li>
+<li>A palette can hold four colours. Each brings its own dark base.</li>
+<li><b>Follow mood, my proposal:</b> Calm Lagoon · Relax Reef · Happy Sunset · Energy Dusk · Mystic Aurora · Sleep Night.</li>
+<li>The repo rule "blue, aqua and green" changes to "the palette's gradient".</li>
+</ul>
+<img src="esc-mock-03.jpg" alt="Settings sheet mock-up with colour swatches, and Play mode in Aurora">
+</section>
+
+<section style="--x:var(--d)">
+<p class="k" style="color:var(--d)">05 · Scenes</p>
+<h2>Six scenes that fill the screen</h2>
+<p>One rule for all: each mark is born, lives and fades. The scene never fills up and never stops.</p>
+<table>
+<tr><td><b>Tide</b></td><td>About 30 wave lines and 70 glints</td></tr>
+<tr><td><b>Rings</b></td><td>Each note is a set of rings; seeded drops fill quiet moments</td></tr>
+<tr><td><b>Light</b></td><td>A sun, slow rays, glitter on water</td></tr>
+<tr><td><b>Wind</b></td><td>Streaks along a wind field</td></tr>
+<tr><td><b>Ink</b></td><td>Five brush lines; each draws itself, rests, fades; a new one follows</td></tr>
+<tr><td><b>Drift</b></td><td>Aurora curtains and stars</td></tr>
+</table>
+<ul style="margin-top:10px">
+<li><b>Risk:</b> the phone. Wind in the mock-up has 800 streaks; the build aims at 250. A draw-time limit is in the spec. Your 5 minutes on the phone decide.</li>
+<li>No agent can judge if a scene holds the eye. You do.</li>
+</ul>
+<img src="esc-mock-04.jpg" alt="Six scene mock-ups">
+</section>
+
+<section style="--x:var(--f)">
+<p class="k" style="color:var(--f)">06 · Build order</p>
+<h2>Sonnet main chat, one Opus agent a row</h2>
+<table>
+<tr><th>Bundle</th><th>Rows</th><th>You check</th></tr>
+<tr><td>7 simple</td><td><code>H1</code> home and settings · <code>F3</code> See only, note pulse</td><td>Button found at once; pulse seen</td></tr>
+<tr><td>8 breathe</td><td><code>B3</code> four cards</td><td>Each card once</td></tr>
+<tr><td>9 colour</td><td><code>S3</code> palettes, swatches</td><td>The six mood colours</td></tr>
+<tr><td>10 scenes</td><td><code>V4</code> Tide, Rings, Light · <code>V5</code> Wind, Ink, Drift</td><td>5 minutes of See on each</td></tr>
+<tr><td>11 ship again</td><td><code>A3</code> icon, store shots, APK</td><td></td></tr>
+<tr><td>12 case study</td><td><code>P1</code> portfolio</td><td>Your own words on use</td></tr>
+</table>
+<p class="mu" style="margin-top:10px">Home goes first because each later row builds on the new layout. The portfolio goes last so that it shows the final app. The starter prompt in the backlog is unchanged.</p>
+</section>
+
+<section style="--x:var(--a)">
+<p class="k" style="color:var(--a)">07 · Sources</p>
+<ul class="mu">
+<li><a style="color:var(--b)" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947">Balban et al. 2023, Cell Reports Medicine</a>: 5 minutes a day of cyclic sighing.</li>
+<li><a style="color:var(--b)" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10741869/">Bentley et al. 2023, Brain Sciences</a>: session length and effect.</li>
+<li><a style="color:var(--b)" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2937087">Meuret and Ritz 2010</a>: hyperventilation in panic.</li>
+</ul>
+<p class="mu" style="margin-top:8px">esc guides a pace. It is not a medical device.</p>
+</section>
+</body>
+</html>
