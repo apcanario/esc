@@ -1,0 +1,2 @@
+apk bridge calls: [["EscScreen", "keepOn", {"on": true}], ["EscScreen", "keepOn", {"on": false}]] vibrations: [20, [10, 40, 10]] errors: []
+web bridge calls: [] vibrations: [20, [10, 40, 10]] errors: []

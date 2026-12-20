@@ -63,6 +63,11 @@ function plan() {
   const was = fading; stopAt = C.end ? Math.max(play0 + C.end * 60, ctx.currentTime + FADE) : 0;
   if (was && (!stopAt || ctx.currentTime < stopAt - FADE)) { fading = false; master(0.9, 0.5); } // the fade was cancelled: sound back
 }
+// Screen on while playing. The browser's wake lock; in the APK, whose WebView has none, the app's own EscScreen
+// plugin (android/.../ScreenPlugin.java). Where neither exists, the screen may dim; nothing breaks.
+function keepOn(on) {
+  try { globalThis.Capacitor?.nativePromise?.('EscScreen', 'keepOn', { on })?.catch?.(() => {}); } catch { /* not the APK */ }
+}
 // Start the clock's cycles again from now (a new pattern, or a new Breathe session): the guide begins with the first phase.
 function restart() { step = 0; cycleT = origin = ctx.currentTime + 0.15; tick(); }
 // routine: the play button applies the Start setting (SPEC §5): sound, or sound + Breathe. See arrives with row V1.
@@ -73,12 +78,12 @@ async function play(routine = false) {
   if (routine && C.start !== 'sound') S.mode = 'breathe';
   if (routine && C.start === 'see') { S.see = true; S.hush = true; }
   applyMood(2); timer = setInterval(tick, 60); tick();
-  try { wake = await navigator.wakeLock?.request('screen'); } catch { /* screen may dim */ }
+  keepOn(true); try { wake = await navigator.wakeLock?.request('screen'); } catch { /* screen may dim */ }
   render();
 }
 function pause() {
   S.playing = false; clearInterval(timer); amb.set([], 0.6); stopAt = 0; fading = false; master(0, 0.25);
-  setTimeout(() => !S.playing && ctx.suspend(), 1500); wake?.release?.(); render();
+  setTimeout(() => !S.playing && ctx.suspend(), 1500); wake?.release?.(); keepOn(false); render();
 }
 async function touch(n, v = 0.8) { // a note from the pad
   if (!ctx) await boot(); if (ctx.state !== 'running') { await ctx.resume(); master(0.9, 0.05); }

@@ -22,12 +22,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # No npm install and no build step: the tests use Node alone and the app is the files as they are.
+      # No npm install: the tests and the copy into dist/ (tools/build.mjs) use Node alone. Capacitor is only for the APK.
       - run: npm test
-      - run: mkdir site && cp -r index.html style.css engine fonts audio site/ && touch site/.nojekyll
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist
   deploy:
     needs: build
     runs-on: ubuntu-latest

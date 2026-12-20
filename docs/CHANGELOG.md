@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.14 — 2026-12-20 — A1 APK
+Chat: bundle 6 "ship", main chat Claude Sonnet 5.5 (thin); row A1 by one fresh Claude Opus 5.5 agent.
+
+Done
+- Capacitor Android wrap, the method of `apcanario/rdr` (its `apk.yml`, `capacitor.config.json`, `tools/build.mjs`, `MainActivity`, committed debug key; its rules not copied). `capacitor.config.json`: `com.apcanario.esc`, `webDir: dist`, background `#0b3558` (the base colour of `style.css`).
+- `tools/build.mjs` copies `index.html`, `style.css`, `engine/`, `fonts/`, `audio/` into `dist/`. `pages.yml` now runs it and uploads `dist/` (it had the same list inline), so the page and the APK are the same files.
+- `android/` from `npx cap add android` (Capacitor 8.6.3), then: `MainActivity` full screen (status and navigation bars hidden, back after a swipe, hidden again on focus), draws under a camera cut-out, phones upright and tablets free; `AndroidManifest.xml` asks for `VIBRATE` (without it `navigator.vibrate` does nothing in a WebView); a plain launch screen in `#0B3558` and the same colour for the Android 12+ launch screen (the Capacitor logo splash removed: no white or logo flash at night); `build.gradle` versionCode from the run number and versionName `0.14.0+N`, signed with `android/app/debug.keystore` (new, pkcs12, alias `androiddebugkey`, passwords `android`, public as in rdr; never for a store release).
+- Screen on while playing: Android's WebView has no screen wake lock, so `navigator.wakeLock` (kept for the browser) does nothing in the APK. `android/.../ScreenPlugin.java` is a local Capacitor plugin, `EscScreen.keepOn({ on })`, that sets or clears `FLAG_KEEP_SCREEN_ON`. `engine/main.js` calls it on play and pause through `Capacitor.nativePromise`, inside try/catch; in the browser there is no `Capacitor` and nothing happens.
+- `.github/workflows/apk.yml`: rdr's recipe (Node 22, Java 21, SDK 36, build-tools 35.0.0, `npm ci`, `npm test`, `build:android`, `assembleDebug`), then a step that fails the build if `aapt dump permissions` does not list `android.permission.VIBRATE`, then `esc-debug.apk` on the release `latest`.
+- `docs/INSTALL.md`. `README.md` (0.14, Android line, two rows in Parts). `package.json` version 0.14.0. `.gitignore` (node_modules, dist).
+- Archived first: `docs/archive/2026-12-20-v13-before-a1/` (0.13 with screenshot). Check script and output: `docs/archive/2026-12-20-a1-apk/`.
+
+Dependency (why): `@capacitor/cli`, `@capacitor/core`, `@capacitor/android` 8.6.3 as dev dependencies, only to wrap the files into an APK; nothing of them is loaded by the page and Pages installs none of them. 8.6.3 because rdr's APK builds with exactly that version and that SDK and Java setup (9.2.0 is out; untried here).
+
+Checked
+- `npm test`: 47 of 47. `tools/look.py`: no script error, peaks 0.43 to 0.54. Screenshot looked at once: same as 0.13.
+- `check.py` (headless Chrome, a stub in place of the APK's bridge): play calls `EscScreen.keepOn(true)`, pause `(false)`; without the bridge, no call and no error; the play and pause vibrations (20 and 10-40-10) still reach `navigator.vibrate`.
+
+Not verified
+- The Android build: this machine cannot reach Google's Maven or the Gradle servers, so the Java and Gradle files were not compiled here. The APK workflow, after the push, is their first compile.
+- Vibration in the APK on a phone: the workflow confirms the permission is in the APK; whether the buzz is felt, and whether 5 to 22 ms pulses are too weak on the WebView, needs Pedro's phone. If they are too weak, a haptics plugin is a dependency and needs its own row.
+- Full screen, the screen staying on, the launch colour: not seen on a device.
+
+Decided
+- Screen on only while playing (the row's words), not whenever the app is in front as in rdr.
+- A local plugin, not `addJavascriptInterface`: Capacitor's bridge loads the page inside `onCreate`, so an interface added after it may miss the first page; a plugin registered before `super.onCreate` is in place from the start.
+- Phones upright, tablets free, as rdr: the layout is one column of at most 440 px.
+- The launcher icon stays Capacitor's default; the icon set is row A2's.
+
+Rejected
+- `@capacitor-community/keep-awake` and `@capacitor/haptics`: dependencies; the first is twenty lines of app code, the second needs its own row (the backlog says so).
+- Capacitor 9: untried against rdr's working CI setup.
+- A web wake lock polyfill (a looping silent video): SPEC §9, no video.
+
 ## 0.13 — 2026-12-20 — V3 Ink and Drift
 Chat: bundle 5 "the other scenes", main chat Claude Sonnet 5.5 (thin); row V3 by one fresh Claude Opus 5.5 agent.
 

@@ -20,7 +20,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 ## Queue (v1 MVP)
 
 ### Bundle 6 — ship
-- **A1. APK.** A Capacitor Android wrap of the live page's files (GitHub Pages already deploys `main`), full screen, screen kept on while playing, vibration confirmed in the APK (if `navigator.vibrate` is too weak there, say so in the changelog; a haptics plugin is a dependency and needs its own row), as in `apcanario/rdr` (read its workflow and `capacitor.config.json`; copy the method, not its rules). `docs/INSTALL.md`. If a workflow file cannot be pushed, save it under `docs/archive/` and add a line to "For Pedro".
 - **A2. Play Store kit.** As in rdr's `store/` and `tools/make_icon.py`, `tools/make_store.py`: icon set, feature graphic, phone screenshots taken from the built app, short and full description, a free listing with no ads and no purchases, a privacy text that says no data leaves the phone, and the line that esc is not a medical device. All in `store/`.
 
 ### Bundle 7 — case study
