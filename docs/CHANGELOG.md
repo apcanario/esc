@@ -6,7 +6,7 @@ Chat: Learning Project, model Fable 5.2, no agents. No row: Pedro's direct instr
 - `.github/workflows/pages.yml`: on each push to `main`, run `npm test`, then publish `index.html`, `style.css`, `engine/`, `fonts/` and `audio/`. Method copied from rdr's workflow; esc has no build step, so the files go as they are.
 - Address: https://apcanario.github.io/esc/
 - The repo already had Pages on. Its source setting could not be read from the chat. The workflow needs the source "GitHub Actions".
-- Not verified from the chat: that the run passed and that the page is live. The workspace cannot open github.io or read the Actions runs.
+- The first run of the workflow passed (commit `9d0eb0a`, "completed, success"). Not verified from the chat: that the page opens and plays. The workspace cannot open github.io.
 - Row A1 no longer builds the Pages deploy; it builds the APK.
 - `CLAUDE.md`: a push to `main` deploys.
 
