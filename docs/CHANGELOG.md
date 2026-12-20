@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-20 — mock-ups for a simpler esc (no version change)
+Chat: planning chat with Pedro, Claude Fable 5.2. Nothing in the app changed.
+
+Pedro (19:02, 19:05): more colour schemes (a sunset; blue, aqua, pink, salmon). Scenes "more alive, more dense on the screen, not just a slow line moving"; 4 or 5 lines that slowly disappear. The settings entry on the wordmark is not recognisable. Pace and other controls can move to settings. Breathing settings are "too technical": choose by need, lengths set from studies, start again for more. "Someone in panic needs a simple fix, not a circuit board."
+
+Done
+- `docs/archive/2026-12-20-mock-simplify/`: `mock.html`, `shoot.py`, four JPG sheets. 01 home with less UI (Sunset, Reef). 02 Breathe by need (Panic, Calm down, Unwind, Sleep; one tap starts). 03 settings sheet with sounds, pace, colour swatches, scene; Play. 04 six denser scenes.
+- Lengths proposed: 5 minutes for Panic, Calm down, Unwind (Balban 2023, 5 minutes a day of cyclic sighing; Bentley 2023, sessions under 5 minutes tied to no effect, more than 5 adds nothing). Sleep 10 minutes is a design choice, not from a study.
+
+Not decided: all of it. No row was added; Pedro adds the rows.
+
 ## 0.15 — 2026-12-20 — A2 Play Store kit
 Chat: bundle 6 "ship", main chat Claude Sonnet 5.5 (thin); row A2 by one fresh Claude Opus 5.5 agent.
 
