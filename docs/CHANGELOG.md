@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-12-20 — Phone test report: bundle 12 written (no version change)
+Chat: Claude Fable 5.2, in the Learning Project. No app code changed.
+
+Pedro tested 0.22 on the phone and reported three faults (his words are at the top of bundle 12 in `docs/BACKLOG.md`): the melodies are too slow and not consistent; the ambient sounds are too loud in the mix; crackles and pops.
+
+Found in the code
+- Pace: the note grid is the breath cycle / `steps` (0.625 s for Calm, 1.25 s for Sleep) and `density` 0.34 to 0.62, so about one note every 1 to 3 s. No control sets note speed; the slider is pace of change only.
+- Consistency: one motif is one breath cycle long (8 to 19 s), onsets are random, and a mutation has a chance of 0.15 + 0.5 x rate in each cycle. The ear gets no short phrase again.
+- Mix: recordings play at `LEVEL` x 2 into the pan's compressor; there is no level control.
+- Crackle: not found by reading. `tools/look.py` measured peaks of 0.44 to 0.50 in 0.22, so plain clipping with the default layers is not shown. Four suspects are in row X2.
+
+Done
+- `docs/BACKLOG.md`: new bundle 12 (M1 note pace, M2 consistent melody, X1 Background slider, X2 crackles); the case study is bundle 13; one line added to "For Pedro".
+
+Decided by the chat, open to his veto
+- "Two beats per minute" is read as two notes a second.
+- "Not consistent" is read as "the phrase does not repeat and has no steady pulse" (row M2 says so).
+- Of his two mix options, both: a lower default and one Background slider. It is the only fader.
+- Order: melody first, crackle last, so X2 measures the final note rate and mix.
+
+Rejected: fixing it in this chat (the build stays with Sonnet + Opus, `docs/RUN.md`); a note-speed slider (he did not ask for one).
+
+Not verified: anything by ear.
+
 ## 0.22 — 2026-12-20 — A3 Store kit again
 Chat: bundle 11 "ship again", main chat Claude Sonnet 5.5 (thin); row A3 by one fresh Claude Opus 5.5 agent.
 
