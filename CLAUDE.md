@@ -25,7 +25,7 @@ Plain JavaScript modules and the Web Audio API. Canvas 2D for the visuals. No fr
 - Feel: every control follows `docs/SPEC.md` §8 (motion, light, haptics). A control with no haptic and no press motion is not finished.
 - Look: lagoon glass with soft relief. Blue, aqua and green gradients, translucent raised and pressed surfaces, white text, Inter with Instrument Serif for details. No backdrop blur, no blur filters on the canvas.
 - The app's name is written lowercase: esc.
-- Work on `main`.
+- Work on `main`. A push to `main` runs `npm test` and deploys to GitHub Pages: https://apcanario.github.io/esc/
 - Record everything in the repo. Every session and every change gets a `docs/CHANGELOG.md` entry in the same commit: what was done, decided, rejected and why, and the models that actually ran. Every artifact a chat produces (specs, mockups, plans, reviews, prompts, earlier versions) is saved dated under `docs/archive/` as `YYYY-MM-DD-what`, never edited or deleted afterwards. Nothing lives only in a chat.
 - Each row also adds dated lines to `portfolio/notes.md`: who said what, what was cut, what went wrong and who caught it.
 - Backlog: nothing is worked that is not a row, and no done row stays in the queue. Pedro adds the rows.

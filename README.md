@@ -2,6 +2,8 @@
 
 esc, from "escape". An instant anxiety relief source for the phone. Four channels: a generative handpan over ambient recordings (ears), a pad to fidget on (hands), guided breathing (breath, planned), calm generative visuals (eyes, planned). Sibling of rdr. Lean: plain HTML, CSS and ES modules, Web Audio, no build step, no dependencies.
 
+Live: https://apcanario.github.io/esc/
+
 ## State
 Version 0.4 plays: six melody moods (one handpan scale each), six ambient layers in any mix, two pads, slow-breath pacing in the music. Breathing guide, settings, palettes and visuals are specified in `docs/SPEC.md` and queued in `docs/BACKLOG.md` as the v1 MVP. The Play Store kit is the last build row of v1.
 

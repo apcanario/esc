@@ -13,7 +13,7 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 ## For Pedro
 
 - Listen to version 0.4 on the phone. Report what sounds wrong (voice, a recording, a mood). No agent can hear.
-- After bundle 1: feel the haptics and the motion on the phone. The artifact page may not vibrate; a phone browser on the live page does. Report what is too weak, too strong or too slow.
+- After bundle 1: feel the haptics and the motion on the phone. Use the live page in the phone browser: https://apcanario.github.io/esc/ Report what is too weak, too strong or too slow.
 - After bundle 4: use See on the phone for 5 minutes with sound. Report any crackle. Bundle 5 adds four more scenes on the same engine.
 - Before bundle 7: your own words for how you use esc (the `why` is given: `portfolio/why.md`). No chat writes that line.
 
@@ -39,7 +39,7 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 - **V3. Ink and Drift.** Sleep uses Night and Drift by default.
 
 ### Bundle 6 — ship
-- **A1. Pages and APK.** GitHub Pages deploy of `main` and a Capacitor Android wrap, full screen, screen kept on while playing, vibration confirmed in the APK (if `navigator.vibrate` is too weak there, say so in the changelog; a haptics plugin is a dependency and needs its own row), as in `apcanario/rdr` (read its workflow and `capacitor.config.json`; copy the method, not its rules). `docs/INSTALL.md`. If a workflow file cannot be pushed, save it under `docs/archive/` and add a line to "For Pedro".
+- **A1. APK.** A Capacitor Android wrap of the live page's files (GitHub Pages already deploys `main`), full screen, screen kept on while playing, vibration confirmed in the APK (if `navigator.vibrate` is too weak there, say so in the changelog; a haptics plugin is a dependency and needs its own row), as in `apcanario/rdr` (read its workflow and `capacitor.config.json`; copy the method, not its rules). `docs/INSTALL.md`. If a workflow file cannot be pushed, save it under `docs/archive/` and add a line to "For Pedro".
 - **A2. Play Store kit.** As in rdr's `store/` and `tools/make_icon.py`, `tools/make_store.py`: icon set, feature graphic, phone screenshots taken from the built app, short and full description, a free listing with no ads and no purchases, a privacy text that says no data leaves the phone, and the line that esc is not a medical device. All in `store/`.
 
 ### Bundle 7 — case study
