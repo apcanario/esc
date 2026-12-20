@@ -22,6 +22,7 @@ Plain JavaScript modules and the Web Audio API. Canvas 2D for the visuals. No fr
 - Tests prove the maths. They cannot judge how it sounds or looks. Only Pedro's ears and eyes do that, so never claim a sound or a scene is good.
 - Breathing content follows `docs/SPEC.md` and its sources. No health claim that is not there. esc is not a medical device.
 - Recordings are CC0 only, each with a row in `audio/README.md`: file, source address, author, licence, date.
+- Feel: every control follows `docs/SPEC.md` §8 (motion, light, haptics). A control with no haptic and no press motion is not finished.
 - Look: lagoon glass with soft relief. Blue, aqua and green gradients, translucent raised and pressed surfaces, white text, Inter with Instrument Serif for details. No backdrop blur, no blur filters on the canvas.
 - The app's name is written lowercase: esc.
 - Work on `main`.

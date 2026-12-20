@@ -1,5 +1,27 @@
 # Changelog
 
+## Spec change — 2026-12-20 — feel (no app change)
+Chat: Learning Project, model Fable 5.2, no agents.
+
+Pedro, 20 Dec 2026, 16:18
+- "The app needs sophisticated interaction animations when every button or slide is clicked. Slides and smooth motion, maybe even light and shadows effects, bokeh. Haptics!! Haptics!!!"
+- "When i click on play and I'm in the handpan mode, the slider for the pattern speed should disappear and the handpan enlarge to take advantage of the available space and improve touch targets."
+
+Written
+- `docs/SPEC.md` §8 "Feel": a haptics table, the motion of each control, light and bokeh, limits, and the Play layout. It is a standing rule for every later row.
+- `docs/BACKLOG.md`: new Bundle 1 "feel" (F1 Play layout, F2 motion, light and haptics on what exists). The other bundles moved down by one; there are seven now, twelve rows.
+- `CLAUDE.md`: one rule, a control with no haptic and no press motion is not finished.
+
+Read as: "handpan mode" = the Play state of the Listen / Play switch.
+
+Limits set, and why
+- Transform and opacity only, no blur, nothing over 320 ms: animation competes with the audio on a phone, and crackles were rdr's fault.
+- The engine's own notes give no vibration: a phone that buzzes for minutes by itself is the opposite of calm. Only the user's touch and the breath guide vibrate.
+- Bokeh is a CSS layer first and moves into the canvas with the visual engine, so it is not built twice.
+
+Not known
+- How strong `navigator.vibrate` feels on his phone, and whether it works inside the artifact page. Row A1 checks it in the APK.
+
 ## Hand-over — 2026-12-20 — process, spec and v1 backlog (no app change)
 Chat: Learning Project, model Fable 5.2, no agents.
 

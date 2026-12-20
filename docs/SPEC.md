@@ -68,10 +68,57 @@ A palette is three gradient colours. "Follow mood" uses the mood's own three (bu
 | Mystic | Ink | One hand-drawn line that draws itself |
 | Sleep | Drift | Dark colour fields that move very slowly and dim |
 
-## 8. Not in v1
+## 8. Feel: motion, light and haptics (Pedro, 20 Dec 2026)
+His words: "The app needs sophisticated interaction animations when every button or slide is clicked. Slides and smooth motion, maybe even light and shadows effects, bokeh. Haptics!! Haptics!!!"
+
+This section is a standing rule: every control that any row adds follows it.
+
+### Haptics (`engine/haptic.js`, `navigator.vibrate`)
+| Event | Pattern (ms) |
+|---|---|
+| Chip or button tap | 10 |
+| Toggle on / off | 12 / 8 |
+| Play | 20 |
+| Pause | 10, pause 40, 10 |
+| Switch state (Listen, Play, Breathe) | 15 |
+| Slider: each 10% crossed | 5 |
+| Pad note, by the user's own touch | 8 to 18, by velocity |
+| Pad ding (centre) | 22 |
+| Breath phase change | 15 |
+| Sheet open / close | 12 / 8 |
+
+- Notes that the engine plays by itself give no vibration. Only the user's touch and the breath guide do.
+- One setting: Haptics off, light (lengths halved), full. Default full.
+- All calls go through one function inside try/catch. Where `navigator.vibrate` does not exist, nothing happens and nothing breaks.
+
+### Motion
+- Press: the surface sinks (scale 0.96, the raised shadow becomes the pressed shadow) in 120 ms. Release: it springs back in 260 ms, `cubic-bezier(.2,.9,.3,1.2)`.
+- A chip that becomes selected gets one sweep of light across it, 400 ms.
+- The bottom switch has one thumb that slides between the positions, 280 ms.
+- Slider: the thumb grows to 1.15 while held and the fill glows.
+- Play button: the triangle and the bars morph, 220 ms, and one ring of light expands from it.
+- Mood change: the title slides up and fades in, 300 ms. The colours cross-fade (built).
+- State or layout change: parts slide and fade, 320 ms. The stage changes size smoothly.
+- A pad note: the field flashes (built) and one ring of light leaves it.
+
+### Light and bokeh
+- Raised surfaces keep one highlight. On press it dims; on release it returns.
+- Bokeh: six to eight soft discs of light that drift slowly behind the glass, a little brighter for a moment at each pad note. Until row V1 they are a CSS layer (radial gradients, transform only). In V1 they move into the canvas as the base layer of every scene.
+
+### Limits
+- Animate transform and opacity only. The one exception is the stage size.
+- No blur filter, no backdrop blur, no animated box-shadow (cross-fade two layers instead).
+- Nothing longer than 320 ms, except colour and bokeh drift.
+- `prefers-reduced-motion` and the low motion setting: no springs, no sweeps, no bokeh drift; fades only.
+- An animation never delays a sound.
+
+### Play layout
+In the Play state the "Pattern change" card slides out and gives its space to the stage. The pan grows to fill the free space (limit: the screen width less the side padding), so the tone fields are larger targets. On return to Listen the card slides back.
+
+## 9. Not in v1
 Video clips. WebGL. 432 Hz or binaural beats. Sampled handpan. Background playback. Tracking of sessions. A custom colour picker.
 
-## 9. Files
+## 10. Files
 ```
 engine/breath.js   the clock (pure, tested)
 engine/gen.js      melody (pure, tested)
@@ -82,5 +129,6 @@ engine/visual.js   canvas loop
 engine/scenes/     one file for each scene
 engine/theme.js    palettes
 engine/store.js    settings
+engine/haptic.js   vibration patterns
 engine/main.js     wiring only
 ```

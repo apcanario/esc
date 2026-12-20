@@ -26,6 +26,8 @@ The story of how and why esc was built, for the case study. Times are Lisbon tim
 
 **16:14. The hand-over.** "I like the plan." He asked for the build to leave Fable: a thin Sonnet chat with Opus agents, from a backlog, with everything recorded for the case study and the second brain, and the Play Store kit at the end of v1. This file, `CLAUDE.md`, `docs/SPEC.md`, `docs/RUN.md` and `docs/BACKLOG.md` are that hand-over.
 
+**16:18. The feel.** Four minutes later: "Haptics!! Haptics!!!" He wanted motion on every control, light and shadow, bokeh, and the pan to grow when he plays it. It went into the specification as a standing rule and became the first bundle of the build, ahead of the breath work.
+
 ## Numbers from part one
 - First question to a playing version 0.1 in the repo: about 62 minutes (14:27 to about 15:29).
 - Four versions in one afternoon (0.1 to 0.4), each a commit on `main`.

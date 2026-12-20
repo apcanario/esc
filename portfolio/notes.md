@@ -18,3 +18,4 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-20: the plan's one idea: one breath clock drives everything, so breath work is not a second app inside the app.
 - 2026-12-20: video clips were Pedro's idea ("i don't know how far we can go"). The AI said no for now and gave the cost. He accepted the plan.
 - 2026-12-20: Pedro moved the build out of Fable: a thin Sonnet 5.5 chat with Opus 5.5 agents, from a backlog. The process files were written at that point, not before: the first four versions had no backlog at all.
+- 2026-12-20: four minutes after the hand-over Pedro added the feel: "Haptics!! Haptics!!!", motion on every control, light, bokeh, and a larger pan in Play. It became SPEC §8, a standing rule for every row, and a new first bundle. The AI set three limits against its own lean rule being broken: transform and opacity only, nothing over 320 ms, and no vibration for notes the engine plays by itself.

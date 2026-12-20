@@ -13,31 +13,36 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 ## For Pedro
 
 - Listen to version 0.4 on the phone. Report what sounds wrong (voice, a recording, a mood). No agent can hear.
-- After bundle 3: use See on the phone for 5 minutes with sound. Report any crackle. Bundle 4 adds four more scenes on the same engine.
-- Before bundle 6: your own words for `why` and for how you use esc. No chat writes those two lines.
+- After bundle 1: feel the haptics and the motion on the phone. The artifact page may not vibrate; a phone browser on the live page does. Report what is too weak, too strong or too slow.
+- After bundle 4: use See on the phone for 5 minutes with sound. Report any crackle. Bundle 5 adds four more scenes on the same engine.
+- Before bundle 7: your own words for `why` and for how you use esc. No chat writes those two lines.
 
 ## Queue (v1 MVP)
 
-### Bundle 1 — breath
+### Bundle 1 — feel
+- **F1. Play layout.** SPEC §8 "Play layout": in Play the pattern card slides out and the pan grows into the space. Measure and write in the changelog the tone-field diameter in CSS pixels before and after, at 390 × 844.
+- **F2. Motion, light and haptics on what exists.** SPEC §8 in full for every control of version 0.4: `engine/haptic.js` with the table, the press and release motion, the chip sweep, the sliding switch thumb, the slider, the play morph and ring, the title change, the pad ring, the CSS bokeh layer. The Haptics setting itself comes with row S1; until then haptics are full.
+
+### Bundle 2 — breath
 - **B1. Breath clock.** `engine/breath.js` as in SPEC §3, with node tests (each pattern: phase order, lengths, "size" continuous from 0 to 1 and back). The melody and the ambient swell read it. With `settle` the app must sound as before. No change on screen.
 - **B2. Breathe state.** SPEC §4 in full: third switch state, ring, word, count, pattern chips, length, sound on or off, vibration, end of session.
 
-### Bundle 2 — settings and colour
-- **S1. Store, settings sheet, start routine.** SPEC §5 in full, `engine/store.js`. The sheet uses the glass and relief look.
+### Bundle 3 — settings and colour
+- **S1. Store, settings sheet, start routine.** SPEC §5 in full plus the Haptics setting of SPEC §8, `engine/store.js`. The sheet uses the glass and relief look.
 - **S2. Palettes.** SPEC §6, `engine/theme.js`, the Colour setting.
 
-### Bundle 3 — visual engine
-- **V1. Canvas engine, Tide and Ripples, See.** SPEC §7: `engine/visual.js`, two scenes, the eye button, the Visuals settings. In Breathe the scene follows "size". Measure and write in the changelog: frames a second and script time for each frame in headless Chrome with the sound on.
+### Bundle 4 — visual engine
+- **V1. Canvas engine, Tide and Ripples, See.** SPEC §7: `engine/visual.js`, two scenes, the eye button, the Visuals settings. The bokeh moves from CSS into the canvas (SPEC §8). In Breathe the scene follows "size". Measure and write in the changelog: frames a second and script time for each frame in headless Chrome with the sound on.
 
-### Bundle 4 — the other scenes
+### Bundle 5 — the other scenes
 - **V2. Light and Dunes.**
 - **V3. Ink and Drift.** Sleep uses Night and Drift by default.
 
-### Bundle 5 — ship
-- **A1. Pages and APK.** GitHub Pages deploy of `main` and a Capacitor Android wrap, full screen, screen kept on while playing, as in `apcanario/rdr` (read its workflow and `capacitor.config.json`; copy the method, not its rules). `docs/INSTALL.md`. If a workflow file cannot be pushed, save it under `docs/archive/` and add a line to "For Pedro".
+### Bundle 6 — ship
+- **A1. Pages and APK.** GitHub Pages deploy of `main` and a Capacitor Android wrap, full screen, screen kept on while playing, vibration confirmed in the APK (if `navigator.vibrate` is too weak there, say so in the changelog; a haptics plugin is a dependency and needs its own row), as in `apcanario/rdr` (read its workflow and `capacitor.config.json`; copy the method, not its rules). `docs/INSTALL.md`. If a workflow file cannot be pushed, save it under `docs/archive/` and add a line to "For Pedro".
 - **A2. Play Store kit.** As in rdr's `store/` and `tools/make_icon.py`, `tools/make_store.py`: icon set, feature graphic, phone screenshots taken from the built app, short and full description, a privacy text that says no data leaves the phone, and the line that esc is not a medical device. All in `store/`.
 
-### Bundle 6 — case study
+### Bundle 7 — case study
 - **P1. Portfolio folder.** `portfolio/case.toml`, `case.md`, `shots/`, from `docs/HISTORY.md`, `portfolio/notes.md` and the changelog, to the contract in `apcanario/portfolio` (`docs/CASE-PROMPT.md`, `docs/CONTRACT.md`, `docs/TONE.md`). `why` and `[outcome].use` are Pedro's own words; if he has not given them, leave both marked pending.
 
 ## Carried
