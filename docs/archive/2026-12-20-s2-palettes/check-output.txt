@@ -1,0 +1,19 @@
+follow mood (default), per mood:
+  calm ['rgb(42, 127, 208)', 'rgb(25, 179, 176)', 'rgb(53, 196, 142)', '0']
+  relax ['rgb(58, 143, 224)', 'rgb(34, 192, 196)', 'rgb(79, 208, 168)', '0']
+  happy ['rgb(63, 155, 224)', 'rgb(44, 199, 184)', 'rgb(122, 216, 138)', '0']
+  energy ['rgb(47, 120, 200)', 'rgb(24, 176, 160)', 'rgb(86, 192, 112)', '0']
+  mystic ['rgb(43, 111, 184)', 'rgb(26, 154, 168)', 'rgb(42, 160, 124)', '0']
+  sleep ['rgb(22, 29, 48)', 'rgb(17, 34, 43)', 'rgb(21, 31, 28)', '0.88']
+sheet scrolls: False | sheet box: [["sheet", 0, 390, 153, 691]]
+colour chips (text, left, width, top, height): [["Mood", 19, 84, 549, 47], ["Lagoon", 109, 84, 549, 47], ["Deep sea", 198, 84, 549, 47], ["Forest", 288, 84, 549, 47], ["Dusk", 19, 84, 603, 47], ["Sand", 109, 84, 603, 47], ["Night", 198, 84, 603, 47]]
+selected: ['mood']
+  lagoon ['rgb(42, 127, 208)', 'rgb(25, 179, 176)', 'rgb(53, 196, 142)', '0'] | vib [12, 10] | stored lagoon
+  deep ['rgb(27, 74, 156)', 'rgb(26, 104, 166)', 'rgb(20, 128, 142)', '0.3'] | vib [10] | stored deep
+  forest ['rgb(44, 122, 86)', 'rgb(60, 149, 92)', 'rgb(120, 166, 76)', '0.2'] | vib [10] | stored forest
+  dusk ['rgb(90, 79, 166)', 'rgb(156, 85, 150)', 'rgb(204, 120, 102)', '0.25'] | vib [10] | stored dusk
+  sand ['rgb(176, 130, 84)', 'rgb(194, 156, 104)', 'rgb(138, 168, 134)', '0.2'] | vib [10] | stored sand
+  night ['rgb(22, 29, 48)', 'rgb(17, 34, 43)', 'rgb(21, 31, 28)', '0.88'] | vib [10] | stored night
+night, mood happy: ['rgb(22, 29, 48)', 'rgb(17, 34, 43)', 'rgb(21, 31, 28)', '0.88']
+after reload: ['rgb(22, 29, 48)', 'rgb(17, 34, 43)', 'rgb(21, 31, 28)', '0.88'] | selected ['night']
+script errors: []

@@ -1,6 +1,6 @@
 // Settings (SPEC §5 and the Haptics setting of SPEC §8). Saved in localStorage under one key, read and written inside
 // try/catch. No account; nothing leaves the phone. Pure apart from the storage it is given: no audio, no DOM, no clock.
-// Colour (row S2) and Visuals (row V1) add their keys here when they are built.
+// Visuals (row V1) adds its keys here when it is built.
 export const KEY = 'esc';
 export const CHOICES = {
   start: ['sound', 'breathe', 'see'],    // what the play button starts: sound · sound + Breathe · sound + Breathe + See
@@ -10,8 +10,9 @@ export const CHOICES = {
   words: [true, false],                  // the word of the phase in the ring
   haptics: ['off', 'light', 'full'],
   end: [0, 10, 20, 30, 60],              // stop after N minutes, 0 = off, with a 20 s fade
+  colour: ['mood', 'lagoon', 'deep', 'forest', 'dusk', 'sand', 'night'], // follow mood, or one palette (SPEC §6, engine/theme.js)
 };
-export const DEFAULTS = { start: 'sound', breath: 'settle', len: 3, vibrate: true, words: true, haptics: 'full', end: 0 };
+export const DEFAULTS = { start: 'sound', breath: 'settle', len: 3, vibrate: true, words: true, haptics: 'full', end: 0, colour: 'mood' };
 
 // Keep only known keys with allowed values; anything else falls back to its default.
 export function clean(raw) {

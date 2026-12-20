@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.10 — 2026-12-20 — S2 Palettes
+Chat: bundle 3 "settings and colour", main chat Claude Sonnet 5.5 (thin); row S2 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §6, Colour setting of SPEC §5)
+- `engine/theme.js`, pure: six palettes of three colours each, Lagoon, Deep sea, Forest, Dusk, Sand, Night; `colours(setting, mood)` gives the three colours for "follow mood" (the mood's own three) or one palette, for any mood. Lagoon is the house look (Calm's three). Night is near black (relative luminance under 0.02). The scenes of row V1 read the same function.
+- Sleep uses Night by default: its mood entry in `engine/moods.js` now names `palette: 'night'` in place of its own blue three, so "follow mood" gives Night for Sleep. A chosen palette applies to every mood, Sleep too.
+- One number per palette, `dim` (0 to 0.88): a dark layer over the fixed blue base under the gradients, also on the sheet's base. Without it the near-black Night colours would sit over the blue base and read as dark blue (seen in the CSS before building; not tried on screen). 0 for the mood colours, so the moods look as before.
+- `engine/store.js`: key `colour`, choices `mood` and the six ids, default `mood`. `test/theme.test.mjs` (6): the six names in order, three hex colours each; Night darker than every other colour by 3×; the setting's choices are follow mood and every palette; follow mood gives each mood's own three and Night for Sleep; one palette gives the same three for every mood; unknown values fall back, the result is a copy. Store default test updated. `npm test` 34 of 34.
+- Settings sheet: a Colour row (Mood, Lagoon, Deep sea, Forest / Dusk, Sand, Night) in a four-column grid, each chip with a bar of its three colours; the Mood chip's bar shows the current mood's own three. Chips have the press motion, the sweep on select and the 10 ms tap. Saved at once; the page's colours cross-fade (2.5 s, built).
+- At load the saved colours apply without a cross-fade (`body.boot` turns the transition off for the first render): before, a saved Night faded in from the blue default over 2.5 s.
+
+Checked
+- `npm test`: 34 of 34. `tools/look.py`: no script error, peaks 0.46 to 0.498.
+- `docs/archive/2026-12-20-s2-palettes/check.py` (headless Chrome, `navigator.vibrate` logged; output beside it): follow mood gives each mood's own three with dim 0, Sleep the Night three with dim 0.88; each palette sets its three and dim, vibrates 10, and is stored; Night stays for Happy; after a reload the colours are Night at once and the Night chip is selected. Sheet 691 px high on 390 × 844, no scroll. No script error.
+- Screenshots looked at once: the sheet, Dusk, Sand, Night, Sleep with follow mood.
+
+Not verified
+- How the palettes look on a phone screen; whether white text reads well enough on Sand and Dusk in daylight. No agent judges colour.
+
+Decided
+- The six palettes' colours: the SPEC names them only. Chosen by the agent: Deep sea dark blues, Forest greens, Dusk violet to mauve to coral, Sand ochre to sage, Night near black; each darkened a little at the base so white text keeps its contrast.
+- Sleep's old blue three are dropped, not kept beside Night: two colour sets for one mood would be dead data. They are in `docs/archive/2026-12-20-v09-before-s2/engine/moods.js`.
+- The `theme-color` meta (the phone's status bar) stays fixed: the row names the page colours only.
+
+Rejected
+- Swatches as plain dots of one colour: a palette is three colours, so the chip shows all three.
+- Darkening the base for every palette by a formula on the colours' luminance: one stored number per palette is shorter and is checked by test.
+- A seven-chip single row: at 390 px each chip would be 45 px, too narrow for "Deep sea".
+
+Archive: `docs/archive/2026-12-20-v09-before-s2/` (version 0.9 files and screenshot), `docs/archive/2026-12-20-s2-palettes/` (check script, its output, screenshots).
+
 ## 0.9 — 2026-12-20 — S1 Store, settings sheet, start routine
 Chat: bundle 3 "settings and colour", main chat Claude Sonnet 5.5 (thin); row S1 by one fresh Claude Opus 5.5 agent.
 

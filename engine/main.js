@@ -5,6 +5,7 @@ import { MOODS } from './moods.js';
 import { buzz, setLevel } from './haptic.js';
 import { load, save, CHOICES } from './store.js';
 import * as B from './breath.js';
+import { PALETTES, colours } from './theme.js';
 
 const $ = s => document.querySelector(s);
 // C: the saved settings (SPEC §5, engine/store.js). S: the state now. len: Breathe session length in minutes, 0 = open;
@@ -154,12 +155,15 @@ function setPattern(id) { // the breath pattern now: the melody and the guide re
 }
 // ---------- Settings sheet (SPEC §5), opened from the wordmark. Every change is saved at once. ----------
 const LABEL = { start: { sound: 'Sound', breathe: '+ Breathe', see: '+ See' }, haptics: { off: 'Off', light: 'Light', full: 'Full' } };
+const swatch = c => `linear-gradient(90deg,${c.join(',')})`; // the three colours of a palette, on its chip
 function buildSheet(chip, key) {
-  const sheet = $('#sheet'), rows = { start: '#sStart', breath: '#sBreath', len: '#sLen', haptics: '#sHaptics', end: '#sEnd' };
+  const sheet = $('#sheet'), rows = { start: '#sStart', breath: '#sBreath', len: '#sLen', colour: '#sColour', haptics: '#sHaptics', end: '#sEnd' };
   for (const [k, sel] of Object.entries(rows)) for (const v of CHOICES[k]) {
-    const text = k === 'breath' ? B.PATTERNS[v].name : k === 'len' ? (v ? v + ' min' : 'open') : k === 'end' ? (v ? v + ' min' : 'Off') : LABEL[k][v];
+    const text = k === 'breath' ? B.PATTERNS[v].name : k === 'len' ? (v ? v + ' min' : 'open') : k === 'end' ? (v ? v + ' min' : 'Off')
+      : k === 'colour' ? (v === 'mood' ? 'Mood' : PALETTES[v].name) : LABEL[k][v];
     chip($(sel), 'k', k, text); const b = $(sel).lastChild; b.dataset.v = String(v);
     if (k === 'breath' && B.PATTERNS[v].optional) b.insertAdjacentHTML('beforeend', '<small>optional</small>');
+    if (k === 'colour') b.insertAdjacentHTML('afterbegin', `<i class="sw" style="background:${v === 'mood' ? '' : swatch(PALETTES[v].c)}"></i>`);
     if (k === 'start' && v === 'see') { b.disabled = true; b.insertAdjacentHTML('beforeend', '<small>with visuals</small>'); } // See: row V1
   }
   for (const [t, text] of [['vibrate', 'Vibration'], ['words', 'Words']]) chip($('#sGuide'), 't', t, text);
@@ -191,7 +195,9 @@ const rateWord = r => (r < 0.2 ? 'still' : r < 0.45 ? 'unhurried' : r < 0.7 ? 'm
 function render() {
   const m = mood(), b = document.body;
   b.dataset.mood = S.mood; b.dataset.mode = S.mode; b.dataset.layout = S.layout; b.classList.toggle('playing', S.playing);
-  m.bg.forEach((c, i) => b.style.setProperty('--c' + (i + 1), c));
+  const col = colours(C.colour, S.mood); // Colour (SPEC §6): the mood's own three, or one palette; the colours cross-fade (style.css)
+  col.c.forEach((c, i) => b.style.setProperty('--c' + (i + 1), c)); b.style.setProperty('--dim', col.dim);
+  const sw = document.querySelector('#sColour [data-v="mood"] .sw'); if (sw) sw.style.background = swatch(colours('mood', S.mood).c);
   $('#title').innerHTML = `${m.title[0]} <i>${m.title[1]}</i>`;
   if (ready && shownMood !== S.mood) fx($('#title'), still.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 300);
   shownMood = S.mood; $('#sub').textContent = `${m.scale} · ${scale().kind}`;
@@ -253,5 +259,6 @@ function init() {
   for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); slider.classList.remove('held'); }, true);
   document.addEventListener('visibilitychange', async () => { if (S.playing && document.visibilityState === 'visible') try { wake = await navigator.wakeLock?.request('screen'); } catch {} });
   render(); ready = true;
+  void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade
 }
 init();

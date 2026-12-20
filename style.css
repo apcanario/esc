@@ -8,14 +8,16 @@
 @property --c1{syntax:'<color>';inherits:true;initial-value:#2a7fd0}
 @property --c2{syntax:'<color>';inherits:true;initial-value:#19b3b0}
 @property --c3{syntax:'<color>';inherits:true;initial-value:#35c48e}
+@property --dim{syntax:'<number>';inherits:true;initial-value:0}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none;touch-action:manipulation;
-  transition:--c1 2.5s,--c2 2.5s,--c3 2.5s;
+  transition:--c1 2.5s,--c2 2.5s,--c3 2.5s,--dim 2.5s;
   background:radial-gradient(110vw 48vh at 88% 6%,color-mix(in srgb,var(--c1) 80%,transparent),transparent 70%),
     radial-gradient(120vw 52vh at 2% 42%,color-mix(in srgb,var(--c2) 85%,transparent),transparent 70%),
     radial-gradient(130vw 56vh at 82% 80%,color-mix(in srgb,var(--c3) 80%,transparent),transparent 70%),
-    linear-gradient(170deg,#0b3558,#0c4a5c 55%,#0f5a4c)}
+    linear-gradient(rgba(3,8,12,var(--dim)),rgba(3,8,12,var(--dim))),linear-gradient(170deg,#0b3558,#0c4a5c 55%,#0f5a4c)}
+body.boot{transition:none} /* the saved colours apply at load without a cross-fade from the default */
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 main{--gap:clamp(8px,1.7vh,16px);height:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:var(--gap);
   padding:max(18px,env(safe-area-inset-top)) 22px max(18px,env(safe-area-inset-bottom))}
@@ -191,7 +193,7 @@ body[data-mode=breathe] .card:not(#bcard),body:not([data-mode=breathe]) #bcard{o
 #scrim{position:fixed;inset:0;z-index:2;background:rgba(2,22,34,.55);opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s}
 #sheet{position:fixed;z-index:3;left:0;right:0;bottom:0;max-width:440px;max-height:92%;margin:0 auto;overflow-y:auto;overscroll-behavior:contain;
   border-radius:30px 30px 0 0;padding:16px 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;
-  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05)),
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05)),linear-gradient(rgba(3,8,12,var(--dim)),rgba(3,8,12,var(--dim))),
     linear-gradient(165deg,color-mix(in srgb,var(--c1) 45%,#0b3558),color-mix(in srgb,var(--c2) 35%,#0c4a5c) 60%,color-mix(in srgb,var(--c3) 30%,#0f5a4c));
   transform:translateY(104%);visibility:hidden;transition:transform .32s cubic-bezier(.3,.8,.3,1),visibility 0s .32s}
 body.sheet #scrim{opacity:1;visibility:visible;transition:opacity .32s ease,visibility 0s}
@@ -202,6 +204,9 @@ body.sheet #sheet{transform:none;visibility:visible;transition:transform .32s cu
 #sheet .chips button{padding:10px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:11.5px}
 #sheet small{font-family:'Instrument Serif',serif;font-style:italic;font-size:11px;font-weight:400;opacity:.75}
 #sheet .chips button:disabled{opacity:.42;cursor:default}
+/* Colour (SPEC §6): seven chips in two rows, each with a bar of its three colours; Mood shows the mood's own */
+#sColour{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#sColour .sw{display:block;width:28px;height:7px;border-radius:4px;margin-bottom:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 #sheet .note{font-size:12px;opacity:.8;margin:10px 4px 0;line-height:1.4}
 @media (prefers-reduced-motion:reduce){
   #sheet{transform:none;opacity:0;transition:opacity .32s ease,visibility 0s .32s}
