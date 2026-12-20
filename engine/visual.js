@@ -8,10 +8,12 @@ import * as tide from './scenes/tide.js';
 import * as ripples from './scenes/ripples.js';
 import * as light from './scenes/light.js';
 import * as dunes from './scenes/dunes.js';
+import * as ink from './scenes/ink.js';
+import * as drift from './scenes/drift.js';
 import { rgb, mix } from './scenes/common.js';
 
-export const SCENES = { tide, ripples, light, dunes }; // the scenes built so far (V1, V2); Ink and Drift come with V3
-export const FALLBACK = 'tide';                 // a mood whose scene is not built yet shows Tide
+export const SCENES = { tide, ripples, light, dunes, ink, drift }; // the six scenes of SPEC §7 (V1, V2, V3)
+export const FALLBACK = 'tide';                 // an unknown scene id (an old saved setting) shows Tide
 export const FPS = 30, FADE = 2.5;              // frame cap; seconds of a colour cross-fade (as the page's, style.css)
 export const NOTES = 24;                        // the scenes see at most the last 24 notes
 // The scene to draw for the Visuals setting ('mood' or a scene id) and the mood's own scene.

@@ -192,7 +192,7 @@ body.sheet #sheet{transform:none;visibility:visible;transition:transform .32s cu
 #sheet small{font-family:'Instrument Serif',serif;font-style:italic;font-size:11px;font-weight:400;opacity:.75}
 #sheet .chips button:disabled{opacity:.42;cursor:default}
 /* Colour (SPEC §6): seven chips in two rows, each with a bar of its three colours; Mood shows the mood's own */
-#sColour{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#sColour,#sScene{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 #sColour .sw{display:block;width:28px;height:7px;border-radius:4px;margin-bottom:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 #sheet .note{font-size:12px;opacity:.8;margin:10px 4px 0;line-height:1.4}
 @media (prefers-reduced-motion:reduce){

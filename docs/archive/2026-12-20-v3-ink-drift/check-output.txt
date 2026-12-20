@@ -1,0 +1,11 @@
+ink (mystic), Listen, sound on: {"fps": 29.9, "scriptMsMean": 0.362, "scriptMsP95": 0.5, "scriptMsMax": 3.8}
+ink (mystic), See, sound on: {"fps": 30, "scriptMsMean": 0.386, "scriptMsP95": 0.6, "scriptMsMax": 0.9}
+drift (sleep), Listen, sound on: {"fps": 29.2, "scriptMsMean": 0.377, "scriptMsP95": 0.6, "scriptMsMax": 5.6}
+drift (sleep), See, sound on: {"fps": 30, "scriptMsMean": 0.313, "scriptMsP95": 0.4, "scriptMsMax": 3}
+Sleep colours (CSS --c1..3): #161d30 | saved colour setting: None
+scene chips ['Mood* 84px', 'Tide 84px', 'Ripples 84px', 'Light 84px', 'Dunes 84px', 'Ink 84px', 'Drift 84px']
+chose Ink: vibrate [10] stored ink
+Ink made to fail: frames drawn in 2 s 59 | playing True | page errors: []
+Drift made to fail: frames drawn in 2 s 52 | playing True | page errors: []
+blur, filter or shadow set on any canvas: []
+script errors: []

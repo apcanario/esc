@@ -178,7 +178,7 @@ function arm() {
 function see(on) { S.see = on; S.hush = on; clearTimeout(hideT); render(); buzz(on ? 'on' : 'off'); }
 // ---------- Settings sheet (SPEC §5), opened from the wordmark. Every change is saved at once. ----------
 const LABEL = { start: { sound: 'Sound', breathe: '+ Breathe', see: '+ See' }, haptics: { off: 'Off', light: 'Light', full: 'Full' },
-  scene: { mood: 'Mood', tide: 'Tide', ripples: 'Ripples', light: 'Light', dunes: 'Dunes' }, motion: { normal: 'Normal', low: 'Low' } };
+  scene: { mood: 'Mood', tide: 'Tide', ripples: 'Ripples', light: 'Light', dunes: 'Dunes', ink: 'Ink', drift: 'Drift' }, motion: { normal: 'Normal', low: 'Low' } };
 const swatch = c => `linear-gradient(90deg,${c.join(',')})`; // the three colours of a palette, on its chip
 function buildSheet(chip, key) {
   const sheet = $('#sheet'), rows = { start: '#sStart', breath: '#sBreath', len: '#sLen', colour: '#sColour', scene: '#sScene', motion: '#sMotion', haptics: '#sHaptics', end: '#sEnd' };

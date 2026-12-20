@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.13 — 2026-12-20 — V3 Ink and Drift
+Chat: bundle 5 "the other scenes", main chat Claude Sonnet 5.5 (thin); row V3 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §7, Mystic and Sleep; SPEC §6, Sleep uses Night)
+- `engine/scenes/ink.js` (Mystic): one line that draws itself. Time is cut into strokes of 48 s; stroke k's path is a closed form of k (hash, no `Math.random`): two sine pairs in x and y plus a small fast wobble, inside 11 % to 89 % of the width and 13 % to 79 % of the height. The pen draws the path over the first 72 % of the stroke (eased at both ends; the last segment ends exactly at the pen, so the line grows smoothly), the line holds, then fades over the rest; the next stroke starts from nothing. Width swells and thins along the path like a brush (160 segments); "size" widens it by up to 35 % and brightens it. A faint dot marks the pen's tip. The notes are not read.
+- `engine/scenes/drift.js` (Sleep): four large radial colour fields of the palette (lifted 12 % toward white, so they stay dark on Night), each on its own slow loop of 113 to 187 s and 3 % to 6 % of the screen. They dim with the breath (75 % at "size" 0) and over the audio clock, from full to 45 % over the first 600 s, eased. The notes are not read.
+- `engine/visual.js` `SCENES` has all six; the Tide fallback now serves only an unknown id. `engine/store.js` `scene` choices and the sheet's "Visuals: scene" row gain Ink and Drift; that row is now a 4-column grid as the Colour row (7 chips, 84 px each on a 390 px screen).
+- Sleep: Night by default was already built (S2, `moods.js` `palette: 'night'`); Drift is now its scene. Checked in the browser: with no colour chosen, Sleep's first colour is `#161d30` (Night).
+- Tests (`test/visual.test.mjs`, 2 new, 2 changed): Ink and Drift in the no blur / no shadow / no `Math.random` / same-frame-same-calls test; every mood's scene resolves to itself. Ink: nothing at a stroke's start, the line grows, full at 72 %, alpha 1 while drawing, near 0 at the stroke's end; half speed equals half time; a frame later the line grows under 1.5 % of the width and its drawn part does not move; the tip is at the line's end; strokes differ; 40 strokes stay on screen; "size" widens and brightens. Drift: four fields; half speed equals half time; a frame moves a field under 0.1 % of the width; brighter with "size"; dim 1 at 0 s, 0.45 at 600 s and after; at 900 s under half of the start; fields stay on screen. `npm test` 47 of 47.
+
+Measured (headless Chrome, 390 × 844 at 3×, sound on, `docs/archive/2026-12-20-v3-ink-drift/check.py`, output beside it; 10 s each)
+| Scene, state | Frames a second | Script ms a frame: mean / p95 / max |
+|---|---|---|
+| Ink, Listen | 29.9 | 0.36 / 0.5 / 3.8 |
+| Ink, See | 30.0 | 0.39 / 0.6 / 0.9 |
+| Drift, Listen | 29.2 | 0.38 / 0.6 / 5.6 |
+| Drift, See | 30.0 | 0.31 / 0.4 / 3.0 |
+A desktop CPU, not a phone.
+
+Checked
+- `npm test`: 47 of 47. `tools/look.py`: no script error, peaks under 0.9.
+- `check.py`: Ink chip vibrates 10 and is stored; Ink made to fail (setting `lineJoin` throws) and Drift made to fail (a radial gradient over 300 px throws): the canvas still drew 59 and 52 frames in 2 s, the sound kept playing, no page error. No blur, filter or shadow set on any canvas. No script error.
+- Screenshots looked at once: See with Ink, See with Drift on Night, the sheet.
+
+Not verified
+- How either scene looks or moves on a phone. On Night the Drift fields are very faint in the screenshot; whether they read at all on a phone screen at night, and whether the Ink wobble reads as a hand-drawn line or as a scribble, only Pedro can say. No agent judges a scene.
+- The ten-minute dim over a real session: it reads the audio clock, which starts when the sound first starts, so a switch to Sleep late in a session opens already dimmed (not a flicker: the colours cross-fade).
+
+Decided
+- "Dim" (SPEC: "move very slowly and dim") read as two closed forms: with the breath, and over the first ten minutes of the audio clock. No memory, no timer of its own.
+- Ink and Drift ignore the notes, as Light and Dunes; the bokeh under every scene answers them.
+- Ink fades out and starts a new line instead of drawing forever: a scene keeps no memory, so one line cannot grow without end; a fixed stroke length keeps each frame a function of time.
+
+Rejected
+- Ink as a growing list of points (a pen with state): SPEC §7, no memory beyond the notes.
+- A blur or glow on the ink line or on the fields: no blur, no filter; radial gradients and plain strokes only.
+- Drift dimming with a timer of its own: the one audio clock already gives the time.
+
+Archive: `docs/archive/2026-12-20-v12-before-v3/` (version 0.12 files and screenshot), `docs/archive/2026-12-20-v3-ink-drift/` (check script, its output, screenshots).
+
 ## 0.12 — 2026-12-20 — V2 Light and Dunes
 Chat: bundle 5 "the other scenes", main chat Claude Sonnet 5.5 (thin); row V2 by one fresh Claude Opus 5.5 agent.
 

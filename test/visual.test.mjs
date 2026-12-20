@@ -5,6 +5,8 @@ import * as tide from '../engine/scenes/tide.js';
 import * as ripples from '../engine/scenes/ripples.js';
 import * as light from '../engine/scenes/light.js';
 import * as dunes from '../engine/scenes/dunes.js';
+import * as ink from '../engine/scenes/ink.js';
+import * as drift from '../engine/scenes/drift.js';
 import { hash, rgb } from '../engine/scenes/common.js';
 import { MOODS } from '../engine/moods.js';
 import { CHOICES } from '../engine/store.js';
@@ -24,13 +26,14 @@ const draw = (mod, f) => { const r = Math.random; Math.random = () => { throw ne
 test('limits: 30 frames a second, 24 notes', () => { assert.equal(FPS, 30); assert.equal(NOTES, 24); });
 test('each mood names its scene of SPEC §7', () =>
   assert.deepEqual(Object.values(MOODS).map(m => m.scene), ['tide', 'ripples', 'light', 'dunes', 'ink', 'drift']));
-test('scene setting: follow mood or one built scene; not built yet falls back to Tide', () => {
+test('scene setting: follow mood or one of the six scenes; an unknown id falls back to Tide', () => {
   assert.deepEqual(CHOICES.scene, ['mood', ...Object.keys(SCENES)]);
-  assert.equal(sceneFor('mood', 'ripples'), 'ripples'); assert.equal(sceneFor('mood', 'light'), 'light'); assert.equal(sceneFor('mood', 'dunes'), 'dunes'); assert.equal(sceneFor('mood', 'ink'), FALLBACK);
+  assert.equal(sceneFor('mood', 'ripples'), 'ripples'); assert.equal(sceneFor('mood', 'light'), 'light'); assert.equal(sceneFor('mood', 'dunes'), 'dunes'); assert.equal(sceneFor('mood', 'ink'), 'ink'); assert.equal(sceneFor('mood', 'drift'), 'drift');
+  assert.deepEqual(Object.values(MOODS).map(m => sceneFor('mood', m.scene)), ['tide', 'ripples', 'light', 'dunes', 'ink', 'drift']);
   assert.equal(sceneFor('ripples', 'tide'), 'ripples'); assert.equal(sceneFor('nope', 'ripples'), FALLBACK); assert.equal(FALLBACK, 'tide'); });
 test('every layer draws with no blur, no shadow, no Math.random, and the same frame draws the same', () => {
   const notes = [{ n: 3, t: 18, v: 0.8 }, { n: -1, t: 19.5, v: 1 }, { n: -2, t: 19.9, v: 0.5 }];
-  for (const mod of [bokeh, tide, ripples, light, dunes]) {
+  for (const mod of [bokeh, tide, ripples, light, dunes, ink, drift]) {
     const a = draw(mod, F({ notes })), b = draw(mod, F({ notes }));
     assert.ok(a.length > 0); assert.deepEqual(a, b);
   } });
@@ -92,3 +95,31 @@ test('dunes: particles drift slowly left to right, fade at the edges, lift with 
   const mean = f => { const ps = dunes.particles(f); return ps.reduce((s, q) => s + q.pts[0][1], 0) / ps.length; };
   assert.ok(mean(F({ size: 0 })) - mean(F({ size: 1 })) > 0.02 * 844);
   assert.equal(dunes.ridges(F()).length, 3); });
+
+test('ink: one line draws itself over a stroke, holds, fades; the next starts from nothing; half speed is half time', () => {
+  const P = ink.PERIOD, seg = t => ink.segments(F({ t }));
+  assert.equal(seg(0).length, 0); assert.equal(seg(P * 5).length, 0);
+  assert.ok(seg(P * 5 + 5).length > 0 && seg(P * 5 + 5).length < seg(P * 5 + 20).length);
+  assert.equal(seg(P * 5 + P * ink.DRAW).length, ink.POINTS); assert.equal(ink.stroke(F({ t: P * 5 + 10 })).a, 1);
+  assert.ok(ink.stroke(F({ t: P * 6 - 3 })).a < 0.2); assert.ok(ink.stroke(F({ t: P * 6 - 0.01 })).a < 1e-4);
+  assert.deepEqual(ink.segments(F({ t: 40, speed: 0.5 })), ink.segments(F({ t: 20, speed: 1 })));
+  // a frame later the line has grown by under 1.5 % of the width, and the drawn part has not moved
+  const a = seg(P * 5 + 12), b = seg(P * 5 + 12 + 1 / 30), end = s => s[s.length - 1].q;
+  assert.ok(Math.hypot(end(b)[0] - end(a)[0], end(b)[1] - end(a)[1]) < 0.015 * 390);
+  for (let i = 0; i < a.length - 1; i++) assert.deepEqual(a[i], b[i]);
+  // the tip sits at the line's end; strokes differ; all on screen; "size" widens and brightens
+  const tp = ink.tip(F({ t: P * 5 + 12 })); assert.ok(Math.hypot(tp.x - end(a)[0], tp.y - end(a)[1]) < 1e-6);
+  assert.notDeepEqual(ink.point(F(), 3, 0.5), ink.point(F(), 4, 0.5));
+  for (let k = 0; k < 40; k++) for (let s = 0; s <= 1; s += 0.01) { const [x, y] = ink.point(F(), k, s); assert.ok(x > 0.05 * 390 && x < 0.95 * 390 && y > 0.1 * 844 && y < 0.85 * 844); }
+  const lo = ink.segments(F({ t: P * 5 + 30, size: 0 })), hi = ink.segments(F({ t: P * 5 + 30, size: 1 }));
+  assert.ok(hi[50].w > lo[50].w && hi[50].a > lo[50].a); });
+
+test('drift: four dark fields move very slowly; they dim with the breath and over ten minutes; half speed is half time', () => {
+  assert.equal(drift.fields(F()).length, 4);
+  assert.deepEqual(drift.fields(F({ t: 40, speed: 0.5 })).map(d => [d.x, d.y]), drift.fields(F({ t: 20, speed: 1 })).map(d => [d.x, d.y]));
+  const a = drift.fields(F({ t: 50 })), b = drift.fields(F({ t: 50 + 1 / 30 }));
+  a.forEach((d, i) => assert.ok(Math.hypot(b[i].x - d.x, b[i].y - d.y) < 0.001 * 390));
+  assert.ok(drift.fields(F({ size: 1 }))[0].a > drift.fields(F({ size: 0 }))[0].a);
+  assert.equal(drift.dim(0), 1); assert.ok(Math.abs(drift.dim(drift.SETTLE) - drift.DIM) < 1e-9); assert.ok(Math.abs(drift.dim(drift.SETTLE * 3) - drift.DIM) < 1e-9);
+  assert.ok(drift.dim(300) < drift.dim(200)); assert.ok(drift.fields(F({ t: 900 }))[0].a < drift.fields(F({ t: 10 }))[0].a * 0.5);
+  for (let t = 0; t < 400; t += 7) for (const d of drift.fields(F({ t }))) assert.ok(d.x > 0 && d.x < 390 && d.y > 0 && d.y < 844); });
