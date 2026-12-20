@@ -125,3 +125,14 @@ test('SPEC §11.3: four cards, their lines, patterns and lengths; no card reache
     ['Sleep', 'Long, slow out. The sound fades.', 'settle', 10]]);
   for (const k of NEED_ORDER) { assert.ok(PATTERNS[NEEDS[k].pattern]); assert.ok(!['box', '478'].includes(NEEDS[k].pattern)); }
   assert.ok(PATTERNS.box && PATTERNS['478']); });
+
+// ---- 16th-note steps (SPEC §15) ----
+test('steps: groups of 6 and 8, and a step is never shorter than 0.12 s', () => {
+  assert.deepEqual(ORDER.map(id => steps(48, id, 8)), [48, 48, 40, 80, 88]);
+  assert.deepEqual(ORDER.map(id => steps(48, id, 6)), [48, 48, 36, 78, 90]);
+  assert.deepEqual(ORDER.map(id => steps(64, id, 8)), [64, 64, 48, 104, 120]);
+  assert.equal(steps(1, 'small', 8), 16); assert.equal(steps(1, 'small', 6), 12); assert.equal(steps(48, 'settle', 5), steps(48, 'settle')); // 5 is not a group
+  for (const id of ORDER) for (const g of [2, 3, 4, 6, 8]) for (const ms of [32, 48, 64, 90, 96, 200, 1000]) { const n = steps(ms, id, g);
+    assert.equal(n % g, 0, `${id} ${g} ${ms}`); assert.ok(cycle(id) / n >= 0.12 - 1e-9, `${id} ${g} ${ms}: ${cycle(id) / n}`); }
+  assert.equal(steps(96, 'settle', 8), 80); assert.equal(steps(1000, 'settle', 6), 78); // the ceiling, in whole groups
+});

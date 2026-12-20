@@ -1,5 +1,5 @@
 import { SCALES, NAMES, makeBus, strike, tap } from './pan.js';
-import { Stream } from './gen.js';
+import { Stream, speedFor } from './gen.js';
 import { Ambient, LAYERS } from './ambient.js';
 import { MOODS } from './moods.js';
 import { buzz, setLevel } from './haptic.js';
@@ -15,7 +15,7 @@ const $ = s => document.querySelector(s);
 const C = load(); setLevel(C.haptics);
 const S = { breath: B.DEFAULT, mood: 'calm', mode: 'listen', layout: 'circle', rate: 0.3, playing: false, amb: new Set(['waves', 'rain']),
   need: null, done: false, held: 0, see: false, hush: false }; // see: See is on; hush: in See, the controls are hidden
-let ctx, bus, panGain, amb, stream, timer, step = 0, cycleT = 0, events = [], wake, ready = false, shownMood;
+let ctx, bus, panGain, amb, stream, timer, step = 0, cycleT = 0, events = [], wake, ready = false, shownMood, cur; // cur: the mood of the running cycle
 let origin = 0, sess0 = 0, sleepFade = false; // where the current pattern's cycles start; where the Breathe session started; Sleep's fade begun
 let notes = [], vis, lastT = 0, hideT = 0; // the scenes' recent notes (at most 24), the canvas loop, the frame time, the See auto-hide
 let play0 = 0, stopAt = 0, fading = false; // End setting: where play started, where the sound stops (0 = never), fade begun
@@ -24,7 +24,8 @@ const AHEAD = 0.6; // seconds of notes scheduled ahead of the clock, so a late t
 const running = () => S.mode === 'breathe' && S.need && !S.done; // a Breathe card is running
 const sessEnd = () => sess0 + B.NEEDS[S.need].min * 60;
 // The mood as the melody engine reads it: its formula's fields beside its own, the steps of this breath pattern, the scale's notes.
-const mood = () => { const m = MOODS[S.mood]; return { ...m, ...m.formula, id: S.mood, steps: B.steps(m.steps, S.breath, m.formula.group),
+// The one slider also sets the speed (SPEC §15): the mood's steps × its speed for the slider's place, in whole groups.
+const mood = () => { const m = MOODS[S.mood]; return { ...m, ...m.formula, id: S.mood, steps: B.steps(m.steps * speedFor(S.rate, m.formula.speedRange), S.breath, m.formula.group),
   midiNotes: SCALES[m.scale].notes, breath: S.breath }; }, scale = () => SCALES[mood().scale];
 const midiOf = n => (n === -1 ? scale().ding : scale().notes[n]);
 
@@ -38,23 +39,28 @@ async function boot() {
 function applyMood(sec = 3) {
   const m = mood(), t = ctx.currentTime;
   bus.tone.frequency.setTargetAtTime(m.tone, t, 0.5); panGain.gain.setTargetAtTime(m.pan, t, 0.5);
+  bus.wet.gain.setTargetAtTime(m.formula.wet ?? 0.42, t, 0.5); // each mood has its own room (SPEC §15)
   stream.set(m); applyAmb(sec);
 }
 function applyAmb(sec = 2) { if (amb) amb.set(S.playing ? S.amb : [], sec); }
-function hit(n, t, v) {
+function hit(n, t, v, decay = 1) {
   const m = mood(); // a tone field sounds on its own side of the shell: even fields left, odd fields right
   if (n === -2) tap(ctx, panGain, t, v);
-  else strike(ctx, panGain, midiOf(n), t, v, { ding: n === -1, bright: m.bright, pan: n < 0 ? 0 : (n % 2 ? 1 : -1) * 0.32, attack: m.formula.attack, tapGain: m.formula.tapGain });
+  else strike(ctx, panGain, midiOf(n), t, v, { ding: n === -1, bright: m.bright, pan: n < 0 ? 0 : (n % 2 ? 1 : -1) * 0.32, attack: m.formula.attack, tapGain: m.formula.tapGain, decay });
   setTimeout(() => flash(n), Math.max(0, (t - ctx.currentTime) * 1000));
   notes.push({ n, t, v }); if (notes.length > NOTES) notes.shift();
 }
 function tick() {
-  const m = mood(), cyc = B.cycle(S.breath), dur = cyc / m.steps;
-  while (cycleT + step * dur < ctx.currentTime + AHEAD) {
+  const cyc = B.cycle(S.breath);
+  for (;;) {
+    // The mood is read once for each cycle: a new speed from the slider starts at the next cycle line, never inside a bar.
+    if (step === 0 || !cur) { cur = mood(); stream.set(cur); }
+    const dur = cyc / cur.steps, t = cycleT + step * dur; if (t >= ctx.currentTime + AHEAD) break;
     if (step === 0) { events = S.mode !== 'play' ? stream.nextCycle(S.rate) : []; breathe(cycleT); }
-    const t = cycleT + step * dur;
-    for (const e of events) if (e.s === step) hit(e.n, Math.max(t + (e.off ?? 0), ctx.currentTime + 0.02), e.v); // never in the past: a cut attack clicks
-    if (++step >= m.steps) { step = 0; cycleT += cyc; }
+    // Fast steps ring shorter, so 16th notes stay clear and the 16 voices are not used up (SPEC §15).
+    const tight = Math.max(0.6, Math.min(1.15, Math.sqrt(dur / 0.21))) * (cur.formula.decayScale ?? 1);
+    for (const e of events) if (e.s === step) hit(e.n, Math.max(t + (e.off ?? 0), ctx.currentTime + 0.02), e.v, (e.decay ?? 1) * tight); // never in the past: a cut attack clicks
+    if (++step >= cur.steps) { step = 0; cycleT += cyc; }
   }
   if (running()) { // the session end is checked here, so it never waits for a frame
     // Sleep: in the last 60 s the sound fades out, then stops (SPEC §11.3)

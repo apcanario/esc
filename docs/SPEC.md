@@ -204,7 +204,7 @@ Pedro was not satisfied with the melodies of 0.22, asked Gemini for a way to imp
 - Timing: each event has its own offset from the seed (the mood's swing on odd steps, plus -4 to +10 ms). `engine/main.js` uses no `Math.random()` for the melody.
 - Voice: each tone field sounds on its side (even fields left, odd fields right, pan 0.32); the two highest partials are lower from G4 up (to 0.55 at D5); the attack time and the hand noise come from the mood.
 - Sleep has 16 steps, density 0.22 and 6 tone fields (was 8, 0.34, 5).
-- Not changed by this section: the note pace. It stays near 0.5 to 1.1 notes a second (measured, `docs/archive/2026-12-20-g1-four-cycles.txt`). Row M1 of the backlog changes it.
+- Not changed by this section: the note pace. It stayed near 0.5 to 1.1 notes a second (measured, `docs/archive/2026-12-20-g1-four-cycles.txt`). §15 changes it, and replaces the Rhythm and Gestures lines above.
 
 ## 13. The voice: thump, twang, tail (Pedro, 20 Dec 2026, 21:01)
 His words: the handpan "needs more tail end"; "a bit more twang when it hits on the attack, so that it sounds a little bit more metallic on the way in"; "because it's played by hand, the attack needs to be a little bit muffled, but it needs to have a metallic twang that is kind of sharp cutting through it after that little muffled thump of the hit"; then "a tail end with some decay and some release", because "it's ending too abruptly and too early". The voice stays synthesised ("It's fine if we generate it with our engine").
@@ -231,4 +231,20 @@ His words after the phone test of 0.22: "either the ambient sounds are lower bec
 - At most 16 notes are alive at once (`MAX_VOICES`); the oldest fades in 30 ms and stops.
 - `tools/look.py` renders each mood for 60 s with all layers at Background 100 and fails on a peak over 0.9, a sample over 0.98 or a step over 0.3 between two samples.
 - What the check cannot show: a fault that only a phone has (a slow processor, its speaker, its audio driver). Rain and leaves are also sounds that crackle by nature.
+
+## 15. Three hands, 16th-note grooves (Pedro, 20 Dec 2026, 21:27)
+Pedro took the melody to Gemini a second time and ordered its second brief to be worked: `docs/archive/2026-12-20-gemini-groove-brief.md`. That brief is the specification of this section; each mood's numbers are in `engine/moods.js`. It names four faults of 0.23: the steps were too slow for a groove (625 to 833 ms), the Euclidean rhythm fell on the beat, almost nothing was played with two hands, and the moods differed too little. This section replaces the Rhythm and Gestures lines of §12 and the note pace of row M1. The rest of §12 (chords, contour, interval weights, semitone guard, A, A', A, B) and all of §13 and §14 stay.
+
+- Steps are 16th notes. At speed 1 a 10 s breath has 48 steps (Calm, Relax, Mystic: 208 ms), 64 (Happy, Energy: 156 ms) or 32 (Sleep: 313 ms). A step is never shorter than 0.12 s. The count is a whole number of the mood's groups (6 or 8).
+- Speed: there is one slider. It still sets how often the phrase changes, and it now also sets the speed: the mood's steps × its `speedRange`, the low end at "still", 1 at the slider's default (30), the high end at "restless". A new speed starts at the next breath, with a new phrase, never inside a bar.
+- Left hand: `bassCell` repeats in each bar. Step 0 is the ding. The start of the out-breath is a second anchor. The other steps of the cell are a soft ding, a low tone (fields 0 to 2) or silent; the choice is fixed in the phrase. `tapCell` gives shell taps, as many as `ghostProb` lets through, never on a step with a note.
+- Melody: a fixed part of `melodyCell`, so the groove returns in A, A', A, B. Over or next to a low note the melody stays on fields 2 and up. Sleep has 2 to 4 sounding steps in a breath. Mystic's second bar never repeats its first.
+- Two hands: on step 0, the out-breath anchor and the first step of a bar, the ding often sounds with an upper chord tone (`dingDyadProb`); on a melody accent a second tone often sounds with the other hand at 3, 4, 5, 7, 8, 9 or 12 semitones (`dyadProb`). The second hand is `strumMs` late. Sleep rolls two or three chord tones on step 0.
+- Rolls between the steps (`rollProb`, `rollStyle`): Calm one soft note before an accent; Relax a wave of chord tones; Happy and Energy one or two fast notes upward with the hands in turn (Energy crosses E♭ and F♯); Mystic three or four chord tones 95 ms apart, then 4 to 6 silent steps; Sleep one very soft high tone after a rolled chord. No roll note lands in a hold.
+- The semitone guard is now a rule, not a weight: a tone a semitone from a tone inside the window is not chosen while any other tone is free. It also covers the second hand, the low tones and the rolls.
+- Loudness: step 0 (0.85) > melody accent > off-beat answer > tap (0.18 to 0.36). The breath moves it a little.
+- Tail: each event has `decay`: 1.0 to 1.1 for dings and two-hand notes, 0.85 for off-beat answers, 0.6 to 0.7 for roll notes. `engine/main.js` multiplies it by the mood's `decayScale` and by √(step ÷ 0.21 s), kept between 0.6 and 1.15; `engine/pan.js` multiplies every tone's length by the result, kept between 0.35 and 1.5. The body tones keep the two-stage tail of §13. So the lengths of §13 (6.5 s, 9 s) are now the lengths at decay 1.
+- Room: the reverb level is the mood's `wet`: Energy 0.20, Happy 0.28, Calm 0.44, Relax 0.50, Mystic 0.62, Sleep 0.68 (was 0.42 for all).
+- Measured at speed 1, Settle, 20 seeds × 20 breaths (`docs/archive/2026-12-20-g2-measured.txt`): events a second Sleep 0.7, Mystic 1.8, Calm 2.5, Relax 3.3, Happy 5.0, Energy 6.2. At the slow end: Sleep 0.7, Mystic 1.4, Calm 2.0, Relax 2.5, Happy 4.0, Energy 4.9. Sleep and Mystic are under the 2 a second of row M1 because the brief asks for them to be sparse.
+- The numbers are the brief's, not from a measurement of a player. His ears decide.
 

@@ -58,15 +58,17 @@ export function makeBus(ctx, dest = ctx.destination) {
 }
 
 // Live notes of a context, oldest first. Over MAX_VOICES the oldest fades in 30 ms and stops, so a phone never carries
-// more than MAX_VOICES tails at once (SPEC §14). At 6.5 s a tail that is taken is far down already.
+// more than MAX_VOICES tails at once (SPEC §14). A tail that is taken is far down already.
 export const MAX_VOICES = 16;
 const voices = new WeakMap();
 export const liveVoices = (ctx, t = ctx.currentTime) => (voices.get(ctx) ?? []).filter(v => v.end > t).length;
 
 // One struck note. vel 0..1. ding = the low centre note (longer, rounder). pan: -1 left to 1 right (the hand's side).
 // attack: seconds of the rise. tapGain: level of the hand noise. The mood's formula gives the last two (engine/moods.js).
-export function strike(ctx, out, midi, t, vel = 0.7, { ding = false, bright = 1, pan = 0, attack = 0.004, tapGain = 0.5 } = {}) {
-  const f = hz(midi), v = Math.max(0.05, Math.min(1, vel));
+// decay: the length of every tone × this, 0.35 to 1.5 (SPEC §15): fast notes and fast moods ring shorter. A body tone never
+// ends before its first drop does (attack + 0.3 s), so the two-stage tail of SPEC §13 holds.
+export function strike(ctx, out, midi, t, vel = 0.7, { ding = false, bright = 1, pan = 0, attack = 0.004, tapGain = 0.5, decay = 1 } = {}) {
+  const f = hz(midi), v = Math.max(0.05, Math.min(1, vel)), scale = Math.max(0.35, Math.min(1.5, decay));
   const g = ctx.createGain(); g.gain.value = 1; let end0 = g;
   if (ctx.createStereoPanner) { end0 = ctx.createStereoPanner(); end0.pan.value = pan; g.connect(end0); }
   end0.connect(out);
@@ -83,8 +85,8 @@ export function strike(ctx, out, midi, t, vel = 0.7, { ding = false, bright = 1,
   ];
   if (ding) parts.push([0.55, 0.3, 0.7]);
   let end = 0; const oscs = [];
-  for (const [ratio, amp, dec, body] of parts) {
-    const o = ctx.createOscillator(), e = ctx.createGain(), peak = 0.17 * v * amp;
+  for (const [ratio, amp, raw, body] of parts) {
+    const o = ctx.createOscillator(), e = ctx.createGain(), peak = 0.17 * v * amp, dec = body ? Math.max(attack + 0.4, raw * scale) : raw * scale;
     o.frequency.value = f * ratio; e.gain.setValueAtTime(0, t);
     e.gain.linearRampToValueAtTime(peak, t + attack);
     if (body) e.gain.exponentialRampToValueAtTime(peak * 0.38, t + attack + 0.3);

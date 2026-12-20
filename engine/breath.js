@@ -49,10 +49,13 @@ export const size = (id, time) => at(id, time).size;
 // "size" is a straight line, so audio code can follow it with linear ramps.
 export const curve = id => [...plan(id).map(p => [p.start, p.from]), [cycle(id), plan(id).at(-1).to]];
 
-// Melody steps in one cycle: the mood's steps × cycle ÷ 10, rounded to an even number. A mood that counts in threes or
-// fours gives its group (3 or 4): then the count is the nearest multiple of the group, at least two groups.
-export const steps = (moodSteps, id, group = 2) => { const g = group === 3 || group === 4 ? group : 2;
-  return Math.max(g === 2 ? 0 : 2 * g, g * Math.round(moodSteps * cycle(id) / (10 * g))); };
+// Melody steps in one cycle: the mood's steps × cycle ÷ 10, rounded to an even number. A mood that counts in groups gives
+// its group (3, 4, 6 or 8): then the count is the nearest multiple of the group, at least two groups. A step is never
+// shorter than MIN_STEP (16th notes at 120 beats a minute, SPEC §15): over that, the count drops to the multiple below.
+export const MIN_STEP = 0.12;
+export const steps = (moodSteps, id, group = 2) => { const g = [3, 4, 6, 8].includes(group) ? group : 2, c = cycle(id);
+  const n = Math.max(g === 2 ? 0 : 2 * g, g * Math.round(moodSteps * c / (10 * g)));
+  return Math.min(n, Math.max(g, g * Math.floor(c / (MIN_STEP * g) + 1e-9))); };
 
 // What each step of a cycle may play: 'play' (anything), 'ding' (the first step of a hold: only a ding), 'rest' (silent, in a hold).
 export function marks(id, n) {

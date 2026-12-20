@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.26 — 2026-12-20 — G2 Three hands, 16th-note grooves (Gemini's second brief)
+Chat: Claude Fable 5.2, in the Learning Project, on Pedro's direct order ("Lets go back to esc, bundle 13, coming from gemini, attached"). No agent ran. The brief, as he gave it: `docs/archive/2026-12-20-gemini-groove-brief.md`. Specification: SPEC §15.
+
+Done
+- `engine/breath.js` `steps`: groups of 6 and 8; a step is never shorter than 0.12 s (`MIN_STEP`).
+- `engine/moods.js`: each mood's steps (48, 48, 64, 64, 48, 32) and formula as the brief lists them: bar, cells, two-hand rates, roll style, speed range, reverb level, tail scale. Gone: `minGap`, `pickupProb`, `swing` (the cells and the roll styles replace them).
+- `engine/gen.js`: `makeBase` and `realize` rebuilt as three layers (left hand, melody, two hands and rolls); events carry `decay`; new export `speedFor`. Exports and the A, A', A, B frame kept.
+- `engine/pan.js` `strike`: `decay`. `MAX_VOICES`, `liveVoices`, thump, twang and the two-stage tail kept.
+- `engine/main.js`: the slider sets the speed; the mood is read once for each cycle; reverb level by mood; decay by mood and step length. `AHEAD`, the 20 ms guard, `C.bg` and the layers at `bus.master` kept.
+- Tests: 73 of 73 (were 64). New: polyphony, syncopation, speed and ceiling, mood divergence, Sleep sparse and Mystic uneven, holds at every speed by real time, semitone guard at both speed ends, loudness order, steps with groups 6 and 8.
+
+Decided by the chat, where the brief was open or could not hold
+- No separate speed control exists, so the pace slider sets the speed too (the brief's second case). The map is in two straight parts so that the slider's default (30) is speed 1; a straight map would give Relax 42 steps and Happy 56 at the default, not the 48 and 64 the brief lists.
+- "Every existing test passes" could not hold for four tests, because the brief itself breaks what they said: the offset limit of 50 ms (a cascade is 285 ms), "at most one event a step", the mood switch "with the same steps" between Calm and Happy (now 48 and 64; the test uses Relax and Mystic), and the semitone test's times (now with the offsets). Each was changed, not removed.
+- The semitone guard became a rule (weight 0 while another tone is free). As a weight of 0.02 it let pairs through with three times the notes. The first build had 68 pairs for Mystic in 400 breaths: the second hand was chosen before the cascade and the pickup was not checked against its own target. Order fixed; 0 pairs in every mood at three speeds.
+- A note's own small offset (-4 ms) put the first note after a hold 4 ms into the hold. Found by the new hold test; a note is no longer early when the step before it is a hold.
+- Mystic: every anchor of its cell is a full ding (with the two-hand rate), or it stayed under "more than half polyphonic". The second bar is made to differ from the first when the seed gives the same.
+- Sleep: 2 to 4 sounding steps a breath, the first step and the out-breath anchor counted.
+- Taps are let through by `ghostProb` as the brief says: Calm about 0.6 a breath, Happy 3, Energy 6.
+- `density` is kept from 0.23 and now sets how much of the bass and melody cells sounds.
+- The pad's own notes keep the full tail (decay 1).
+
+Changed backlog, for the record: rows M1 and M2 left the queue. This brief answers M1's pace for Calm, Relax, Happy and Energy (2.0 to 4.9 events a second at the slow end, measured); Sleep (0.7) and Mystic (1.4) are under M1's 2 a second because the brief wants them sparse. M2 waited on his verdict of 0.23 and the phrase engine is rebuilt. The case study bundle is now 14, since he named this one 13.
+
+Rejected: a second slider for speed (one slider is the rule; the brief allows the pace slider); a straight speed map (see above); keeping the guard as a weight.
+
+Check: `npm test` 73 of 73. `tools/look.py`: no script error; 60 s a mood with all layers: peaks 0.44 to 0.65, 0 samples over 0.98, 0 steps over 0.3. Two breaths of each mood as a list, with [DYAD], [ROLL], [TAP]: `docs/archive/2026-12-20-g2-two-cycles.txt` (the script that printed it is not in the repo, as the brief says). Archived first: `docs/archive/2026-12-20-v25-before-g2/`.
+
+Not verified
+- How it sounds. No agent can hear. The numbers are the brief's.
+- The 16-note limit is reached in five moods (Sleep never). The brief wanted the shorter tails to prevent that; they do not. Computed from the envelopes over 30 breaths (`docs/archive/2026-12-20-g2-voice-limit.txt`): a note that is taken is 39 dB or more under its own peak; Relax is the worst (8 of 10 notes are taken, at -41 dB or lower), Calm at the default loses none. The 60 s check found no click. Not heard on a phone.
+- The slider's name is still "Pace of change" though it now sets the speed too.
+
 ## 0.25 — 2026-12-20 — X1 Background level, X2 Crackles and pops
 Chat: Claude Fable 5.2, in the Learning Project, on Pedro's direct order ("Implement the other rows now since you're at it before we change the melody engine. Don't do apk and portfolio"). No agent ran. Rows M1 and M2 (the melody) were left, as he said.
 

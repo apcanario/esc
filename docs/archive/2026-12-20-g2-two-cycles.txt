@@ -1,0 +1,412 @@
+
+=== Calm · D Kurd · 48 steps of 208 ms · bar 16 · tresillo ===
+--- cycle 1 (A, chord 0) · 24 events
+  0.000 s  step  0 (bar 1: 0)  D3   v 0.85 tail 1.10 
+  0.630 s  step  3 (bar 1: 3)  D4   v 0.42 tail 1.05 [DYAD]
+  0.646 s  step  3 (bar 1: 3)  G4   v 0.34 tail 1.00 [DYAD]
+  1.247 s  step  6 (bar 1: 6)  D3   v 0.49 tail 1.00 
+  1.562 s  step  8 (bar 1: 8)  G4   v 0.29 tail 0.70 [ROLL]
+  1.666 s  step  8 (bar 1: 8)  F4   v 0.53 tail 1.00 [ROLL]
+  2.093 s  step 10 (bar 1:10)  D4   v 0.53 tail 1.05 [DYAD]
+  2.111 s  step 10 (bar 1:10)  G4   v 0.42 tail 1.00 [DYAD]
+  2.502 s  step 12 (bar 1:12)  A3   v 0.52 tail 1.00 
+  2.917 s  step 14 (bar 1:14)  F4   v 0.44 tail 0.85 
+  3.331 s  step 16 (bar 2: 0)  D3   v 0.78 tail 1.05 
+  3.958 s  step 19 (bar 2: 3)  D4   v 0.69 tail 1.00 
+  4.593 s  step 22 (bar 2: 6)  A3   v 0.59 tail 1.00 
+  5.006 s  step 24 (bar 2: 8)  F4   v 0.64 tail 1.00 
+  5.417 s  step 26 (bar 2:10)  A4   v 0.60 tail 1.00 
+  6.257 s  step 30 (bar 2:14)  F4   v 0.48 tail 0.85 
+  6.672 s  step 32 (bar 3: 0)  D3   v 0.76 tail 1.05 [DYAD]
+  6.688 s  step 32 (bar 3: 0)  F4   v 0.62 tail 1.05 [DYAD]
+  7.295 s  step 35 (bar 3: 3)  D4   v 0.50 tail 1.05 [DYAD]
+  7.311 s  step 35 (bar 3: 3)  A3   v 0.40 tail 1.00 [DYAD]
+  8.333 s  step 40 (bar 3: 8)  C4   v 0.58 tail 1.05 [DYAD]
+  8.349 s  step 40 (bar 3: 8)  F4   v 0.46 tail 1.00 [DYAD]
+  8.751 s  step 42 (bar 3:10)  A3   v 0.48 tail 1.00 
+  9.584 s  step 46 (bar 3:14)  C4   v 0.38 tail 0.85 
+--- cycle 2 (A', chord 1) · 24 events
+ 10.000 s  step  0 (bar 1: 0)  D3   v 0.85 tail 1.10 
+ 10.630 s  step  3 (bar 1: 3)  D4   v 0.42 tail 1.05 [DYAD]
+ 10.646 s  step  3 (bar 1: 3)  G4   v 0.34 tail 1.00 [DYAD]
+ 11.247 s  step  6 (bar 1: 6)  D3   v 0.49 tail 1.00 
+ 11.562 s  step  8 (bar 1: 8)  G4   v 0.29 tail 0.70 [ROLL]
+ 11.666 s  step  8 (bar 1: 8)  F4   v 0.53 tail 1.00 [ROLL]
+ 12.093 s  step 10 (bar 1:10)  D4   v 0.53 tail 1.05 [DYAD]
+ 12.111 s  step 10 (bar 1:10)  G4   v 0.42 tail 1.00 [DYAD]
+ 12.502 s  step 12 (bar 1:12)  B♭3  v 0.52 tail 1.00 
+ 12.917 s  step 14 (bar 1:14)  F4   v 0.44 tail 0.85 
+ 13.331 s  step 16 (bar 2: 0)  D3   v 0.78 tail 1.05 
+ 13.958 s  step 19 (bar 2: 3)  D4   v 0.69 tail 1.00 
+ 14.593 s  step 22 (bar 2: 6)  B♭3  v 0.59 tail 1.00 
+ 15.006 s  step 24 (bar 2: 8)  F4   v 0.64 tail 1.00 
+ 15.417 s  step 26 (bar 2:10)  A4   v 0.60 tail 1.00 
+ 16.257 s  step 30 (bar 2:14)  F4   v 0.48 tail 0.85 
+ 16.672 s  step 32 (bar 3: 0)  D3   v 0.76 tail 1.05 [DYAD]
+ 16.688 s  step 32 (bar 3: 0)  F4   v 0.62 tail 1.05 [DYAD]
+ 17.295 s  step 35 (bar 3: 3)  D4   v 0.50 tail 1.05 [DYAD]
+ 17.311 s  step 35 (bar 3: 3)  A3   v 0.40 tail 1.00 [DYAD]
+ 18.333 s  step 40 (bar 3: 8)  D4   v 0.58 tail 1.05 [DYAD]
+ 18.349 s  step 40 (bar 3: 8)  A3   v 0.46 tail 1.00 [DYAD]
+ 18.751 s  step 42 (bar 3:10)  F4   v 0.48 tail 1.00 
+ 19.584 s  step 46 (bar 3:14)  D4   v 0.38 tail 0.85 
+
+=== Relax · D Celtic · 48 steps of 208 ms · bar 12 · waltz68 ===
+--- cycle 1 (A, chord 0) · 33 events
+  0.000 s  step  0 (bar 1: 0)  D3   v 0.85 tail 1.10 
+  0.625 s  step  3 (bar 1: 3)  tap  v 0.29 tail 0.55 [TAP]
+  0.841 s  step  4 (bar 1: 4)  G4   v 0.37 tail 0.85 
+  1.247 s  step  6 (bar 1: 6)  D3   v 0.49 tail 1.00 
+  1.468 s  step  7 (bar 1: 7)  E4   v 0.49 tail 1.00 
+  1.884 s  step  9 (bar 1: 9)  D4   v 0.46 tail 0.85 
+  2.293 s  step 11 (bar 1:11)  E4   v 0.55 tail 1.05 [DYAD]
+  2.314 s  step 11 (bar 1:11)  A4   v 0.44 tail 1.00 [DYAD]
+  2.502 s  step 12 (bar 2: 0)  D3   v 0.76 tail 1.05 
+  2.923 s  step 14 (bar 2: 2)  D4   v 0.58 tail 1.05 [DYAD]
+  2.947 s  step 14 (bar 2: 2)  G4   v 0.47 tail 1.00 [DYAD]
+  3.125 s  step 15 (bar 2: 3)  tap  v 0.26 tail 0.55 [TAP]
+  3.332 s  step 16 (bar 2: 4)  C4   v 0.51 tail 0.85 
+  3.748 s  step 18 (bar 2: 6)  D4   v 0.52 tail 1.00 
+  3.955 s  step 19 (bar 2: 7)  D4   v 0.66 tail 1.00 
+  4.382 s  step 21 (bar 2: 9)  C4   v 0.53 tail 0.85 
+  5.010 s  step 24 (bar 3: 0)  D3   v 0.78 tail 1.05 [DYAD]
+  5.034 s  step 24 (bar 3: 0)  A4   v 0.64 tail 1.05 [DYAD]
+  5.425 s  step 26 (bar 3: 2)  C4   v 0.60 tail 1.05 [DYAD]
+  5.448 s  step 26 (bar 3: 2)  A3   v 0.48 tail 1.00 [DYAD]
+  6.464 s  step 31 (bar 3: 7)  D4   v 0.55 tail 1.05 [DYAD]
+  6.487 s  step 31 (bar 3: 7)  G4   v 0.44 tail 1.00 [DYAD]
+  7.505 s  step 36 (bar 4: 0)  D3   v 0.74 tail 1.05 [DYAD]
+  7.528 s  step 36 (bar 4: 0)  F4   v 0.61 tail 1.05 [DYAD]
+  7.926 s  step 38 (bar 4: 2)  A4   v 0.50 tail 1.05 [DYAD]
+  7.950 s  step 38 (bar 4: 2)  C5   v 0.40 tail 1.00 [DYAD]
+  8.332 s  step 40 (bar 4: 4)  C4   v 0.34 tail 0.85 
+  8.963 s  step 43 (bar 4: 7)  D4   v 0.42 tail 1.05 [DYAD]
+  8.985 s  step 43 (bar 4: 7)  G4   v 0.34 tail 1.00 [DYAD]
+  9.067 s  step 43 (bar 4: 7)  C4   v 0.30 tail 0.85 [ROLL]
+  9.171 s  step 43 (bar 4: 7)  A3   v 0.24 tail 0.85 [ROLL]
+  9.375 s  step 45 (bar 4: 9)  D4   v 0.35 tail 0.85 
+  9.794 s  step 47 (bar 4:11)  F4   v 0.41 tail 1.00 
+--- cycle 2 (A', chord 1) · 33 events
+ 10.000 s  step  0 (bar 1: 0)  D3   v 0.85 tail 1.10 
+ 10.625 s  step  3 (bar 1: 3)  tap  v 0.29 tail 0.55 [TAP]
+ 10.841 s  step  4 (bar 1: 4)  G4   v 0.37 tail 0.85 
+ 11.247 s  step  6 (bar 1: 6)  D3   v 0.49 tail 1.00 
+ 11.468 s  step  7 (bar 1: 7)  D4   v 0.49 tail 1.00 
+ 11.884 s  step  9 (bar 1: 9)  E4   v 0.46 tail 0.85 
+ 12.293 s  step 11 (bar 1:11)  G4   v 0.55 tail 1.05 [DYAD]
+ 12.314 s  step 11 (bar 1:11)  D4   v 0.44 tail 1.00 [DYAD]
+ 12.502 s  step 12 (bar 2: 0)  D3   v 0.76 tail 1.05 
+ 12.923 s  step 14 (bar 2: 2)  G4   v 0.58 tail 1.05 [DYAD]
+ 12.947 s  step 14 (bar 2: 2)  D4   v 0.47 tail 1.00 [DYAD]
+ 13.125 s  step 15 (bar 2: 3)  tap  v 0.26 tail 0.55 [TAP]
+ 13.332 s  step 16 (bar 2: 4)  E4   v 0.51 tail 0.85 
+ 13.748 s  step 18 (bar 2: 6)  D4   v 0.52 tail 1.00 
+ 13.955 s  step 19 (bar 2: 7)  D4   v 0.66 tail 1.00 
+ 14.382 s  step 21 (bar 2: 9)  C4   v 0.53 tail 0.85 
+ 15.010 s  step 24 (bar 3: 0)  D3   v 0.78 tail 1.05 [DYAD]
+ 15.034 s  step 24 (bar 3: 0)  G4   v 0.64 tail 1.05 [DYAD]
+ 15.425 s  step 26 (bar 3: 2)  D4   v 0.60 tail 1.05 [DYAD]
+ 15.448 s  step 26 (bar 3: 2)  G4   v 0.48 tail 1.00 [DYAD]
+ 16.464 s  step 31 (bar 3: 7)  D4   v 0.55 tail 1.05 [DYAD]
+ 16.487 s  step 31 (bar 3: 7)  G4   v 0.44 tail 1.00 [DYAD]
+ 17.505 s  step 36 (bar 4: 0)  D3   v 0.74 tail 1.05 [DYAD]
+ 17.528 s  step 36 (bar 4: 0)  G4   v 0.61 tail 1.05 [DYAD]
+ 17.926 s  step 38 (bar 4: 2)  C5   v 0.50 tail 1.05 [DYAD]
+ 17.950 s  step 38 (bar 4: 2)  A4   v 0.40 tail 1.00 [DYAD]
+ 18.332 s  step 40 (bar 4: 4)  C4   v 0.34 tail 0.85 
+ 18.963 s  step 43 (bar 4: 7)  E4   v 0.42 tail 1.05 [DYAD]
+ 18.985 s  step 43 (bar 4: 7)  A4   v 0.34 tail 1.00 [DYAD]
+ 19.067 s  step 43 (bar 4: 7)  D4   v 0.30 tail 0.85 [ROLL]
+ 19.171 s  step 43 (bar 4: 7)  C4   v 0.24 tail 0.85 [ROLL]
+ 19.375 s  step 45 (bar 4: 9)  C5   v 0.35 tail 0.85 
+ 19.794 s  step 47 (bar 4:11)  G4   v 0.41 tail 1.00 
+
+=== Happy · D SaBye · 64 steps of 156 ms · bar 16 · groove16 ===
+--- cycle 1 (A, chord 0) · 49 events
+  0.000 s  step  0 (bar 1: 0)  D3   v 0.85 tail 1.10 
+  0.310 s  step  2 (bar 1: 2)  D4   v 0.43 tail 1.00 
+  0.465 s  step  3 (bar 1: 3)  D3   v 0.49 tail 1.00 
+  0.625 s  step  4 (bar 1: 4)  tap  v 0.27 tail 0.55 [TAP]
+  0.791 s  step  5 (bar 1: 5)  E4   v 0.33 tail 0.85 
+  0.940 s  step  6 (bar 1: 6)  A3   v 0.52 tail 1.00 
+  1.094 s  step  7 (bar 1: 7)  tap  v 0.29 tail 0.55 [TAP]
+  1.561 s  step 10 (bar 1:10)  A3   v 0.52 tail 1.00 
+  1.727 s  step 11 (bar 1:11)  D4   v 0.37 tail 0.85 
+  1.885 s  step 12 (bar 1:12)  A3   v 0.59 tail 1.00 
+  2.190 s  step 14 (bar 1:14)  A3   v 0.60 tail 1.05 [DYAD]
+  2.202 s  step 14 (bar 1:14)  F♯4  v 0.48 tail 1.00 [DYAD]
+  2.352 s  step 15 (bar 1:15)  D4   v 0.48 tail 0.85 
+  2.497 s  step 16 (bar 2: 0)  D3   v 0.76 tail 1.05 [DYAD]
+  2.508 s  step 16 (bar 2: 0)  D4   v 0.63 tail 1.05 [DYAD]
+  2.822 s  step 18 (bar 2: 2)  F♯4  v 0.58 tail 1.00 [ROLL]
+  2.900 s  step 18 (bar 2: 2)  A4   v 0.41 tail 0.60 [ROLL]
+  2.974 s  step 19 (bar 2: 3)  D3   v 0.49 tail 1.00 
+  3.125 s  step 20 (bar 2: 4)  tap  v 0.31 tail 0.55 [TAP]
+  3.278 s  step 21 (bar 2: 5)  D4   v 0.50 tail 0.85 
+  3.438 s  step 22 (bar 2: 6)  D3   v 0.46 tail 1.00 
+  4.067 s  step 26 (bar 2:10)  D3   v 0.68 tail 1.05 
+  4.228 s  step 27 (bar 2:11)  E4   v 0.49 tail 0.85 
+  4.379 s  step 28 (bar 2:12)  D3   v 0.58 tail 1.00 
+  4.685 s  step 30 (bar 2:14)  A4   v 0.65 tail 1.05 [DYAD]
+  4.696 s  step 30 (bar 2:14)  F♯4  v 0.52 tail 1.00 [DYAD]
+  4.850 s  step 31 (bar 2:15)  F♯4  v 0.46 tail 0.85 
+  4.997 s  step 32 (bar 3: 0)  D3   v 0.78 tail 1.05 
+  5.309 s  step 34 (bar 3: 2)  F♯4  v 0.64 tail 1.05 [DYAD]
+  5.320 s  step 34 (bar 3: 2)  C♯4  v 0.51 tail 1.00 [DYAD]
+  5.945 s  step 38 (bar 3: 6)  A3   v 0.59 tail 1.00 
+  6.094 s  step 39 (bar 3: 7)  tap  v 0.29 tail 0.55 [TAP]
+  6.250 s  step 40 (bar 3: 8)  A4   v 0.67 tail 1.00 
+  6.564 s  step 42 (bar 3:10)  D3   v 0.60 tail 1.00 
+  6.717 s  step 43 (bar 3:11)  F♯4  v 0.45 tail 0.85 
+  6.873 s  step 44 (bar 3:12)  A3   v 0.58 tail 1.00 
+  7.500 s  step 48 (bar 4: 0)  D3   v 0.74 tail 1.05 
+  7.818 s  step 50 (bar 4: 2)  D4   v 0.54 tail 1.05 [DYAD]
+  7.831 s  step 50 (bar 4: 2)  A4   v 0.43 tail 1.00 [DYAD]
+  7.896 s  step 50 (bar 4: 2)  E4   v 0.38 tail 0.60 [ROLL]
+  7.977 s  step 51 (bar 4: 3)  A3   v 0.58 tail 1.00 
+  8.281 s  step 53 (bar 4: 5)  A4   v 0.40 tail 0.85 
+  8.436 s  step 54 (bar 4: 6)  D3   v 0.50 tail 1.00 
+  8.594 s  step 55 (bar 4: 7)  tap  v 0.32 tail 0.55 [TAP]
+  9.062 s  step 58 (bar 4:10)  D3   v 0.58 tail 1.00 
+  9.228 s  step 59 (bar 4:11)  F♯4  v 0.36 tail 0.85 
+  9.371 s  step 60 (bar 4:12)  A3   v 0.54 tail 1.00 
+  9.685 s  step 62 (bar 4:14)  A4   v 0.44 tail 1.05 [DYAD]
+  9.695 s  step 62 (bar 4:14)  D4   v 0.35 tail 1.00 [DYAD]
+--- cycle 2 (A', chord 1) · 49 events
+ 10.000 s  step  0 (bar 1: 0)  D3   v 0.85 tail 1.10 
+ 10.310 s  step  2 (bar 1: 2)  B3   v 0.43 tail 1.00 
+ 10.465 s  step  3 (bar 1: 3)  D3   v 0.49 tail 1.00 
+ 10.625 s  step  4 (bar 1: 4)  tap  v 0.27 tail 0.55 [TAP]
+ 10.791 s  step  5 (bar 1: 5)  D4   v 0.33 tail 0.85 
+ 10.940 s  step  6 (bar 1: 6)  G3   v 0.52 tail 1.00 
+ 11.094 s  step  7 (bar 1: 7)  tap  v 0.29 tail 0.55 [TAP]
+ 11.561 s  step 10 (bar 1:10)  B3   v 0.52 tail 1.00 
+ 11.727 s  step 11 (bar 1:11)  B3   v 0.37 tail 0.85 
+ 11.885 s  step 12 (bar 1:12)  B3   v 0.59 tail 1.00 
+ 12.190 s  step 14 (bar 1:14)  G3   v 0.60 tail 1.05 [DYAD]
+ 12.202 s  step 14 (bar 1:14)  E4   v 0.48 tail 1.00 [DYAD]
+ 12.352 s  step 15 (bar 1:15)  B3   v 0.48 tail 0.85 
+ 12.497 s  step 16 (bar 2: 0)  D3   v 0.76 tail 1.05 [DYAD]
+ 12.508 s  step 16 (bar 2: 0)  B3   v 0.63 tail 1.05 [DYAD]
+ 12.822 s  step 18 (bar 2: 2)  D4   v 0.58 tail 1.00 [ROLL]
+ 12.900 s  step 18 (bar 2: 2)  E4   v 0.41 tail 0.60 [ROLL]
+ 12.974 s  step 19 (bar 2: 3)  D3   v 0.49 tail 1.00 
+ 13.125 s  step 20 (bar 2: 4)  tap  v 0.31 tail 0.55 [TAP]
+ 13.278 s  step 21 (bar 2: 5)  B3   v 0.50 tail 0.85 
+ 13.438 s  step 22 (bar 2: 6)  D3   v 0.46 tail 1.00 
+ 14.067 s  step 26 (bar 2:10)  D3   v 0.68 tail 1.05 
+ 14.228 s  step 27 (bar 2:11)  C♯4  v 0.49 tail 0.85 
+ 14.379 s  step 28 (bar 2:12)  D3   v 0.58 tail 1.00 
+ 14.685 s  step 30 (bar 2:14)  E4   v 0.65 tail 1.05 [DYAD]
+ 14.696 s  step 30 (bar 2:14)  B3   v 0.52 tail 1.00 [DYAD]
+ 14.850 s  step 31 (bar 2:15)  F♯4  v 0.46 tail 0.85 
+ 14.997 s  step 32 (bar 3: 0)  D3   v 0.78 tail 1.05 
+ 15.309 s  step 34 (bar 3: 2)  E4   v 0.64 tail 1.05 [DYAD]
+ 15.320 s  step 34 (bar 3: 2)  G3   v 0.51 tail 1.00 [DYAD]
+ 15.945 s  step 38 (bar 3: 6)  B3   v 0.59 tail 1.00 
+ 16.094 s  step 39 (bar 3: 7)  tap  v 0.29 tail 0.55 [TAP]
+ 16.250 s  step 40 (bar 3: 8)  D4   v 0.67 tail 1.00 
+ 16.564 s  step 42 (bar 3:10)  D3   v 0.60 tail 1.00 
+ 16.717 s  step 43 (bar 3:11)  F♯4  v 0.45 tail 0.85 
+ 16.873 s  step 44 (bar 3:12)  G3   v 0.58 tail 1.00 
+ 17.500 s  step 48 (bar 4: 0)  D3   v 0.74 tail 1.05 
+ 17.818 s  step 50 (bar 4: 2)  D4   v 0.54 tail 1.05 [DYAD]
+ 17.831 s  step 50 (bar 4: 2)  A4   v 0.43 tail 1.00 [DYAD]
+ 17.896 s  step 50 (bar 4: 2)  E4   v 0.38 tail 0.60 [ROLL]
+ 17.977 s  step 51 (bar 4: 3)  B3   v 0.58 tail 1.00 
+ 18.281 s  step 53 (bar 4: 5)  F♯4  v 0.40 tail 0.85 
+ 18.436 s  step 54 (bar 4: 6)  D3   v 0.50 tail 1.00 
+ 18.594 s  step 55 (bar 4: 7)  tap  v 0.32 tail 0.55 [TAP]
+ 19.062 s  step 58 (bar 4:10)  D3   v 0.58 tail 1.00 
+ 19.228 s  step 59 (bar 4:11)  C♯4  v 0.36 tail 0.85 
+ 19.371 s  step 60 (bar 4:12)  G3   v 0.54 tail 1.00 
+ 19.685 s  step 62 (bar 4:14)  B3   v 0.44 tail 1.05 [DYAD]
+ 19.695 s  step 62 (bar 4:14)  E4   v 0.35 tail 1.00 [DYAD]
+
+=== Energy · D Hijaz · 64 steps of 156 ms · bar 16 · ostinato ===
+--- cycle 1 (A, chord 0) · 65 events
+  0.000 s  step  0 (bar 1: 0)  D3   v 0.85 tail 1.10 
+  0.310 s  step  2 (bar 1: 2)  D4   v 0.49 tail 1.00 [ROLL]
+  0.388 s  step  2 (bar 1: 2)  G4   v 0.34 tail 0.60 [ROLL]
+  0.465 s  step  3 (bar 1: 3)  D3   v 0.49 tail 1.00 
+  0.791 s  step  5 (bar 1: 5)  G4   v 0.34 tail 0.85 
+  0.940 s  step  6 (bar 1: 6)  A3   v 0.52 tail 1.00 
+  1.248 s  step  8 (bar 1: 8)  D4   v 0.52 tail 1.00 
+  1.412 s  step  9 (bar 1: 9)  C5   v 0.49 tail 1.05 [DYAD]
+  1.420 s  step  9 (bar 1: 9)  A4   v 0.39 tail 1.00 [DYAD]
+  1.563 s  step 10 (bar 1:10)  tap  v 0.19 tail 0.55 [TAP]
+  1.728 s  step 11 (bar 1:11)  D4   v 0.59 tail 1.00 
+  1.876 s  step 12 (bar 1:12)  D4   v 0.43 tail 0.85 
+  2.031 s  step 13 (bar 1:13)  A4   v 0.54 tail 1.00 [ROLL]
+  2.109 s  step 13 (bar 1:13)  C5   v 0.38 tail 0.60 [ROLL]
+  2.185 s  step 14 (bar 1:14)  D4   v 0.62 tail 1.00 
+  2.346 s  step 15 (bar 1:15)  C5   v 0.46 tail 0.85 
+  2.505 s  step 16 (bar 2: 0)  D3   v 0.76 tail 1.05 [DYAD]
+  2.514 s  step 16 (bar 2: 0)  F♯4  v 0.63 tail 1.05 [DYAD]
+  2.816 s  step 18 (bar 2: 2)  D4   v 0.56 tail 1.00 
+  2.970 s  step 19 (bar 2: 3)  D3   v 0.46 tail 1.00 
+  3.281 s  step 21 (bar 2: 5)  F♯4  v 0.48 tail 0.85 
+  3.434 s  step 22 (bar 2: 6)  A3   v 0.61 tail 1.00 
+  3.594 s  step 23 (bar 2: 7)  tap  v 0.35 tail 0.55 [TAP]
+  3.754 s  step 24 (bar 2: 8)  D3   v 0.58 tail 1.00 
+  3.903 s  step 25 (bar 2: 9)  D4   v 0.67 tail 1.00 [ROLL]
+  3.981 s  step 25 (bar 2: 9)  C5   v 0.47 tail 0.60 [ROLL]
+  4.061 s  step 26 (bar 2:10)  D3   v 0.68 tail 1.05 [DYAD]
+  4.068 s  step 26 (bar 2:10)  F♯4  v 0.56 tail 1.05 [DYAD]
+  4.216 s  step 27 (bar 2:11)  D3   v 0.60 tail 1.00 
+  4.383 s  step 28 (bar 2:12)  F♯4  v 0.52 tail 0.85 
+  4.535 s  step 29 (bar 2:13)  F♯4  v 0.64 tail 1.00 
+  4.688 s  step 30 (bar 2:14)  D3   v 0.48 tail 1.00 
+  4.845 s  step 31 (bar 2:15)  D4   v 0.49 tail 0.85 
+  5.008 s  step 32 (bar 3: 0)  D3   v 0.78 tail 1.05 [DYAD]
+  5.016 s  step 32 (bar 3: 0)  F♯4  v 0.64 tail 1.05 [DYAD]
+  5.313 s  step 34 (bar 3: 2)  A3   v 0.66 tail 1.00 
+  5.470 s  step 35 (bar 3: 3)  D3   v 0.60 tail 1.00 
+  5.783 s  step 37 (bar 3: 5)  D4   v 0.50 tail 0.85 
+  5.936 s  step 38 (bar 3: 6)  A3   v 0.58 tail 1.00 
+  6.250 s  step 40 (bar 3: 8)  D3   v 0.51 tail 1.00 
+  6.410 s  step 41 (bar 3: 9)  F♯4  v 0.56 tail 1.00 
+  6.563 s  step 42 (bar 3:10)  tap  v 0.31 tail 0.55 [TAP]
+  6.727 s  step 43 (bar 3:11)  D4   v 0.58 tail 1.00 
+  7.029 s  step 45 (bar 3:13)  A4   v 0.59 tail 1.00 [ROLL]
+  7.107 s  step 45 (bar 3:13)  C5   v 0.41 tail 0.60 [ROLL]
+  7.186 s  step 46 (bar 3:14)  D3   v 0.50 tail 1.00 
+  7.340 s  step 47 (bar 3:15)  C5   v 0.37 tail 0.85 
+  7.500 s  step 48 (bar 4: 0)  D3   v 0.74 tail 1.05 [DYAD]
+  7.507 s  step 48 (bar 4: 0)  A4   v 0.61 tail 1.05 [DYAD]
+  7.815 s  step 50 (bar 4: 2)  D4   v 0.50 tail 1.00 
+  7.965 s  step 51 (bar 4: 3)  A3   v 0.54 tail 1.00 
+  8.125 s  step 52 (bar 4: 4)  tap  v 0.21 tail 0.55 [TAP]
+  8.290 s  step 53 (bar 4: 5)  F♯4  v 0.36 tail 0.85 
+  8.435 s  step 54 (bar 4: 6)  D3   v 0.62 tail 1.00 
+  8.752 s  step 56 (bar 4: 8)  D4   v 0.55 tail 1.00 
+  8.912 s  step 57 (bar 4: 9)  D4   v 0.48 tail 1.00 [ROLL]
+  8.990 s  step 57 (bar 4: 9)  G4   v 0.34 tail 0.60 [ROLL]
+  9.068 s  step 57 (bar 4: 9)  A4   v 0.30 tail 0.60 [ROLL]
+  9.220 s  step 59 (bar 4:11)  A3   v 0.50 tail 1.00 
+  9.381 s  step 60 (bar 4:12)  G4   v 0.38 tail 0.85 
+  9.536 s  step 61 (bar 4:13)  A4   v 0.43 tail 1.05 [DYAD]
+  9.544 s  step 61 (bar 4:13)  C4   v 0.34 tail 1.00 [DYAD]
+  9.614 s  step 61 (bar 4:13)  C5   v 0.30 tail 0.60 [ROLL]
+  9.690 s  step 62 (bar 4:14)  A3   v 0.58 tail 1.00 
+  9.853 s  step 63 (bar 4:15)  A4   v 0.30 tail 0.85 
+--- cycle 2 (A', chord 1) · 64 events
+ 10.000 s  step  0 (bar 1: 0)  D3   v 0.85 tail 1.10 
+ 10.310 s  step  2 (bar 1: 2)  E♭4  v 0.49 tail 1.00 [ROLL]
+ 10.388 s  step  2 (bar 1: 2)  F♯4  v 0.34 tail 0.60 [ROLL]
+ 10.465 s  step  3 (bar 1: 3)  D3   v 0.49 tail 1.00 
+ 10.791 s  step  5 (bar 1: 5)  F♯4  v 0.34 tail 0.85 
+ 10.940 s  step  6 (bar 1: 6)  C4   v 0.52 tail 1.00 
+ 11.248 s  step  8 (bar 1: 8)  C4   v 0.52 tail 1.00 
+ 11.412 s  step  9 (bar 1: 9)  C5   v 0.49 tail 1.05 [DYAD]
+ 11.420 s  step  9 (bar 1: 9)  A4   v 0.39 tail 1.00 [DYAD]
+ 11.563 s  step 10 (bar 1:10)  tap  v 0.19 tail 0.55 [TAP]
+ 11.728 s  step 11 (bar 1:11)  C4   v 0.59 tail 1.00 
+ 11.876 s  step 12 (bar 1:12)  E♭4  v 0.43 tail 0.85 
+ 12.031 s  step 13 (bar 1:13)  A4   v 0.54 tail 1.00 [ROLL]
+ 12.109 s  step 13 (bar 1:13)  C5   v 0.38 tail 0.60 [ROLL]
+ 12.185 s  step 14 (bar 1:14)  C4   v 0.62 tail 1.00 
+ 12.346 s  step 15 (bar 1:15)  C5   v 0.46 tail 0.85 
+ 12.505 s  step 16 (bar 2: 0)  D3   v 0.76 tail 1.05 [DYAD]
+ 12.514 s  step 16 (bar 2: 0)  G4   v 0.63 tail 1.05 [DYAD]
+ 12.816 s  step 18 (bar 2: 2)  D4   v 0.56 tail 1.00 
+ 12.970 s  step 19 (bar 2: 3)  D3   v 0.46 tail 1.00 
+ 13.281 s  step 21 (bar 2: 5)  G4   v 0.48 tail 0.85 
+ 13.434 s  step 22 (bar 2: 6)  C4   v 0.61 tail 1.00 
+ 13.594 s  step 23 (bar 2: 7)  tap  v 0.35 tail 0.55 [TAP]
+ 13.754 s  step 24 (bar 2: 8)  D3   v 0.58 tail 1.00 
+ 13.903 s  step 25 (bar 2: 9)  D4   v 0.67 tail 1.00 [ROLL]
+ 13.981 s  step 25 (bar 2: 9)  G4   v 0.47 tail 0.60 [ROLL]
+ 14.061 s  step 26 (bar 2:10)  D3   v 0.68 tail 1.05 [DYAD]
+ 14.068 s  step 26 (bar 2:10)  G4   v 0.56 tail 1.05 [DYAD]
+ 14.216 s  step 27 (bar 2:11)  D3   v 0.60 tail 1.00 
+ 14.383 s  step 28 (bar 2:12)  A4   v 0.52 tail 0.85 
+ 14.535 s  step 29 (bar 2:13)  G4   v 0.64 tail 1.00 
+ 14.688 s  step 30 (bar 2:14)  D3   v 0.48 tail 1.00 
+ 14.845 s  step 31 (bar 2:15)  E♭4  v 0.49 tail 0.85 
+ 15.008 s  step 32 (bar 3: 0)  D3   v 0.78 tail 1.05 [DYAD]
+ 15.016 s  step 32 (bar 3: 0)  G4   v 0.64 tail 1.05 [DYAD]
+ 15.313 s  step 34 (bar 3: 2)  C4   v 0.66 tail 1.00 
+ 15.470 s  step 35 (bar 3: 3)  D3   v 0.60 tail 1.00 
+ 15.783 s  step 37 (bar 3: 5)  D4   v 0.50 tail 0.85 
+ 15.936 s  step 38 (bar 3: 6)  C4   v 0.58 tail 1.00 
+ 16.250 s  step 40 (bar 3: 8)  D3   v 0.51 tail 1.00 
+ 16.410 s  step 41 (bar 3: 9)  G4   v 0.56 tail 1.00 
+ 16.563 s  step 42 (bar 3:10)  tap  v 0.31 tail 0.55 [TAP]
+ 16.727 s  step 43 (bar 3:11)  C4   v 0.58 tail 1.00 
+ 17.029 s  step 45 (bar 3:13)  A4   v 0.59 tail 1.00 [ROLL]
+ 17.107 s  step 45 (bar 3:13)  C5   v 0.41 tail 0.60 [ROLL]
+ 17.186 s  step 46 (bar 3:14)  D3   v 0.50 tail 1.00 
+ 17.340 s  step 47 (bar 3:15)  C5   v 0.37 tail 0.85 
+ 17.500 s  step 48 (bar 4: 0)  D3   v 0.74 tail 1.05 [DYAD]
+ 17.507 s  step 48 (bar 4: 0)  C5   v 0.61 tail 1.05 [DYAD]
+ 17.815 s  step 50 (bar 4: 2)  D4   v 0.50 tail 1.00 
+ 17.965 s  step 51 (bar 4: 3)  C4   v 0.54 tail 1.00 
+ 18.125 s  step 52 (bar 4: 4)  tap  v 0.21 tail 0.55 [TAP]
+ 18.290 s  step 53 (bar 4: 5)  G4   v 0.36 tail 0.85 
+ 18.435 s  step 54 (bar 4: 6)  D3   v 0.62 tail 1.00 
+ 18.752 s  step 56 (bar 4: 8)  C4   v 0.55 tail 1.00 
+ 18.912 s  step 57 (bar 4: 9)  E♭4  v 0.48 tail 1.00 [ROLL]
+ 18.990 s  step 57 (bar 4: 9)  F♯4  v 0.34 tail 0.60 [ROLL]
+ 19.068 s  step 57 (bar 4: 9)  C5   v 0.30 tail 0.60 [ROLL]
+ 19.220 s  step 59 (bar 4:11)  C4   v 0.50 tail 1.00 
+ 19.381 s  step 60 (bar 4:12)  F♯4  v 0.38 tail 0.85 
+ 19.536 s  step 61 (bar 4:13)  C5   v 0.43 tail 1.05 [DYAD]
+ 19.544 s  step 61 (bar 4:13)  A4   v 0.34 tail 1.00 [DYAD]
+ 19.690 s  step 62 (bar 4:14)  C4   v 0.58 tail 1.00 
+ 19.853 s  step 63 (bar 4:15)  E♭4  v 0.30 tail 0.85 
+
+=== Mystic · D Akebono · 48 steps of 208 ms · bar 24 · rubato ===
+--- cycle 1 (A, chord 0) · 17 events
+  0.000 s  step  0 (bar 1: 0)  D3   v 0.85 tail 1.10 
+  2.288 s  step 11 (bar 1:11)  D3   v 0.76 tail 1.05 [DYAD]
+  2.291 s  step 11 (bar 1:11)  D5   v 0.67 tail 1.00 [DYAD]
+  2.314 s  step 11 (bar 1:11)  D4   v 0.62 tail 1.05 [DYAD]
+  2.386 s  step 11 (bar 1:11)  A3   v 0.54 tail 0.95 [ROLL]
+  2.481 s  step 11 (bar 1:11)  A4   v 0.43 tail 0.95 [ROLL]
+  4.379 s  step 21 (bar 1:21)  A4   v 0.65 tail 1.05 [DYAD]
+  4.408 s  step 21 (bar 1:21)  A3   v 0.52 tail 1.00 [DYAD]
+  5.002 s  step 24 (bar 2: 0)  D3   v 0.78 tail 1.05 
+  6.045 s  step 29 (bar 2: 5)  D5   v 0.68 tail 1.05 [DYAD]
+  6.073 s  step 29 (bar 2: 5)  D4   v 0.44 tail 1.00 [DYAD]
+  6.140 s  step 29 (bar 2: 5)  A3   v 0.55 tail 0.95 [ROLL]
+  6.235 s  step 29 (bar 2: 5)  A4   v 0.44 tail 0.95 [ROLL]
+  7.290 s  step 35 (bar 2:11)  D3   v 0.75 tail 1.05 
+  8.538 s  step 41 (bar 2:17)  E4   v 0.64 tail 1.00 [ROLL]
+  8.633 s  step 41 (bar 2:17)  A4   v 0.51 tail 0.95 [ROLL]
+  8.728 s  step 41 (bar 2:17)  D5   v 0.41 tail 0.95 [ROLL]
+--- cycle 2 (A', chord 1) · 16 events
+ 10.000 s  step  0 (bar 1: 0)  D3   v 0.85 tail 1.10 
+ 12.288 s  step 11 (bar 1:11)  D3   v 0.76 tail 1.05 [DYAD]
+ 12.291 s  step 11 (bar 1:11)  D5   v 0.67 tail 1.00 [DYAD]
+ 12.314 s  step 11 (bar 1:11)  F4   v 0.62 tail 1.05 [DYAD]
+ 12.386 s  step 11 (bar 1:11)  B♭3  v 0.54 tail 0.95 [ROLL]
+ 12.481 s  step 11 (bar 1:11)  B♭4  v 0.43 tail 0.95 [ROLL]
+ 14.379 s  step 21 (bar 1:21)  B♭4  v 0.65 tail 1.05 [DYAD]
+ 14.408 s  step 21 (bar 1:21)  B♭3  v 0.52 tail 1.00 [DYAD]
+ 15.002 s  step 24 (bar 2: 0)  D3   v 0.78 tail 1.05 
+ 16.045 s  step 29 (bar 2: 5)  E4   v 0.68 tail 1.00 [ROLL]
+ 16.140 s  step 29 (bar 2: 5)  B♭4  v 0.55 tail 0.95 [ROLL]
+ 16.235 s  step 29 (bar 2: 5)  B♭3  v 0.44 tail 0.95 [ROLL]
+ 17.290 s  step 35 (bar 2:11)  D3   v 0.75 tail 1.05 
+ 18.538 s  step 41 (bar 2:17)  B♭4  v 0.64 tail 1.00 [ROLL]
+ 18.633 s  step 41 (bar 2:17)  B♭3  v 0.51 tail 0.95 [ROLL]
+ 18.728 s  step 41 (bar 2:17)  F4   v 0.41 tail 0.95 [ROLL]
+
+=== Sleep · F Low Pygmy · 32 steps of 313 ms · bar 16 · swell ===
+--- cycle 1 (A, chord 0) · 7 events
+  0.000 s  step  0 (bar 1: 0)  F3   v 0.85 tail 1.10 [DYAD]
+  0.045 s  step  0 (bar 1: 0)  F4   v 0.70 tail 1.05 [DYAD]
+  0.090 s  step  0 (bar 1: 0)  G4   v 0.64 tail 1.05 [DYAD]
+  4.071 s  step 13 (bar 1:13)  F3   v 0.68 tail 1.05 [DYAD]
+  4.122 s  step 13 (bar 1:13)  G4   v 0.56 tail 1.05 [DYAD]
+  8.438 s  step 27 (bar 2:11)  C4   v 0.47 tail 1.05 [DYAD]
+  8.485 s  step 27 (bar 2:11)  G4   v 0.37 tail 1.00 [DYAD]
+--- cycle 2 (A', chord 1) · 7 events
+ 10.000 s  step  0 (bar 1: 0)  F3   v 0.85 tail 1.10 [DYAD]
+ 10.045 s  step  0 (bar 1: 0)  E♭4  v 0.70 tail 1.05 [DYAD]
+ 10.090 s  step  0 (bar 1: 0)  F4   v 0.64 tail 1.05 [DYAD]
+ 14.071 s  step 13 (bar 1:13)  F3   v 0.68 tail 1.05 [DYAD]
+ 14.122 s  step 13 (bar 1:13)  F4   v 0.56 tail 1.05 [DYAD]
+ 18.438 s  step 27 (bar 2:11)  E♭4  v 0.47 tail 1.05 [DYAD]
+ 18.485 s  step 27 (bar 2:11)  C4   v 0.37 tail 1.00 [DYAD]
