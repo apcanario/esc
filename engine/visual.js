@@ -6,9 +6,11 @@
 import * as bokeh from './scenes/bokeh.js';
 import * as tide from './scenes/tide.js';
 import * as ripples from './scenes/ripples.js';
+import * as light from './scenes/light.js';
+import * as dunes from './scenes/dunes.js';
 import { rgb, mix } from './scenes/common.js';
 
-export const SCENES = { tide, ripples };       // the scenes built so far (V1); the others of SPEC §7 come with V2 and V3
+export const SCENES = { tide, ripples, light, dunes }; // the scenes built so far (V1, V2); Ink and Drift come with V3
 export const FALLBACK = 'tide';                 // a mood whose scene is not built yet shows Tide
 export const FPS = 30, FADE = 2.5;              // frame cap; seconds of a colour cross-fade (as the page's, style.css)
 export const NOTES = 24;                        // the scenes see at most the last 24 notes

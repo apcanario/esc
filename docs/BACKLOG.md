@@ -20,7 +20,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 ## Queue (v1 MVP)
 
 ### Bundle 5 — the other scenes
-- **V2. Light and Dunes.**
 - **V3. Ink and Drift.** Sleep uses Night and Drift by default.
 
 ### Bundle 6 — ship

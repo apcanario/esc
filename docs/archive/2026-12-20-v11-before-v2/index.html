@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b3558">
+<title>esc</title>
+<meta name="claude:search" content="esc is a generative handpan soundscape for relaxation. Press play to hear slow handpan melodies with ambient layers such as waves, rain, forest and brown noise, pick a mood, set how often the pattern changes, and tap the pan to play notes. Dark blue, aqua and green gradient with glass controls. Similar to an ambient music or calm sound app. A calm generative visual scene (waves or ripples) moves behind the controls; the eye button hides the controls to watch it.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="boot">
+<canvas id="scene" aria-hidden="true"></canvas>
+<main>
+  <header><button id="menu" class="wm" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false">esc</button><span id="breath" class="pill raise">6 breaths · min</span><button id="eye" class="raise" aria-label="See" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.6-4.4 6-6.6 10-6.6s7.4 2.2 10 6.6c-2.6 4.4-6 6.6-10 6.6S4.6 16.4 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></button></header>
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+  <section id="stage">
+    <div id="halo"></div>
+    <div id="pan" class="raise"><button id="ding" class="raise" data-n="-1"><span>D</span><i class="ring"></i></button></div>
+    <div id="slide" class="raise"></div>
+    <div id="guide"><i class="gring"></i><b id="gword" aria-live="polite"></b><span id="gcount"></span></div>
+  </section>
+  <div id="cardbox"><div class="fold"><div class="card raise">
+    <div class="row"><b>Pattern change</b><span><i id="rateWord"></i><button id="next" class="sink" aria-label="Next pattern">next</button></span></div>
+    <div id="slider" style="--p:30%"><input id="rate" type="range" min="0" max="100" value="30" aria-label="Pattern change rate"><i class="glow"></i></div>
+  </div></div><div class="fold"><div class="card raise" id="bcard">
+    <nav id="pats" class="chips" aria-label="Breath pattern"></nav>
+    <nav id="lens" class="chips" aria-label="Session length"></nav>
+  </div></div></div>
+  <nav id="moods" class="chips" aria-label="Melody mood"></nav>
+  <nav id="amb" class="chips" aria-label="Ambient sounds"></nav>
+  <footer>
+    <div id="mode" class="seg sink"><i class="thumb"></i><button data-mode="listen">Listen</button><button data-mode="play">Play</button><button data-mode="breathe">Breathe</button></div>
+    <button id="layout" class="pill raise">Slide</button>
+    <button id="go" class="raise" aria-label="Play or pause"><i class="tri"></i><i class="bars"></i><i class="ring"></i></button>
+  </footer>
+</main>
+<div id="scrim" aria-hidden="true"></div>
+<section id="sheet" class="raise" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="row"><b id="sheetTitle">Settings</b><button id="done" class="sink">done</button></div>
+  <h3>Play starts</h3><nav id="sStart" class="chips" aria-label="What play starts"></nav>
+  <h3>Breath: pattern</h3><nav id="sBreath" class="chips" aria-label="Default breath pattern"></nav>
+  <h3>Breath: length</h3><nav id="sLen" class="chips" aria-label="Default session length"></nav>
+  <h3>Breath: guide</h3><nav id="sGuide" class="chips" aria-label="Breath guide"></nav>
+  <h3>Colour</h3><nav id="sColour" class="chips" aria-label="Colour"></nav>
+  <h3>Visuals: scene</h3><nav id="sScene" class="chips" aria-label="Scene"></nav>
+  <h3>Visuals: motion</h3><nav id="sMotion" class="chips" aria-label="Motion and See"></nav>
+  <h3>Haptics</h3><nav id="sHaptics" class="chips" aria-label="Haptics"></nav>
+  <h3>Stop after</h3><nav id="sEnd" class="chips" aria-label="Stop after"></nav>
+  <p class="note">esc guides a pace. It is not a medical device.</p>
+</section>
+<script type="module" src="engine/main.js"></script>
+</body>
+</html>

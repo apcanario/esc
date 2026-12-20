@@ -1,0 +1,10 @@
+light (happy), Listen, sound on: {"fps": 29.6, "scriptMsMean": 0.385, "scriptMsP95": 0.5, "scriptMsMax": 5.8}
+light (happy), See, sound on: {"fps": 30, "scriptMsMean": 0.329, "scriptMsP95": 0.5, "scriptMsMax": 3.9}
+dunes (energy), Listen, sound on: {"fps": 29.9, "scriptMsMean": 0.984, "scriptMsP95": 2.9, "scriptMsMax": 5.3}
+dunes (energy), See, sound on: {"fps": 30, "scriptMsMean": 0.678, "scriptMsP95": 0.9, "scriptMsMax": 3.1}
+scene chips ['Mood* 66px', 'Tide 66px', 'Ripples 66px', 'Light 66px', 'Dunes 66px']
+chose Light: vibrate [10] stored light
+Light made to fail: frames drawn in 2 s 60 | playing True | page errors: []
+Dunes made to fail: frames drawn in 2 s 58 | playing True | page errors: []
+blur, filter or shadow set on any canvas: []
+script errors: []

@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.12 — 2026-12-20 — V2 Light and Dunes
+Chat: bundle 5 "the other scenes", main chat Claude Sonnet 5.5 (thin); row V2 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §7, Happy and Energy)
+- `engine/scenes/light.js` (Happy): a soft sun high in the middle (30 % down), radius 17 % to 26 % of the shorter side with "size", a radial core and a wide halo (2.4 × the radius); below it five soft bands of colour across the screen, each a filled strip that waves a little, drifts up and down by 2 % of the height over 43 to 67 s, and turns from one palette colour to the next and back over 53 to 89 s. Brightness of sun and bands rises a little with "size". The notes are not read: the bokeh under every scene already answers them.
+- `engine/scenes/dunes.js` (Energy): 110 particles, each a short streak (its place now, 0.2 s and 0.4 s ago), left to right at 3 % to 7 % of the width a second. No memory: a particle's place is a closed form of its index (hash, no `Math.random`) and the time; its height is a streamline of one wind field (two slow sines of x and t shared by all particles), so neighbours bend the same way. Each fades in over the first 15 % of its crossing and out over the last, so the wrap never pops. With "size" the particles lift by up to 6 % of the height and brighten. Three dune ridges lie low (74 %, 82 %, 90 % of the height) and shift very slowly.
+- `engine/visual.js` `SCENES` gains both; `engine/store.js` `scene` choices gain `light`, `dunes`; the sheet's "Visuals: scene" row shows Mood, Tide, Ripples, Light, Dunes (66 px each on a 390 px screen). Ink and Drift (V3) still fall back to Tide.
+- Tests (`test/visual.test.mjs`, 2 new, 2 changed): both scenes in the no blur / no shadow / no `Math.random` / same-frame-same-calls test; `sceneFor` now gives light and dunes, ink falls back. Light: the sun grows over 1.4 × and brightens with "size"; half speed equals half time; a band's colour and edge move under 0.5 a frame; a band's colour at 0 s and 25 s differs; bands stay on screen. Dunes: at least 90 % of the particles drawn; half speed equals half time; every streak runs left to right and stays inside the screen plus its edge, faded where it is off screen; between two frames all but two particles move under 1 % of the width; the mean height lifts over 2 % of the screen with "size"; three ridges.
+
+Measured (headless Chrome, 390 × 844 at 3×, sound on, `docs/archive/2026-12-20-v2-light-dunes/check.py`, output beside it; 10 s each)
+| Scene, state | Frames a second | Script ms a frame: mean / p95 / max |
+|---|---|---|
+| Light, Listen | 29.6 | 0.39 / 0.5 / 5.8 |
+| Light, See | 30.0 | 0.33 / 0.5 / 3.9 |
+| Dunes, Listen | 29.9 | 0.98 / 2.9 / 5.3 |
+| Dunes, See | 30.0 | 0.68 / 0.9 / 3.1 |
+A desktop CPU, not a phone. Dunes costs about twice Tide; still small next to the 33 ms of a frame.
+
+Checked
+- `npm test`: 45 of 45. `tools/look.py`: no script error, peaks 0.44 to 0.49 (under 0.9).
+- `check.py`: Light chip vibrates 10 and is stored; Light made to fail (`arc` throws) and Dunes made to fail (setting `lineCap` throws): the canvas still drew 58 to 60 frames in 2 s, the sound kept playing, no page error. No blur, filter or shadow set on any canvas. No script error.
+- Screenshots looked at once: See with Light, See with Dunes (Lagoon colours and Night), the sheet.
+
+Not verified
+- How either scene looks or moves on a phone; whether the sun reads as a sun or as one more bokeh disc; whether Dunes is calm enough for Energy. No agent judges a scene.
+- Frame rate and heat on a real phone; Dunes is the heaviest scene so far.
+
+Decided
+- Light and Dunes ignore the notes; the bokeh layer already brightens with each note. Less to judge, less to draw.
+- Dunes adds three low ridges to the particles: the SPEC names the scene Dunes; the ridges give the wind a ground. They follow the same slow rule as Tide's lines.
+- First Dunes draft: the wind field's waves were 3.5 % and 1.5 % of the height; in the screenshot many streaks stood at up to 50°, more rain than wind. Cut to 1.5 % and 0.4 % (slope under about 25°) before the commit; that first screenshot was overwritten by the rerun of `check.py`.
+
+Rejected
+- Particles with state (positions moved each frame): a scene keeps no memory (SPEC §7); a closed form gives the same frame twice and survives a dropped frame.
+- Wind speed that follows "size": with no memory, a speed change would make every particle jump; "size" moves the particles' height instead, which is continuous.
+- Rays or a glow filter on the sun: no blur, no filter; two radial gradients only.
+
+Archive: `docs/archive/2026-12-20-v11-before-v2/` (version 0.11 files and screenshot), `docs/archive/2026-12-20-v2-light-dunes/` (check script, its output, screenshots).
+
 ## 0.11 — 2026-12-20 — V1 Canvas engine, Tide and Ripples, See
 Chat: bundle 4 "visual engine", main chat Claude Sonnet 5.5 (thin); row V1 by one fresh Claude Opus 5.5 agent.
 

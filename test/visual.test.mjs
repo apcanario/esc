@@ -3,6 +3,8 @@ import { SCENES, FALLBACK, sceneFor, NOTES, FPS } from '../engine/visual.js';
 import * as bokeh from '../engine/scenes/bokeh.js';
 import * as tide from '../engine/scenes/tide.js';
 import * as ripples from '../engine/scenes/ripples.js';
+import * as light from '../engine/scenes/light.js';
+import * as dunes from '../engine/scenes/dunes.js';
 import { hash, rgb } from '../engine/scenes/common.js';
 import { MOODS } from '../engine/moods.js';
 import { CHOICES } from '../engine/store.js';
@@ -24,11 +26,11 @@ test('each mood names its scene of SPEC §7', () =>
   assert.deepEqual(Object.values(MOODS).map(m => m.scene), ['tide', 'ripples', 'light', 'dunes', 'ink', 'drift']));
 test('scene setting: follow mood or one built scene; not built yet falls back to Tide', () => {
   assert.deepEqual(CHOICES.scene, ['mood', ...Object.keys(SCENES)]);
-  assert.equal(sceneFor('mood', 'ripples'), 'ripples'); assert.equal(sceneFor('mood', 'light'), FALLBACK);
+  assert.equal(sceneFor('mood', 'ripples'), 'ripples'); assert.equal(sceneFor('mood', 'light'), 'light'); assert.equal(sceneFor('mood', 'dunes'), 'dunes'); assert.equal(sceneFor('mood', 'ink'), FALLBACK);
   assert.equal(sceneFor('ripples', 'tide'), 'ripples'); assert.equal(sceneFor('nope', 'ripples'), FALLBACK); assert.equal(FALLBACK, 'tide'); });
 test('every layer draws with no blur, no shadow, no Math.random, and the same frame draws the same', () => {
   const notes = [{ n: 3, t: 18, v: 0.8 }, { n: -1, t: 19.5, v: 1 }, { n: -2, t: 19.9, v: 0.5 }];
-  for (const mod of [bokeh, tide, ripples]) {
+  for (const mod of [bokeh, tide, ripples, light, dunes]) {
     const a = draw(mod, F({ notes })), b = draw(mod, F({ notes }));
     assert.ok(a.length > 0); assert.deepEqual(a, b);
   } });
@@ -65,3 +67,28 @@ test('ripples: a note is two rings that spread and fade over 6 s; none before it
     assert.ok(x.x > 0 && x.x < 390 && x.y > 0 && x.y < 844); assert.ok(x.a > 0 && x.a <= 0.5); } });
 test('ripples: the water brightens with "size"', () => {
   assert.ok(ripples.surface(F({ size: 1 }))[0].a > ripples.surface(F({ size: 0 }))[0].a); });
+
+test('light: the sun swells with "size"; the bands turn colour slowly; the low setting halves the speed', () => {
+  const a = light.sun(F({ size: 0 })), b = light.sun(F({ size: 1 }));
+  assert.ok(b.r > a.r * 1.4 && b.a > a.a); assert.equal(light.bands(F()).length, light.BANDS);
+  assert.deepEqual(light.bands(F({ t: 40, speed: 0.5 })), light.bands(F({ t: 20, speed: 1 })));
+  const c0 = light.bands(F({ t: 30 })), c1 = light.bands(F({ t: 30 + 1 / 30 }));
+  for (let i = 0; i < c0.length; i++) { assert.ok(c0[i].c.every((v, k) => Math.abs(v - c1[i].c[k]) < 0.5));
+    assert.ok(c0[i].pts.every((p, j) => Math.abs(p[1] - c1[i].pts[j][1]) < 0.5)); }
+  assert.notDeepEqual(light.bands(F({ t: 0 }))[0].c, light.bands(F({ t: 25 }))[0].c);
+  for (const b of light.bands(F({ size: 1, t: 77 }))) for (const [, y] of b.pts) assert.ok(y > 0 && y + b.th < 844); });
+
+test('dunes: particles drift slowly left to right, fade at the edges, lift with "size"; half speed is half time', () => {
+  const p = dunes.particles(F()); assert.ok(p.length > dunes.COUNT * 0.9 && p.length <= dunes.COUNT);
+  assert.deepEqual(dunes.particles(F({ t: 40, speed: 0.5 })), dunes.particles(F({ t: 20, speed: 1 })));
+  for (const t of [3, 50, 333]) for (const q of dunes.particles(F({ t, size: 1 }))) {
+    assert.ok(q.a >= 0 && q.a <= 0.42); assert.ok(q.pts[0][0] >= q.pts[1][0] && q.pts[1][0] >= q.pts[2][0]);
+    for (const [x, y] of q.pts) { assert.ok(x > -390 * dunes.EDGE - 1 && x < 390 * (1 + dunes.EDGE) + 1); assert.ok(y > 0 && y < 844); }
+    if (q.pts[0][0] < 0 || q.pts[0][0] > 390) assert.ok(q.a < 0.42 * 0.6); }
+  // a frame later each particle has moved under 1 % of the width (slow), and none jumps
+  const a = dunes.particles(F({ t: 12 })), b = dunes.particles(F({ t: 12 + 1 / 30 }));
+  const near = a.filter(q => b.some(r => Math.hypot(r.pts[0][0] - q.pts[0][0], r.pts[0][1] - q.pts[0][1]) < 0.01 * 390));
+  assert.ok(near.length >= a.length - 2);
+  const mean = f => { const ps = dunes.particles(f); return ps.reduce((s, q) => s + q.pts[0][1], 0) / ps.length; };
+  assert.ok(mean(F({ size: 0 })) - mean(F({ size: 1 })) > 0.02 * 844);
+  assert.equal(dunes.ridges(F()).length, 3); });
