@@ -1,5 +1,15 @@
 # Changelog
 
+## Plan — 2026-12-20 — breath, visuals, themes (nothing built)
+Chat: Learning Project, model Fable 5.2.
+
+Pedro, 20 Dec 2026
+- Purpose of esc: an instant anxiety relief source, not only the handpan. The handpan over the backing track for stimming, fidgeting and occupying the brain; breath work to calm anxiety; visualizers to rest the eyes on something soothing; all with the sound.
+- Ideas: breathing exercises for anxiety and panic, with or without the songs; colour scheme customisable to the mood; a visualizer mode where the UI disappears and generative animations take over, with methods suited to each mood (line, hand drawing, colour, abstract, maybe video clips of beach or forest); breath work could use part or all of the visualizer engine.
+- He asked for the plan before any implementation.
+
+Plan delivered: `docs/archive/2026-12-20-plan-breath-visual/index.html`. Core: one breath clock drives melody, ambient swell, visuals and guide. Build order: breath clock and Breathe state; settings, palettes, start routine; visual engine with two scenes; four more scenes; APK. No video clips for now. Waiting for his veto or go.
+
 ## 0.3 — 2026-12-20 — first recordings
 Chat: Learning Project, model Fable 5.2 (one chat, no agents).
 

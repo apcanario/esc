@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>esc: plan for breath, visuals and themes</title>
+<meta name="claude:search" content="Plan for the esc app: how to add guided breathing exercises, a visualizer mode and colour themes to a generative handpan soundscape app. It has the breathing research with sources, the app map, the code structure, settings, build order and risks. Dark page with coral, teal and amber accents. A product plan or design spec.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--card:#131316;--ink:#f2f2f4;--dim:#a9a9b4;--line:#26262c;--a:#ff6b6b;--b:#f4a261;--c:#2a9d8f;--d:#457b9d;--e:#9b5de5;--f:#e9c46a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;padding:22px 16px 60px}
+main{max-width:720px;margin:0 auto}
+.mono{font-family:'Space Mono',monospace}
+header .k{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+h1{font-size:30px;line-height:1.1;margin:8px 0 10px;letter-spacing:-.02em}
+h2{font-size:19px;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+h2 span{font-family:'Space Mono',monospace;font-size:12px;color:var(--a)}
+h3{font-size:15px;margin:14px 0 4px}
+p{margin:0 0 10px}p.lead{color:var(--dim)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-top:14px}
+ul{padding-left:18px;margin:0 0 6px}li{margin:5px 0}
+b{font-weight:700}
+.tag{display:inline-block;font-family:'Space Mono',monospace;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid currentColor;margin-right:6px;white-space:nowrap}
+.g{color:var(--c)}.y{color:var(--f)}.r{color:var(--a)}.o{color:var(--b)}.v{color:var(--e)}.bl{color:#7fb4d6}
+.row{border-top:1px solid var(--line);padding:12px 0}.row:first-of-type{border-top:0;padding-top:4px}
+.row h3{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pat{font-family:'Space Mono',monospace;font-size:13px;color:var(--f)}
+.row p{margin:4px 0 0;color:var(--dim);font-size:15px}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.four div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.four b{display:block;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.four span{color:var(--dim);font-size:14px}
+.map{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:var(--dim);white-space:pre;overflow-x:auto;padding:4px 0}
+.map b{color:var(--ink)}.map i{font-style:normal;color:var(--a)}
+.ph{display:grid;grid-template-columns:54px 1fr;gap:4px 12px;border-top:1px solid var(--line);padding:12px 0}.ph:first-of-type{border-top:0}
+.ph .n{font-family:'Space Mono',monospace;font-size:22px;color:var(--a)}
+.ph p{margin:2px 0 0;color:var(--dim);font-size:15px}
+.rec{border-left:3px solid var(--a);padding:2px 0 2px 12px;margin:10px 0}
+a{color:#7fb4d6;word-break:break-word}
+.src li{font-size:14px;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main>
+<header>
+  <div class="k">esc · plan · 2026-12-20</div>
+  <h1>Breath, visuals and themes</h1>
+  <p class="lead">Nothing here is built. This is how I would do it, in the order I would do it.</p>
+</header>
+
+<section>
+  <h2><span>01</span>What esc is for</h2>
+  <p>Instant anxiety relief. Not a handpan app. Four channels, each one occupies a part of you.</p>
+  <div class="four">
+    <div><b class="g">Ears</b><span>Handpan melody and ambient mix. Built.</span></div>
+    <div><b class="o">Hands</b><span>The pad. Stimming, fidgeting. Built.</span></div>
+    <div><b class="r">Breath</b><span>Guided breathing, with or without sound. New.</span></div>
+    <div><b class="v">Eyes</b><span>A soothing thing to look at. New.</span></div>
+  </div>
+  <div class="rec"><b>Design rule that follows:</b> in a bad moment you cannot choose. One tap must start the relief. All choices are optional and come after.</div>
+</section>
+
+<section>
+  <h2><span>02</span>The one idea that keeps it lean</h2>
+  <p><b>One breath clock drives everything.</b> The engine already has a 10-second cycle: loudness rises for 4 s and falls for 6 s. I make that cycle a setting, a list of phases (in, hold, out, hold). Then four things read the same clock:</p>
+  <ul>
+    <li>the melody (a phrase is one breath),</li>
+    <li>the ambient swell (waves rise as you breathe in),</li>
+    <li>the visuals (the scene grows and shrinks),</li>
+    <li>the guide (ring, words, vibration).</li>
+  </ul>
+  <p>Result: breath work is not a second app inside the app. It is the same engine with the guide turned on. "With or without the songs" is one switch.</p>
+</section>
+
+<section>
+  <h2><span>03</span>Breathing methods: what the research says</h2>
+  <p class="lead">Overall: a meta-analysis of randomised trials found a small to medium effect of breathwork on stress (g = −0.35) and on anxiety (g = −0.32). Most trials had a moderate risk of bias.</p>
+  <div class="row"><h3>Slow breathing, 6 a minute <span class="pat">in 4 · out 6</span><span class="tag g">best support</span></h3>
+    <p>The most studied method. A 2023 meta-analysis of 31 studies found immediate effects on blood pressure and heart rate variability. In a 2025 lab comparison, 6 breaths a minute raised heart rate variability more than box or 4-7-8 breathing. In that one session, no method changed mood.</p></div>
+  <div class="row"><h3>Cyclic sigh <span class="pat">in · top-up in · long out</span><span class="tag g">one good trial</span></h3>
+    <p>Two inhales through the nose, then one long exhale through the mouth. A Stanford randomised trial: 5 minutes a day for a month improved mood more than mindfulness meditation and lowered the breathing rate.</p></div>
+  <div class="row"><h3>Box <span class="pat">4 · 4 · 4 · 4</span><span class="tag y">popular, thin support</span></h3>
+    <p>Was one arm of the Stanford trial and did less than the sigh. The 2025 paper says it has little empirical support. Many people like the square, so it stays as an option.</p></div>
+  <div class="row"><h3>4-7-8 <span class="pat">in 4 · hold 7 · out 8</span><span class="tag y">popular, thin support</span></h3>
+    <p>Same 2025 verdict: little empirical support. The long hold is hard when you are already short of breath.</p></div>
+  <div class="row"><h3>Panic <span class="pat">small · slow · no holds</span><span class="tag r">read this one</span></h3>
+    <p>"Take a deep breath" can make panic worse. Over-breathing causes air hunger, dizziness, tingling and chest tightness, which feel like panic. The clinical method that works (CART) trains slower <b>and shallower</b> breathing with a CO₂ sensor. A phone has no such sensor. So the panic preset is: breathe small, through the nose, long exhale, no holds. esc can guide the pace. It is not a treatment for panic disorder.</p></div>
+  <h3>Presets I would ship</h3>
+  <ul>
+    <li><b>Settle</b> (4 in, 6 out). The default. It is the cycle the music already uses.</li>
+    <li><b>Sigh</b> (cyclic sigh, 5 minutes).</li>
+    <li><b>Small</b> (the panic preset: 3 in, 5 out, the words say "small breaths").</li>
+    <li><b>Box</b> and <b>4-7-8</b>, marked as optional.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span>04</span>App map</h2>
+<div class="map"><b>open esc</b>
+ └─ <i>▶ one tap</i> = your start routine
+      (sound, or sound + breath, or all)
+
+<b>bottom switch</b>   Listen · Play · <i>Breathe</i>
+ ├─ Listen    melody plays, pad on top   (built)
+ ├─ Play      you play, melody stops     (built)
+ └─ <i>Breathe</i>   the pan becomes the pacer
+              preset · minutes · sound on/off
+
+<b>eye button</b>      <i>See</i>: the controls fade out
+ └─ full-screen scene, tap to get controls back
+    works in Listen, Play and Breathe
+
+<b>esc wordmark</b>    opens Settings (one sheet)</div>
+  <ul>
+    <li><b>No new screens.</b> One screen, three states of the same stage, one sheet.</li>
+    <li><b>Breathe</b> replaces the tone fields with one ring that grows and shrinks, a word (in, hold, out), a count, and a minute timer. The mood and ambient rows stay.</li>
+    <li><b>See</b> is a layer, not a mode. The scene always draws behind the glass. The eye button only hides the controls.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span>05</span>The visual engine</h2>
+  <p>Same rule as the sound: no memory, no video, a function of the clock and the notes. Canvas 2D, no library.</p>
+  <ul>
+    <li><b>Inputs:</b> time, breath phase (0 to 1), mood colours, and each note the pan plays.</li>
+    <li><b>Breath link:</b> every scene has one "size" value that follows the breath. In Breathe, the scene is the pacer.</li>
+    <li><b>Note link:</b> each handpan note leaves a mark (a ripple, a stroke, a light).</li>
+  </ul>
+  <h3>One scene for each mood</h3>
+  <ul>
+    <li><b class="bl">Calm · Tide.</b> Layered wave lines that rise on the inhale.</li>
+    <li><b class="g">Relax · Ripples.</b> Still water. Each note is a ring that spreads.</li>
+    <li><b class="y">Happy · First light.</b> A soft sun that swells, slow colour bands.</li>
+    <li><b class="o">Energy · Dunes.</b> Particles that follow a wind field.</li>
+    <li><b class="v">Mystic · Ink.</b> One hand-drawn line that draws itself, slowly.</li>
+    <li><b class="bl">Sleep · Drift.</b> Dark colour fields that move very slowly. Dims over time.</li>
+  </ul>
+  <h3>How far can we go</h3>
+  <ul>
+    <li><b>Generative line, colour, particles, hand-drawn strokes:</b> yes, all in the lean stack.</li>
+    <li><b>Video clips of beach and forest:</b> possible, but I would not do it now. Each 10-second loop is 3 to 8 MB, the licence work is the same as for the sounds, and video decode next to audio is the fastest way back to crackles. Keep it as a later, optional pack.</li>
+    <li><b>Shader-grade visuals (WebGL):</b> possible later, one scene at a time, behind the same interface.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span>06</span>Colour</h2>
+  <ul>
+    <li><b>Follow mood</b> (default, built): each mood has its three gradient colours.</li>
+    <li><b>Fixed palette:</b> pick one and it stays for all moods. Lagoon, Deep sea, Forest, Dusk, Sand, Night.</li>
+    <li><b>Night</b> is near black for a dark room. Sleep uses it by default.</li>
+    <li><b>Custom:</b> three colour pickers. Last, if you still want it.</li>
+  </ul>
+  <p>The scenes read the same three colours. Change the palette and the visuals follow with no extra work.</p>
+</section>
+
+<section>
+  <h2><span>07</span>Settings (one sheet, nothing else)</h2>
+  <ul>
+    <li><b>Start routine:</b> what one tap starts. Sound only · sound + breath · sound + breath + See.</li>
+    <li><b>Breath:</b> default preset, session length (1, 3, 5, 10 minutes or open), vibration on the phase change, words on or off.</li>
+    <li><b>Colour:</b> follow mood, or a palette.</li>
+    <li><b>Visuals:</b> scene follows mood or fixed, motion low / normal, auto-hide the controls.</li>
+    <li><b>End:</b> stop after N minutes with a slow fade.</li>
+  </ul>
+  <p>Saved on the phone. No account, no data leaves the device, no tracking of sessions.</p>
+</section>
+
+<section>
+  <h2><span>08</span>Code structure</h2>
+<div class="map">engine/
+  <b>breath.js</b>   <i>new</i>  the clock: patterns, phase, events
+  gen.js            phrase length reads breath.js
+  pan.js            no change
+  ambient.js        swell reads breath.js
+  moods.js          + scene name for each mood
+  <b>visual.js</b>   <i>new</i>  canvas loop, one "size", note marks
+  <b>scenes/</b>     <i>new</i>  one small file for each scene
+  <b>theme.js</b>    <i>new</i>  palettes as three colours
+  <b>store.js</b>    <i>new</i>  settings, saved on the phone
+  main.js           wiring only</div>
+  <p><code class="mono">breath.js</code> is pure data, tested in node like <code class="mono">gen.js</code>. Each scene is one function. A scene that fails cannot break the sound.</p>
+</section>
+
+<section>
+  <h2><span>09</span>Build order</h2>
+  <div class="ph"><div class="n">1</div><div><b>Breath clock and Breathe state.</b> <span class="tag g">small</span><p>Patterns, the ring pacer on the stage, words, timer, vibration, sound on or off. The melody follows the pattern. Most relief for the least code, so it goes first.</p></div></div>
+  <div class="ph"><div class="n">2</div><div><b>Settings sheet, palettes, start routine.</b> <span class="tag g">small</span><p>The one-tap start becomes real here.</p></div></div>
+  <div class="ph"><div class="n">3</div><div><b>Visual engine with two scenes.</b> <span class="tag y">medium</span><p>Tide and Ripples, the eye button, the breath link. Tested on your phone for crackles before more scenes exist.</p></div></div>
+  <div class="ph"><div class="n">4</div><div><b>The other four scenes.</b> <span class="tag y">medium</span><p>One at a time. Each is a small file.</p></div></div>
+  <div class="ph"><div class="n">5</div><div><b>APK.</b> <span class="tag r">heavy</span><p>Full screen, reliable vibration and screen-on. Same route as rdr. Video packs, if ever, come after this.</p></div></div>
+</section>
+
+<section>
+  <h2><span>10</span>Where this can fail</h2>
+  <ul>
+    <li><b>Crackles.</b> Animation and audio compete on a phone. Guard: 30 frames a second, a small canvas scaled up, no blur filters, and step 3 is tested on the phone before step 4.</li>
+    <li><b>Too many choices.</b> Six moods × six layers × five presets × six scenes. Guard: the start routine. One tap, and the rest is optional.</li>
+    <li><b>Breath holds during panic.</b> Guard: the default and the panic preset have no holds.</li>
+    <li><b>Flicker.</b> Guard: slow motion only, no strobing, a low-motion setting.</li>
+    <li><b>Claims.</b> esc guides a pace and gives you something calm to hear and see. It is not a medical device, and the app should say that once, in Settings.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span>11</span>Three things I decided for you. Veto any.</h2>
+  <ul>
+    <li><b>Breathe is a third state of the bottom switch</b>, not a separate screen.</li>
+    <li><b>No video clips for now.</b> Generative scenes only.</li>
+    <li><b>The breath pattern changes the music.</b> In Box, a phrase is 16 s; in 4-7-8 it is 19 s and the hold is near silence. The alternative is that the music keeps its own 10 s cycle and only the guide changes.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span>12</span>Sources</h2>
+  <ul class="src">
+    <li>Fincham et al. 2023, Scientific Reports: breathwork meta-analysis. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/">pmc.ncbi.nlm.nih.gov/articles/PMC9828383</a></li>
+    <li>Slow-paced breathing meta-analysis, Mindfulness 2023, 31 studies. <a href="https://link.springer.com/article/10.1007/s12671-023-02294-2">link.springer.com/article/10.1007/s12671-023-02294-2</a></li>
+    <li>Balban et al. 2023, Cell Reports Medicine: cyclic sighing trial. <a href="https://pubmed.ncbi.nlm.nih.gov/36630953/">pubmed.ncbi.nlm.nih.gov/36630953</a></li>
+    <li>Marchant et al. 2025: square, 4-7-8 and 6 breaths a minute compared. <a href="https://pubmed.ncbi.nlm.nih.gov/39864026/">pubmed.ncbi.nlm.nih.gov/39864026</a></li>
+    <li>Meuret and Ritz 2010: hyperventilation in panic disorder. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2937087">pmc.ncbi.nlm.nih.gov/articles/PMC2937087</a></li>
+    <li>Panic and CO₂ training, symptoms of hyperventilation. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6019126">pmc.ncbi.nlm.nih.gov/articles/PMC6019126</a></li>
+    <li>Meuret on CART, The Physiologist Magazine. <a href="https://www.physiology.org/publications/news/the-physiologist-magazine/in-depth/breathe-easy">physiology.org … breathe-easy</a></li>
+  </ul>
+</section>
+</main></body></html>
