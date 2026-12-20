@@ -9,25 +9,26 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="bokeh" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
 <main>
   <header><span class="wm">esc</span><span id="breath" class="pill raise">6 breaths · min</span></header>
   <h1 id="title"></h1>
   <p id="sub"></p>
   <section id="stage">
     <div id="halo"></div>
-    <div id="pan" class="raise"><button id="ding" class="raise" data-n="-1">D</button></div>
+    <div id="pan" class="raise"><button id="ding" class="raise" data-n="-1"><span>D</span><i class="ring"></i></button></div>
     <div id="slide" class="raise"></div>
   </section>
   <div id="cardbox"><div class="fold"><div class="card raise">
     <div class="row"><b>Pattern change</b><span><i id="rateWord"></i><button id="next" class="sink" aria-label="Next pattern">next</button></span></div>
-    <input id="rate" type="range" min="0" max="100" value="30" style="--p:30%" aria-label="Pattern change rate">
+    <div id="slider" style="--p:30%"><input id="rate" type="range" min="0" max="100" value="30" aria-label="Pattern change rate"><i class="glow"></i></div>
   </div></div></div>
   <nav id="moods" class="chips" aria-label="Melody mood"></nav>
   <nav id="amb" class="chips" aria-label="Ambient sounds"></nav>
   <footer>
-    <div id="mode" class="seg sink"><button data-mode="listen">Listen</button><button data-mode="play">Play</button></div>
+    <div id="mode" class="seg sink"><i class="thumb"></i><button data-mode="listen">Listen</button><button data-mode="play">Play</button></div>
     <button id="layout" class="pill raise">Slide</button>
-    <button id="go" class="raise" aria-label="Play or pause"><span></span></button>
+    <button id="go" class="raise" aria-label="Play or pause"><i class="tri"></i><i class="bars"></i><i class="ring"></i></button>
   </footer>
 </main>
 <script type="module" src="engine/main.js"></script>

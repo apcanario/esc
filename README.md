@@ -5,7 +5,7 @@ esc, from "escape". An instant anxiety relief source for the phone. Four channel
 Live: https://apcanario.github.io/esc/
 
 ## State
-Version 0.5 plays: six melody moods (one handpan scale each), six ambient layers in any mix, two pads (in Play the pattern card slides away and the pan grows), slow-breath pacing in the music. Breathing guide, settings, palettes and visuals are specified in `docs/SPEC.md` and queued in `docs/BACKLOG.md` as the v1 MVP. The Play Store kit is the last build row of v1.
+Version 0.6 plays: six melody moods (one handpan scale each), six ambient layers in any mix, two pads (in Play the pattern card slides away and the pan grows), slow-breath pacing in the music. Every control has a press motion and a vibration where the phone supports it (only the user's touch vibrates, never the engine's notes); soft bokeh drifts behind the glass. Breathing guide, settings, palettes and visuals are specified in `docs/SPEC.md` and queued in `docs/BACKLOG.md` as the v1 MVP. The Play Store kit is the last build row of v1.
 
 ## Why and how it was built
 - Why, in Pedro's words (`portfolio/why.md`): "i love handpan music and it relaxes me in my panic moments, and playing music also helps. I wanted something free, and always available that i could use for those moments." And to share it free: "Mental health help should be available to everyone."
@@ -24,7 +24,8 @@ Run: serve the folder (`python3 -m http.server`) and open `index.html`. Test: `n
 | `engine/ambient.js` | Six ambient layers, any mix: recordings from `audio/`, or synthesised stand-ins |
 | `engine/moods.js` | The melody moods: one scale each, melody shape, tone |
 | `engine/main.js` | Clock, breath pacing, pad, screen |
-| `style.css` | The look: lagoon glass + soft relief |
+| `engine/haptic.js` | Vibration patterns (SPEC §8), one call inside try/catch. Tested in node |
+| `style.css` | The look: lagoon glass + soft relief; press, slide, sweep and bokeh motion |
 
 ## How the melody works
 One breath cycle is 10 s (6 breaths a minute): loudness rises for 4 s and falls for 6 s. A motif fills one cycle. It repeats, and sometimes one note changes. After N repeats the phrase clock makes a related motif (same rhythm or same notes). Each fourth change is a near-silent cycle and then a fully new motif. The "Pattern change" slider sets N from 30 repeats (5 minutes) to 2 repeats (20 seconds).

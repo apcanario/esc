@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.6 — 2026-12-20 — F2 Motion, light and haptics
+Chat: bundle 1 "feel", main chat Claude Sonnet 5.5 (thin); row F2 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §8 on every control of version 0.5)
+- `engine/haptic.js`: the SPEC table, one `buzz()` inside try/catch (no `navigator.vibrate`, nothing happens), levels off / light / full with full fixed until row S1. Light halves the vibration lengths and keeps the gaps of the pause pattern. Pad note = 8 + 10 × velocity ms. Tests: `test/haptic.test.mjs` (6); `npm test` runs both files.
+- Wired: mood chip 10, ambient chip on 12 / off 8, next 10, Slide/Circle 10, Listen/Play 15 (10 if the tapped state is already on), play 20, pause 10-40-10, slider 5 for each 10 % crossed, pad field 16 (velocity 0.8), slide band 16 (0.75), ding 22. Engine notes: none. Sound is scheduled before the vibration call.
+- Press and release: every button sinks to 0.96 in 120 ms and springs back in 260 ms with `cubic-bezier(.2,.9,.3,1.2)` (CSS `scale`, so the pad's centring transform is kept). On raised buttons the raised shadow and highlight moved to `::before`, the pressed shadow to `::after`; press cross-fades them (highlight dims to 25 %), so no box-shadow is animated. A selected chip rests with the pressed layer on. A `.down` class set on pointerdown, not `:active`, so touch and a pad's `preventDefault` behave the same.
+- Chip that becomes selected (mood, or an ambient layer turned on): one sweep of light, 400 ms.
+- Listen/Play: one thumb slides between the positions, 280 ms. The buttons are now equal width, so the thumb moves by transform only and never changes size. Ready for a third state (`--n`).
+- Slider: thumb 1.15 while held; a glow layer over the fill fades in.
+- Play button: triangle and bars cross-morph by transform and opacity, 220 ms; one ring of light expands at each press (320 ms).
+- Mood change: the title slides up 14 px and fades in, 300 ms.
+- Circle and Slide cross-fade (opacity and scale, 320 ms); the Slide/Circle pill fades in and out with Play.
+- Pad note: one ring of light leaves the field, the ding or the band (320 ms), for every note on the pad as the flash already was.
+- Bokeh: seven radial-gradient discs in a fixed CSS layer behind `main`, drifting by transform over 43 to 73 s. At each pad note one disc (by note index) brightens for 320 ms.
+- `prefers-reduced-motion`: no press scale, no spring, no sweep, no ring growth, no thumb slide, no bokeh drift, no layout scale; the fades stay.
+- Markup: ding label in a `span`; slider in `#slider`; `#go` holds `.tri`, `.bars`, `.ring`; `#mode` holds `.thumb`; `#bokeh` before `main`.
+
+Checked
+- `npm test`: 11 of 11 pass. `tools/look.py`: no script error, peaks 0.449 to 0.494.
+- `docs/archive/2026-12-20-f2-feel/check.py` (headless Chrome, `navigator.vibrate` stubbed): every control logged its SPEC pattern once (above); 3 s of engine notes logged nothing; slider 30 to 75 % logged four steps; the switch thumb moved one button width; no script error. Screenshots looked at once: Listen playing, Play + Slide, Play + Circle, slider held.
+
+Not verified
+- Any vibration on a real phone. Chrome on Android needs a prior tap on the page (sticky user activation) before `vibrate` works, so a pad touch before any other tap may not vibrate; after the play button it does. iPhone Safari has no `navigator.vibrate`: no haptics there.
+- The motion, the spring and the bokeh themselves: only end states and logged events were checked. How they feel, and whether the frame rate holds with sound on a phone, is for Pedro.
+
+Decided
+- 320 ms (the SPEC limit) for the pad ring and the bokeh brightening, though "leaves it" and "for a moment" could read longer.
+- Slide bands get the ring and the haptic but no press scale: they are slid across, not pressed.
+- Tapping the state that is already on gives the tap pattern (10), not the switch pattern.
+
+Rejected
+- `:active` for the press: unreliable on touch where the pad calls `preventDefault`.
+- A true path morph of the play icon (clip-path or SVG path): not transform or opacity.
+- Animating the selected chip's colour and border: not transform or opacity; they switch, the shadow layers cross-fade.
+- Bokeh that brightens as a whole layer: with engine notes it would pulse every second.
+
+Archive: `docs/archive/2026-12-20-v05-before-f2/` (version 0.5 files and screenshot), `docs/archive/2026-12-20-f2-feel/` (check script, four screenshots).
+
 ## 0.5 — 2026-12-20 — F1 Play layout
 Chat: bundle 1 "feel", main chat Claude Sonnet 5.5 (thin); row F1 by one fresh Claude Opus 5.5 agent.
 
