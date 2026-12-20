@@ -12,7 +12,7 @@ export function rings(f) {
     for (const lag of [0, ECHO]) {
       const age = f.t - n.t - lag; if (age < 0 || age >= life) continue;
       const r = m * (0.01 + SPREAD * v * age * f.speed), k = 1 - age / life;
-      out.push({ x, y, r, a: 0.5 * Math.min(1, n.v) * k * k * (lag ? 0.6 : 1), c: ((n.n % 3) + 3) % 3 });
+      out.push({ x, y, r, a: 0.5 * Math.min(1, n.v) * k * k * (lag ? 0.6 : 1), c: ((n.n % f.c.length) + f.c.length) % f.c.length });
     }
   }
   return out;

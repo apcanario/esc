@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.19 — 2026-12-20 — S3 Palettes
+Chat: bundle 9 "colour", main chat Claude Sonnet 5.5 (thin); row S3 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §11.5)
+- `engine/theme.js`: a palette has three or four colours (`c`) and its own two base colours (`b`). New: Sunset, Reef (four colours each) and Aurora (three), with the SPEC's numbers. The fixed blue base under every palette and the `dim` number that darkened it are gone; Night now has its own near-black base. `slots(c)` gives the page's four colour slots, `c[i % c.length]`.
+- Follow mood: Calm Lagoon, Relax Reef, Happy Sunset, Energy Dusk, Mystic Aurora, Sleep Night. Each mood in `engine/moods.js` names its palette; the moods' own three colours (`bg`) are gone. Sleep's card still turns to Night.
+- Page: `--c1` to `--c4` (`c[i % c.length]`) and `--b1`, `--b2`, all cross-fading 2.5 s. The body has a fourth soft colour field (lower left) for `--c4`; under the four fields, the palette's base gradient. The settings sheet's darker base mixes the colours with the palette's base, not with the fixed blue. The browser's theme colour follows the base.
+- Scenes: every `% 3` is `% f.c.length`; the `c[2]` of Ink's line and Light's sun core is the palette's last colour. `Visual.colours` cross-fades between palettes of different lengths (each colour fades from the old colour of the same slot).
+- Colour setting: a grid of swatches, five to a row: a raised cell with the palette's gradient (135°) and its name under it; the selected cell sinks and its swatch gets a white ring. Order and "Mood" swatch from mock-up 03: Mood, Lagoon, Sunset, Reef, Aurora, Dusk, Deep sea, Forest, Sand, Night. Press motion, sweep and haptic (10) as every chip.
+- `CLAUDE.md` look rule: "the palette's gradient over its own base". `README.md` (0.19), `package.json` 0.19.0, the page's search description.
+- Tests: the nine palettes, the three new ones word for word, three or four colours and two bases each, the mood defaults, four page slots; every scene draws whole colours with a four-colour palette and reaches its fourth colour.
+- Archived first: `docs/archive/2026-12-20-v18-before-s3/` (0.18 with screenshot). This row's check `check.py`, its output and shots (each mood on follow mood, Sunset, Reef, Aurora, the sheet, See on Reef), the `look.py` output: `docs/archive/2026-12-20-s3-palettes/`.
+
+Decided by the agent
+- Base colours of the six older palettes: the SPEC gives only the new three. Taken from the approved mock-up (`docs/archive/2026-12-20-mock-simplify/mock.html`), so Lagoon keeps its base and the others get a dark base of their own hue. Night keeps its three colours (the mock-up's differ; the SPEC does not change them).
+- Three-colour palettes fill the fourth slot with their first colour (`c[3 % 3]`), so Lagoon now shows a little more of its blue at the lower left. The fourth field is smaller than the other three.
+- The Mood swatch shows the mock-up's fixed ring of colours, not the current mood's palette as in 0.10. Its label is "Mood", as in the scene row: "Follow mood" (the mock-up) wrapped to two lines at 390 px and made the first row taller.
+- `c[2]` becomes the last colour, not `c[2]`, so Sunset's sun core is its gold and Reef's ink its salmon. For three-colour palettes nothing changes.
+
+Rejected: keeping `dim` beside the bases (two ways to darken one thing); the Mood swatch following the current mood (the mock-up shows a fixed ring).
+
+Check: `npm test` 52 of 52. `tools/look.py`: no script error, peaks 0.432 to 0.499. Check script: each mood on follow mood sets its palette (`--c1` to `--c4`, `--b1`, `--b2`, theme colour); each of the nine swatches sets its palette, vibrates 10 and is saved; Night survives a reload; the ten swatches sit in two even rows of 68 px at 390x844; no script error. Not checked: how the new palettes look on a phone, and whether the swatches read at a glance. That is Pedro's.
+
 ## 0.18 — 2026-12-20 — B3 Breathe by need
 Chat: bundle 8 "breathe", main chat Claude Sonnet 5.5 (thin); row B3 by one fresh Claude Opus 5.5 agent.
 

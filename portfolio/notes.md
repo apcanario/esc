@@ -85,3 +85,8 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-20: B3, decided by the agent: the mood row stays under the cards, against the mock-up, because the SPEC keeps it usable in Breathe.
 - 2026-12-20: B3, went wrong and caught by the agent in its own click check: "again" ended the session at once, because the restart checked the end before the new start time was set. Fixed before the commit.
 - 2026-12-20: B3, not checked: how Sleep's 60 s fade sounds, and how the cards and the ring feel on a phone. That is Pedro's, after bundle 8.
+- 2026-12-20: row S3, colour. Three new palettes from the approved mock-ups: Sunset (purple, pink, orange, gold), Reef (blue, aqua, pink, salmon) and Aurora (teal, green, violet). The moods now pick a palette each: Calm Lagoon, Relax Reef, Happy Sunset, Energy Dusk, Mystic Aurora, Sleep Night. The colour setting is a grid of swatches, picked by look, not by name. The repo's look rule changed from "blue, aqua and green" to "the palette's gradient".
+- 2026-12-20: S3, cut: the one blue base under every palette, and the dimmer that tried to make Night dark on top of it. Each palette now brings its own dark base.
+- 2026-12-20: S3, decided by the agent: the SPEC named bases only for the three new palettes, so the six older ones took theirs from the approved mock-up, not from a guess.
+- 2026-12-20: S3, caught by the agent in its first check: the label "Follow mood" broke onto two lines and made the first row of swatches taller than the second. It reads "Mood", as in the scene row.
+- 2026-12-20: S3, not checked: the new colours on a phone. Only Pedro's eyes can say.

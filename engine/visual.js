@@ -23,7 +23,7 @@ export function sceneFor(setting, moodScene) {
 }
 
 export class Visual {
-  // look(): the frame's inputs from the app, { t, size, c: three hex colours, notes, speed, drift, scene }
+  // look(): the frame's inputs from the app, { t, size, c: the palette's three or four hex colours, notes, speed, drift, scene }
   constructor(canvas, look) {
     this.cv = canvas; this.g = canvas.getContext('2d'); this.look = look;
     this.on = false; this.shown = false; this.raf = 0; this.last = -1e9; this.failed = new Set();
@@ -46,11 +46,12 @@ export class Visual {
     if (this.cv.width !== W || this.cv.height !== H) { this.cv.width = W; this.cv.height = H; }
     this.w = w; this.h = h; this.k = W / w;
   }
-  colours(hex, now) { // cross-fade to new colours over FADE seconds; the first colours apply at once
+  colours(hex, now) { // cross-fade to new colours over FADE seconds; the first colours apply at once. A palette of another
+    // length fades each of its colours from the old colour of the same slot, c[i % c.length] (SPEC §11.5).
     const key = hex.join();
     if (key !== this.to) { const target = hex.map(rgb); this.from = this.col ?? target; this.to = key; this.target = target; this.t0 = this.col ? now : -1e9; }
     const k = Math.min(1, (now - this.t0) / (FADE * 1000)), e = k * k * (3 - 2 * k);
-    this.col = this.target.map((c, i) => mix(this.from[i], c, e));
+    this.col = this.target.map((c, i) => mix(this.from[i % this.from.length], c, e));
     return this.col;
   }
   draw(now = performance.now()) {

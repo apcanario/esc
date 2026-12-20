@@ -123,3 +123,11 @@ test('drift: four dark fields move very slowly; they dim with the breath and ove
   assert.equal(drift.dim(0), 1); assert.ok(Math.abs(drift.dim(drift.SETTLE) - drift.DIM) < 1e-9); assert.ok(Math.abs(drift.dim(drift.SETTLE * 3) - drift.DIM) < 1e-9);
   assert.ok(drift.dim(300) < drift.dim(200)); assert.ok(drift.fields(F({ t: 900 }))[0].a < drift.fields(F({ t: 10 }))[0].a * 0.5);
   for (let t = 0; t < 400; t += 7) for (const d of drift.fields(F({ t }))) assert.ok(d.x > 0 && d.x < 390 && d.y > 0 && d.y < 844); });
+
+test('SPEC §11.5: with a four-colour palette every scene draws whole colours, and the fourth colour is used', () => {
+  const four = ['#6a2c91', '#e8457a', '#ff9a4a', '#ffd27a'].map(rgb), notes = [0, 1, 2, 3, 4, 5, 6, 7].map(n => ({ n, t: 18 + n * 0.2, v: 0.8 }));
+  for (const mod of [bokeh, tide, ripples, light, dunes, ink, drift])
+    assert.ok(!/NaN|undefined|null/.test(JSON.stringify(draw(mod, F({ c: four, notes })))), 'whole colours');
+  assert.ok(dunes.particles(F({ c: four })).some(p => p.c === 3));
+  assert.ok(ripples.rings(F({ c: four, notes })).some(r => r.c === 3));
+  assert.ok(drift.fields(F({ c: four })).some(d => d.c === four[3])); });

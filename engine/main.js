@@ -5,7 +5,7 @@ import { MOODS } from './moods.js';
 import { buzz, setLevel } from './haptic.js';
 import { load, save, CHOICES } from './store.js';
 import * as B from './breath.js';
-import { PALETTES, colours } from './theme.js';
+import { PALETTES, colours, slots } from './theme.js';
 import { Visual, sceneFor, NOTES } from './visual.js';
 
 const $ = s => document.querySelector(s);
@@ -215,14 +215,17 @@ function see(on) { S.see = on; S.hush = on; clearTimeout(hideT); render(); buzz(
 const LABEL = { start: { sound: 'Sound', breathe: '+ Breathe', see: '+ See' }, haptics: { off: 'Off', light: 'Light', full: 'Full' },
   scene: { mood: 'Mood', tide: 'Tide', ripples: 'Ripples', light: 'Light', dunes: 'Dunes', ink: 'Ink', drift: 'Drift' }, motion: { normal: 'Normal', low: 'Low' },
   autohide: { true: 'On, 5 s', false: 'Off' } };
-const swatch = c => `linear-gradient(90deg,${c.join(',')})`; // the three colours of a palette, on its chip
+// The Colour setting is a grid of swatches (SPEC §11.5): each palette's gradient, its name under it. Follow mood shows the
+// ring of colours of the approved mock-up (docs/archive/2026-12-20-mock-simplify/mock.html).
+const swatch = c => `linear-gradient(135deg,${c.join(',')})`;
+const MOOD_SW = 'conic-gradient(#2a7fd0,#35c48e,#ff9a4a,#e8457a,#6a2c91,#2a7fd0)';
 function buildSheet(chip, key) {
   const sheet = $('#sheet'), rows = { colour: '#sColour', scene: '#sScene', haptics: '#sHaptics', end: '#sEnd', start: '#sStart', motion: '#sMotion', autohide: '#sHide' };
   for (const [k, sel] of Object.entries(rows)) for (const v of CHOICES[k]) {
     const text = k === 'end' ? (v ? v + ' min' : 'Off')
       : k === 'colour' ? (v === 'mood' ? 'Mood' : PALETTES[v].name) : LABEL[k][v];
     chip($(sel), 'k', k, text); const b = $(sel).lastChild; b.dataset.v = String(v);
-    if (k === 'colour') b.insertAdjacentHTML('afterbegin', `<i class="sw" style="background:${v === 'mood' ? '' : swatch(PALETTES[v].c)}"></i>`);
+    if (k === 'colour') b.insertAdjacentHTML('afterbegin', `<i class="sw" style="background:${v === 'mood' ? MOOD_SW : swatch(PALETTES[v].c)}"></i>`);
   }
   for (const [v, text] of [['circle', 'Tap'], ['slide', 'Slide']]) chip($('#sPad'), 'pad', v, text);
   $('#sPad').addEventListener('click', e => { const v = key(e, 'pad'); if (!v) return; S.layout = v; render(); buzz('tap'); });
@@ -264,9 +267,11 @@ function render() {
   b.classList.toggle('see', S.see); b.classList.toggle('hush', S.see && S.hush); $('#eye').classList.toggle('on', S.see);
   $('#eye').setAttribute('aria-pressed', String(S.see));
   vis?.run(S.see && S.hush, S.playing); // SPEC §11.4: the scene runs only in See with the controls hidden; paused, one still frame
-  const col = colours(S.mode === 'breathe' && S.need === 'sleep' ? 'night' : C.colour, S.mood); // Sleep's card: Night // Colour (SPEC §6): the mood's own three, or one palette; the colours cross-fade (style.css)
-  col.c.forEach((c, i) => b.style.setProperty('--c' + (i + 1), c)); b.style.setProperty('--dim', col.dim);
-  const sw = document.querySelector('#sColour [data-v="mood"] .sw'); if (sw) sw.style.background = swatch(colours('mood', S.mood).c);
+  // Colour (SPEC §11.5): the mood's palette, or one palette; Sleep's card: Night. Four slots --c1 to --c4 take c[i % c.length];
+  // --b1, --b2 are the palette's own base. The colours cross-fade (style.css).
+  const col = colours(S.mode === 'breathe' && S.need === 'sleep' ? 'night' : C.colour, S.mood);
+  slots(col.c).forEach((c, i) => b.style.setProperty('--c' + (i + 1), c)); col.b.forEach((c, i) => b.style.setProperty('--b' + (i + 1), c));
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', col.b[0]);
   const ask = S.mode === 'breathe', head = ask ? 'need' : S.mood; // Breathe asks one question
   $('#title').innerHTML = ask ? 'What do you <i>need?</i>' : `${m.title[0]} <i>${m.title[1]}</i>`;
   b.dataset.need = S.need ? (S.done ? 'done' : 'run') : '';

@@ -20,11 +20,11 @@ export function bands(f) {
     const base = f.h * (y0 + 0.02 * Math.sin(2 * Math.PI * t / dp + i)), amp = f.h * 0.012, pts = [];
     for (let j = 0; j <= POINTS; j++) { const x = f.w * j / POINTS; pts.push([x, base + amp * Math.sin(2 * Math.PI * k * x / f.w + s * t + i * 1.3)]); }
     const turn = (1 - Math.cos(2 * Math.PI * t / cp)) / 2; // 0 to 1 and back, eased
-    return { pts, th: f.h * th, c: mix(f.c[i % 3], f.c[(i + 1) % 3], turn), a: 0.07 + 0.03 * f.size };
+    return { pts, th: f.h * th, c: mix(f.c[i % f.c.length], f.c[(i + 1) % f.c.length], turn), a: 0.07 + 0.03 * f.size };
   });
 }
 export function draw(g, f) {
-  const s = sun(f), core = lift(f.c[2], 0.75), halo = lift(f.c[1], 0.6);
+  const s = sun(f), core = lift(f.c[f.c.length - 1], 0.75), halo = lift(f.c[1], 0.6);
   let gr = g.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 2.4);
   gr.addColorStop(0, css(halo, 0.42 * s.a)); gr.addColorStop(0.5, css(halo, 0.06)); gr.addColorStop(1, css(halo, 0));
   g.fillStyle = gr; g.fillRect(s.x - s.r * 2.4, s.y - s.r * 2.4, s.r * 4.8, s.r * 4.8);

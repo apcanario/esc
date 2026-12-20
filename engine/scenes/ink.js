@@ -42,7 +42,7 @@ export function tip(f) {
   return { x, y, r: 5 + 3 * f.size, a: 0.35 * s.a };
 }
 export function draw(g, f) {
-  const c = lift(f.c[2], 0.55);
+  const c = lift(f.c[f.c.length - 1], 0.55);
   g.lineCap = 'round'; g.lineJoin = 'round';
   for (const s of segments(f)) {
     g.beginPath(); g.moveTo(s.p[0], s.p[1]); g.lineTo(s.q[0], s.q[1]);

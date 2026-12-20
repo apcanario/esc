@@ -8,15 +8,19 @@
 @property --c1{syntax:'<color>';inherits:true;initial-value:#2a7fd0}
 @property --c2{syntax:'<color>';inherits:true;initial-value:#19b3b0}
 @property --c3{syntax:'<color>';inherits:true;initial-value:#35c48e}
-@property --dim{syntax:'<number>';inherits:true;initial-value:0}
+@property --c4{syntax:'<color>';inherits:true;initial-value:#2a7fd0}
+@property --b1{syntax:'<color>';inherits:true;initial-value:#0b3558}
+@property --b2{syntax:'<color>';inherits:true;initial-value:#0f5a4c}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none;touch-action:manipulation;
-  transition:--c1 2.5s,--c2 2.5s,--c3 2.5s,--dim 2.5s;
+  transition:--c1 2.5s,--c2 2.5s,--c3 2.5s,--c4 2.5s,--b1 2.5s,--b2 2.5s;
+  /* the palette's gradient (SPEC §11.5): four slots, --cN = c[(N-1) % c.length] (main.js), over the palette's own base */
   background:radial-gradient(110vw 48vh at 88% 6%,color-mix(in srgb,var(--c1) 80%,transparent),transparent 70%),
     radial-gradient(120vw 52vh at 2% 42%,color-mix(in srgb,var(--c2) 85%,transparent),transparent 70%),
     radial-gradient(130vw 56vh at 82% 80%,color-mix(in srgb,var(--c3) 80%,transparent),transparent 70%),
-    linear-gradient(rgba(3,8,12,var(--dim)),rgba(3,8,12,var(--dim))),linear-gradient(170deg,#0b3558,#0c4a5c 55%,#0f5a4c)}
+    radial-gradient(90vw 40vh at 8% 100%,color-mix(in srgb,var(--c4) 70%,transparent),transparent 70%),
+    linear-gradient(170deg,var(--b1),color-mix(in srgb,var(--b1),var(--b2)) 55%,var(--b2))}
 body.boot{transition:none} /* the saved colours apply at load without a cross-fade from the default */
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 main{--gap:clamp(8px,1.7vh,16px);height:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:var(--gap);
@@ -176,13 +180,13 @@ body[data-need=done] #again{display:block}
 @media (prefers-reduced-motion:reduce){#needs{transform:none}body[data-mode=breathe] #pan,#guide .gring.down{scale:1}}
 
 /* Settings sheet (SPEC §11.2): opened from the settings button. It slides up from the bottom (transform, 320 ms) over a scrim that
-   fades in; glass and relief like the cards, on a darker base of the mood's own colours so the page under it does not show
+   fades in; glass and relief like the cards, on a darker base of the palette's colours and its own base so the page under it does not show
    through (no backdrop blur). Reduced motion: fades only. */
 #scrim{position:fixed;inset:0;z-index:2;background:rgba(2,22,34,.55);opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s}
 #sheet{position:fixed;z-index:3;left:0;right:0;bottom:0;max-width:440px;max-height:92%;margin:0 auto;overflow-y:auto;overscroll-behavior:contain;
   border-radius:30px 30px 0 0;padding:16px 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;
-  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05)),linear-gradient(rgba(3,8,12,var(--dim)),rgba(3,8,12,var(--dim))),
-    linear-gradient(165deg,color-mix(in srgb,var(--c1) 45%,#0b3558),color-mix(in srgb,var(--c2) 35%,#0c4a5c) 60%,color-mix(in srgb,var(--c3) 30%,#0f5a4c));
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05)),
+    linear-gradient(165deg,color-mix(in srgb,var(--c1) 45%,var(--b1)),color-mix(in srgb,var(--c2) 35%,color-mix(in srgb,var(--b1),var(--b2))) 60%,color-mix(in srgb,var(--c3) 30%,var(--b2)));
   transform:translateY(104%);visibility:hidden;transition:transform .32s cubic-bezier(.3,.8,.3,1),visibility 0s .32s}
 body.sheet #scrim{opacity:1;visibility:visible;transition:opacity .32s ease,visibility 0s}
 body.sheet #sheet{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.3,.8,.3,1),visibility 0s}
@@ -192,9 +196,13 @@ body.sheet #sheet{transform:none;visibility:visible;transition:transform .32s cu
 #sheet .chips button{padding:10px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:11.5px}
 #sheet small{font-family:'Instrument Serif',serif;font-style:italic;font-size:11px;font-weight:400;opacity:.75}
 #sheet .chips button:disabled{opacity:.42;cursor:default}
-/* Colour (SPEC §6): seven chips in two rows, each with a bar of its three colours; Mood shows the mood's own */
-#sColour,#sScene{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-#sColour .sw{display:block;width:28px;height:7px;border-radius:4px;margin-bottom:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+#sScene{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Colour (SPEC §11.5): a grid of swatches, five a row: each raised cell holds the palette's gradient, its name under it
+   (mock-up 03). The selected one sinks like a chip and its swatch gets a white ring. */
+#sColour{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#sheet #sColour button{padding:6px 6px 7px;font-size:10.5px;gap:5px}
+#sColour .sw{display:block;align-self:stretch;height:36px;border-radius:11px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+#sColour button.on .sw{outline:2px solid #fff;outline-offset:2px}
 #sheet .pace{margin-top:8px}#sheet .pace h3{margin:0 0 0 4px}
 /* "More": one raised row; its rows unfold below it (main.js: slide and fade, 320 ms); the chevron turns, 280 ms */
 #more{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:13px 18px;border-radius:18px;font-size:13px;font-weight:500;text-align:left}

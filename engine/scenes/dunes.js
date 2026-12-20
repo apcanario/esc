@@ -21,7 +21,7 @@ export function particles(f) {
     const pts = TAIL.map(d => at(f, i, t - d)), u = pts[0][2];
     if (pts.some((p, j) => j && p[0] > pts[j - 1][0])) continue; // the streak crosses the wrap: skip this frame (it is invisible there)
     const edge = Math.min(1, u / 0.15, (1 - u) / 0.15);
-    out.push({ pts: pts.map(([x, y]) => [x, y]), c: i % 3, a: (0.22 + 0.2 * f.size) * edge * (0.6 + 0.4 * hash(i, 0, 5)) });
+    out.push({ pts: pts.map(([x, y]) => [x, y]), c: i % f.c.length, a: (0.22 + 0.2 * f.size) * edge * (0.6 + 0.4 * hash(i, 0, 5)) });
   }
   return out;
 }
@@ -39,7 +39,7 @@ export function ridges(f) {
 }
 export function draw(g, f) {
   ridges(f).forEach((p, i) => {
-    const c = f.c[i % 3];
+    const c = f.c[i % f.c.length];
     g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (let j = 1; j < p.length; j++) g.lineTo(p[j][0], p[j][1]);
     g.strokeStyle = css(lift(c, 0.45), 0.16 + 0.04 * i); g.lineWidth = 1.2; g.stroke();
     g.lineTo(f.w, f.h); g.lineTo(0, f.h); g.closePath(); g.fillStyle = css(c, 0.06); g.fill();

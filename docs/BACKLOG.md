@@ -22,9 +22,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 
 ## Queue (v1 MVP)
 
-### Bundle 9 — colour
-- **S3. Palettes.** SPEC §11.5: three or four colours a palette, each with its own base; Sunset, Reef, Aurora; the mood defaults; the swatch grid; `CLAUDE.md` look rule. Every `% 3` and `c[2]` in `engine/scenes/` and `style.css` follows the palette length.
-
 ### Bundle 10 — scenes
 - **V4. Tide, Rings, Light.** SPEC §11.6, with the draw-time print in `tools/look.py`. Reference: `esc-mock-04.jpg`.
 - **V5. Wind, Ink, Drift.** SPEC §11.6. Reference: `esc-mock-04.jpg`.

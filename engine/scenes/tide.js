@@ -19,7 +19,7 @@ export function draw(g, f) {
   const ls = lines(f);
   g.lineWidth = 1.5;
   ls.forEach((p, i) => {
-    const c = f.c[i % 3];
+    const c = f.c[i % f.c.length];
     g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (let j = 1; j < p.length; j++) g.lineTo(p[j][0], p[j][1]);
     g.strokeStyle = css(lift(c, 0.45), 0.22 + 0.04 * i); g.stroke();
     g.lineTo(f.w, f.h); g.lineTo(0, f.h); g.closePath(); g.fillStyle = css(c, 0.05); g.fill();

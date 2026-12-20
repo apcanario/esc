@@ -1,0 +1,5 @@
+screenshot docs/archive/2026-12-20-s3-palettes/look-390x844.jpg
+canvas with the controls visible: drawn pixels 0, opacity 0
+recordings loaded: rain leaves birds river waves
+peaks (all layers on): {"calm": 0.438, "relax": 0.432, "happy": 0.499, "energy": 0.458, "mystic": 0.474, "sleep": 0.433}
+script errors: []

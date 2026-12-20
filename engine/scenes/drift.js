@@ -17,7 +17,7 @@ export function fields(f) {
   const t = f.t * f.speed, m = Math.max(f.w, f.h), light = dim(f.t) * (0.75 + 0.25 * f.size);
   return FIELDS.map((d, i) => {
     const u = 2 * Math.PI * t / d.p + i * 1.7;
-    return { x: (d.x + d.ax * Math.sin(u)) * f.w, y: (d.y + d.ay * Math.sin(0.73 * u + 0.9)) * f.h, r: d.r * m, c: f.c[i % 3], a: 0.34 * light };
+    return { x: (d.x + d.ax * Math.sin(u)) * f.w, y: (d.y + d.ay * Math.sin(0.73 * u + 0.9)) * f.h, r: d.r * m, c: f.c[i % f.c.length], a: 0.34 * light };
   });
 }
 export function draw(g, f) {

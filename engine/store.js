@@ -7,7 +7,7 @@ export const CHOICES = {
   start: ['sound', 'breathe', 'see'],    // what the play button starts: sound · sound + Breathe · sound + Breathe + See
   haptics: ['off', 'light', 'full'],
   end: [0, 10, 20, 30, 60],              // stop after N minutes, 0 = off, with a 20 s fade
-  colour: ['mood', 'lagoon', 'deep', 'forest', 'dusk', 'sand', 'night'], // follow mood, or one palette (SPEC §6, engine/theme.js)
+  colour: ['mood', 'lagoon', 'sunset', 'reef', 'aurora', 'dusk', 'deep', 'forest', 'sand', 'night'], // follow mood, or one palette (SPEC §11.5, engine/theme.js ORDER)
   scene: ['mood', 'tide', 'ripples', 'light', 'dunes', 'ink', 'drift'], // Visuals: the scene follows the mood, or one fixed scene
   motion: ['normal', 'low'],             // Visuals: low halves the speeds and stops the bokeh drift
   autohide: [true, false],               // See: the controls hide again 5 s after a tap brings them back
