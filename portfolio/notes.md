@@ -121,3 +121,4 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-20: G2, his earlier "two notes a second on the slowest setting" holds for four moods (2.0 to 4.9 at the slow end). Sleep and Mystic are slower on purpose in the brief. Measured, not heard.
 - 2026-12-20: Pedro, after he heard 0.26 on the phone: "Melody sounds great". The second Gemini brief is the one that worked; M1 and M2 went to the archive on his word.
 - 2026-12-20: Pedro, of the settings sheet: the "done" and "next" buttons "look like they are pressed". They were drawn sunk, the same as a chosen chip.
+- 2026-12-20: "done" and "next" made raised on his order (0.27). Caught by Pedro on the phone, not by any agent: a sunk idle button looked like a chosen chip.

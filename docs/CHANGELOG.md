@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27 — 2026-12-20 — U1 "done" and "next" are raised buttons
+Chat: Claude Fable 5.2, in the Learning Project, on Pedro's direct order. No agent ran. His words: "The done and next button look like they are pressed"; then "Yes correct the buttons".
+- `index.html`: `#done` and `#next` have the class `raise` (was `sink`). They now look like the unselected chips and sink only while pressed. The press motion and the haptics are unchanged.
+- Cause: `sink` is also the surface of a chosen chip, so two idle buttons read as chosen.
+- Check: `npm test` 73 of 73; no script error; the sheet looked at once: `docs/archive/2026-12-20-u1/sheet.jpg`. Archived first: `docs/archive/2026-12-20-v26-before-u1/`.
+- Not verified: the look on his phone.
+
 ## 2026-12-20, 21:43 — Pedro's verdict on 0.26; rows M1 and M2 archived
 Chat: Claude Fable 5.2, in the Learning Project. No app change.
 - His words after he heard 0.26 on the phone: "Melody sounds great, m1 and m2 can go to the archive." The two rows are saved as they stood: `docs/archive/2026-12-20-rows-m1-m2.md`. The line that asked him to listen to 0.26 left the backlog.

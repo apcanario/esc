@@ -1,7 +1,7 @@
 {
   "name": "esc",
   "private": true,
-  "version": "0.26.0",
+  "version": "0.27.0",
   "type": "module",
   "scripts": {
     "test": "node --test test/gen.test.mjs test/haptic.test.mjs test/breath.test.mjs test/store.test.mjs test/theme.test.mjs test/visual.test.mjs",
