@@ -1,13 +1,22 @@
 # esc
 
-esc, from "escape". A generative handpan soundscape for the phone: melodies in one handpan scale, ambient layers, slow-breath pacing, and a pad to play on top. Sibling of rdr. Lean: plain HTML, CSS and ES modules, Web Audio, no build step, no dependencies.
+esc, from "escape". An instant anxiety relief source for the phone. Four channels: a generative handpan over ambient recordings (ears), a pad to fidget on (hands), guided breathing (breath, planned), calm generative visuals (eyes, planned). Sibling of rdr. Lean: plain HTML, CSS and ES modules, Web Audio, no build step, no dependencies.
 
-Run: serve the folder (`python3 -m http.server`) and open `index.html`. Test: `npm test`.
+## State
+Version 0.4 plays: six melody moods (one handpan scale each), six ambient layers in any mix, two pads, slow-breath pacing in the music. Breathing guide, settings, palettes and visuals are specified in `docs/SPEC.md` and queued in `docs/BACKLOG.md` as the v1 MVP. The Play Store kit is the last build row of v1.
+
+## Why and how it was built
+- Why: Pedro wanted a relaxing handpan soundscape in the style of Malte Marten, then named the real purpose: instant anxiety relief, "not just the handpan".
+- How: research first, then questions, then the build. The first four versions were made in one afternoon in one Fable 5.2 chat. From v1 on, a thin Sonnet 5.5 chat runs one fresh Opus 5.5 agent for each backlog row (`docs/RUN.md`).
+- Research that shaped it: frequency claims (432 Hz, binaural beats, "1111 Hz") did not hold up and were left out; slow breathing did and is the core. Scales are in only with checked sources (`docs/scales.md`). Recordings are CC0 with a source row each (`audio/README.md`).
+- The full story: `docs/HISTORY.md`. Every decision and version: `docs/CHANGELOG.md`. Notes for the case study: `portfolio/notes.md`.
+
+Run: serve the folder (`python3 -m http.server`) and open `index.html`. Test: `npm test`. Look: `python3 tools/look.py`.
 
 ## Parts
 | File | Job |
 |---|---|
-| `engine/pan.js` | Handpan voice (modal synthesis: fundamental, octave, fifth above), scales, reverb and limiter bus |
+| `engine/pan.js` | Handpan voice (modal synthesis, tuned to one measured real note), six scales, reverb and limiter bus |
 | `engine/gen.js` | Generative melody: motif, mutation, phrase clock. Pure data, tested in node |
 | `engine/ambient.js` | Six ambient layers, any mix: recordings from `audio/`, or synthesised stand-ins |
 | `engine/moods.js` | The melody moods: one scale each, melody shape, tone |
@@ -17,4 +26,4 @@ Run: serve the folder (`python3 -m http.server`) and open `index.html`. Test: `n
 ## How the melody works
 One breath cycle is 10 s (6 breaths a minute): loudness rises for 4 s and falls for 6 s. A motif fills one cycle. It repeats, and sometimes one note changes. After N repeats the phrase clock makes a related motif (same rhythm or same notes). Each fourth change is a near-silent cycle and then a fully new motif. The "Pattern change" slider sets N from 30 repeats (5 minutes) to 2 repeats (20 seconds).
 
-Scales and their sources: `docs/scales.md`. History: `docs/CHANGELOG.md`. Dated artifacts: `docs/archive/`.
+Rules for agents: `CLAUDE.md`. Specification: `docs/SPEC.md`. Queue: `docs/BACKLOG.md`. Scales and their sources: `docs/scales.md`. Dated artifacts: `docs/archive/`.

@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Serve the repo, load the page in headless Chrome, press play, save a phone screenshot, print errors and peaks."""
+import functools, http.server, json, os, sys, threading
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/esc-look.jpg'
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+handler = functools.partial(Quiet, directory=ROOT)
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+url = f'http://127.0.0.1:{srv.server_address[1]}/index.html'
+
+PEAKS = '''async () => {
+  const { SCALES, makeBus, strike, tap } = await import('./engine/pan.js');
+  const { Stream } = await import('./engine/gen.js');
+  const { Ambient, LAYERS } = await import('./engine/ambient.js');
+  const { MOODS } = await import('./engine/moods.js');
+  const out = {};
+  for (const [k, m] of Object.entries(MOODS)) {
+    const ctx = new OfflineAudioContext(2, 44100 * 30, 44100), bus = makeBus(ctx), g = ctx.createGain();
+    g.gain.value = m.pan; g.connect(bus.input); bus.tone.frequency.value = m.tone;
+    const amb = new Ambient(ctx, bus.pre, 10); await amb.load(); amb.set(LAYERS, 0.3);
+    const st = new Stream(5, m), sc = SCALES[m.scale];
+    for (let c = 0; c < 3; c++) for (const e of st.nextCycle(1)) {
+      const t = c * 10 + e.s * 10 / m.steps + 0.05;
+      if (e.n === -2) tap(ctx, g, t, e.v); else strike(ctx, g, e.n === -1 ? sc.ding : sc.notes[e.n], t, e.v, { ding: e.n === -1, bright: m.bright });
+    }
+    const d = (await ctx.startRendering()).getChannelData(0); let p = 0;
+    for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a > p) p = a; }
+    out[k] = +p.toFixed(3);
+  }
+  return out;
+}'''
+
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--autoplay-policy=no-user-gesture-required'])
+    pg = b.new_page(viewport={'width': 390, 'height': 844}, device_scale_factor=3)
+    errors = []
+    pg.on('pageerror', lambda e: errors.append(str(e)))
+    pg.goto(url); pg.wait_for_timeout(600); pg.click('#go'); pg.wait_for_timeout(6000)
+    pg.screenshot(path=OUT, type='jpeg', quality=90)
+    print('screenshot', OUT)
+    print('recordings loaded:', pg.evaluate('document.body.dataset.files'))
+    print('peaks (all layers on):', json.dumps(pg.evaluate(PEAKS)))
+    print('script errors:', errors)
+    b.close()
+sys.exit(1 if errors else 0)

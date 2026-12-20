@@ -1,5 +1,28 @@
 # Changelog
 
+## Hand-over — 2026-12-20 — process, spec and v1 backlog (no app change)
+Chat: Learning Project, model Fable 5.2, no agents.
+
+Pedro, 20 Dec 2026
+- "I like the plan." The plan of the same day is accepted, with its three decisions: Breathe is a third state of the bottom switch; no video clips for now; the breath pattern changes the music.
+- The build leaves Fable: a thin Sonnet 5.5 chat with Opus 5.5 agents, from a backlog.
+- The plan, the process and "everything here" must be recorded in the changelog, the README and the case-study prep, and in the second brain.
+- The Play Store artifacts are made at the end of the v1 implementation.
+
+Written
+- `CLAUDE.md`: the rules, modelled on rdr's and adapted (one breath clock, CC0 only, no health claim outside the spec).
+- `docs/SPEC.md`: what exists at 0.4 and how v1 must work: breath patterns with their seconds and words, Breathe, settings, palettes, the six scenes, limits.
+- `docs/RUN.md`: how a chat works a bundle. One starter prompt for every bundle; it also resumes a stopped chat.
+- `docs/BACKLOG.md`: the v1 MVP in six bundles, ten rows: breath (B1, B2), settings and colour (S1, S2), visual engine (V1), scenes (V2, V3), ship (A1 Pages and APK, A2 Play Store kit), case study (P1).
+- `docs/HISTORY.md` and `portfolio/notes.md`: the story and the dated notes of 20 Dec 2026.
+- `tools/look.py`: the one check besides `npm test`.
+- `README.md`: purpose, state, why and how.
+
+Rejected
+- Proposals by chats: esc follows rdr here. Pedro adds rows.
+- A script that prints the next prompt (as in the Learning repo): one fixed starter prompt does the same with no code.
+- The case files (`case.toml`, `case.md`) now: `why` and the use line must be Pedro's own words, so they are row P1.
+
 ## 0.4 — 2026-12-20 — Freesound files, voice tuned to a real note
 Chat: Learning Project, model Fable 5.2.
 
