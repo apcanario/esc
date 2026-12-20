@@ -1,6 +1,6 @@
 # esc
 
-esc, from "escape". An instant anxiety relief source for Pedro's phone: a generative handpan over ambient recordings, a pad to fidget on, guided breathing, and calm visuals. A web page, later wrapped in an APK. One user, one phone.
+esc, from "escape". An instant anxiety relief source for Pedro's phone: a generative handpan over ambient recordings, a pad to fidget on, guided breathing, and calm visuals. A web page, later wrapped in an APK. Made for Pedro first, published free for anyone: no price, no ads, no purchases, no account, no data leaving the phone.
 
 ## Read first
 - `docs/SPEC.md` is what the app is and how v1 must work. Decisions there are settled; do not reopen them.

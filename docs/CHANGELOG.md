@@ -1,5 +1,12 @@
 # Changelog
 
+## The why — 2026-12-20 (no app change)
+Chat: Learning Project, model Fable 5.2, no agents.
+
+- Pedro gave the why in his own words, 16:21. Saved as written in `portfolio/why.md`.
+- Consequence for the product: esc is for him first and published free for anyone. No price, no ads, no purchases, no account, no data leaving the phone. `CLAUDE.md` said "One user, one phone"; corrected. `docs/SPEC.md` §1, `README.md`, row A2 (free listing) and row P1 (`why` source) updated.
+- Still pending from him: the use line. It needs real use first.
+
 ## Spec change — 2026-12-20 — feel (no app change)
 Chat: Learning Project, model Fable 5.2, no agents.
 

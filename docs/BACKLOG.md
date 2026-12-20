@@ -15,7 +15,7 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 - Listen to version 0.4 on the phone. Report what sounds wrong (voice, a recording, a mood). No agent can hear.
 - After bundle 1: feel the haptics and the motion on the phone. The artifact page may not vibrate; a phone browser on the live page does. Report what is too weak, too strong or too slow.
 - After bundle 4: use See on the phone for 5 minutes with sound. Report any crackle. Bundle 5 adds four more scenes on the same engine.
-- Before bundle 7: your own words for `why` and for how you use esc. No chat writes those two lines.
+- Before bundle 7: your own words for how you use esc (the `why` is given: `portfolio/why.md`). No chat writes that line.
 
 ## Queue (v1 MVP)
 
@@ -40,10 +40,10 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 
 ### Bundle 6 — ship
 - **A1. Pages and APK.** GitHub Pages deploy of `main` and a Capacitor Android wrap, full screen, screen kept on while playing, vibration confirmed in the APK (if `navigator.vibrate` is too weak there, say so in the changelog; a haptics plugin is a dependency and needs its own row), as in `apcanario/rdr` (read its workflow and `capacitor.config.json`; copy the method, not its rules). `docs/INSTALL.md`. If a workflow file cannot be pushed, save it under `docs/archive/` and add a line to "For Pedro".
-- **A2. Play Store kit.** As in rdr's `store/` and `tools/make_icon.py`, `tools/make_store.py`: icon set, feature graphic, phone screenshots taken from the built app, short and full description, a privacy text that says no data leaves the phone, and the line that esc is not a medical device. All in `store/`.
+- **A2. Play Store kit.** As in rdr's `store/` and `tools/make_icon.py`, `tools/make_store.py`: icon set, feature graphic, phone screenshots taken from the built app, short and full description, a free listing with no ads and no purchases, a privacy text that says no data leaves the phone, and the line that esc is not a medical device. All in `store/`.
 
 ### Bundle 7 — case study
-- **P1. Portfolio folder.** `portfolio/case.toml`, `case.md`, `shots/`, from `docs/HISTORY.md`, `portfolio/notes.md` and the changelog, to the contract in `apcanario/portfolio` (`docs/CASE-PROMPT.md`, `docs/CONTRACT.md`, `docs/TONE.md`). `why` and `[outcome].use` are Pedro's own words; if he has not given them, leave both marked pending.
+- **P1. Portfolio folder.** `portfolio/case.toml`, `case.md`, `shots/`, from `docs/HISTORY.md`, `portfolio/notes.md` and the changelog, to the contract in `apcanario/portfolio` (`docs/CASE-PROMPT.md`, `docs/CONTRACT.md`, `docs/TONE.md`). `why` comes from `portfolio/why.md`, cleaned only of typing noise and marked for his approval. `[outcome].use` is his own words; if he has not given it, leave it marked pending.
 
 ## Carried
 

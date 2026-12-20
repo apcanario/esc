@@ -6,7 +6,8 @@ esc, from "escape". An instant anxiety relief source for the phone. Four channel
 Version 0.4 plays: six melody moods (one handpan scale each), six ambient layers in any mix, two pads, slow-breath pacing in the music. Breathing guide, settings, palettes and visuals are specified in `docs/SPEC.md` and queued in `docs/BACKLOG.md` as the v1 MVP. The Play Store kit is the last build row of v1.
 
 ## Why and how it was built
-- Why: Pedro wanted a relaxing handpan soundscape in the style of Malte Marten, then named the real purpose: instant anxiety relief, "not just the handpan".
+- Why, in Pedro's words (`portfolio/why.md`): "i love handpan music and it relaxes me in my panic moments, and playing music also helps. I wanted something free, and always available that i could use for those moments." And to share it free: "Mental health help should be available to everyone."
+- It began as a relaxing handpan soundscape in the style of Malte Marten. The purpose he then named: instant anxiety relief, "not just the handpan".
 - How: research first, then questions, then the build. The first four versions were made in one afternoon in one Fable 5.2 chat. From v1 on, a thin Sonnet 5.5 chat runs one fresh Opus 5.5 agent for each backlog row (`docs/RUN.md`).
 - Research that shaped it: frequency claims (432 Hz, binaural beats, "1111 Hz") did not hold up and were left out; slow breathing did and is the core. Scales are in only with checked sources (`docs/scales.md`). Recordings are CC0 with a source row each (`audio/README.md`).
 - The full story: `docs/HISTORY.md`. Every decision and version: `docs/CHANGELOG.md`. Notes for the case study: `portfolio/notes.md`.
