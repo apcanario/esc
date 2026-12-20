@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20, 23:10 — Privacy page for Google Play (no app change)
+Chat: Claude Opus 5.5, in the Learning Project, on Pedro's direct order. No row; no agent ran.
+
+- `privacy.html` (from `store/privacy.md`), served by Pages at https://apcanario.github.io/esc/privacy.html. `pages.yml` copies it into `dist/` after the build, so it never reaches the APK.
+- Contact on the store and the policy: pedro.canario.92@gmail.com (Pedro, 20 Dec 2026: his secondary address, his name on it). `store/privacy.md` points to it.
+
 ## 2026-12-20, 23:05 — Signed Play bundle in CI (no app change)
 Chat: Claude Opus 5.5, in the Learning Project, on Pedro's direct order (set up Google Play and get the apps uploaded). No row: his direct instruction. No agent ran.
 

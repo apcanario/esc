@@ -13,4 +13,4 @@ esc collects no data. No data leaves the phone.
 
 esc guides a pace. It is not a medical device.
 
-Questions: open an issue at https://github.com/apcanario/esc/issues
+Questions: pedro.canario.92@gmail.com. The page served for Google Play: https://apcanario.github.io/esc/privacy.html
