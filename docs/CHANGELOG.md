@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.23 — 2026-12-20 — G1 A formula for each mood
+Chat: Claude Fable 5.2, in the Learning Project, on Pedro's direct order ("I would like you to follow them before we move on to the tasks ... and let's see if this works"). Not a bundle of `docs/RUN.md`; no agent ran. The brief is Gemini's, pasted by Pedro: `docs/archive/2026-12-20-gemini-melody-brief.md`.
+
+Done (SPEC §12)
+- `engine/breath.js`: `steps(moodSteps, id, group = 2)`. Group 3 or 4 gives the nearest multiple of the group, at least two groups.
+- `engine/moods.js`: a `formula` for each mood, with the brief's numbers. Sleep is 16 steps, density 0.22, span 6.
+- `engine/gen.js`: new. A frozen base (Euclidean rhythm turned by whole groups, pickups, ghost taps, seeded numbers) is read by `realize` into one cycle: chord of the cycle, weighted notes (chord, interval, gap fill, contour, semitone guard, cadence), two-hand notes, offsets. `Stream` reads the base as A, A', A, B and resets on a change of mood, scale, density, steps, span or breath. `rng`, `newMotif`, `mutate`, `repeatsFor`, `Stream` are still exported; `exhaleStep` is new.
+- `engine/pan.js`: `strike` takes `pan`, `attack`, `tapGain`; a stereo panner for each note; partials 3 and 4 lower from MIDI 67 to 0.55 at 74.
+- `engine/main.js`: `mood()` gives the stream the formula, the id and the scale's notes; `tick` uses `e.off`; `hit` gives the side, the attack and the hand noise.
+- Tests: 63 of 63 (were 57). New: 8 equal cycles for each mood and seed; the phrase keeps its onsets and A returns; mood switch resets at once; no semitone pair inside the window for Sleep and Mystic (5 seeds, 20 cycles); holds for all six moods with Box and 4-7-8; groups in every pattern.
+- `README.md`, `docs/SPEC.md` §3 and §12, `package.json` 0.23.0. Backlog: rows M1 and M2 reworded to the new engine.
+
+Decided by the chat
+- The existing test "with settle the melody is the same as before the clock" is retired. It proved equality with v0.6 note for note; the brief replaces the formula, so both cannot hold. The brief's "every existing test passes" is met for the other 56.
+- `group` is in `formula` (the brief lists it there) and `main.js` reads `formula.group`.
+- The Euclidean pattern is the closed form `(i × k) mod steps < k`, which gives the pattern of Bjorklund's algorithm up to rotation; the rotation is applied after.
+- The semitone guard is a weight of 0.02 as the brief says, so it is rare, not impossible. Measured over 200 seeds × 20 cycles: Sleep 0, Mystic 0, Relax 0, Happy 0, Calm 67, Energy 53 (their windows are short and their scales have close pairs).
+- Cadence boost × 10 for a stable note on the last note of B; the brief says "strongly".
+- The Energy boost for E♭ to F♯ is tied to the `ostinato` contour, which only Energy has.
+- `mutate` stays exported and tested but the stream no longer calls it: A' and B come from the base.
+
+Rejected: a second test file; a new module for the formula (the brief names the five files).
+
+Against the repo's rules, by his order: "a new formula is a new module, or it waits" (CLAUDE.md) and "no Fable" (RUN.md). Against an older line of his: "less chord driven, more melody driven". The chords here only weight the notes; no chord is struck.
+
+Check: `npm test` 63 of 63. `tools/look.py`: no script error, peaks 0.428 to 0.507 with all layers on, scenes within the draw budget. Four cycles of each mood printed for his review: `docs/archive/2026-12-20-g1-four-cycles.txt`. Archived first: `docs/archive/2026-12-20-v22-before-g1/`.
+
+Not verified: how it sounds. Not changed: the note pace (0.53 to 1.11 notes a second; Pedro asked for 2 or more, row M1), the background level (X1), the crackles (X2). One more node for each note (the panner) is more load on a phone; X2 must count it.
+
 ## 2026-12-20 — Phone test report: bundle 12 written (no version change)
 Chat: Claude Fable 5.2, in the Learning Project. No app code changed.
 

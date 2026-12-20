@@ -83,17 +83,18 @@ test('melody: hold steps carry only a ding at the hold start; loudness follows s
   }
 });
 
-test('with settle the melody is the same as before the clock', () => {
-  // v0.6 formula, copied from docs/archive/2026-12-20-v06-before-b1/engine/gen.js through a dynamic import
-  return import('../docs/archive/2026-12-20-v06-before-b1/engine/gen.js').then(old => {
-    for (const [steps, span, density] of [[16, 8, 0.42], [12, 8, 0.36], [8, 5, 0.34], [16, 8, 0.62]]) {
-      const a = new Stream(42, { steps, span, density, breath: 'settle' }), b = new old.Stream(42, { steps, span, density });
-      for (let i = 0; i < 500; i++) {
-        const x = a.nextCycle(0.5), y = b.nextCycle(0.5); assert.equal(x.length, y.length);
-        x.forEach((e, k) => { assert.equal(e.s, y[k].s); assert.equal(e.n, y[k].n); close(e.v, y[k].v, 1e-12); });
-      }
-    }
-  });
+// Retired on 2026-12-20 (0.23): 'with settle the melody is the same as before the clock'. It proved that B1 changed no
+// note of v0.6. The melody formula was replaced on Pedro's order (SPEC §12), so that equality ended on purpose.
+
+test('steps with a group: threes stay threes and fours stay fours in every pattern', () => {
+  for (const id of ORDER) {
+    for (const ms of [12]) { const n = steps(ms, id, 3); assert.equal(n % 3, 0, `${id} ${n}`); assert.ok(n >= 6); }
+    for (const ms of [16]) { const n = steps(ms, id, 4); assert.equal(n % 4, 0, `${id} ${n}`); assert.ok(n >= 8); }
+    for (const ms of [8, 12, 16]) assert.equal(steps(ms, id, 2), steps(ms, id)); // the default is the old rule
+  }
+  assert.deepEqual(ORDER.map(id => steps(12, id, 3)), [12, 12, 9, 18, 24]);
+  assert.deepEqual(ORDER.map(id => steps(16, id, 4)), [16, 16, 12, 24, 32]);
+  assert.equal(steps(1, 'small', 4), 8); assert.equal(steps(1, 'small', 3), 6);
 });
 
 test('count: the second of the phase, 1 up to the phase length rounded up', () => {

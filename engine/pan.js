@@ -55,30 +55,34 @@ export function makeBus(ctx, dest = ctx.destination) {
   return { input, tone, wet, master, pre: comp };
 }
 
-// One struck note. vel 0..1. ding = the low centre note (longer, rounder).
-export function strike(ctx, out, midi, t, vel = 0.7, { ding = false, bright = 1 } = {}) {
+// One struck note. vel 0..1. ding = the low centre note (longer, rounder). pan: -1 left to 1 right (the hand's side).
+// attack: seconds of the rise. tapGain: level of the hand noise. The mood's formula gives the last two (engine/moods.js).
+export function strike(ctx, out, midi, t, vel = 0.7, { ding = false, bright = 1, pan = 0, attack = 0.004, tapGain = 0.5 } = {}) {
   const f = hz(midi), v = Math.max(0.05, Math.min(1, vel));
-  const g = ctx.createGain(); g.gain.value = 1; g.connect(out);
+  const g = ctx.createGain(); g.gain.value = 1; let end0 = g;
+  if (ctx.createStereoPanner) { end0 = ctx.createStereoPanner(); end0.pan.value = pan; g.connect(end0); }
+  end0.connect(out);
+  const high = midi < 67 ? 1 : Math.max(0.55, 1 - 0.45 * (midi - 67) / 7); // the high fields stay warm on a phone speaker
   // Partial levels and decays follow a measured real note (audio/pan/c-sharp-3.mp3): strong fifth-above
   // and double octave, which also carry the note on a phone speaker; a short low body tone on the ding.
   const parts = [
     [1, 1, ding ? 5.5 : 3.8],
     [1.0025, 0.28, ding ? 4.5 : 3.0],              // slow beat = shimmer
     [2, (ding ? 0.5 : 0.42) * bright * (0.6 + 0.4 * v), ding ? 3.2 : 2.3],
-    [3, 0.42 * bright * (0.5 + 0.5 * v), 2.0],
-    [4, 0.2 * bright * v, 3.0],
+    [3, 0.42 * bright * (0.5 + 0.5 * v) * high, 2.0],
+    [4, 0.2 * bright * v * high, 3.0],
   ];
   if (ding) parts.push([0.55, 0.3, 0.7]);
   let end = 0;
   for (const [ratio, amp, dec] of parts) {
     const o = ctx.createOscillator(), e = ctx.createGain();
     o.frequency.value = f * ratio; e.gain.setValueAtTime(0, t);
-    e.gain.linearRampToValueAtTime(0.17 * v * amp, t + 0.004);
+    e.gain.linearRampToValueAtTime(0.17 * v * amp, t + attack);
     e.gain.exponentialRampToValueAtTime(0.0001, t + dec);
     o.connect(e); e.connect(g); o.start(t); o.stop(t + dec + 0.05); end = Math.max(end, dec);
   }
-  tap(ctx, g, t, v * 0.5, Math.min(f * 5, 4500));
-  setTimeout(() => g.disconnect(), (t - ctx.currentTime + end + 0.3) * 1000);
+  tap(ctx, g, t, v * tapGain, Math.min(f * 5, 4500));
+  setTimeout(() => { g.disconnect(); end0.disconnect(); }, (t - ctx.currentTime + end + 0.3) * 1000);
 }
 
 // Unpitched hand tap (ghost note), also the attack of each strike.

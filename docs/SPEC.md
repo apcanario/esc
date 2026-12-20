@@ -35,7 +35,7 @@ A pattern is a list of phases. A phase has a kind (`in`, `hold`, `out`), a lengt
 - `small` is the panic preset: small breaths through the nose, no holds. Do not tell the user to take a deep breath.
 - `box` and `478` carry the label "optional".
 - The module answers, for a pattern and a time: the phase index, the progress in the phase (0 to 1), the kind, the word, and a "size" from 0 to 1 (rises in `in`, stays in a hold, falls in `out`).
-- The melody phrase is one cycle. Steps in a cycle = the mood's steps × cycle ÷ 10, rounded to an even number. Loudness follows "size". In a hold phase only a ding at its start may sound.
+- The melody phrase is one cycle. Steps in a cycle = the mood's steps × cycle ÷ 10, rounded to the nearest multiple of the mood's group (3 or 4, §12), at least two groups. With no group given the old rule holds: rounded to an even number. Loudness follows "size". In a hold phase only a ding at its start may sound.
 - The ambient swell follows "size".
 
 ## 4. Breathe (third state of the bottom switch: Listen · Play · Breathe)
@@ -192,3 +192,17 @@ Rule for all six: the scene fills the screen; every mark is born, lives and fade
 | Wind, was Dunes (Energy) | Streaks along a wind field, each fades in and out along its length; as many as the budget allows (aim 250 streaks of 16 segments) |
 | Ink (Mystic) | Five lines. Each draws itself for 60 % of its life, rests, then fades out; a new one is born as an old one ends. Width follows speed, like a brush; the head glows |
 | Drift (Sleep) | About 150 stars and five aurora curtains that sway very slowly |
+
+## 12. A formula for each mood (Pedro, 20 Dec 2026, 20:38)
+Pedro was not satisfied with the melodies of 0.22, asked Gemini for a way to improve them, and ordered its brief to be followed as written: `docs/archive/2026-12-20-gemini-melody-brief.md`. That brief is the specification of this section; the numbers of each mood are in `engine/moods.js` (`formula`). This section replaces the melody line of §2 ("it repeats, mutates").
+
+- Each mood has its own rules instead of one random walk: a beat group (Relax and Mystic count in threes, the others in fours), 2 to 4 chords, stable notes, a contour over the breath (arch, pendulum, ascend, ostinato, wide, descend), weights for how far a note moves, and its own gestures and attack.
+- Rhythm: a Euclidean pattern over the steps of the breath, turned by whole groups; a ding on step 0; sometimes a soft ding where the out-breath starts; soft pickups one step before a strong note. Holds are as in §3.
+- Notes: chosen by weight from the mood's scale. Chord notes are preferred; small moves are preferred; a leap is followed by a step back; the contour pulls; two notes a semitone apart are kept out of each other's time window (weight × 0.02, so it is rare, not impossible); Energy favours E♭ to F♯.
+- Gestures: a second note with the other hand at a consonant interval (3, 4, 5, 7 or 12 semitones), 14 ms later; ghost taps only on an empty step before a strong note.
+- Phrase: one base (rhythm and seeded numbers) is read four ways, A, A', A, B. The chord moves on each breath. A' and B vary the last two notes; B ends on a stable note. The base is never changed, so A returns. The pace-of-change slider still sets when a new base comes; each fourth change still has one near-silent breath first.
+- Timing: each event has its own offset from the seed (the mood's swing on odd steps, plus -4 to +10 ms). `engine/main.js` uses no `Math.random()` for the melody.
+- Voice: each tone field sounds on its side (even fields left, odd fields right, pan 0.32); the two highest partials are lower from G4 up (to 0.55 at D5); the attack time and the hand noise come from the mood.
+- Sleep has 16 steps, density 0.22 and 6 tone fields (was 8, 0.34, 5).
+- Not changed by this section: the note pace. It stays near 0.5 to 1.1 notes a second (measured, `docs/archive/2026-12-20-g1-four-cycles.txt`). Row M1 of the backlog changes it.
+

@@ -1,0 +1,42 @@
+
+Calm · D Kurd · 16 steps of 0.625 s · group 4
+A  chord 0 | D  ·  ·  7   ·  ·  5  7   5  ·  ·  3   ·  ·  5  ·  |  D3 A4 F4 A4 F4 D4 F4
+A' chord 1 | D  ·  ·  6   ·  ·  5  6   5  ·  ·  3   ·  ·  1  ·  |  D3 G4 F4 G4 F4 D4 B♭3
+A  chord 2 | D  ·  ·  6   ·  ·  4  6   4  ·  ·  2   ·  ·  4  ·  |  D3 G4 E4 G4 E4 C4 E4
+B  chord 3 | D  ·  ·  7   ·  ·  5  6   5  ·  ·  3   ·  ·  4  ·  |  D3 A4 F4 G4 F4 D4 E4
+
+Relax · D Celtic · 12 steps of 0.833 s · group 3
+A  chord 0 | D  ·  4   2  ·  ·   1  ·  ·   4+1·  ·  |  D3 F4 D4 C4 F4+C4
+A' chord 1 | D  ·  4   2  ·  ·   3  ·  ·   2+5·  ·  |  D3 F4 D4 E4 D4+G4
+A  chord 0 | D  ·  4   2  ·  ·   1  ·  ·   4+1·  ·  |  D3 F4 D4 C4 F4+C4
+B  chord 1 | D  ·  4   2  ·  ·   3  ·  ·   1+0·  ·  |  D3 F4 D4 E4 C4+A3
+
+Happy · D SaBye · 16 steps of 0.625 s · group 4
+A  chord 0 | D  ·  4  2   4  ·  7+4·   6  ·  7  ·   6+3·  1  ·  |  D3 D4 B3 D4 A4+D4 F♯4 A4 F♯4+C♯4 A3
+A' chord 1 | D  ·  2  0   2  ·  4+1·   4  ·  5  ·   3+6·  2  ·  |  D3 B3 G3 B3 D4+A3 D4 E4 C♯4+F♯4 B3
+A  chord 2 | D  ·  4  2   4  ·  6+3·   4  ·  6  ·   5+2·  2  ·  |  D3 D4 B3 D4 F♯4+C♯4 D4 F♯4 E4+B3 B3
+B  chord 3 | D  ·  3  1   3  ·  6+3·   5  ·  7  ·   7+4·  1  ·  |  D3 C♯4 A3 C♯4 F♯4+C♯4 E4 A4 A4+D4 A3
+
+Energy · D Hijaz · 16 steps of 0.625 s · group 4
+A  chord 0 | D  ·  2  4   2  7  ·  4   6  ·  4  ·   3  4  ·  6  |  D3 D4 F♯4 D4 C5 F♯4 A4 F♯4 E♭4 F♯4 A4
+A' chord 1 | D  ·  2  1   2  7  ·  5   7  ·  5  ·   4  6  ·  3  |  D3 D4 C4 D4 C5 G4 C5 G4 F♯4 A4 E♭4
+A  chord 0 | D  ·  2  4   2  7  ·  4   6  ·  4  ·   3  4  ·  6  |  D3 D4 F♯4 D4 C5 F♯4 A4 F♯4 E♭4 F♯4 A4
+B  chord 1 | D  ·  2  1   2  7  ·  5   7  ·  5  ·   4  3  ·  5  |  D3 D4 C4 D4 C5 G4 C5 G4 F♯4 E♭4 G4
+
+Mystic · D Akebono · 12 steps of 0.833 s · group 3
+A  chord 0 | D  ·  3   2  ·  ·   4  ·  ·   5+0·  ·  |  D3 E4 D4 F4 A4+A3
+A' chord 1 | D  ·  4   1  ·  ·   5  ·  ·   2+1·  ·  |  D3 F4 B♭3 A4 D4+B♭3
+A  chord 2 | D  ·  3   3  ·  ·   5  ·  ·   3+0·  ·  |  D3 E4 E4 A4 E4+A3
+B  chord 0 | D  ·  3   2  ·  ·   5  ·  ·   0+3·  ·  |  D3 E4 D4 A4 A3+E4
+
+Sleep · F Low Pygmy · 16 steps of 0.625 s · group 4
+A  chord 0 | D  ·  ·  4   2  ·  ·  ·   4  ·  ·  ·   5  ·  ·  ·  |  F3 F4 C4 F4 G4
+A' chord 1 | D  ·  ·  3   1  ·  ·  ·   3  ·  ·  ·   1  ·  ·  ·  |  F3 E♭4 A♭3 E♭4 A♭3
+A  chord 2 | D  ·  ·  2   3  ·  ·  ·   2  ·  ·  ·   4  ·  ·  ·  |  F3 C4 E♭4 C4 F4
+B  chord 3 | D  ·  ·  2   0  ·  ·  ·   2  ·  ·  ·   0  ·  ·  ·  |  F3 C4 G3 C4 G3
+calm    notes/s 0.72  semitone clashes in 4000 cycles: 67
+relax   notes/s 0.55  semitone clashes in 4000 cycles: 0
+happy   notes/s 0.95  semitone clashes in 4000 cycles: 0
+energy  notes/s 1.11  semitone clashes in 4000 cycles: 53
+mystic  notes/s 0.56  semitone clashes in 4000 cycles: 0
+sleep   notes/s 0.53  semitone clashes in 4000 cycles: 0

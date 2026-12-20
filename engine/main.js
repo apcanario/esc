@@ -22,7 +22,9 @@ let play0 = 0, stopAt = 0, fading = false; // End setting: where play started, w
 const FADE = 20; // seconds of the End fade (SPEC §5)
 const running = () => S.mode === 'breathe' && S.need && !S.done; // a Breathe card is running
 const sessEnd = () => sess0 + B.NEEDS[S.need].min * 60;
-const mood = () => ({ ...MOODS[S.mood], steps: B.steps(MOODS[S.mood].steps, S.breath), breath: S.breath }), scale = () => SCALES[mood().scale];
+// The mood as the melody engine reads it: its formula's fields beside its own, the steps of this breath pattern, the scale's notes.
+const mood = () => { const m = MOODS[S.mood]; return { ...m, ...m.formula, id: S.mood, steps: B.steps(m.steps, S.breath, m.formula.group),
+  midiNotes: SCALES[m.scale].notes, breath: S.breath }; }, scale = () => SCALES[mood().scale];
 const midiOf = n => (n === -1 ? scale().ding : scale().notes[n]);
 
 // ---------- audio ----------
@@ -39,7 +41,9 @@ function applyMood(sec = 3) {
 }
 function applyAmb(sec = 2) { if (amb) amb.set(S.playing ? S.amb : [], sec); }
 function hit(n, t, v) {
-  if (n === -2) tap(ctx, panGain, t, v); else strike(ctx, panGain, midiOf(n), t, v, { ding: n === -1, bright: mood().bright });
+  const m = mood(); // a tone field sounds on its own side of the shell: even fields left, odd fields right
+  if (n === -2) tap(ctx, panGain, t, v);
+  else strike(ctx, panGain, midiOf(n), t, v, { ding: n === -1, bright: m.bright, pan: n < 0 ? 0 : (n % 2 ? 1 : -1) * 0.32, attack: m.formula.attack, tapGain: m.formula.tapGain });
   setTimeout(() => flash(n), Math.max(0, (t - ctx.currentTime) * 1000));
   notes.push({ n, t, v }); if (notes.length > NOTES) notes.shift();
 }
@@ -48,7 +52,7 @@ function tick() {
   while (cycleT + step * dur < ctx.currentTime + 0.3) {
     if (step === 0) { events = S.mode !== 'play' ? stream.nextCycle(S.rate) : []; breathe(cycleT); }
     const t = cycleT + step * dur;
-    for (const e of events) if (e.s === step) hit(e.n, t + (e.s ? Math.random() * 0.024 : 0), e.v);
+    for (const e of events) if (e.s === step) hit(e.n, t + (e.off ?? 0), e.v);
     if (++step >= m.steps) { step = 0; cycleT += cyc; }
   }
   if (running()) { // the session end is checked here, so it never waits for a frame
