@@ -20,7 +20,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 - After bundle 10: use See on the phone for 5 minutes on each scene. Report any that stutters, heats the phone or does not hold the eye.
 - Now: listen to 0.24 (the voice: thump, twang, longer tail). Say what is too much or too little: thump, twang, tail.
 - Now: listen to 0.25. Is the Background slider at a good default (70)? Does any crackle remain? If yes: say which sounds were on, and try once with all sounds off.
-- Read `why` and `[outcome].use` in `portfolio/case.toml`. They are your words of 20 Dec 2026, cut and joined by a chat. Change any word that is not yours.
 
 ## Queue (v1 MVP)
 

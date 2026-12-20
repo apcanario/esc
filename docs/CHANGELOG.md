@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20, 22:04 — Pedro agreed `why` and `use` (no app change)
+Chat: Claude Fable 5.2, in the Learning Project. His words: "That's fine. I don't have to hide my anxiety. Shit happens. I just don't want to make that my whole personality." `portfolio/case.toml` and `portfolio/why.md` say so; the line that asked him to read them left the backlog. The reuse of his dictation for the portfolio's home and the other cases is row W1 of `apcanario/portfolio`.
+
 ## 2026-12-20, 21:52 — P1 Portfolio folder (no app change)
 Chat: Claude Fable 5.2, in the Learning Project, on Pedro's direct order ("Let's get the portfolio page ready for this one"). No agent ran. Contract: `apcanario/portfolio` `docs/CONTRACT.md`, `docs/TONE.md`, `docs/CASE-PROMPT.md`, read at commit `a250448`.
 
