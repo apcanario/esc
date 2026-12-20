@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.18 — 2026-12-20 — B3 Breathe by need
+Chat: bundle 8 "breathe", main chat Claude Sonnet 5.5 (thin); row B3 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §11.3)
+- Breathe asks "What do you need?" (the title) and shows four raised cards on the stage, with the SPEC's names, lines and lengths: Panic (`small`, 5 min), Calm down (`sigh`, 5 min), Unwind (`settle`, 5 min), Sleep (`settle`, 10 min). One tap starts a card, and the sound if it was off. No pattern names, no length choice. The cards are data in `engine/breath.js` (`NEEDS`, `NEED_ORDER`), checked word for word by a test; Box and 4-7-8 stay in the clock and its tests, and no control reaches them.
+- Running view: the ring, the word of the phase, "<card> · m:ss left"; the title fades out. A tap on the ring stops the card and returns to the cards. At the end the ring rests and shows one button, "again", which restarts the same card; the sound goes on (on Settle).
+- Sleep: the colours cross-fade to Night when it starts (whatever the Colour setting); in the last 60 s the master gain ramps linearly to 0, then the sound stops (pause). Night stays until the cards come back.
+- `engine/store.js`: the keys `breath`, `len`, `vibrate`, `words` are gone; a saved value of them is ignored (new test). The guide's vibration (15 ms each phase change) goes through `buzz`, so it follows Haptics; the words always show.
+- Gone with the old Breathe card: the five pattern chips, the length chips, the sound on/off chip and the count of seconds.
+- Feel (§8): cards are raised buttons (press motion, tap 10); the ring sinks to .96 and springs back on press (tap 10); "again" is a raised pill (tap 10). Cards slide up and fade in, 320 ms; the guide fades, 320 ms; reduced motion: fades only. In See the cards and "again" hide with the controls; the ring and the word stay.
+- `README.md` (0.18), `package.json` 0.18.0.
+- Archived first: `docs/archive/2026-12-20-v17-before-b3/` (0.17 with screenshot). This row's shots (cards, Panic running, "again", Sleep on Night, cards at 375x667), the click check `check.py` and its output, the `look.py` output: `docs/archive/2026-12-20-b3-breathe-by-need/`.
+
+Decided by the agent
+- The scale line and the mood row stay in Breathe (SPEC §4 keeps the mood row usable; §11.1 lists them on home). Mock-up 02 leaves them out; the four cards still fit at 375x667.
+- The running view shows no count of seconds: §11.3 lists the ring, the word, the name and the time left.
+- Switching to Breathe no longer starts the sound; the cards show first, and a card starts it.
+- Pause during a card holds its time left; play goes on from there (and Sleep's fade starts again from now if it had begun).
+- Leaving Breathe, or tapping the ring, ends a card; the music returns to Settle. At the end the card's name sits over "again"; a tap on the resting ring also returns to the cards.
+- Mock-up 02's extra line "through the nose" under the ring is not added: it is not in the SPEC.
+
+Caught by the agent in its check: "again" ended at once, because `restart()` runs `tick()`, which saw the old session start. The session start is now set before `restart()`.
+
+Rejected: keeping a sound on/off chip (no control for it in §11.3); hiding the mood row as in the mock-up (it would reopen §4 and needs a size jump of the stage).
+
+Check: `npm test` 49 of 49. `tools/look.py`: no script error, peaks 0.430 to 0.487. Click check (audio clock moved forward by a test-only offset to reach the ends): cards; Panic runs ("slow out", "Panic · 4:56 left"); ring tap returns to the cards; Calm down ends with "again"; "again" restarts at 4:59; Sleep sets `--c1` #161d30 (Night) and at its end the sound is paused and "again" shows; ring tap returns to the cards and Lagoon; Listen restores the mood title; vibrations 15 (state), 10 (taps), 15 (phases); no script error. Not checked: that Sleep's 60 s fade is heard as a smooth fade (the gain node is private; only the stop is checked), and the feel of the cards and the ring on a phone. That is on Pedro's list after bundle 8.
+
 ## 0.17 — 2026-12-20 — F3 See only, and the note pulse
 Chat: bundle 7 "simple", main chat Claude Sonnet 5.5 (thin); row F3 by one fresh Claude Opus 5.5 agent.
 

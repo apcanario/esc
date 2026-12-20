@@ -22,9 +22,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 
 ## Queue (v1 MVP)
 
-### Bundle 8 — breathe
-- **B3. Breathe by need.** SPEC §11.3: the four cards, fixed lengths, the running view, "again", Sleep's fade and Night, the settings keys removed from `engine/store.js` with their tests. Reference: `esc-mock-02.jpg`.
-
 ### Bundle 9 — colour
 - **S3. Palettes.** SPEC §11.5: three or four colours a palette, each with its own base; Sunset, Reef, Aurora; the mood defaults; the swatch grid; `CLAUDE.md` look rule. Every `% 3` and `c[2]` in `engine/scenes/` and `style.css` follows the palette length.
 

@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { PATTERNS, ORDER, DEFAULT, cycle, at, size, curve, steps, marks } from '../engine/breath.js';
+import { PATTERNS, ORDER, DEFAULT, cycle, at, size, curve, steps, marks, NEEDS, NEED_ORDER } from '../engine/breath.js';
 import { rng, newMotif, Stream } from '../engine/gen.js';
 
 const close = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} != ${b}`);
@@ -115,3 +115,12 @@ test('ORDER is the SPEC table order and holds every pattern once', () => {
   assert.deepEqual(ORDER, ['settle', 'sigh', 'small', 'box', '478']);
   assert.deepEqual([...ORDER].sort(), Object.keys(PATTERNS).sort());
 });
+test('SPEC §11.3: four cards, their lines, patterns and lengths; no card reaches Box or 4-7-8', () => {
+  assert.deepEqual(NEED_ORDER, Object.keys(NEEDS));
+  assert.deepEqual(NEED_ORDER.map(k => [NEEDS[k].name, NEEDS[k].line, NEEDS[k].pattern, NEEDS[k].min]), [
+    ['Panic', 'Small, slow breaths through the nose. No deep breath.', 'small', 5],
+    ['Calm down', 'Two breaths in, one long breath out.', 'sigh', 5],
+    ['Unwind', 'In for 4, out for 6. Slow and even.', 'settle', 5],
+    ['Sleep', 'Long, slow out. The sound fades.', 'settle', 10]]);
+  for (const k of NEED_ORDER) { assert.ok(PATTERNS[NEEDS[k].pattern]); assert.ok(!['box', '478'].includes(NEEDS[k].pattern)); }
+  assert.ok(PATTERNS.box && PATTERNS['478']); });

@@ -1,0 +1,5 @@
+screenshot docs/archive/2026-12-20-b3-breathe-by-need/look-390x844.jpg
+canvas with the controls visible: drawn pixels 0, opacity 0
+recordings loaded: rain river birds waves leaves
+peaks (all layers on): {"calm": 0.469, "relax": 0.451, "happy": 0.487, "energy": 0.477, "mystic": 0.45, "sleep": 0.43}
+script errors: []

@@ -1,0 +1,11 @@
+cards {"mode": "breathe", "need": "", "playing": false, "title": "What do you need?", "word": "", "left": "", "again": "none", "needs": "visible", "c1": "#2a7fd0", "vib": "15"}
+panic running {"mode": "breathe", "need": "run", "playing": true, "title": "What do you need?", "word": "slow out", "left": "Panic \u00b7 4:56 left", "again": "none", "needs": "hidden", "c1": "#2a7fd0", "vib": "15 10 15"}
+ring tapped {"mode": "breathe", "need": "", "playing": true, "title": "What do you need?", "word": "", "left": "", "again": "none", "needs": "visible", "c1": "#2a7fd0", "vib": "15 10 15 10"}
+calm running {"mode": "breathe", "need": "run", "playing": true, "title": "What do you need?", "word": "in", "left": "Calm down \u00b7 4:59 left", "again": "none", "needs": "hidden", "c1": "#2a7fd0", "vib": "15 10 15 10 10"}
+calm at end {"mode": "breathe", "need": "done", "playing": true, "title": "What do you need?", "word": "", "left": "Calm down", "again": "block", "needs": "hidden", "c1": "#2a7fd0", "vib": "15 10 15 10 10"}
+again {"mode": "breathe", "need": "run", "playing": true, "title": "What do you need?", "word": "in", "left": "Calm down \u00b7 4:59 left", "again": "none", "needs": "hidden", "c1": "#2a7fd0", "vib": "15 10 15 10 10 10"}
+sleep running {"mode": "breathe", "need": "run", "playing": true, "title": "What do you need?", "word": "in", "left": "Sleep \u00b7 9:58 left", "again": "none", "needs": "hidden", "c1": "#161d30", "vib": "15 10 15 10 10 10 10 10"}
+sleep at end {"mode": "breathe", "need": "done", "playing": false, "title": "What do you need?", "word": "", "left": "Sleep", "again": "block", "needs": "hidden", "c1": "#161d30", "vib": "15 10 15 10 10 10 10 10 15 15"}
+back to cards {"mode": "breathe", "need": "", "playing": false, "title": "What do you need?", "word": "", "left": "", "again": "none", "needs": "visible", "c1": "#2a7fd0", "vib": "15 10 15 10 10 10 10 10 15 15 10"}
+listen {"mode": "listen", "need": "", "playing": false, "title": "Slow water", "word": "", "left": "", "again": "none", "needs": "hidden", "c1": "#2a7fd0", "vib": "15 10 15 10 10 10 10 10 15 15 10 15"}
+script errors: []

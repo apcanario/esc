@@ -61,3 +61,14 @@ export function marks(id, n) {
   }
   return out;
 }
+
+// Breathe by need (SPEC §11.3): four cards, each a pattern and a fixed length in minutes. Box and 4-7-8 stay above,
+// with their tests; no card reaches them. Lengths: Balban et al. 2023, Bentley et al. 2023; Sleep's 10 minutes is a
+// design choice with no study behind it.
+export const NEEDS = {
+  panic: { name: 'Panic',     line: 'Small, slow breaths through the nose. No deep breath.', pattern: 'small',  min: 5 },
+  calm:  { name: 'Calm down', line: 'Two breaths in, one long breath out.',                  pattern: 'sigh',   min: 5 },
+  unwind:{ name: 'Unwind',    line: 'In for 4, out for 6. Slow and even.',                   pattern: 'settle', min: 5 },
+  sleep: { name: 'Sleep',     line: 'Long, slow out. The sound fades.',                      pattern: 'settle', min: 10 },
+};
+export const NEED_ORDER = ['panic', 'calm', 'unwind', 'sleep'];

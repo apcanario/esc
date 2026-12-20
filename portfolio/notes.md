@@ -80,3 +80,8 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-20: F3, caught by the agent while checking the SPEC's "1.5 px line" against its "transform only" rule: a ring that grows by scaling also thickens. Kept transform only; the line is 1.5 px when it is brightest and widens as it fades. A browser trick for a fixed line width was tried and does not work with a CSS scale.
 - 2026-12-20: F3, cut: the old canvas habit of drawing while hidden (a window resize or a colour fade drew frames nobody saw).
 - 2026-12-20: F3, not checked: how the ring and the fade feel on a phone. That is Pedro's, after bundle 7.
+- 2026-12-20: row B3, Breathe by need built from SPEC §11.3 and mock-up 02. Breathe now asks "What do you need?" and shows four cards: Panic, Calm down, Unwind, Sleep. One tap starts one; no pattern names, no length chips. Pedro's evening rule: "Someone in panic needs a simple fix, not a circuit board."
+- 2026-12-20: B3, cut: the five pattern chips, the length chips, the sound on/off chip, the count of seconds, and four settings (breath pattern, length, vibration, words). Box and 4-7-8 stay in the clock, unreachable.
+- 2026-12-20: B3, decided by the agent: the mood row stays under the cards, against the mock-up, because the SPEC keeps it usable in Breathe.
+- 2026-12-20: B3, went wrong and caught by the agent in its own click check: "again" ended the session at once, because the restart checked the end before the new start time was set. Fixed before the commit.
+- 2026-12-20: B3, not checked: how Sleep's 60 s fade sounds, and how the cards and the ring feel on a phone. That is Pedro's, after bundle 8.
