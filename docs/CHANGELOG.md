@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-20, 23:05 — Signed Play bundle in CI (no app change)
+Chat: Claude Opus 5.5, in the Learning Project, on Pedro's direct order (set up Google Play and get the apps uploaded). No row: his direct instruction. No agent ran.
+
+Done
+- `android/app/build.gradle`: a `release` signing config read from the environment (ESC_KEYSTORE_PATH, ESC_KEYSTORE_PASSWORD, ESC_KEY_ALIAS, ESC_KEY_PASSWORD), used only when the keystore path is set. The committed debug key still signs the debug APK only.
+- `.github/workflows/apk.yml`: when the four secrets ESC_KEYSTORE_B64, ESC_KEYSTORE_PASSWORD, ESC_KEY_ALIAS, ESC_KEY_PASSWORD exist, the run also builds `bundleRelease`, checks with jarsigner that the bundle is signed by the upload key, and keeps it as the artifact `esc-release-aab`. Without them the run says so and builds the debug APK only. Recipe copied from `apcanario/4rk4d3` (rlx).
+- Pedro made one upload key for rlx, esc and rdr on his computer (`pedro-upload`) and set the secrets with a script; no key or password passed through the chat.
+
+Decided
+- versionCode stays the run number of this workflow, so every Play upload is higher than the last. Renaming this workflow file resets it.
+
+Not verified: the first CI run of the new step.
+
 ## 2026-12-20, 22:04 — Pedro agreed `why` and `use` (no app change)
 Chat: Claude Fable 5.2, in the Learning Project. His words: "That's fine. I don't have to hide my anxiety. Shit happens. I just don't want to make that my whole personality." `portfolio/case.toml` and `portfolio/why.md` say so; the line that asked him to read them left the backlog. The reuse of his dictation for the portfolio's home and the other cases is row W1 of `apcanario/portfolio`.
 
