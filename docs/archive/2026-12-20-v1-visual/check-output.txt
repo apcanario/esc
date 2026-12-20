@@ -1,0 +1,20 @@
+canvas pixels [585, 1266] (screen 1170 x 2532, half = 585 x 1266)
+bokeh CSS layer gone: True
+Tide, Listen, sound on: {"fps": 29.8, "timedPerSec": 29.8, "scriptMsMean": 0.48, "scriptMsP95": 2, "scriptMsMax": 4.1}
+eye: See on {'cls': 'playing see hush', 'mode': 'listen', 'header': '0', 'guide': '0'} vibrate [12]
+Tide, See, sound on: {"fps": 30, "timedPerSec": 30, "scriptMsMean": 0.365, "scriptMsP95": 0.5, "scriptMsMax": 2.8}
+tap: controls back {'cls': 'playing see', 'mode': 'listen', 'header': '1', 'guide': '0'} vibrate []
+5.6 s later (auto-hide): {'cls': 'playing see hush', 'mode': 'listen', 'header': '0', 'guide': '0'}
+tap again, then a tap on the title (no control): hidden again {'cls': 'playing see hush', 'mode': 'listen', 'header': '0', 'guide': '0'}
+eye: See off {'cls': 'playing', 'mode': 'listen', 'header': '1', 'guide': '0'} vibrate [8]
+sheet height 776 scrolls: True
+scene chips ['Mood*', 'Tide', 'Ripples'] motion chips ['Normal*', 'Low', 'Auto-hidein See, 5 s*'] See start chip disabled: False
+chosen Ripples, Low, auto-hide off and on: vibrate [10, 10, 8, 12] stored {'scene': 'ripples', 'motion': 'low', 'autohide': True}
+sheet content height 831
+Ripples, Listen, sound on: {"fps": 29.9, "timedPerSec": 29.9, "scriptMsMean": 0.416, "scriptMsP95": 0.6, "scriptMsMax": 3.4}
+Ripples, See, sound on: {"fps": 30, "timedPerSec": 30, "scriptMsMean": 0.385, "scriptMsP95": 0.5, "scriptMsMax": 3.7}
+Ripples made to fail: frames drawn in 2 s 59 | audio True | no page error: True
+start "+ See": play gives {'cls': 'playing see hush', 'mode': 'breathe', 'header': '0', 'guide': '1'}
+Tide, Breathe and See, sound on: {"fps": 30, "timedPerSec": 30, "scriptMsMean": 0.538, "scriptMsP95": 0.8, "scriptMsMax": 4.9}
+blur, filter or shadow set on any canvas: []
+script errors: []

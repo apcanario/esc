@@ -1,0 +1,67 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { SCENES, FALLBACK, sceneFor, NOTES, FPS } from '../engine/visual.js';
+import * as bokeh from '../engine/scenes/bokeh.js';
+import * as tide from '../engine/scenes/tide.js';
+import * as ripples from '../engine/scenes/ripples.js';
+import { hash, rgb } from '../engine/scenes/common.js';
+import { MOODS } from '../engine/moods.js';
+import { CHOICES } from '../engine/store.js';
+
+const C = ['#2a7fd0', '#19b3b0', '#35c48e'].map(rgb);
+const F = (o = {}) => ({ w: 390, h: 844, t: 20, size: 0.5, c: C, notes: [], speed: 1, drift: true, ...o });
+// a 2D context that records every call and property set, and refuses blur and shadows (SPEC §7)
+function fake() {
+  const log = [], grad = { addColorStop: (...a) => log.push(['stop', ...a]) };
+  return { log, g: new Proxy({}, {
+    get: (_, k) => (k === 'createRadialGradient' || k === 'createLinearGradient' ? (...a) => (log.push([k, ...a]), grad) : (...a) => log.push([k, ...a])),
+    set: (_, k, v) => { if (k === 'filter' || /^shadow/.test(k)) throw new Error('no blur, no shadow: ' + k); log.push(['=' + k, typeof v === 'object' ? 'gradient' : v]); return true; } }) };
+}
+const draw = (mod, f) => { const r = Math.random; Math.random = () => { throw new Error('Math.random in a scene'); };
+  try { const x = fake(); mod.draw(x.g, f); return x.log; } finally { Math.random = r; } };
+
+test('limits: 30 frames a second, 24 notes', () => { assert.equal(FPS, 30); assert.equal(NOTES, 24); });
+test('each mood names its scene of SPEC §7', () =>
+  assert.deepEqual(Object.values(MOODS).map(m => m.scene), ['tide', 'ripples', 'light', 'dunes', 'ink', 'drift']));
+test('scene setting: follow mood or one built scene; not built yet falls back to Tide', () => {
+  assert.deepEqual(CHOICES.scene, ['mood', ...Object.keys(SCENES)]);
+  assert.equal(sceneFor('mood', 'ripples'), 'ripples'); assert.equal(sceneFor('mood', 'light'), FALLBACK);
+  assert.equal(sceneFor('ripples', 'tide'), 'ripples'); assert.equal(sceneFor('nope', 'ripples'), FALLBACK); assert.equal(FALLBACK, 'tide'); });
+test('every layer draws with no blur, no shadow, no Math.random, and the same frame draws the same', () => {
+  const notes = [{ n: 3, t: 18, v: 0.8 }, { n: -1, t: 19.5, v: 1 }, { n: -2, t: 19.9, v: 0.5 }];
+  for (const mod of [bokeh, tide, ripples]) {
+    const a = draw(mod, F({ notes })), b = draw(mod, F({ notes }));
+    assert.ok(a.length > 0); assert.deepEqual(a, b);
+  } });
+test('hash: from 0 to 1, the same for the same note', () => {
+  for (let i = 0; i < 200; i++) { const h = hash(i % 10 - 2, i * 0.37, i % 3); assert.ok(h >= 0 && h < 1); }
+  assert.equal(hash(4, 12.5, 1), hash(4, 12.5, 1)); assert.notEqual(hash(4, 12.5, 1), hash(4, 12.5, 2)); });
+
+test('bokeh: seven discs; low motion holds them still; a note brightens one disc for 0.32 s', () => {
+  assert.equal(bokeh.discs(F()).length, 7);
+  assert.deepEqual(bokeh.discs(F({ drift: false, t: 3 })), bokeh.discs(F({ drift: false, t: 90 })));
+  assert.notDeepEqual(bokeh.discs(F({ t: 3 })), bokeh.discs(F({ t: 30 })));
+  const at = (age, n = 2) => bokeh.discs(F({ notes: [{ n, t: 20 - age, v: 1 }] })).map(d => d.a);
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  assert.ok(near(at(0.08)[3], 0.95)); assert.ok(at(0.08).every((a, i) => i === 3 || a === 0.55));
+  assert.ok(at(0.33).every(a => a === 0.55)); assert.ok(at(-0.1).every(a => a === 0.55));
+  assert.ok(at(0.08, -2).every(a => a === 0.55)); assert.ok(near(at(0.08, -1)[0], 0.95)); });
+
+test('tide: the lines rise with "size"; the low setting halves the speed', () => {
+  const mean = f => { let s = 0, n = 0; for (const p of tide.lines(f)) for (const [, y] of p) { s += y; n++; } return s / n; };
+  assert.equal(tide.lines(F()).length, tide.LINES);
+  assert.ok(mean(F({ size: 0 })) - mean(F({ size: 1 })) > 0.08 * 844);
+  assert.deepEqual(tide.lines(F({ t: 40, speed: 0.5 })), tide.lines(F({ t: 20, speed: 1 })));
+  for (const p of tide.lines(F({ size: 1 }))) for (const [, y] of p) assert.ok(y > 0 && y < 844); });
+
+test('ripples: a note is two rings that spread and fade over 6 s; none before it starts', () => {
+  const n = { n: 5, t: 10, v: 1 }, r = t => ripples.rings(F({ t, notes: [n] }));
+  assert.equal(r(9.9).length, 0); assert.equal(r(10.2).length, 1); assert.equal(r(11).length, 2);
+  assert.ok(r(13)[0].r > r(11)[0].r); assert.ok(r(13)[0].a < r(11)[0].a);
+  assert.equal(r(10.01 + ripples.LIFE + ripples.ECHO).length, 0);
+  assert.deepEqual([r(11)[0].x, r(11)[0].y], [r(13)[0].x, r(13)[0].y]);
+  const half = ripples.rings(F({ t: 12, speed: 0.5, notes: [n] }))[0].r, full = r(12)[0].r, m = 390;
+  assert.ok(Math.abs((half - 0.01 * m) * 2 - (full - 0.01 * m)) < 1e-9);
+  for (const x of ripples.rings(F({ t: 12, notes: [n, { n: -1, t: 11, v: 1 }, { n: -2, t: 11.5, v: 1 }] }))) {
+    assert.ok(x.x > 0 && x.x < 390 && x.y > 0 && x.y < 844); assert.ok(x.a > 0 && x.a <= 0.5); } });
+test('ripples: the water brightens with "size"', () => {
+  assert.ok(ripples.surface(F({ size: 1 }))[0].a > ripples.surface(F({ size: 0 }))[0].a); });

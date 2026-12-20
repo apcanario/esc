@@ -1,5 +1,58 @@
 # Changelog
 
+## 0.11 — 2026-12-20 — V1 Canvas engine, Tide and Ripples, See
+Chat: bundle 4 "visual engine", main chat Claude Sonnet 5.5 (thin); row V1 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §7, the Visuals setting of SPEC §5, the bokeh of SPEC §8)
+- `engine/visual.js`: one canvas (`#scene`) behind the glass, half the screen's pixels (585 × 1266 on a 390 × 844 screen at 3×), drawn with `requestAnimationFrame` at 30 frames a second at most, while the sound plays; paused, the last frame stays. Each frame: the bokeh, then the scene. Each layer and the whole frame sit inside try/catch; a scene that throws is dropped for the session and the bokeh goes on. The loop never touches the audio. Colour changes cross-fade on the canvas over 2.5 s, as the page's; the saved colours apply at once at load.
+- A scene is a pure function of the frame `{ w, h, t, size, c, notes, speed, drift }` (`engine/scenes/`): no audio, no DOM, no clock, no `Math.random()` (a note's place is a hash of its index and start time). No blur, no filter, no shadow.
+  - `tide.js` (Calm): five wave lines, each two slow sines, a faint fill under each; the set rises by up to 9 % of the height with "size".
+  - `ripples.js` (Relax): six faint lines of still water that brighten with "size"; each note sends two flattened rings (the second 0.7 s later) that spread at 6 % of the shorter side a second (ding 1.3 ×, tap 0.6 ×) and fade over 6 s.
+  - `bokeh.js`: the seven discs of the CSS layer of version 0.10, same places, sizes and periods, now drawn on the canvas as the base of every scene; one disc brightens for 0.32 s at each note. The CSS layer and its `#bokeh` markup are gone.
+  - `common.js`: colour parsing, lift toward white (so Night still shows a faint line), the hash.
+- Time: the one audio clock, read at the speaker (`getOutputTimestamp`, moved on by the time since it was taken), so a ring starts when its note is heard. "size" comes from the one breath clock (`B.at`) at that time. In Breathe the scene follows "size" in full; in Listen and Play at 40 % of its depth around 0.5 (`DEPTH`), so the music's breathing shows without the full swing. The recent notes: every note the engine or the user plays, the last 24.
+- `engine/moods.js`: each mood names its scene of the SPEC table (tide, ripples, light, dunes, ink, drift). `sceneFor()`: a scene not built yet (Happy, Energy, Mystic, Sleep until V2 and V3) shows Tide.
+- See: the eye button, top right of the header (raised, press motion, toggle vibration 12 on / 8 off). In See the controls fade out (320 ms, opacity only) and cannot be touched; in Breathe the ring, the word and the count stay. A tap anywhere brings the controls back (no vibration: it is not a control); a tap on a spot with no control hides them again; with auto-hide on, they hide 5 s after the last touch (not while the sheet is open). The eye shows its pressed state while See is on; a tap on it ends See.
+- Settings: `engine/store.js` keys `scene` (mood, tide, ripples; V2 and V3 add theirs), `motion` (normal, low), `autohide` (on, off); defaults follow mood, normal, on. Sheet rows "Visuals: scene" (Mood, Tide, Ripples) and "Visuals: motion" (Normal, Low, Auto-hide "in See, 5 s"); chips with press motion, sweep and their vibrations. Low motion and `prefers-reduced-motion` halve every scene speed and stop the bokeh drift (SPEC §7, §8). "+ See" in "Play starts" is enabled: play starts the sound, a Breathe session and See with the controls hidden.
+- Tests: `test/visual.test.mjs` (9): 30 fps and 24 notes; each mood's scene in SPEC order; the scene setting and the Tide fallback; every layer draws with no blur, filter or shadow set and no `Math.random`, and the same frame draws the same calls; hash range; bokeh: seven discs, still with low motion, one disc to 0.95 for 0.32 s on a note, none for a tap; Tide rises more than 8 % of the height from size 0 to 1, half speed equals half time, lines stay on screen; Ripples: no ring before the note, one then two rings, they grow and fade, gone after 6.7 s, a note keeps its place, half speed halves the spread, all on screen; the water brightens with "size". Store default test updated. `npm test` 43 of 43.
+
+Measured (headless Chrome, 390 × 844 at 3×, sound on, `docs/archive/2026-12-20-v1-visual/check.py`, output beside it). Script time for each frame = all `requestAnimationFrame` callbacks of a display frame in which the canvas was drawn; 10 s each.
+| Scene, state | Frames a second | Script ms a frame: mean / p95 / max |
+|---|---|---|
+| Tide, Listen | 29.8 | 0.48 / 2.0 / 4.1 |
+| Tide, See | 30.0 | 0.37 / 0.5 / 2.8 |
+| Ripples, Listen (notes tapped) | 29.9 | 0.42 / 0.6 / 3.4 |
+| Ripples, See | 30.0 | 0.39 / 0.5 / 3.7 |
+| Tide, Breathe and See (guide on) | 30.0 | 0.54 / 0.8 / 4.9 |
+This is a desktop CPU in headless Chrome. A phone is slower; the numbers say only that the frame's script work is small next to the 33 ms of a frame.
+
+Checked
+- `npm test`: 43 of 43. `tools/look.py`: no script error, peaks 0.44 to 0.50 over two runs (max 0.5, under 0.9).
+- `check.py`: canvas 585 × 1266; the CSS bokeh gone; eye on hides the controls (header opacity 0) and vibrates 12; a tap brings them back with no vibration; 5.6 s later hidden again; a tap on the title hides them; eye off vibrates 8. Sheet: scene and motion chips, "+ See" enabled; Ripples, Low, auto-hide off and on vibrate 10, 10, 8, 12 and are stored. Ripples made to fail (`ellipse` throws): the canvas still drew 59 frames in 2 s, the sound kept playing, no page error. "+ See" after a reload: play gives Breathe and See with the controls hidden and the guide shown. No blur, filter or shadow set on any canvas. No script error.
+- Screenshots looked at once: Listen with Tide, See with Tide and with Ripples, Listen with Ripples, Breathe and See, the sheet.
+
+Not verified
+- How any scene looks or moves on a phone, whether the motion is slow enough, whether Ripples with a sparse mood shows too few rings. No agent judges a scene.
+- Frame rate and heat on a real phone over a long session.
+- The low motion setting and reduced motion were checked by test (half speed, no drift), not on screen.
+
+Decided
+- The canvas draws only while the sound plays (SPEC §7); paused, the last frame stays, so the bokeh no longer drifts with the sound off (the CSS layer drifted always). Less work for the phone.
+- Outside Breathe the scene follows "size" at 40 % depth: the row says "In Breathe the scene follows size"; the music breathes in every state, so the scene does too, gently.
+- Auto-hide means: after a tap brings the controls back in See, they hide again after 5 s. Turning See on hides them at once (SPEC §7: "the controls fade out").
+- In See a tap on an empty spot hides the controls again, so auto-hide off is not a trap.
+- In Breathe, See keeps the guide (ring, word, count): it is not a control.
+- A mood whose scene is not built shows Tide, not the bokeh alone.
+- The sheet is now 831 px of content in a 776 px sheet on 390 × 844: it scrolls (it could already, `overflow-y:auto`). Shrinking every row to fit was rejected: V2 and V3 add four scene chips anyway.
+
+Rejected
+- Reading the page's colours from CSS each frame (`getComputedStyle`): a style recalculation every frame; the canvas cross-fades its own copy of the same three colours.
+- `ctx.currentTime` alone as the frame time: on Android with a playback latency it moves in steps and runs ahead of what is heard.
+- `Math.random()` for where a ripple lands: CLAUDE.md forbids it in a scene; a hash of the note gives the same spread and the same frame twice.
+- A timer of its own for the canvas: `requestAnimationFrame` with a 30 fps gate stops by itself when the page is hidden.
+
+Archive: `docs/archive/2026-12-20-v10-before-v1/` (version 0.10 files and screenshot), `docs/archive/2026-12-20-v1-visual/` (check script, its output, screenshots).
+
 ## 0.10 — 2026-12-20 — S2 Palettes
 Chat: bundle 3 "settings and colour", main chat Claude Sonnet 5.5 (thin); row S2 by one fresh Claude Opus 5.5 agent.
 

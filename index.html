@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b3558">
 <title>esc</title>
-<meta name="claude:search" content="esc is a generative handpan soundscape for relaxation. Press play to hear slow handpan melodies with ambient layers such as waves, rain, forest and brown noise, pick a mood, set how often the pattern changes, and tap the pan to play notes. Dark blue, aqua and green gradient with glass controls. Similar to an ambient music or calm sound app.">
+<meta name="claude:search" content="esc is a generative handpan soundscape for relaxation. Press play to hear slow handpan melodies with ambient layers such as waves, rain, forest and brown noise, pick a mood, set how often the pattern changes, and tap the pan to play notes. Dark blue, aqua and green gradient with glass controls. Similar to an ambient music or calm sound app. A calm generative visual scene (waves or ripples) moves behind the controls; the eye button hides the controls to watch it.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="boot">
-<div id="bokeh" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<canvas id="scene" aria-hidden="true"></canvas>
 <main>
-  <header><button id="menu" class="wm" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false">esc</button><span id="breath" class="pill raise">6 breaths · min</span></header>
+  <header><button id="menu" class="wm" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false">esc</button><span id="breath" class="pill raise">6 breaths · min</span><button id="eye" class="raise" aria-label="See" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.6-4.4 6-6.6 10-6.6s7.4 2.2 10 6.6c-2.6 4.4-6 6.6-10 6.6S4.6 16.4 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></button></header>
   <h1 id="title"></h1>
   <p id="sub"></p>
   <section id="stage">
@@ -43,6 +43,8 @@
   <h3>Breath: length</h3><nav id="sLen" class="chips" aria-label="Default session length"></nav>
   <h3>Breath: guide</h3><nav id="sGuide" class="chips" aria-label="Breath guide"></nav>
   <h3>Colour</h3><nav id="sColour" class="chips" aria-label="Colour"></nav>
+  <h3>Visuals: scene</h3><nav id="sScene" class="chips" aria-label="Scene"></nav>
+  <h3>Visuals: motion</h3><nav id="sMotion" class="chips" aria-label="Motion and See"></nav>
   <h3>Haptics</h3><nav id="sHaptics" class="chips" aria-label="Haptics"></nav>
   <h3>Stop after</h3><nav id="sEnd" class="chips" aria-label="Stop after"></nav>
   <p class="note">esc guides a pace. It is not a medical device.</p>

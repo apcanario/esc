@@ -19,9 +19,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 
 ## Queue (v1 MVP)
 
-### Bundle 4 — visual engine
-- **V1. Canvas engine, Tide and Ripples, See.** SPEC §7: `engine/visual.js`, two scenes, the eye button, the Visuals settings. The bokeh moves from CSS into the canvas (SPEC §8). In Breathe the scene follows "size". Measure and write in the changelog: frames a second and script time for each frame in headless Chrome with the sound on.
-
 ### Bundle 5 — the other scenes
 - **V2. Light and Dunes.**
 - **V3. Ink and Drift.** Sleep uses Night and Drift by default.

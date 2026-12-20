@@ -28,7 +28,8 @@ main{--gap:clamp(8px,1.7vh,16px);height:100%;max-width:440px;margin:0 auto;displ
 .sink{background:linear-gradient(145deg,rgba(3,35,50,.36),rgba(255,255,255,.10));border:1px solid rgba(255,255,255,.14);
   box-shadow:inset 5px 6px 12px rgba(3,30,45,.5),inset -4px -4px 10px rgba(200,255,245,.16)}
 
-header{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+header{display:flex;align-items:center;gap:10px;margin-top:6px}
+#breath{margin-left:auto}
 .wm{font-size:26px;font-weight:600;letter-spacing:-.5px;padding:4px 10px;margin:-4px 0 -4px -10px;border-radius:14px}
 .pill{border-radius:99px;padding:9px 16px;font-size:13px;font-weight:500;min-width:112px;text-align:center}
 h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,5.6vh,46px);line-height:1;letter-spacing:-.5px}
@@ -135,22 +136,9 @@ button.down,.field.down{scale:.96;transition:scale .12s ease-out,opacity .28s ea
 .ring{position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(210,255,240,.85);opacity:0;pointer-events:none}
 .band{position:relative}.band .ring{border-radius:inherit}
 
-/* Bokeh (SPEC §8): seven soft discs drift slowly behind the glass; one brightens for a moment at each pad note.
-   Radial gradients, transform and opacity only. Row V1 moves them into the canvas. */
-#bokeh{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+/* The canvas (SPEC §7, engine/visual.js): behind the glass, the bokeh and the scene. Half the screen's pixels, scaled up. */
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main{position:relative;z-index:1}
-#bokeh i{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;margin:calc(var(--s) / -2);will-change:transform;
-  animation:drift var(--d) ease-in-out infinite alternate}
-#bokeh b{display:block;width:100%;height:100%;border-radius:50%;opacity:.55;
-  background:radial-gradient(circle,rgba(215,255,245,.2),rgba(215,255,245,.08) 45%,transparent 70%)}
-#bokeh i:nth-child(1){--x:18%;--y:14%;--s:46vmin;--d:47s;--dx:9vw;--dy:6vh}
-#bokeh i:nth-child(2){--x:82%;--y:24%;--s:30vmin;--d:61s;--dx:-8vw;--dy:9vh}
-#bokeh i:nth-child(3){--x:60%;--y:48%;--s:58vmin;--d:73s;--dx:-10vw;--dy:-7vh}
-#bokeh i:nth-child(4){--x:10%;--y:60%;--s:26vmin;--d:53s;--dx:12vw;--dy:-5vh}
-#bokeh i:nth-child(5){--x:88%;--y:72%;--s:40vmin;--d:67s;--dx:-7vw;--dy:-8vh}
-#bokeh i:nth-child(6){--x:34%;--y:88%;--s:34vmin;--d:59s;--dx:8vw;--dy:-6vh}
-#bokeh i:nth-child(7){--x:48%;--y:6%;--s:22vmin;--d:43s;--dx:-6vw;--dy:7vh}
-@keyframes drift{to{transform:translate(var(--dx),var(--dy))}}
 
 /* prefers-reduced-motion: no springs, no sweeps, no bokeh drift; fades only */
 @media (prefers-reduced-motion:reduce){
@@ -159,7 +147,6 @@ main{position:relative;z-index:1}
   #pan,#slide,body[data-mode=play][data-layout=slide] #pan{scale:1}
   .seg .thumb,#go .tri,#go .bars{transition:opacity .22s ease}
   .playing #go .tri,#go .bars{transform:none}
-  #bokeh i{animation:none}
 }
 
 /* Breathe (SPEC §4): the tone fields leave the stage; one ring grows and shrinks with the clock's "size" (main.js sets
@@ -212,3 +199,14 @@ body.sheet #sheet{transform:none;visibility:visible;transition:transform .32s cu
   #sheet{transform:none;opacity:0;transition:opacity .32s ease,visibility 0s .32s}
   body.sheet #sheet{opacity:1;transition:opacity .32s ease,visibility 0s}
 }
+
+/* See (SPEC §7): the eye button, top right. In See the controls fade out (320 ms) and cannot be touched; the breath guide
+   stays in Breathe. A tap brings them back (main.js). Fades only, so reduced motion needs nothing more. */
+#eye{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+#eye svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;pointer-events:none}
+#eye.on::before{opacity:0}#eye.on::after{opacity:1}#eye.on svg{stroke:#c6ffee}
+body.see :is(header,h1,#sub,#moods,#amb,footer){transition:opacity .32s ease,visibility 0s}
+body.see #cardbox{transition:grid-template-rows .32s ease,margin-top .32s ease,opacity .32s ease,visibility 0s}
+body.see.hush :is(header,h1,#sub,#moods,#amb,footer,#pan,#slide,#halo){opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s}
+body.see.hush #cardbox{opacity:0;visibility:hidden;transition:grid-template-rows .32s ease,margin-top .32s ease,opacity .32s ease,visibility 0s .32s}
+body.see.hush main{pointer-events:none}
