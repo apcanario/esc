@@ -22,9 +22,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 
 ## Queue (v1 MVP)
 
-### Bundle 7 — simple
-- **F3. See only, and the note pulse.** SPEC §11.4: the canvas and bokeh run only in See; the line ring on every note. `tools/look.py` gets a way to shoot See.
-
 ### Bundle 8 — breathe
 - **B3. Breathe by need.** SPEC §11.3: the four cards, fixed lengths, the running view, "again", Sleep's fade and Night, the settings keys removed from `engine/store.js` with their tests. Reference: `esc-mock-02.jpg`.
 

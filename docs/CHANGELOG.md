@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.17 — 2026-12-20 — F3 See only, and the note pulse
+Chat: bundle 7 "simple", main chat Claude Sonnet 5.5 (thin); row F3 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §11.4)
+- The canvas draws only in See with the controls hidden. With the controls visible it draws nothing, so no scene and no bokeh move; the still gradient shows. `Visual.run(shown, live)`: shown and playing, up to 30 frames a second; shown and paused, one still frame; not shown, no frame at all (a resize no longer draws, and a colour fade no longer keeps the loop running while hidden).
+- The eye hides the controls and starts the scene; a tap brings the controls back and stops the scene, and its last frame fades out in 320 ms (canvas opacity, `style.css`). Auto-hide, when on, hides the controls again after 5 s and the scene runs again. In Breathe the ring and the word stay over the scene (unchanged).
+- The note pulse: every note with a tone field (pad fields, the ding, the Slide bands), from the engine or from a touch, appends its own `.pulse` ring: 1.5 px white line, scale 1 to 2.4, opacity 0.9 to 0, 700 ms, ease-out, removed when done. Low motion (setting or `prefers-reduced-motion`): opacity only. No vibration from it; only the user's touch vibrates, as before. It replaces the F2 pad ring (2 px, 1.5 times, 320 ms); the play button keeps its own ring.
+- `tools/look.py --see`: also presses the eye, shoots See to `OUT-see.jpg` and taps once; at each step it prints the canvas's drawn pixels and opacity.
+- `README.md` (0.17), `package.json` 0.17.0.
+- Archived first: `docs/archive/2026-12-20-v16-before-f3/` (0.16 with screenshot). This row's shots (Listen, See, a pulse in flight), the pulse check and both outputs: `docs/archive/2026-12-20-f3-see-pulse/`.
+
+Decided by the agent
+- Each note gets its own ring element, so two close notes on one field both show; one shared element per field would cut the first ring off.
+- The ring scales with transform, as §8 and §11.4 ask, so its line is 1.5 px at the start and widens with the scale as it fades (3.6 px at the end, at opacity 0). A line that stays 1.5 px would need a size animation. Checked in Chrome: an SVG `non-scaling-stroke` does not undo a CSS scale.
+- The Slide bands follow the same numbers (uniform 2.4); their sides leave the screen at once, their top and bottom lines move apart.
+- The tap sound (n = -2) has no tone field and sends no ring.
+- Paused in See: one still frame, no loop.
+- No pulse is added while the page is hidden.
+
+Rejected: keeping the canvas running behind the controls at low opacity (§11.4 says it does not draw); a ring that starts at 2.4 times the size and shrinks in scale (its line would be 0.6 px when it is most visible).
+
+Check: `npm test` 47 of 47. `tools/look.py --see`: no script error, peaks 0.430 to 0.491; with the controls visible the canvas holds 0 drawn pixels at opacity 0; in See 484 585 pixels at opacity 1; after a tap opacity 0. Pulse check: engine notes and a touch each add a ring, keyframes 0.9/none to 0/scale(2.4), 700 ms, ease-out; low motion 0.9 to 0 with no transform; no ring left 1.5 s after pause; vibrations 20 (play) and 16 (touch) only. Not checked: the ring and the fade on a phone, and whether the pulse is seen; that is on Pedro's list after bundle 7.
+
 ## 0.16 — 2026-12-20 — H1 Home and settings
 Chat: bundle 7 "simple", main chat Claude Sonnet 5.5 (thin); row H1 by one fresh Claude Opus 5.5 agent.
 

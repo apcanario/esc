@@ -124,12 +124,18 @@ button.down,.field.down{scale:.96;transition:scale .12s ease-out,opacity .28s ea
 .chips .sweep{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
 .chips .sweep i{position:absolute;top:0;bottom:0;left:0;width:60%;opacity:0;
   background:linear-gradient(100deg,transparent,rgba(220,255,245,.5),transparent)}
-/* a pad note: one ring of light leaves the field (run from main.js) */
+/* play: one ring of light leaves the button (run from main.js) */
 .ring{position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(210,255,240,.85);opacity:0;pointer-events:none}
-.band{position:relative}.band .ring{border-radius:inherit}
+/* the note pulse (SPEC §11.4): each note's own line ring, 1.5 px white, from the tone field's size outwards (main.js) */
+.pulse{position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #fff;opacity:0;pointer-events:none}
+.band{position:relative}.band .pulse{border-radius:inherit}
 
 /* The canvas (SPEC §7, engine/visual.js): behind the glass, the bokeh and the scene. Half the screen's pixels, scaled up. */
 #scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* SPEC §11.4: the scene shows only in See with the controls hidden; elsewhere the still gradient. When the controls come
+   back the canvas stops and its last frame fades out, 320 ms. */
+#scene{opacity:0;transition:opacity .32s ease}
+body.see.hush #scene{opacity:1}
 main{position:relative;z-index:1}
 
 /* prefers-reduced-motion: no springs, no sweeps, no bokeh drift; fades only */

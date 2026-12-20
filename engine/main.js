@@ -96,12 +96,12 @@ function buildPan() {
   const pan = $('#pan');
   for (let i = 0; i < 8; i++) { // low notes at the bottom, left and right in turn, as on the instrument
     const a = (Math.floor(i / 2) + 0.5) * 45 * (i % 2 ? 1 : -1) * Math.PI / 180;
-    const b = document.createElement('button'); b.className = 'field sink'; b.dataset.n = i; b.innerHTML = '<i class="ring"></i>';
+    const b = document.createElement('button'); b.className = 'field sink'; b.dataset.n = i;
     b.style.left = 50 + 35 * Math.sin(a) + '%'; b.style.top = 50 + 35 * Math.cos(a) + '%';
     pan.append(b); fields[i] = b;
   }
   const slide = $('#slide');
-  for (let i = 7; i >= -1; i--) { const d = document.createElement('div'); d.className = 'band'; d.dataset.n = i; d.innerHTML = '<i class="ring"></i>'; slide.append(d); }
+  for (let i = 7; i >= -1; i--) { const d = document.createElement('div'); d.className = 'band'; d.dataset.n = i; slide.append(d); }
   // the user's own touch: sound first, then the vibration (engine notes never vibrate)
   const feel = (n, v) => { touch(n, v); buzz(n === -1 ? 'ding' : 'note', v); };
   pan.addEventListener('pointerdown', e => { const n = e.target.closest('[data-n]')?.dataset.n; if (n !== undefined) { e.preventDefault(); feel(+n, 0.8); } });
@@ -114,14 +114,22 @@ function buildPan() {
 }
 function flash(n) {
   const els = n === -2 ? [] : [n === -1 ? $('#ding') : fields[n], document.querySelector(`.band[data-n="${n}"]`)];
-  for (const el of els) { if (!el) continue; el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); ring(el); }
+  for (const el of els) { if (!el) continue; el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); pulse(el); }
 }
 // ---------- motion (SPEC §8): one-shot effects, transform and opacity only; reduced motion keeps the fades ----------
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 function fx(el, frames, ms, easing = 'ease-out') { try { el?.animate(frames, { duration: ms, easing }); } catch { /* no motion */ } }
-function ring(el) { // one ring of light leaves a pad field, a band or the play button
-  const r = el.querySelector('.ring'), band = el.classList.contains('band');
-  fx(r, still.matches ? [{ opacity: 0.7 }, { opacity: 0 }] : [{ opacity: 0.75, transform: 'none' }, { opacity: 0, transform: band ? 'scale(1.04,1.3)' : 'scale(1.5)' }], 320);
+function ring(el) { // one ring of light leaves the play button
+  fx(el.querySelector('.ring'), still.matches ? [{ opacity: 0.7 }, { opacity: 0 }] : [{ opacity: 0.75, transform: 'none' }, { opacity: 0, transform: 'scale(1.5)' }], 320);
+}
+// The note pulse (SPEC §11.4): every note, from the engine or from a touch, sends one line ring out of its tone field:
+// 1.5 px white, from the field's size to 2.4 times it, opacity 0.9 to 0, 700 ms, ease-out; low motion: opacity only.
+// Each note gets its own ring, so close notes on one field overlap and do not cut each other off. No vibration here.
+function pulse(el) {
+  if (document.hidden) return;
+  const r = document.createElement('i'); r.className = 'pulse'; el.append(r);
+  const frames = slow() ? [{ opacity: 0.9 }, { opacity: 0 }] : [{ opacity: 0.9, transform: 'none' }, { opacity: 0, transform: 'scale(2.4)' }];
+  try { r.animate(frames, { duration: 700, easing: 'ease-out' }).finished.then(() => r.remove(), () => r.remove()); } catch { r.remove(); }
 }
 function sweep(chip) { if (!still.matches) fx(chip.querySelector('.sweep i'),
   [{ opacity: 0, transform: 'translateX(-100%)' }, { opacity: 1, offset: 0.3 }, { opacity: 0, transform: 'translateX(170%)' }], 400, 'ease-in-out'); }
@@ -172,7 +180,8 @@ function look() {
   if (S.playing) { const s = B.at(S.breath, Math.max(0, t - origin)).size; size = S.mode === 'breathe' ? s : 0.5 + (s - 0.5) * DEPTH; }
   return { t, size, c: colours(C.colour, S.mood).c, notes, speed: slow() ? 0.5 : 1, drift: !slow(), scene: sceneFor(C.scene, MOODS[S.mood].scene) };
 }
-// See: the controls fade out; a tap brings them back; with auto-hide they fade again 5 s after the last touch.
+// See: the eye hides the controls and starts the scene; a tap brings them back and stops it (the last frame fades out,
+// style.css); with auto-hide the controls fade again 5 s after the last touch and the scene runs again.
 function arm() {
   clearTimeout(hideT);
   if (S.see && !S.hush && C.autohide) hideT = setTimeout(() => { if (S.see && !document.body.classList.contains('sheet')) { S.hush = true; render(); } else arm(); }, 5000);
@@ -229,7 +238,8 @@ function render() {
   const m = mood(), b = document.body;
   b.dataset.mood = S.mood; b.dataset.mode = S.mode; b.dataset.layout = S.layout; b.classList.toggle('playing', S.playing);
   b.classList.toggle('see', S.see); b.classList.toggle('hush', S.see && S.hush); $('#eye').classList.toggle('on', S.see);
-  $('#eye').setAttribute('aria-pressed', String(S.see)); vis?.run(S.playing);
+  $('#eye').setAttribute('aria-pressed', String(S.see));
+  vis?.run(S.see && S.hush, S.playing); // SPEC §11.4: the scene runs only in See with the controls hidden; paused, one still frame
   const col = colours(C.colour, S.mood); // Colour (SPEC §6): the mood's own three, or one palette; the colours cross-fade (style.css)
   col.c.forEach((c, i) => b.style.setProperty('--c' + (i + 1), c)); b.style.setProperty('--dim', col.dim);
   const sw = document.querySelector('#sColour [data-v="mood"] .sw'); if (sw) sw.style.background = swatch(colours('mood', S.mood).c);

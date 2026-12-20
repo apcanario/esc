@@ -1,0 +1,8 @@
+normal | engine notes in 6 s, rings added: 14 | after a touch: 18 | rings left 0.9 s after the last note may be >0 (engine keeps playing); left now: 0
+normal | keyframes, ms, easing: {'[[["0.9","none"],["0","scale(2.4)"]],700,"ease-out"]'}
+normal | vibrations before the touch: 1 after: [20, 16]
+normal | rings left 1.5 s after pause: 0 | errors: []
+low | engine notes in 6 s, rings added: 10 | after a touch: 16 | rings left 0.9 s after the last note may be >0 (engine keeps playing); left now: 2
+low | keyframes, ms, easing: {'[[["0.9",null],["0",null]],700,"ease-out"]'}
+low | vibrations before the touch: 1 after: [20, 16]
+low | rings left 1.5 s after pause: 0 | errors: []

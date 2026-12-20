@@ -1,5 +1,5 @@
-// The canvas loop (SPEC §7). One canvas behind the glass, drawn while the sound plays: the bokeh first (SPEC §8), then
-// the scene. A scene is one function of the frame: { w, h, t, size, c, notes, speed, drift }. It keeps no memory.
+// The canvas loop (SPEC §7, §11.4). One canvas behind the glass, drawn only in See with the controls hidden: the bokeh
+// first (SPEC §8), then the scene. With the controls visible it does not draw at all. A scene is one function of the frame: { w, h, t, size, c, notes, speed, drift }. It keeps no memory.
 // At most 30 frames a second; the canvas has half the screen's pixels. No blur, no shadow blur, no video.
 // A scene that fails is dropped (the bokeh stays); nothing here can stop the sound, and the sound never waits for a frame.
 // The module touches the DOM only through the canvas it is given, and only when it draws.
@@ -26,19 +26,20 @@ export class Visual {
   // look(): the frame's inputs from the app, { t, size, c: three hex colours, notes, speed, drift, scene }
   constructor(canvas, look) {
     this.cv = canvas; this.g = canvas.getContext('2d'); this.look = look;
-    this.on = false; this.raf = 0; this.last = -1e9; this.failed = new Set();
+    this.on = false; this.shown = false; this.raf = 0; this.last = -1e9; this.failed = new Set();
     this.col = null; this.from = null; this.to = ''; this.t0 = 0;
     this.stats = { frames: 0, ms: 0, times: [] }; // script time of each drawn frame, for the changelog's measure
     this.tick = this.tick.bind(this);
-    addEventListener('resize', () => this.poke());
+    addEventListener('resize', () => { if (this.shown) this.poke(); });
   }
-  // run while the sound plays; when it stops, the last frame stays
-  run(on) { this.on = on; this.poke(); }
+  // shown: the scene is on screen (See, controls hidden); live: the sound plays. Shown and live, it draws up to 30 frames
+  // a second; shown and paused, one still frame. Not shown, it draws nothing; the last frame stays for its fade-out.
+  run(shown, live = true) { this.shown = shown; this.on = shown && live; if (shown) this.poke(); }
   poke() { if (!this.raf) this.raf = requestAnimationFrame(this.tick); }
   tick(now) {
     this.raf = 0;
     if (now - this.last >= 1000 / FPS - 2) { this.last = now; this.draw(now); }
-    if (this.on || now - this.t0 < FADE * 1000) this.poke(); // a colour fade finishes even when paused
+    if (this.on) this.poke();
   }
   fit() {
     const w = innerWidth, h = innerHeight, k = (devicePixelRatio || 1) / 2, W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k));

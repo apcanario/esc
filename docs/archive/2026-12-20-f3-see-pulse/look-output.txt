@@ -1,0 +1,8 @@
+screenshot docs/archive/2026-12-20-f3-see-pulse/listen-390x844.jpg
+canvas with the controls visible: drawn pixels 0, opacity 0
+screenshot docs/archive/2026-12-20-f3-see-pulse/listen-390x844-see.jpg
+canvas in See: drawn pixels 484585, opacity 1
+canvas after a tap (controls back): opacity 0
+recordings loaded: rain birds waves river leaves
+peaks (all layers on): {"calm": 0.461, "relax": 0.439, "happy": 0.491, "energy": 0.478, "mystic": 0.448, "sleep": 0.43}
+script errors: []

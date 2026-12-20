@@ -1,0 +1,211 @@
+/* esc look: lagoon glass (colour, translucency) + soft relief (depth, shadows). No backdrop blur: the
+   background is a smooth gradient, so blur adds cost and no visible change. */
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-latin-400-normal.woff2)}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2)}
+@property --c1{syntax:'<color>';inherits:true;initial-value:#2a7fd0}
+@property --c2{syntax:'<color>';inherits:true;initial-value:#19b3b0}
+@property --c3{syntax:'<color>';inherits:true;initial-value:#35c48e}
+@property --dim{syntax:'<number>';inherits:true;initial-value:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none;touch-action:manipulation;
+  transition:--c1 2.5s,--c2 2.5s,--c3 2.5s,--dim 2.5s;
+  background:radial-gradient(110vw 48vh at 88% 6%,color-mix(in srgb,var(--c1) 80%,transparent),transparent 70%),
+    radial-gradient(120vw 52vh at 2% 42%,color-mix(in srgb,var(--c2) 85%,transparent),transparent 70%),
+    radial-gradient(130vw 56vh at 82% 80%,color-mix(in srgb,var(--c3) 80%,transparent),transparent 70%),
+    linear-gradient(rgba(3,8,12,var(--dim)),rgba(3,8,12,var(--dim))),linear-gradient(170deg,#0b3558,#0c4a5c 55%,#0f5a4c)}
+body.boot{transition:none} /* the saved colours apply at load without a cross-fade from the default */
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+main{--gap:clamp(8px,1.7vh,16px);height:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:var(--gap);
+  padding:max(18px,env(safe-area-inset-top)) 22px max(18px,env(safe-area-inset-bottom))}
+
+/* the two materials */
+.raise{background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.34);
+  box-shadow:-6px -6px 16px rgba(190,255,245,.14),9px 13px 26px rgba(3,30,45,.48),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -10px 18px rgba(3,40,55,.16)}
+.sink{background:linear-gradient(145deg,rgba(3,35,50,.36),rgba(255,255,255,.10));border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 5px 6px 12px rgba(3,30,45,.5),inset -4px -4px 10px rgba(200,255,245,.16)}
+
+/* Top row (SPEC §11.1): the word "esc" is a label; then the settings button and the eye, both round raised glass */
+header{display:flex;align-items:center;gap:10px;margin-top:6px}
+.wm{font-size:26px;font-weight:600;letter-spacing:-.5px;margin-right:auto}
+h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,5.6vh,46px);line-height:1;letter-spacing:-.5px}
+h1 i{opacity:.82}
+#sub{font-size:13px;opacity:.82;margin-top:-4px}
+
+#stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;container-type:size}
+#pan,#halo{width:min(100cqw,100cqh);aspect-ratio:1;border-radius:50%;position:absolute}
+#pan{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(3,40,55,.14));
+  box-shadow:-10px -10px 26px rgba(190,255,245,.16),16px 22px 44px rgba(3,30,45,.6),inset 0 2px 1px rgba(255,255,255,.6),inset 0 -18px 30px rgba(3,40,55,.2)}
+#halo{border:1px solid rgba(255,255,255,.5);opacity:0;transform:scale(.96);pointer-events:none}
+#halo.in{opacity:.55;transform:scale(1.07);transition:transform 4s ease-in-out,opacity 4s}
+#halo.out{opacity:.12;transform:scale(.96);transition:transform 6s ease-in-out,opacity 6s}
+.field{position:absolute;width:19%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);touch-action:none}
+#ding{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);touch-action:none;
+  font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;
+  background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.6),rgba(255,255,255,.12) 70%)}
+@keyframes hit{0%{background:rgba(225,255,246,.95);box-shadow:0 0 36px 10px rgba(180,255,235,.6)}100%{}}
+.hit{animation:hit 1.4s ease-out}
+#slide{display:flex;position:absolute;inset:0;border-radius:34px;padding:10px;flex-direction:column;gap:6px;touch-action:none}
+.band{flex:1;border-radius:14px;background:rgba(3,35,50,.26);box-shadow:inset 3px 4px 8px rgba(3,30,45,.4),inset -2px -2px 6px rgba(200,255,245,.14)}
+.band:last-child{flex:1.5;background:rgba(3,35,50,.4)}
+/* Circle and Slide cross-fade (SPEC §8 "state or layout change", 320 ms); the hidden one cannot be touched */
+#pan,#slide{transition:opacity .32s ease,scale .32s ease,visibility 0s}
+#slide,body[data-mode=play][data-layout=slide] #pan{opacity:0;scale:.96;visibility:hidden;transition:opacity .32s ease,scale .32s ease,visibility 0s .32s}
+body[data-mode=play][data-layout=slide] #slide{opacity:1;scale:1;visibility:visible}
+body[data-mode=play][data-layout=slide] #halo{visibility:hidden}
+
+.card{border-radius:26px;padding:12px 20px 15px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.row b{font-weight:500}
+#next{margin-left:12px;font-size:12px;padding:6px 12px;border-radius:99px}
+/* SPEC §11.1: the Pattern change card has moved into the settings sheet, so in Listen and Play the row is folded to
+   nothing and the stage has the space; in Play the pan grows to the stage (limit: the stage width = screen less side
+   padding). The fold is the one size change allowed. Only the Breathe card still unfolds here (row B3 replaces it). */
+#cardbox{display:grid;grid-template-rows:0fr;margin-top:calc(-1 * var(--gap));transition:grid-template-rows .32s ease,margin-top .32s ease}
+.fold{min-height:0}
+.card{transition:transform .2s ease .12s,opacity .2s ease .12s}
+@media (prefers-reduced-motion:reduce){#cardbox{transition:none}.card{transform:none}}
+#slider{position:relative;margin-top:10px}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:12px;border-radius:9px;outline:0;
+  background:linear-gradient(90deg,rgba(255,255,255,.85) var(--p),rgba(3,35,50,.4) var(--p));
+  box-shadow:inset 3px 4px 8px rgba(3,30,45,.5),inset -2px -2px 6px rgba(200,255,245,.16)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.7);
+  background:radial-gradient(circle at 35% 30%,#fff,#cfeee9);box-shadow:5px 7px 14px rgba(3,30,45,.55),-3px -3px 8px rgba(190,255,245,.2);
+  transition:transform .26s cubic-bezier(.2,.9,.3,1.2)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:#eaf8f5;transition:transform .26s cubic-bezier(.2,.9,.3,1.2)}
+/* held: the thumb grows to 1.15 and the fill glows (a glow layer fades in; no animated shadow) */
+#slider .glow{position:absolute;left:0;top:0;height:12px;width:var(--p);border-radius:9px;pointer-events:none;opacity:0;
+  box-shadow:0 0 14px 3px rgba(170,255,232,.75),0 0 4px rgba(255,255,255,.9);transition:opacity .26s ease}
+#slider.held .glow{opacity:1;transition-duration:.12s}
+#slider.held input::-webkit-slider-thumb{transform:scale(1.15);transition-duration:.12s;transition-timing-function:ease-out}
+#slider.held input::-moz-range-thumb{transform:scale(1.15);transition-duration:.12s;transition-timing-function:ease-out}
+
+.chips{display:flex;gap:6px;position:relative}
+.chips button{flex:1;min-width:0;border-radius:16px;padding:12px 0;font-size:12px;font-weight:500}
+.chips button.on{background:linear-gradient(145deg,rgba(3,35,50,.42),rgba(255,255,255,.12));border-color:rgba(255,255,255,.18);color:#c6ffee;
+  text-shadow:0 0 12px rgba(160,255,230,.7)}
+footer{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.seg{--n:2;--i:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:relative;border-radius:99px;padding:5px;font-size:13px;flex:1 1 auto;min-width:0}
+.seg button{position:relative;padding:11px 4px;border-radius:99px;font-weight:500;opacity:.75;transition:opacity .28s ease,scale .26s cubic-bezier(.2,.9,.3,1.2)}
+.seg button.on{opacity:1}
+/* one thumb slides between the positions, 280 ms; the buttons are equal width so it never changes size */
+.seg .thumb{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px) / var(--n));border-radius:99px;pointer-events:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.34);
+  box-shadow:4px 6px 12px rgba(3,30,45,.5),inset 0 1px 0 rgba(255,255,255,.55);
+  transform:translateX(calc(100% * var(--i)));transition:transform .28s cubic-bezier(.3,.8,.3,1)}
+#go{margin-left:auto;flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center}
+#go>i{grid-area:1/1;pointer-events:none}
+/* the triangle and the bars morph into each other, 220 ms, transform and opacity only */
+#go .tri{width:0;height:0;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px;
+  transition:opacity .22s ease,transform .22s ease}
+#go .bars{width:20px;height:22px;border-left:6px solid #c6ffee;border-right:6px solid #c6ffee;filter:drop-shadow(0 0 6px #9ff3df);
+  opacity:0;transform:scaleY(.3) rotate(-90deg);transition:opacity .22s ease,transform .22s ease}
+.playing #go .tri{opacity:0;transform:scaleX(.3) rotate(90deg)}
+.playing #go .bars{opacity:1;transform:none}
+
+/* Press and release (SPEC §8): the surface sinks to .96 in 120 ms and springs back in 260 ms. A raised button's
+   shadow and highlight live on ::before, the pressed shadow on ::after; press cross-fades the two layers, so no
+   box-shadow is animated. A selected chip rests in the pressed state. */
+button.raise{position:relative;isolation:isolate;box-shadow:none}
+button.raise::before,button.raise::after{content:'';position:absolute;inset:-1px;border-radius:inherit;z-index:-1;pointer-events:none;
+  transition:opacity .26s ease}
+button.raise::before{box-shadow:-6px -6px 16px rgba(190,255,245,.14),9px 13px 26px rgba(3,30,45,.48),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -10px 18px rgba(3,40,55,.16)}
+button.raise::after{opacity:0;box-shadow:inset 5px 6px 12px rgba(3,30,45,.55),inset -4px -4px 10px rgba(200,255,245,.16)}
+button.raise.down::before{opacity:.25}
+button.raise.down::after,.chips button.on::after{opacity:1}
+.chips button.on::before{opacity:0}
+button.raise.down::before,button.raise.down::after{transition-duration:.12s}
+button.raise,button.sink,.field{scale:1;transition:scale .26s cubic-bezier(.2,.9,.3,1.2)}
+button.down,.field.down{scale:.96;transition:scale .12s ease-out,opacity .28s ease}
+/* a chip that becomes selected: one sweep of light, 400 ms (run from main.js) */
+.chips .sweep{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.chips .sweep i{position:absolute;top:0;bottom:0;left:0;width:60%;opacity:0;
+  background:linear-gradient(100deg,transparent,rgba(220,255,245,.5),transparent)}
+/* a pad note: one ring of light leaves the field (run from main.js) */
+.ring{position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(210,255,240,.85);opacity:0;pointer-events:none}
+.band{position:relative}.band .ring{border-radius:inherit}
+
+/* The canvas (SPEC §7, engine/visual.js): behind the glass, the bokeh and the scene. Half the screen's pixels, scaled up. */
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+
+/* prefers-reduced-motion: no springs, no sweeps, no bokeh drift; fades only */
+@media (prefers-reduced-motion:reduce){
+  button.down,.field.down,#slider.held input::-webkit-slider-thumb{scale:1;transform:none}
+  #slider.held input::-moz-range-thumb{transform:none}
+  #pan,#slide,body[data-mode=play][data-layout=slide] #pan{scale:1}
+  .seg .thumb,#go .tri,#go .bars{transition:opacity .22s ease}
+  .playing #go .tri,#go .bars{transform:none}
+}
+
+/* Breathe (SPEC §4): the tone fields leave the stage; one ring grows and shrinks with the clock's "size" (main.js sets
+   its scale each frame, transform only), the word and the count of the phase in its centre. The pattern card gives its
+   row to the Breathe card. */
+#guide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none;
+  opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s}
+#guide .gring{position:absolute;left:50%;top:50%;width:min(100cqw,100cqh);aspect-ratio:1;margin:calc(min(100cqw,100cqh) / -2) 0 0 calc(min(100cqw,100cqh) / -2);
+  border-radius:50%;border:2px solid rgba(220,255,245,.8);transform:scale(.5);will-change:transform;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.26),rgba(255,255,255,.07) 58%,rgba(3,40,55,.14));
+  box-shadow:-8px -8px 22px rgba(190,255,245,.14),12px 18px 36px rgba(3,30,45,.5),inset 0 2px 1px rgba(255,255,255,.5)}
+#gword{position:relative;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:30px;line-height:1.05;text-align:center}
+#gcount{position:relative;font-size:15px;font-weight:500;opacity:.85;font-variant-numeric:tabular-nums}
+body[data-mode=breathe] #guide{opacity:1;visibility:visible;transition:opacity .32s ease,visibility 0s}
+body[data-mode=breathe] #pan{opacity:0;scale:.96;visibility:hidden;transition:opacity .32s ease,scale .32s ease,visibility 0s .32s}
+body[data-mode=breathe] #halo{visibility:hidden}
+body[data-mode=breathe] #cardbox{grid-template-rows:1fr;margin-top:0}
+body:not([data-mode=breathe]) #bcard{opacity:0;transform:translateX(-24px);pointer-events:none;visibility:hidden;
+  transition:transform .2s ease,opacity .2s ease,visibility 0s .2s}
+#bcard{display:flex;flex-direction:column;gap:7px;padding:11px 12px 12px}
+#bcard .chips button{padding:9px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+#bcard small{font-family:'Instrument Serif',serif;font-style:italic;font-size:11px;font-weight:400;opacity:.75}
+#lens button{font-size:11.5px}
+@media (prefers-reduced-motion:reduce){body:not([data-mode=breathe]) #bcard{transform:none}body[data-mode=breathe] #pan{scale:1}}
+
+/* Settings sheet (SPEC §11.2): opened from the settings button. It slides up from the bottom (transform, 320 ms) over a scrim that
+   fades in; glass and relief like the cards, on a darker base of the mood's own colours so the page under it does not show
+   through (no backdrop blur). Reduced motion: fades only. */
+#scrim{position:fixed;inset:0;z-index:2;background:rgba(2,22,34,.55);opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s}
+#sheet{position:fixed;z-index:3;left:0;right:0;bottom:0;max-width:440px;max-height:92%;margin:0 auto;overflow-y:auto;overscroll-behavior:contain;
+  border-radius:30px 30px 0 0;padding:16px 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05)),linear-gradient(rgba(3,8,12,var(--dim)),rgba(3,8,12,var(--dim))),
+    linear-gradient(165deg,color-mix(in srgb,var(--c1) 45%,#0b3558),color-mix(in srgb,var(--c2) 35%,#0c4a5c) 60%,color-mix(in srgb,var(--c3) 30%,#0f5a4c));
+  transform:translateY(104%);visibility:hidden;transition:transform .32s cubic-bezier(.3,.8,.3,1),visibility 0s .32s}
+body.sheet #scrim{opacity:1;visibility:visible;transition:opacity .32s ease,visibility 0s}
+body.sheet #sheet{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.3,.8,.3,1),visibility 0s}
+#sheet>.row{font-size:15px;margin-bottom:2px}
+#done{font-size:12px;padding:7px 14px;border-radius:99px}
+#sheet h3{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:14px;line-height:1;opacity:.8;margin:8px 0 2px 4px}
+#sheet .chips button{padding:10px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:11.5px}
+#sheet small{font-family:'Instrument Serif',serif;font-style:italic;font-size:11px;font-weight:400;opacity:.75}
+#sheet .chips button:disabled{opacity:.42;cursor:default}
+/* Colour (SPEC §6): seven chips in two rows, each with a bar of its three colours; Mood shows the mood's own */
+#sColour,#sScene{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#sColour .sw{display:block;width:28px;height:7px;border-radius:4px;margin-bottom:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+#sheet .pace{margin-top:8px}#sheet .pace h3{margin:0 0 0 4px}
+/* "More": one raised row; its rows unfold below it (main.js: slide and fade, 320 ms); the chevron turns, 280 ms */
+#more{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:13px 18px;border-radius:18px;font-size:13px;font-weight:500;text-align:left}
+#more span{display:flex;flex-direction:column;gap:2px}
+#more .chev{flex:none;width:9px;height:9px;border-right:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg);transition:transform .28s cubic-bezier(.3,.8,.3,1)}
+#more.on .chev{transform:rotate(45deg)}
+#more.on::before{opacity:.25}#more.on::after{opacity:1}
+#moreBox{display:flex;flex-direction:column;gap:6px}#moreBox[hidden]{display:none}
+#sheet .note{font-size:12px;opacity:.8;margin:10px 4px 0;line-height:1.4}
+@media (prefers-reduced-motion:reduce){
+  #sheet{transform:none;opacity:0;transition:opacity .32s ease,visibility 0s .32s}
+  body.sheet #sheet{opacity:1;transition:opacity .32s ease,visibility 0s}
+}
+
+/* See (SPEC §7): the eye button, top right. In See the controls fade out (320 ms) and cannot be touched; the breath guide
+   stays in Breathe. A tap brings them back (main.js). Fades only, so reduced motion needs nothing more. */
+#menu,#eye{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+#menu svg,#eye svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#menu.on::before,#eye.on::before{opacity:0}#menu.on::after,#eye.on::after{opacity:1}#menu.on svg,#eye.on svg{stroke:#c6ffee}
+@media (prefers-reduced-motion:reduce){#more .chev{transition:none}}
+body.see :is(header,h1,#sub,#moods,footer){transition:opacity .32s ease,visibility 0s}
+body.see #cardbox{transition:grid-template-rows .32s ease,margin-top .32s ease,opacity .32s ease,visibility 0s}
+body.see.hush :is(header,h1,#sub,#moods,footer,#pan,#slide,#halo){opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s}
+body.see.hush #cardbox{opacity:0;visibility:hidden;transition:grid-template-rows .32s ease,margin-top .32s ease,opacity .32s ease,visibility 0s .32s}
+body.see.hush main{pointer-events:none}

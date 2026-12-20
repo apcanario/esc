@@ -74,3 +74,9 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-20: H1, cut: the breath pattern, length and guide rows of the sheet, and the "melody" caption over the moods. Kept for one more row: the Breathe card on the home screen, because without it no control would pick a pattern until B3 brings the four cards.
 - 2026-12-20: H1, decided by the agent: "More" unfolds without growing in height; its rows slide and fade in, because SPEC §8 allows no size animation there.
 - 2026-12-20: H1, not checked: the feel on a phone, and whether the settings button is found at once. That is on Pedro's list after bundle 7.
+- 2026-12-20: row F3, Pedro's two evening rules built. The scene no longer runs behind the controls: the screen with the buttons shows only the still gradient, and the moving picture appears only when the eye hides them ("with the UI on, the animations should be off"). A tap brings the buttons back and the picture fades out.
+- 2026-12-20: F3, each note of the pan, played by esc or by a finger, now sends a thin white line ring out of its field, larger and slower than the F2 ring he had not noticed: 2.4 times the field, 700 ms.
+- 2026-12-20: F3, decided by the agent: every note gets its own ring, so a quick second note on the same field does not cut the first one off.
+- 2026-12-20: F3, caught by the agent while checking the SPEC's "1.5 px line" against its "transform only" rule: a ring that grows by scaling also thickens. Kept transform only; the line is 1.5 px when it is brightest and widens as it fades. A browser trick for a fixed line width was tried and does not work with a CSS scale.
+- 2026-12-20: F3, cut: the old canvas habit of drawing while hidden (a window resize or a colour fade drew frames nobody saw).
+- 2026-12-20: F3, not checked: how the ring and the fade feel on a phone. That is Pedro's, after bundle 7.

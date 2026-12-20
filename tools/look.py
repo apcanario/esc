@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""Serve the repo, load the page in headless Chrome, press play, save a phone screenshot, print errors and peaks."""
+"""Serve the repo, load the page in headless Chrome, press play, save a phone screenshot, print errors and peaks.
+python3 tools/look.py [OUT.jpg] [--see]: with --see it also presses the eye, waits 4 s and shoots See to OUT-see.jpg,
+then taps once to bring the controls back. It prints whether the canvas holds a drawn frame at each step (SPEC 11.4:
+nothing is drawn while the controls are visible)."""
 import functools, http.server, json, os, sys, threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/esc-look.jpg'
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+OUT = ARGS[0] if ARGS else '/tmp/esc-look.jpg'
+SEE = '--see' in sys.argv[1:]
+# pixels the canvas has drawn (alpha above 0), and the canvas's opacity on screen
+CANVAS = """() => { const c = document.querySelector('#scene'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return [n, getComputedStyle(c).opacity]; }"""
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
@@ -43,6 +51,15 @@ with sync_playwright() as p:
     pg.goto(url); pg.wait_for_timeout(600); pg.click('#go'); pg.wait_for_timeout(6000)
     pg.screenshot(path=OUT, type='jpeg', quality=90)
     print('screenshot', OUT)
+    print('canvas with the controls visible: drawn pixels %d, opacity %s' % tuple(pg.evaluate(CANVAS)))
+    if SEE:
+        pg.click('#eye'); pg.wait_for_timeout(4000)
+        out = os.path.splitext(OUT)[0] + '-see.jpg'
+        pg.screenshot(path=out, type='jpeg', quality=90)
+        print('screenshot', out)
+        print('canvas in See: drawn pixels %d, opacity %s' % tuple(pg.evaluate(CANVAS)))
+        pg.mouse.click(195, 420); pg.wait_for_timeout(600)
+        print('canvas after a tap (controls back): opacity %s' % pg.evaluate(CANVAS)[1])
     print('recordings loaded:', pg.evaluate('document.body.dataset.files'))
     print('peaks (all layers on):', json.dumps(pg.evaluate(PEAKS)))
     print('script errors:', errors)
