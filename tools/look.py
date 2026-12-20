@@ -2,7 +2,9 @@
 """Serve the repo, load the page in headless Chrome, press play, save a phone screenshot, print errors and peaks.
 python3 tools/look.py [OUT.jpg] [--see]: with --see it also presses the eye, waits 4 s and shoots See to OUT-see.jpg,
 then taps once to bring the controls back. It prints whether the canvas holds a drawn frame at each step (SPEC 11.4:
-nothing is drawn while the controls are visible)."""
+nothing is drawn while the controls are visible). It also prints the mean draw time of each scene (SPEC 11.6): the
+canvas loop of engine/visual.js on a canvas of the page's size, 150 frames a scene with 24 notes, bokeh included;
+it exits 1 if a scene's mean is over 12 ms."""
 import functools, http.server, json, os, sys, threading
 from playwright.sync_api import sync_playwright
 
@@ -43,6 +45,22 @@ PEAKS = '''async () => {
   return out;
 }'''
 
+BUDGET = 12  # ms, SPEC 11.6, on the build machine
+DRAWTIME = '''async () => {
+  const { Visual, SCENES } = await import('./engine/visual.js');
+  const { PALETTES } = await import('./engine/theme.js');
+  const c = PALETTES.reef.c, cv = document.createElement('canvas'), out = {};
+  for (const id of Object.keys(SCENES)) {
+    let t = 100; const notes = Array.from({ length: 24 }, (_, i) => ({ n: i % 9 - 1, t: t - 9.6 + i * 0.4, v: 0.8 }));
+    const v = new Visual(cv, () => ({ t, size: 0.5 + 0.5 * Math.sin(t), c, notes, speed: 1, drift: true, scene: id }));
+    for (let i = 0; i < 20; i++) { t += 1 / 30; v.draw(); }      // warm up
+    v.stats = { frames: 0, ms: 0, times: [] };
+    for (let i = 0; i < 150; i++) { t += 1 / 30; v.draw(); }
+    out[id] = +(v.stats.ms / v.stats.frames).toFixed(2);
+  }
+  return [cv.width, cv.height, out];
+}'''
+
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--autoplay-policy=no-user-gesture-required'])
     pg = b.new_page(viewport={'width': 390, 'height': 844}, device_scale_factor=3)
@@ -62,6 +80,9 @@ with sync_playwright() as p:
         print('canvas after a tap (controls back): opacity %s' % pg.evaluate(CANVAS)[1])
     print('recordings loaded:', pg.evaluate('document.body.dataset.files'))
     print('peaks (all layers on):', json.dumps(pg.evaluate(PEAKS)))
+    w, h, ms = pg.evaluate(DRAWTIME)
+    over = [k for k, v in ms.items() if v > BUDGET]
+    print('draw time, mean ms a frame at %dx%d (budget %d):' % (w, h, BUDGET), json.dumps(ms), 'OVER: ' + ', '.join(over) if over else 'all within')
     print('script errors:', errors)
     b.close()
-sys.exit(1 if errors else 0)
+sys.exit(1 if errors or over else 0)

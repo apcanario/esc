@@ -1,0 +1,6 @@
+screenshot /tmp/esc-look.jpg
+canvas with the controls visible: drawn pixels 0, opacity 0
+recordings loaded: rain leaves birds waves river
+peaks (all layers on): {"calm": 0.48, "relax": 0.46, "happy": 0.497, "energy": 0.513, "mystic": 0.475, "sleep": 0.441}
+draw time, mean ms a frame at 585x1266 (budget 12): {"tide": 0.36, "rings": 0.11, "light": 0.34, "dunes": 0.24, "ink": 0.05, "drift": 0.03} all within
+script errors: []

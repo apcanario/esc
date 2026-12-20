@@ -12,7 +12,7 @@ Plain JavaScript modules and the Web Audio API. Canvas 2D for the visuals. No fr
 
 ## Commands
 - `npm test` runs the pure modules' checks with Node alone. It must pass before any commit.
-- `python3 tools/look.py` serves the repo, loads the page in headless Chrome, presses play, saves a phone screenshot to `/tmp/esc-look.jpg`, prints script errors and the output peak of each mood. Needs Python Playwright and Chrome.
+- `python3 tools/look.py` serves the repo, loads the page in headless Chrome, presses play, saves a phone screenshot to `/tmp/esc-look.jpg`, prints script errors, the output peak of each mood and the mean draw time of each scene (fails over 12 ms, SPEC §11.6). Needs Python Playwright and Chrome.
 
 ## Rules
 - Lean is the point. rdr's rule applies: a new number in an existing formula goes in; a new formula is a new module, or it waits.

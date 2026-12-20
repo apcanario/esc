@@ -8,17 +8,21 @@ export const CHOICES = {
   haptics: ['off', 'light', 'full'],
   end: [0, 10, 20, 30, 60],              // stop after N minutes, 0 = off, with a 20 s fade
   colour: ['mood', 'lagoon', 'sunset', 'reef', 'aurora', 'dusk', 'deep', 'forest', 'sand', 'night'], // follow mood, or one palette (SPEC §11.5, engine/theme.js ORDER)
-  scene: ['mood', 'tide', 'ripples', 'light', 'dunes', 'ink', 'drift'], // Visuals: the scene follows the mood, or one fixed scene
+  scene: ['mood', 'tide', 'rings', 'light', 'dunes', 'ink', 'drift'], // Visuals: the scene follows the mood, or one fixed scene
   motion: ['normal', 'low'],             // Visuals: low halves the speeds and stops the bokeh drift
   autohide: [true, false],               // See: the controls hide again 5 s after a tap brings them back
 };
 export const DEFAULTS = { start: 'sound', haptics: 'full', end: 0, colour: 'mood',
   scene: 'mood', motion: 'normal', autohide: true };
 
+// Renamed values: a saved old name reads as the new one (SPEC §11.6: Ripples is now Rings).
+export const RENAMED = { scene: { ripples: 'rings' } };
 // Keep only known keys with allowed values; anything else falls back to its default.
 export function clean(raw) {
   const out = { ...DEFAULTS };
-  if (raw && typeof raw === 'object') for (const k of Object.keys(DEFAULTS)) if (CHOICES[k].includes(raw[k])) out[k] = raw[k];
+  if (raw && typeof raw === 'object') for (const k of Object.keys(DEFAULTS)) {
+    const v = RENAMED[k]?.[raw[k]] ?? raw[k]; if (CHOICES[k].includes(v)) out[k] = v;
+  }
   return out;
 }
 const store = s => s ?? globalThis.localStorage;

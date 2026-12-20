@@ -23,3 +23,8 @@ test('broken or missing storage gives the defaults and never throws', () => {
   assert.deepEqual(load(bad), DEFAULTS); assert.equal(save(DEFAULTS, bad), false);
   const s = mem(); s.setItem(KEY, '{not json'); assert.deepEqual(load(s), DEFAULTS);
   assert.deepEqual(load(mem()), DEFAULTS); });
+
+test('a saved scene "ripples" (before SPEC §11.6) reads as "rings"', async () => {
+  const { clean } = await import('../engine/store.js');
+  assert.equal(clean({ scene: 'ripples' }).scene, 'rings'); assert.equal(clean({ scene: 'rings' }).scene, 'rings');
+  assert.equal(clean({ scene: 'constructor' }).scene, 'mood'); });

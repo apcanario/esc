@@ -23,7 +23,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 ## Queue (v1 MVP)
 
 ### Bundle 10 — scenes
-- **V4. Tide, Rings, Light.** SPEC §11.6, with the draw-time print in `tools/look.py`. Reference: `esc-mock-04.jpg`.
 - **V5. Wind, Ink, Drift.** SPEC §11.6. Reference: `esc-mock-04.jpg`.
 
 ### Bundle 11 — ship again

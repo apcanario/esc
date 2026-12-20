@@ -213,7 +213,7 @@ function see(on) { S.see = on; S.hush = on; clearTimeout(hideT); render(); buzz(
 // Order: sounds · pace of change · colour · scene, then "More" unfolds: pad, haptics, stop after, play starts, motion,
 // auto-hide in See. The sounds, the pace and the pad stay in S (not saved), as on the home screen before.
 const LABEL = { start: { sound: 'Sound', breathe: '+ Breathe', see: '+ See' }, haptics: { off: 'Off', light: 'Light', full: 'Full' },
-  scene: { mood: 'Mood', tide: 'Tide', ripples: 'Ripples', light: 'Light', dunes: 'Dunes', ink: 'Ink', drift: 'Drift' }, motion: { normal: 'Normal', low: 'Low' },
+  scene: { mood: 'Mood', tide: 'Tide', rings: 'Rings', light: 'Light', dunes: 'Dunes', ink: 'Ink', drift: 'Drift' }, motion: { normal: 'Normal', low: 'Low' },
   autohide: { true: 'On, 5 s', false: 'Off' } };
 // The Colour setting is a grid of swatches (SPEC §11.5): each palette's gradient, its name under it. Follow mood shows the
 // ring of colours of the approved mock-up (docs/archive/2026-12-20-mock-simplify/mock.html).

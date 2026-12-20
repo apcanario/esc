@@ -11,3 +11,10 @@ export function hash(n, t, salt = 0) {
   const x = Math.sin(n * 12.9898 + t * 78.233 + salt * 37.719) * 43758.5453;
   return x - Math.floor(x);
 }
+// A mark's life (SPEC §11.6: every mark is born, lives and fades): mark i lives l0 to l0 + l1 seconds of scene time t,
+// its lives laid end to end from a seeded offset. Gives the generation g (a new place and shape at each birth, through
+// hash(i, g, salt)) and the share u (0 to 1) of the life lived.
+export function life(t, i, l0, l1, salt) {
+  const L = l0 + l1 * hash(i, 0, salt), x = t / L + hash(i, 0, salt + 1), g = Math.floor(x);
+  return { g, u: x - g };
+}

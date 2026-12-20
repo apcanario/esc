@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.20 — 2026-12-20 — V4 Tide, Rings, Light
+Chat: bundle 10 "scenes", main chat Claude Sonnet 5.5 (thin); row V4 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §11.6, reference `esc-mock-04.jpg`)
+- `engine/scenes/common.js`: `life(t, i, l0, l1, salt)`, the one rule for "every mark is born, lives and fades": mark i lives l0 to l0 + l1 s of scene time, its lives end to end from a seeded offset; it gives the generation (a new place and shape at each birth through `hash(i, g, …)`) and the share of the life lived. No `Math.random()`, no memory.
+- Tide (Calm): 30 wave lines spread over the whole height, each two sine waves of its own, weight 0.6 to 2.2 px, brightness rising and falling over a life of 18 to 34 s; 70 short glints (2 to 5 s each). The set rises 9 % of the height with "size", as before.
+- Rings, was Ripples (Relax): `engine/scenes/ripples.js` is now `rings.js`, scene id `rings`, label "Rings". A note is a set of 4 to 7 rings, GAP 2.4 % of the shorter side apart, spreading at 6 % a second (ding 1.3 ×, tap 0.6 ×) and fading over 7 s, with a bright core (one radial gradient) for its first 1.6 s. Seeded drops: a drop slot every 7/8 s; a drop is born when fewer than 6 note sets are alive at that moment. Rings are flatter ellipses as in the reference (0.55, was 0.42). "size" brightens the rings a little; the water's six fixed lines are gone (they never faded).
+- Light (Happy): the sun above a horizon at 56 % of the height, swelling with "size"; 56 rays (thin wedges, one shared gradient, each living 10 to 24 s at a seeded angle and turning very slowly); 8 halo rings born at the sun and widening to 5 sun radii as they fade (26 s); below the horizon a dark wash and 230 glints (1.5 to 4 s each) on the sun's path, shorter and closer near the horizon. The five colour bands are gone.
+- `engine/store.js`: `RENAMED`, so a saved scene `ripples` reads as `rings` and the user keeps the chosen scene. `engine/moods.js`, `engine/visual.js`, `engine/main.js` follow the rename.
+- `tools/look.py` prints the mean draw time of each scene: the canvas loop of `engine/visual.js` on a canvas of the page's size (585x1266 at 390x844 ×3), 150 frames a scene with 24 notes, bokeh included; it exits 1 over 12 ms. `CLAUDE.md` Commands says so.
+- Tests: `life`; the budget (at most 4,000 segments and 80 gradients a frame, bokeh included, all six scenes, four times); Tide's 30 lines and 70 glints, full height, varied weight, fade-out before rebirth, no jump between frames, half speed; Rings' 4 to 7 rings a set, core at birth, at least 6 sets alive with no notes and with sparse notes, no drop born under dense notes, drops stable between frames; Light's 56 rays, 8 halo rings, 230 glints all below the horizon, half speed; the saved `ripples`.
+- `README.md` (0.20), `package.json` 0.20.0, the page's search description.
+- Archived first: `docs/archive/2026-12-20-v19-before-v4/` (0.19 with screenshot). This row's check `check.py`, its output, See shots of the three scenes on their mood palettes and on another palette each, the `look.py` output: `docs/archive/2026-12-20-v4-tide-rings-light/`.
+
+Decided by the agent
+- Drops are decided at their birth from the notes then alive, so a drop never pops in or out mid-life. The cost: right after a dense burst of notes ends, fewer than 6 sets can be alive for a few seconds until new drops are born (one slot every 0.875 s). With no notes or sparse notes the test holds at least 6 at every sampled time.
+- Ring sets: the reference shows bright cores on a few sets and faint large sets elsewhere; drops are drawn at 55 % of a note's strength.
+- Draw time on the build machine: Tide 0.36 ms, Rings 0.11, Light 0.34 (budget 12). In the page with the sound on, 30 frames a second, mean script time 0.5 to 0.8 ms a frame.
+
+Rejected: keeping the fixed water lines in Rings and Light's colour bands (they never fade; §11.6 says every mark does); one gradient per ray in Light (56 gradients for one effect; one shared radial gradient with a per-ray alpha does it); drops that switch on and off with the live note count (they would appear and vanish mid-life).
+
+Check: `npm test` 56 of 56. `tools/look.py`: no script error, peaks 0.441 to 0.513, all six scenes within the draw budget. Check script: a saved `ripples` shows Rings selected; Tide, Rings and Light run at 30 frames a second in See; no script error. Not checked: how the three scenes look and feel on a phone, and whether they are denser in the way the reference means. That is Pedro's.
+
 ## 0.19 — 2026-12-20 — S3 Palettes
 Chat: bundle 9 "colour", main chat Claude Sonnet 5.5 (thin); row S3 by one fresh Claude Opus 5.5 agent.
 
