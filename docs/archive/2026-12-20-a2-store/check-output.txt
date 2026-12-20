@@ -1,0 +1,12 @@
+store/icon-512.png (512, 512) RGB
+store/feature-graphic-1024x500.png (1024, 500) RGB
+store/phone/01-listen.png (1080, 1920) RGB
+store/phone/02-play.png (1080, 1920) RGB
+store/phone/03-breathe.png (1080, 1920) RGB
+store/phone/04-see.png (1080, 1920) RGB
+store/phone/05-settings.png (1080, 1920) RGB
+npm test: 47 pass, 0 fail
+tools/look.py: script errors [], peaks calm 0.461 relax 0.45 happy 0.45 energy 0.481 mystic 0.469 sleep 0.446
+tools/make_icon.py: 27 images written
+tools/make_store.py: 5 screenshots, script errors []
+short description 69 of 80; full description 1492 of 4000

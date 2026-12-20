@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.15 — 2026-12-20 — A2 Play Store kit
+Chat: bundle 6 "ship", main chat Claude Sonnet 5.5 (thin); row A2 by one fresh Claude Opus 5.5 agent.
+
+Done
+- `tools/make_icon.py` (rdr's method): the app's pan seen from above, as on the Listen screen (glass disc, ding in the centre, eight sunk tone fields, the lower-right one lit, the halo outside; ratios measured on the 0.14 screenshot), on the lagoon gradient of `style.css` with Lagoon's three colours. Writes, for every density, the adaptive foreground, an adaptive background PNG (the gradient), a monochrome layer for Android 13 themed icons, legacy square and round icons; the adaptive XMLs (now with `<monochrome>`); `ic_launcher_background` colour `#0B3558`; `store/icon-512.png` (512, no alpha) and `store/feature-graphic-1024x500.png` (the pan, "esc" in Inter 600, "handpan, breath, calm light" in Instrument Serif italic, "Free. No ads. No account." — the app's own fonts, read from `fonts/`).
+- Capacitor's default launcher drawables (`drawable/ic_launcher_background.xml`, `drawable-v24/ic_launcher_foreground.xml`) removed; nothing referenced them.
+- `tools/make_store.py` (rdr's method): serves `dist/`, five phone screenshots at 1080 x 1920 from the built app, each in a fresh page: 01 Listen (Calm, Tide), 02 Play (Relax, Ripples), 03 Breathe (Happy), 04 See (Energy, Dunes, controls hidden), 05 the settings sheet scrolled to "esc guides a pace. It is not a medical device." Fails on any script error.
+- `store/README.md`: graphics table, app name, short description (69 of 80), full description (1,492 of 4,000), category, free with no ads and no purchases, data safety answers, what is still needed before a release. `store/privacy.md`: no data collected, nothing leaves the phone, settings in one key on the phone, permissions explained, the medical-device line.
+- `README.md` (0.15, two rows in Parts). `package.json` 0.15.0.
+- Archived first: `docs/archive/2026-12-20-v14-before-a2/` (0.14 with screenshot). This row's listing, privacy text, screenshot contact sheet and check output: `docs/archive/2026-12-20-a2-store/`.
+
+Dependency (why): Pillow and numpy (Python, tools only, as rdr's `make_icon.py` uses Pillow) to draw the icons and graphic; numpy for the gradient and the glass highlight. Nothing of them reaches `dist/` or the APK.
+
+Checked
+- `npm test`: 47 of 47. `tools/look.py`: no script error, peaks 0.45 to 0.48. Screenshot looked at once: same as 0.14.
+- Sizes and modes of every store image (RGB, no alpha); description lengths counted in code. The icon, the feature graphic, the monochrome layer and the five screenshots looked at once each.
+
+Not verified
+- The launcher icon on a phone (adaptive mask, themed icon) and the APK build with the new resources: the APK workflow after the push is their first compile.
+- That the Play Console accepts the kit: nothing was uploaded.
+- Whether the listing text reads right to Pedro, and whether the icon reads as a handpan at launcher size.
+
+Decided
+- Category Music & Audio, as rdr: what esc gives is sound, breath pacing and pictures; the listing makes no health claim beyond the SPEC's medical-device line.
+- The listing describes what the app does and makes no claim about anxiety or health (CLAUDE.md: no health claim that is not in the SPEC).
+- The privacy text's public address is its GitHub page (the repo is public, issues open); `privacy.md` states that the `INTERNET` permission is Capacitor's default and unused.
+- Screenshots stay 9:16 (1080 x 1920) as rdr's; the 360 x 640 viewport shows the pan smaller in Listen than on a tall phone.
+
+Rejected
+- A web manifest and home-screen icons for the page (rdr writes `icons/`): not in the row; `index.html` unchanged.
+- Removing the `INTERNET` permission: not in the row, and untried against Capacitor's local server.
+- Tablet screenshots: the layout is one phone column; none listed.
+
 ## 0.14 — 2026-12-20 — A1 APK
 Chat: bundle 6 "ship", main chat Claude Sonnet 5.5 (thin); row A1 by one fresh Claude Opus 5.5 agent.
 

@@ -19,9 +19,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 
 ## Queue (v1 MVP)
 
-### Bundle 6 — ship
-- **A2. Play Store kit.** As in rdr's `store/` and `tools/make_icon.py`, `tools/make_store.py`: icon set, feature graphic, phone screenshots taken from the built app, short and full description, a free listing with no ads and no purchases, a privacy text that says no data leaves the phone, and the line that esc is not a medical device. All in `store/`.
-
 ### Bundle 7 — case study
 - **P1. Portfolio folder.** `portfolio/case.toml`, `case.md`, `shots/`, from `docs/HISTORY.md`, `portfolio/notes.md` and the changelog, to the contract in `apcanario/portfolio` (`docs/CASE-PROMPT.md`, `docs/CONTRACT.md`, `docs/TONE.md`). `why` comes from `portfolio/why.md`, cleaned only of typing noise and marked for his approval. `[outcome].use` is his own words; if he has not given it, leave it marked pending.
 
