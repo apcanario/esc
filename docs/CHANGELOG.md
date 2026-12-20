@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3 — 2026-12-20 — first recordings
+Chat: Learning Project, model Fable 5.2 (one chat, no agents).
+
+- Pedro allowed freesound.org and opengameart.org for the workspace. OpenGameArt files download. Freesound pages load, but its audio host (cdn.freesound.org) is not allowed and its downloads need a login, so nothing came from Freesound.
+- Four CC0 recordings added: rain, birds, river, waves. Sources and authors: `audio/README.md`.
+- Leaves and brown noise stay synthesised. A CC0 wind recording was fetched and rejected: too gusty (loudest second 6 times the median).
+- No CC0 handpan notes found on OpenGameArt. The handpan stays synthesised.
+- Label spacing fixed: "melody" and "ambient, any mix" no longer touch the buttons (Pedro: "glued together").
+- Checked: files load and decode in headless Chrome; render with all layers on does not clip. Not checked by ear.
+
 ## 0.2 — 2026-12-20 — moods as scales, cumulative ambient
 Chat: Learning Project, model Fable 5.2 (one chat, no agents).
 

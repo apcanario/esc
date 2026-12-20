@@ -66,9 +66,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:#eaf8f5}
 
 .chips{display:flex;gap:6px;position:relative}
-.chips::before{position:absolute;left:2px;top:-13px;font-family:'Instrument Serif',serif;font-style:italic;font-size:12px;opacity:.7}
-#moods{margin-top:10px}#moods::before{content:"melody"}
-#amb{margin-top:12px}#amb::before{content:"ambient, any mix"}
+.chips::before{position:absolute;left:4px;top:-24px;font-family:'Instrument Serif',serif;font-style:italic;font-size:14px;line-height:1;opacity:.8}
+#moods{margin-top:22px}#moods::before{content:"melody"}
+#amb{margin-top:22px}#amb::before{content:"ambient, any mix"}
 .chips button{flex:1;min-width:0;border-radius:16px;padding:12px 0;font-size:12px;font-weight:500;transition:transform .15s}
 .chips button.on{background:linear-gradient(145deg,rgba(3,35,50,.42),rgba(255,255,255,.12));border-color:rgba(255,255,255,.18);color:#c6ffee;
   box-shadow:inset 5px 6px 12px rgba(3,30,45,.55),inset -4px -4px 10px rgba(200,255,245,.16);text-shadow:0 0 12px rgba(160,255,230,.7)}

@@ -5,6 +5,8 @@ export const LAYERS = ['rain', 'leaves', 'birds', 'river', 'waves', 'brown'];
 // Level of one layer alone. With several layers on, each gets quieter (1 / sqrt(count)).
 export const LEVEL = { rain: 0.3, leaves: 0.5, birds: 0.6, river: 0.4, waves: 0.5, brown: 0.5 };
 
+const FILE_GAIN = 2; // recordings are stored at -24 LUFS
+
 export class Ambient {
   constructor(ctx, out, breathSec = 10) {
     this.ctx = ctx; this.breathSec = breathSec; this.buffers = {}; this.live = {}; this.timers = [];
@@ -36,8 +38,8 @@ export class Ambient {
     const ctx = this.ctx, buf = this.buffers[n], xf = Math.min(2, buf.duration / 4), hop = buf.duration - xf;
     const play = at => {
       const s = ctx.createBufferSource(), e = ctx.createGain(); s.buffer = buf;
-      e.gain.setValueAtTime(0, at); e.gain.linearRampToValueAtTime(1, at + xf);
-      e.gain.setValueAtTime(1, at + hop); e.gain.linearRampToValueAtTime(0, at + buf.duration);
+      e.gain.setValueAtTime(0, at); e.gain.linearRampToValueAtTime(FILE_GAIN, at + xf);
+      e.gain.setValueAtTime(FILE_GAIN, at + hop); e.gain.linearRampToValueAtTime(0, at + buf.duration);
       s.connect(e); e.connect(this.gain[n]); s.start(at); s.stop(at + buf.duration + 0.1);
       this.timers.push(setTimeout(() => play(at + hop), (at + hop - ctx.currentTime - 1) * 1000));
     };
