@@ -1,0 +1,6 @@
+expanded true
+layout slide
+saved {"start":"sound","breath":"settle","len":3,"vibrate":true,"words":true,"haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":false}
+moreBox hidden True
+vib [20, 15, 12, 12, 10, 12, 10, 10, 8, 8, 15]
+errors []

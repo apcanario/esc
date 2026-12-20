@@ -28,10 +28,9 @@ main{--gap:clamp(8px,1.7vh,16px);height:100%;max-width:440px;margin:0 auto;displ
 .sink{background:linear-gradient(145deg,rgba(3,35,50,.36),rgba(255,255,255,.10));border:1px solid rgba(255,255,255,.14);
   box-shadow:inset 5px 6px 12px rgba(3,30,45,.5),inset -4px -4px 10px rgba(200,255,245,.16)}
 
+/* Top row (SPEC §11.1): the word "esc" is a label; then the settings button and the eye, both round raised glass */
 header{display:flex;align-items:center;gap:10px;margin-top:6px}
-#breath{margin-left:auto}
-.wm{font-size:26px;font-weight:600;letter-spacing:-.5px;padding:4px 10px;margin:-4px 0 -4px -10px;border-radius:14px}
-.pill{border-radius:99px;padding:9px 16px;font-size:13px;font-weight:500;min-width:112px;text-align:center}
+.wm{font-size:26px;font-weight:600;letter-spacing:-.5px;margin-right:auto}
 h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,5.6vh,46px);line-height:1;letter-spacing:-.5px}
 h1 i{opacity:.82}
 #sub{font-size:13px;opacity:.82;margin-top:-4px}
@@ -60,18 +59,16 @@ body[data-mode=play][data-layout=slide] #halo{visibility:hidden}
 
 .card{border-radius:26px;padding:12px 20px 15px}
 .row{display:flex;justify-content:space-between;align-items:center;font-size:13px}
-.row b{font-weight:500}.row i{font-family:'Instrument Serif',serif;font-size:18px}
+.row b{font-weight:500}
 #next{margin-left:12px;font-size:12px;padding:6px 12px;border-radius:99px}
-/* Play layout (SPEC §8): the card slides out and its row folds to nothing, so the stage, and the pan in it, grow into the
-   space (pan limit: the stage width = screen less side padding). The fold is the one size change allowed; the card itself
-   moves by transform and opacity only. It fades faster than the fold closes, so it is gone before it can cover the chips. */
-#cardbox{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s ease,margin-top .32s ease}
+/* SPEC §11.1: the Pattern change card has moved into the settings sheet, so in Listen and Play the row is folded to
+   nothing and the stage has the space; in Play the pan grows to the stage (limit: the stage width = screen less side
+   padding). The fold is the one size change allowed. Only the Breathe card still unfolds here (row B3 replaces it). */
+#cardbox{display:grid;grid-template-rows:0fr;margin-top:calc(-1 * var(--gap));transition:grid-template-rows .32s ease,margin-top .32s ease}
 .fold{min-height:0}
 .card{transition:transform .2s ease .12s,opacity .2s ease .12s}
-body[data-mode=play] #cardbox{grid-template-rows:0fr;margin-top:calc(-1 * var(--gap))}
-body[data-mode=play] .card{opacity:0;transform:translateX(-24px);pointer-events:none;visibility:hidden;transition:transform .2s ease,opacity .2s ease,visibility 0s .2s}
-@media (prefers-reduced-motion:reduce){#cardbox{transition:none}.card,body[data-mode=play] .card{transform:none}}
-#slider{position:relative;margin-top:12px}
+@media (prefers-reduced-motion:reduce){#cardbox{transition:none}.card{transform:none}}
+#slider{position:relative;margin-top:10px}
 input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:12px;border-radius:9px;outline:0;
   background:linear-gradient(90deg,rgba(255,255,255,.85) var(--p),rgba(3,35,50,.4) var(--p));
   box-shadow:inset 3px 4px 8px rgba(3,30,45,.5),inset -2px -2px 6px rgba(200,255,245,.16)}
@@ -87,9 +84,6 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bor
 #slider.held input::-moz-range-thumb{transform:scale(1.15);transition-duration:.12s;transition-timing-function:ease-out}
 
 .chips{display:flex;gap:6px;position:relative}
-.chips::before{position:absolute;left:4px;top:-24px;font-family:'Instrument Serif',serif;font-style:italic;font-size:14px;line-height:1;opacity:.8}
-#moods{margin-top:22px}#moods::before{content:"melody"}
-#amb{margin-top:22px}#amb::before{content:"ambient, any mix"}
 .chips button{flex:1;min-width:0;border-radius:16px;padding:12px 0;font-size:12px;font-weight:500}
 .chips button.on{background:linear-gradient(145deg,rgba(3,35,50,.42),rgba(255,255,255,.12));border-color:rgba(255,255,255,.18);color:#c6ffee;
   text-shadow:0 0 12px rgba(160,255,230,.7)}
@@ -102,8 +96,6 @@ footer{display:flex;align-items:center;gap:12px;margin-bottom:4px}
   background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.34);
   box-shadow:4px 6px 12px rgba(3,30,45,.5),inset 0 1px 0 rgba(255,255,255,.55);
   transform:translateX(calc(100% * var(--i)));transition:transform .28s cubic-bezier(.3,.8,.3,1)}
-#layout{min-width:0;opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s,scale .26s cubic-bezier(.2,.9,.3,1.2)}
-body[data-mode=play] #layout{opacity:1;visibility:visible;transition:opacity .32s ease,visibility 0s,scale .26s cubic-bezier(.2,.9,.3,1.2)}
 #go{margin-left:auto;flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center}
 #go>i{grid-area:1/1;pointer-events:none}
 /* the triangle and the bars morph into each other, 220 ms, transform and opacity only */
@@ -126,7 +118,7 @@ button.raise.down::before{opacity:.25}
 button.raise.down::after,.chips button.on::after{opacity:1}
 .chips button.on::before{opacity:0}
 button.raise.down::before,button.raise.down::after{transition-duration:.12s}
-button.raise,button.sink,.field,.wm{scale:1;transition:scale .26s cubic-bezier(.2,.9,.3,1.2)}
+button.raise,button.sink,.field{scale:1;transition:scale .26s cubic-bezier(.2,.9,.3,1.2)}
 button.down,.field.down{scale:.96;transition:scale .12s ease-out,opacity .28s ease}
 /* a chip that becomes selected: one sweep of light, 400 ms (run from main.js) */
 .chips .sweep{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
@@ -163,18 +155,16 @@ main{position:relative;z-index:1}
 body[data-mode=breathe] #guide{opacity:1;visibility:visible;transition:opacity .32s ease,visibility 0s}
 body[data-mode=breathe] #pan{opacity:0;scale:.96;visibility:hidden;transition:opacity .32s ease,scale .32s ease,visibility 0s .32s}
 body[data-mode=breathe] #halo{visibility:hidden}
-#cardbox{grid-template-rows:1fr 0fr}
-body[data-mode=breathe] #cardbox{grid-template-rows:0fr 1fr}
-body[data-mode=play] #cardbox{grid-template-rows:0fr 0fr}
-body[data-mode=breathe] .card:not(#bcard),body:not([data-mode=breathe]) #bcard{opacity:0;transform:translateX(-24px);pointer-events:none;visibility:hidden;
+body[data-mode=breathe] #cardbox{grid-template-rows:1fr;margin-top:0}
+body:not([data-mode=breathe]) #bcard{opacity:0;transform:translateX(-24px);pointer-events:none;visibility:hidden;
   transition:transform .2s ease,opacity .2s ease,visibility 0s .2s}
 #bcard{display:flex;flex-direction:column;gap:7px;padding:11px 12px 12px}
 #bcard .chips button{padding:9px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
 #bcard small{font-family:'Instrument Serif',serif;font-style:italic;font-size:11px;font-weight:400;opacity:.75}
 #lens button{font-size:11.5px}
-@media (prefers-reduced-motion:reduce){body[data-mode=breathe] .card,body:not([data-mode=breathe]) #bcard{transform:none}body[data-mode=breathe] #pan{scale:1}}
+@media (prefers-reduced-motion:reduce){body:not([data-mode=breathe]) #bcard{transform:none}body[data-mode=breathe] #pan{scale:1}}
 
-/* Settings sheet (SPEC §5): opened from the wordmark. It slides up from the bottom (transform, 320 ms) over a scrim that
+/* Settings sheet (SPEC §11.2): opened from the settings button. It slides up from the bottom (transform, 320 ms) over a scrim that
    fades in; glass and relief like the cards, on a darker base of the mood's own colours so the page under it does not show
    through (no backdrop blur). Reduced motion: fades only. */
 #scrim{position:fixed;inset:0;z-index:2;background:rgba(2,22,34,.55);opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s}
@@ -194,6 +184,14 @@ body.sheet #sheet{transform:none;visibility:visible;transition:transform .32s cu
 /* Colour (SPEC §6): seven chips in two rows, each with a bar of its three colours; Mood shows the mood's own */
 #sColour,#sScene{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 #sColour .sw{display:block;width:28px;height:7px;border-radius:4px;margin-bottom:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+#sheet .pace{margin-top:8px}#sheet .pace h3{margin:0 0 0 4px}
+/* "More": one raised row; its rows unfold below it (main.js: slide and fade, 320 ms); the chevron turns, 280 ms */
+#more{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:13px 18px;border-radius:18px;font-size:13px;font-weight:500;text-align:left}
+#more span{display:flex;flex-direction:column;gap:2px}
+#more .chev{flex:none;width:9px;height:9px;border-right:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg);transition:transform .28s cubic-bezier(.3,.8,.3,1)}
+#more.on .chev{transform:rotate(45deg)}
+#more.on::before{opacity:.25}#more.on::after{opacity:1}
+#moreBox{display:flex;flex-direction:column;gap:6px}#moreBox[hidden]{display:none}
 #sheet .note{font-size:12px;opacity:.8;margin:10px 4px 0;line-height:1.4}
 @media (prefers-reduced-motion:reduce){
   #sheet{transform:none;opacity:0;transition:opacity .32s ease,visibility 0s .32s}
@@ -202,11 +200,12 @@ body.sheet #sheet{transform:none;visibility:visible;transition:transform .32s cu
 
 /* See (SPEC §7): the eye button, top right. In See the controls fade out (320 ms) and cannot be touched; the breath guide
    stays in Breathe. A tap brings them back (main.js). Fades only, so reduced motion needs nothing more. */
-#eye{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
-#eye svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;pointer-events:none}
-#eye.on::before{opacity:0}#eye.on::after{opacity:1}#eye.on svg{stroke:#c6ffee}
-body.see :is(header,h1,#sub,#moods,#amb,footer){transition:opacity .32s ease,visibility 0s}
+#menu,#eye{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+#menu svg,#eye svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#menu.on::before,#eye.on::before{opacity:0}#menu.on::after,#eye.on::after{opacity:1}#menu.on svg,#eye.on svg{stroke:#c6ffee}
+@media (prefers-reduced-motion:reduce){#more .chev{transition:none}}
+body.see :is(header,h1,#sub,#moods,footer){transition:opacity .32s ease,visibility 0s}
 body.see #cardbox{transition:grid-template-rows .32s ease,margin-top .32s ease,opacity .32s ease,visibility 0s}
-body.see.hush :is(header,h1,#sub,#moods,#amb,footer,#pan,#slide,#halo){opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s}
+body.see.hush :is(header,h1,#sub,#moods,footer,#pan,#slide,#halo){opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s}
 body.see.hush #cardbox{opacity:0;visibility:hidden;transition:grid-template-rows .32s ease,margin-top .32s ease,opacity .32s ease,visibility 0s .32s}
 body.see.hush main{pointer-events:none}

@@ -125,26 +125,25 @@ function ring(el) { // one ring of light leaves a pad field, a band or the play 
 }
 function sweep(chip) { if (!still.matches) fx(chip.querySelector('.sweep i'),
   [{ opacity: 0, transform: 'translateX(-100%)' }, { opacity: 1, offset: 0.3 }, { opacity: 0, transform: 'translateX(170%)' }], 400, 'ease-in-out'); }
-function breathe(t0) { // one cycle of the breath clock from t0: the ambient swell, the halo and the pill
+function breathe(t0) { // one cycle of the breath clock from t0: the ambient swell and the halo
   amb.breathe(t0, S.breath);
-  const halo = $('#halo'), pill = $('#breath');
+  const halo = $('#halo');
   for (const [t] of B.curve(S.breath).slice(0, -1)) {
     const { kind } = B.at(S.breath, t); if (kind === 'hold') continue;
-    setTimeout(() => { if (!S.playing) return; halo.className = kind; if (S.mode !== 'breathe') pill.textContent = 'breathe ' + kind; }, Math.max(0, (t0 + t - ctx.currentTime) * 1000));
+    setTimeout(() => { if (S.playing) halo.className = kind; }, Math.max(0, (t0 + t - ctx.currentTime) * 1000));
   }
 }
 // ---------- Breathe (SPEC §4): the guide reads the one breath clock; it keeps no timer of its own ----------
-// The frame loop only draws: ring, word, count, the time left in the pill, and the vibration at each phase change.
+// The frame loop only draws: ring, word, count, and the vibration at each phase change. (The breath pill with the time
+// left is gone from the top row, SPEC §11.1; the running view of row B3 shows the time left.)
 // The session end is checked in tick(), so it does not wait for a frame; a guide that fails stops nothing else.
-let raf = 0, lastKey = null, shownLeft = '';
-const clockText = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-const pace = () => `${+(60 / B.cycle(S.breath)).toFixed(1)} breaths · min`;
+let raf = 0, lastKey = null;
 function guide() {
   raf = 0;
   try {
     const ring = $('#guide .gring'), word = $('#gword'), count = $('#gcount');
     if (S.mode !== 'breathe' || !S.playing || !ctx) { // at rest: the pattern's name and phases
-      lastKey = null; shownLeft = ''; ring.style.transform = 'scale(.5)';
+      lastKey = null; ring.style.transform = 'scale(.5)';
       const p = B.pattern(S.breath); word.textContent = p.name; count.textContent = p.phases.map(x => x.kind + ' ' + x.sec).join(' · ');
       return;
     }
@@ -152,8 +151,6 @@ function guide() {
     ring.style.transform = `scale(${(0.5 + 0.5 * a.size).toFixed(4)})`;
     if (key !== lastKey) { if (lastKey !== null && C.vibrate) buzz('phase'); lastKey = key; word.textContent = C.words ? a.word : ''; }
     if (count.textContent !== String(a.count)) count.textContent = a.count;
-    const run = Math.max(0, ctx.currentTime - sess0), left = S.len ? clockText(Math.max(0, S.len * 60 - run) + 0.999) + ' left' : clockText(run);
-    if (left !== shownLeft) { shownLeft = left; $('#breath').textContent = left; }
   } catch { return; }
   raf = requestAnimationFrame(guide);
 }
@@ -181,38 +178,45 @@ function arm() {
   if (S.see && !S.hush && C.autohide) hideT = setTimeout(() => { if (S.see && !document.body.classList.contains('sheet')) { S.hush = true; render(); } else arm(); }, 5000);
 }
 function see(on) { S.see = on; S.hush = on; clearTimeout(hideT); render(); buzz(on ? 'on' : 'off'); }
-// ---------- Settings sheet (SPEC §5), opened from the wordmark. Every change is saved at once. ----------
+// ---------- Settings sheet (SPEC §11.2), opened from the settings button. Every saved setting is saved at once. ----------
+// Order: sounds · pace of change · colour · scene, then "More" unfolds: pad, haptics, stop after, play starts, motion,
+// auto-hide in See. The sounds, the pace and the pad stay in S (not saved), as on the home screen before.
 const LABEL = { start: { sound: 'Sound', breathe: '+ Breathe', see: '+ See' }, haptics: { off: 'Off', light: 'Light', full: 'Full' },
-  scene: { mood: 'Mood', tide: 'Tide', ripples: 'Ripples', light: 'Light', dunes: 'Dunes', ink: 'Ink', drift: 'Drift' }, motion: { normal: 'Normal', low: 'Low' } };
+  scene: { mood: 'Mood', tide: 'Tide', ripples: 'Ripples', light: 'Light', dunes: 'Dunes', ink: 'Ink', drift: 'Drift' }, motion: { normal: 'Normal', low: 'Low' },
+  autohide: { true: 'On, 5 s', false: 'Off' } };
 const swatch = c => `linear-gradient(90deg,${c.join(',')})`; // the three colours of a palette, on its chip
 function buildSheet(chip, key) {
-  const sheet = $('#sheet'), rows = { start: '#sStart', breath: '#sBreath', len: '#sLen', colour: '#sColour', scene: '#sScene', motion: '#sMotion', haptics: '#sHaptics', end: '#sEnd' };
+  const sheet = $('#sheet'), rows = { colour: '#sColour', scene: '#sScene', haptics: '#sHaptics', end: '#sEnd', start: '#sStart', motion: '#sMotion', autohide: '#sHide' };
   for (const [k, sel] of Object.entries(rows)) for (const v of CHOICES[k]) {
-    const text = k === 'breath' ? B.PATTERNS[v].name : k === 'len' ? (v ? v + ' min' : 'open') : k === 'end' ? (v ? v + ' min' : 'Off')
+    const text = k === 'end' ? (v ? v + ' min' : 'Off')
       : k === 'colour' ? (v === 'mood' ? 'Mood' : PALETTES[v].name) : LABEL[k][v];
     chip($(sel), 'k', k, text); const b = $(sel).lastChild; b.dataset.v = String(v);
-    if (k === 'breath' && B.PATTERNS[v].optional) b.insertAdjacentHTML('beforeend', '<small>optional</small>');
     if (k === 'colour') b.insertAdjacentHTML('afterbegin', `<i class="sw" style="background:${v === 'mood' ? '' : swatch(PALETTES[v].c)}"></i>`);
   }
-  for (const [t, text] of [['vibrate', 'Vibration'], ['words', 'Words']]) chip($('#sGuide'), 't', t, text);
-  chip($('#sMotion'), 't', 'autohide', 'Auto-hide'); $('#sMotion').lastChild.insertAdjacentHTML('beforeend', '<small>in See, 5 s</small>');
+  for (const [v, text] of [['circle', 'Tap'], ['slide', 'Slide']]) chip($('#sPad'), 'pad', v, text);
+  $('#sPad').addEventListener('click', e => { const v = key(e, 'pad'); if (!v) return; S.layout = v; render(); buzz('tap'); });
+  // "More" unfolds below its row: the rows slide down and fade in, 320 ms; folding fades them out. No size is animated.
+  const more = $('#more'), box = $('#moreBox');
+  more.addEventListener('click', () => {
+    const open = box.hidden; more.setAttribute('aria-expanded', String(open)); more.classList.toggle('on', open); buzz(open ? 'on' : 'off');
+    const frames = still.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }];
+    if (open) { box.hidden = false; fx(box, frames, 320); sheet.scrollTo({ top: more.offsetTop - 12, behavior: still.matches ? 'auto' : 'smooth' }); return; }
+    try { box.animate([...frames].reverse(), { duration: 200, easing: 'ease-in' }).finished.then(() => { if (more.getAttribute('aria-expanded') === 'false') box.hidden = true; }, () => { box.hidden = true; }); }
+    catch { box.hidden = true; }
+  });
   sheet.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.id === 'done') return close();
-    if (b.dataset.t) { const t = b.dataset.t; C[t] = !C[t]; save(C); render(); buzz(C[t] ? 'on' : 'off'); arm(); return; }
     const k = b.dataset.k; if (!k) return;
     const v = CHOICES[k].find(x => String(x) === b.dataset.v); C[k] = v; save(C);
     if (k === 'haptics') setLevel(v); // the tap below already feels the new level
-    const inSession = S.playing && S.mode === 'breathe'; // a running Breathe session keeps its pattern and length
-    if (k === 'breath' && !inSession) setPattern(v);
-    if (k === 'len' && !inSession) S.len = v;
     if (k === 'end') plan();
     render(); buzz('tap');
   });
-  const open = () => { document.body.classList.add('sheet'); sheet.setAttribute('aria-hidden', 'false'); $('#menu').setAttribute('aria-expanded', 'true');
+  const open = () => { document.body.classList.add('sheet'); sheet.setAttribute('aria-hidden', 'false'); $('#menu').setAttribute('aria-expanded', 'true'); $('#menu').classList.add('on');
     buzz('open'); $('#done').focus({ preventScroll: true }); };
   const close = () => { if (!document.body.classList.contains('sheet')) return; document.body.classList.remove('sheet');
-    sheet.setAttribute('aria-hidden', 'true'); $('#menu').setAttribute('aria-expanded', 'false'); buzz('close'); $('#menu').focus({ preventScroll: true }); arm(); };
+    sheet.setAttribute('aria-hidden', 'true'); $('#menu').setAttribute('aria-expanded', 'false'); $('#menu').classList.remove('on'); buzz('close'); $('#menu').focus({ preventScroll: true }); arm(); };
   $('#menu').addEventListener('click', () => (document.body.classList.contains('sheet') ? close() : open()));
   $('#scrim').addEventListener('click', close);
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
@@ -233,10 +237,7 @@ function render() {
   if (ready && shownMood !== S.mood) fx($('#title'), still.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 300);
   shownMood = S.mood; $('#sub').textContent = `${m.scale} · ${scale().kind}`;
   $('#ding span').textContent = NAMES[scale().ding % 12]; $('#rateWord').textContent = rateWord(S.rate);
-  if (!S.playing || S.mode !== 'breathe') shownLeft = '';
-  if (!S.playing) { $('#breath').textContent = pace(); $('#halo').className = ''; }
-  else if (S.mode !== 'breathe' && /:/.test($('#breath').textContent)) { // back from Breathe: the pill shows the phase again
-    const a = B.at(S.breath, Math.max(0, ctx.currentTime - origin)); $('#breath').textContent = 'breathe ' + (a.kind === 'out' || (a.kind === 'hold' && a.size < 0.5) ? 'out' : 'in'); }
+  if (!S.playing) $('#halo').className = '';
   const select = (x, on) => { const was = x.classList.contains('on'); x.classList.toggle('on', on); if (on && !was && ready) sweep(x); };
   document.querySelectorAll('#moods button').forEach(x => select(x, x.dataset.mood === S.mood));
   document.querySelectorAll('#amb button').forEach(x => select(x, S.amb.has(x.dataset.amb)));
@@ -244,12 +245,11 @@ function render() {
   document.querySelectorAll('#lens button[data-len]').forEach(x => select(x, +x.dataset.len === S.len));
   select($('#sound'), S.sound);
   document.querySelectorAll('#sheet button[data-k]').forEach(x => select(x, String(C[x.dataset.k]) === x.dataset.v));
-  document.querySelectorAll('#sheet button[data-t]').forEach(x => select(x, C[x.dataset.t]));
+  document.querySelectorAll('#sPad button').forEach(x => select(x, x.dataset.pad === S.layout));
   if (!raf) guide();
   const modes = [...document.querySelectorAll('#mode button')];
   modes.forEach(x => x.classList.toggle('on', x.dataset.mode === S.mode));
   $('#mode').style.setProperty('--n', modes.length); $('#mode').style.setProperty('--i', modes.findIndex(x => x.dataset.mode === S.mode));
-  $('#layout').textContent = S.layout === 'circle' ? 'Slide' : 'Circle';
 }
 function init() {
   const moods = $('#moods');
@@ -275,7 +275,6 @@ function init() {
     if (moved && k === 'breathe') { if (!S.playing) play(); else { restart(); sess0 = origin; lastKey = null; } } // a new session starts with an in
     if (moved && ctx) applyMood(2); // sound off in Breathe fades out; leaving Breathe brings it back
     render(); buzz(moved ? 'state' : 'tap'); });
-  $('#layout').addEventListener('click', () => { S.layout = S.layout === 'circle' ? 'slide' : 'circle'; render(); buzz('tap'); });
   // slider: the thumb grows and the fill glows while held; one short vibration for each 10 % crossed
   const slider = $('#slider'); let tenth = Math.floor($('#rate').value / 10);
   $('#rate').addEventListener('input', e => { const v = +e.target.value; S.rate = v / 100; slider.style.setProperty('--p', v + '%'); render();

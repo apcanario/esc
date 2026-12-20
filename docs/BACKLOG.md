@@ -23,7 +23,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 ## Queue (v1 MVP)
 
 ### Bundle 7 — simple
-- **H1. Home and settings.** SPEC §11.1 and §11.2: the wordmark becomes a label, the settings button, the ambient chips, pace slider, "next" and pad layout move into the sheet, the breath pill goes, the sheet gets its new order and the "More" fold. Every moved control keeps its haptic and press motion (§8). Reference: `docs/archive/2026-12-20-mock-simplify/esc-mock-01.jpg` and `-03.jpg` (ignore the scene drawn behind the controls there; §11.4 removes it).
 - **F3. See only, and the note pulse.** SPEC §11.4: the canvas and bokeh run only in See; the line ring on every note. `tools/look.py` gets a way to shoot See.
 
 ### Bundle 8 — breathe

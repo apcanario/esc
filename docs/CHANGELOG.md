@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.16 — 2026-12-20 — H1 Home and settings
+Chat: bundle 7 "simple", main chat Claude Sonnet 5.5 (thin); row H1 by one fresh Claude Opus 5.5 agent.
+
+Done (SPEC §11.1, §11.2)
+- Top row: "esc" is a plain label; a settings button (round raised glass, sliders icon, `aria-label="Settings"`, pressed look while the sheet is open) and the eye. The breath pill is gone.
+- Home: title, scale line, pan, mood row, switch, play. The ambient chips, the Pattern change card (slider, word, "next") and the Tap/Slide pill left the home screen; the card's row is folded to nothing in Listen and Play, so the stage has the space in all three states. The "melody" caption over the moods went too (mock-up 01 has none).
+- Sheet, in the SPEC's order: sounds, any mix (six chips) · pace of change (slider, word, "next") · colour · scene · one raised row "More" (chevron) that unfolds pad (Tap, Slide), haptics, stop after, play starts, motion, auto-hide in See (On, 5 s / Off). Medical-device line last. Breath pattern, breath length and breath guide (vibration, words) are gone from the sheet.
+- Feel (§8): every moved control keeps its own haptic and press motion (chips 10 or on/off 12/8, slider 5 for each 10 %, "next" 10, settings open/close 12/8). "More" is a raised button: press motion, toggle haptic 12/8, the chevron turns in 280 ms, its rows slide and fade in over 320 ms (fade only with reduced motion) and fade out in 200 ms. No size is animated.
+- `README.md` (0.16), `package.json` 0.16.0, the page's search description.
+- Archived first: `docs/archive/2026-12-20-v15-before-h1/` (0.15 with screenshot). This row's screenshots (Listen, Play, Breathe, sheet, sheet with More open), the click check and its output: `docs/archive/2026-12-20-h1-home-settings/`.
+
+Decided by the agent
+- The Breathe card (pattern chips, lengths, sound) stays on the home screen in the Breathe state until row B3 replaces it with the four cards; with the sheet's breath rows gone it is the only way to pick a pattern or a length. §11.1's "nothing else" is met in Listen and Play.
+- The time left in a Breathe session is not shown until B3 (it lived in the pill). The session still ends on time.
+- The sounds, the pace and the pad stay unsaved, as they were on the home screen; only what `engine/store.js` already saved is saved. The keys `breath`, `len`, `vibrate`, `words` stay in the store for B3 to remove; a saved "words off" or "vibration off" now has no control until then.
+- Auto-hide is two chips (On, 5 s / Off) under its own heading instead of a toggle chip inside Motion.
+- Headings in the sheet are lowercase, as in mock-up 03. The "More" row carries a small line naming what it holds, as in mock-up 03.
+
+Rejected: animating the height of the "More" fold (size animation is not allowed, §8); a "Pattern change" card inside the sheet (the SPEC asks for one heading with the word and "next").
+
+Check: `npm test` 47 of 47. `tools/look.py`: no script error, peaks 0.436 to 0.488. Click check in headless Chrome: sheet opens, a sound chip, "next", More open and closed, Slide chosen, auto-hide saved off; vibration log 20, 15, 12, 12, 10, 12, 10, 10, 8, 8, 15; no error. Not checked: the feel on a phone.
+
 ## 2026-12-20 — plan for a simpler esc: SPEC §11 and bundles 7 to 12 (no version change)
 Chat: the same planning chat with Pedro, Claude Fable 5.2. Nothing in the app changed.
 
