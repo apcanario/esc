@@ -4,7 +4,7 @@
 Method of apcanario/rdr's tools/make_icon.py. The art is the app's own pan seen from above, as on the Listen screen:
 a raised glass disc with the ding in the centre and eight sunk tone fields around it, one field lit by a note, and the
 breath halo just outside. Behind it the lagoon gradient of style.css (base #0b3558 to #0f5a4c, Lagoon's three colours
-as soft light). Every position is fixed; nothing is random.
+as soft light in the page's four fields). Every position is fixed; nothing is random.
 
 Writes:
   android/app/src/main/res/mipmap-{m,h,xh,xxh,xxxh}dpi/ic_launcher_foreground.png   108 dp adaptive foreground
@@ -23,7 +23,7 @@ import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-BASE = [(11, 53, 88), (12, 74, 92), (15, 90, 76)]          # style.css: linear-gradient(170deg,#0b3558,#0c4a5c 55%,#0f5a4c)
+BASE = [(11, 53, 88), (13, 72, 82), (15, 90, 76)]          # style.css: linear-gradient(170deg,--b1,color-mix(--b1,--b2) 55%,--b2), Lagoon's base
 LAGOON = [(42, 127, 208), (25, 179, 176), (53, 196, 142)]   # engine/theme.js Lagoon: --c1, --c2, --c3
 LIT = (216, 247, 238)                                       # a field just hit, as on screen
 WHITE = (255, 255, 255)
@@ -51,7 +51,8 @@ def gradient(w, h):
         c0, c1, c2 = BASE[0][ch], BASE[1][ch], BASE[2][ch]
         img[..., ch] = np.where(t < 0.55, c0 + (c1 - c0) * t / 0.55, c1 + (c2 - c1) * (t - 0.55) / 0.45)
     m = max(w, h)
-    for (cx, cy, r, col, k) in [(0.88, 0.06, 0.62, LAGOON[0], 0.80), (0.02, 0.48, 0.66, LAGOON[1], 0.85), (0.82, 0.86, 0.70, LAGOON[2], 0.80)]:
+    for (cx, cy, r, col, k) in [(0.88, 0.06, 0.62, LAGOON[0], 0.80), (0.02, 0.48, 0.66, LAGOON[1], 0.85), (0.82, 0.86, 0.70, LAGOON[2], 0.80),
+                              (0.08, 1.00, 0.50, LAGOON[0], 0.70)]:  # style.css's fourth field, --c4 = c[3 % 3]
         d = np.sqrt((x - cx * w) ** 2 + (y - cy * h) ** 2) / (r * m)
         f = (np.clip(1 - d / 0.7, 0, 1) ** 1.6 * k)[..., None]
         img = img * (1 - f) + np.array(col, np.float32) * f

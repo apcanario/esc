@@ -22,9 +22,6 @@ esc, next bundle: read CLAUDE.md and docs/RUN.md, then work the first bundle in 
 
 ## Queue (v1 MVP)
 
-### Bundle 11 — ship again
-- **A3. Store kit again.** Run `tools/make_icon.py` and `tools/make_store.py` on the new app; new screenshots (Listen, Play, Breathe cards, See, settings); `store/README.md` text where the app changed; APK built as in row A1.
-
 ### Bundle 12 — case study
 - **P1. Portfolio folder.** `portfolio/case.toml`, `case.md`, `shots/`, from `docs/HISTORY.md`, `portfolio/notes.md` and the changelog, to the contract in `apcanario/portfolio` (`docs/CASE-PROMPT.md`, `docs/CONTRACT.md`, `docs/TONE.md`). `why` comes from `portfolio/why.md`, cleaned only of typing noise and marked for his approval. `[outcome].use` is his own words; if he has not given it, leave it marked pending.
 

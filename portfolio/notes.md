@@ -100,3 +100,7 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-20: V5, went wrong and caught by the agent in its first screenshot: the see-through lines of Wind and Ink were beaded at every joint, and the first aurora curtains read as hills with a hard bright edge. Fixed before the commit.
 - 2026-12-20: V5, decided by the agent: 240 streaks, not 250, because the bokeh shares the 4,000-segment budget.
 - 2026-12-20: V5, not checked: the look on a phone, and heat. Only Pedro's eyes can say whether it is denser in the way he meant.
+- 2026-12-20: row A3, the store kit made again for the simpler app. The five screenshots of A2 showed things that are gone: a scene behind the controls, the five breath patterns, the old sheet. The new ones show Listen, Play, the four Breathe cards, See with Wind, and the sheet with the colour swatches.
+- 2026-12-20: A3, the listing rewritten to what the app does now: Breathe asks "What do you need?" instead of offering patterns and lengths; the scene appears only when the eye is pressed. The privacy text no longer lists breath settings that the app stopped saving in B3.
+- 2026-12-20: A3, found by the agent: the icon's background was drawn from the A2 page (one fixed middle colour, three light fields); since S3 the page mixes the palette's own base and has a fourth field. Redrawn to match; the pan is unchanged.
+- 2026-12-20: A3, not checked: the new icon on a phone and the APK built from it until the workflow finishes. Nothing was uploaded to the Play Console.

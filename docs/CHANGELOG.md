@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.22 — 2026-12-20 — A3 Store kit again
+Chat: bundle 11 "ship again", main chat Claude Sonnet 5.5 (thin); row A3 by one fresh Claude Opus 5.5 agent.
+
+Done
+- `tools/make_store.py`: the five shots now match the simpler app. 01 Listen (Calm on Lagoon), 02 Play (Relax on Reef, the pan grown), 03 Breathe ("What do you need?" and the four cards, Happy on Sunset), 04 See (Energy, Wind, the controls hidden), 05 the settings sheet at its top (sounds, pace of change, colour swatches, scene; Mystic on Aurora). Waits shortened where no scene runs (SPEC §11.4). Run on `dist/` from `npm run build`: five 1080 x 1920 RGB PNGs, no script error.
+- `tools/make_icon.py`: the background follows the page as it is since S3: the middle stop of the base is `color-mix(--b1, --b2)` (#0d4852, was #0c4a5c), and the fourth soft field (lower left, `--c4` = Lagoon's first colour) is drawn. Run: 27 images (launcher icons of every density, store icon, feature graphic). The pan, the text and the sizes are unchanged.
+- `store/README.md`: the screenshot line; the full description rewritten for the app as it is (Breathe by need with the four cards and their lengths, See only when the eye is pressed, the six denser scenes, nine palettes, sounds and pace in the settings); 1,827 of 4,000 characters, counted in code. The short description (69 of 80) still holds and is unchanged.
+- `store/privacy.md`: the list of saved settings is the store's current keys (what play starts, haptics, stop after, colour, scene, motion, auto-hide); the breath pattern and length are no longer saved.
+- APK as in row A1: the push runs `.github/workflows/apk.yml`, which builds `esc-debug.apk` with the new launcher icons and puts it on the release `latest`.
+- `README.md` (0.22), `package.json` 0.22.0 (the APK's versionName follows it).
+- Archived first: `docs/archive/2026-12-20-v21-before-a3/` (0.21 with screenshot). This row's listing, privacy text, screenshot contact sheet, icon before and after with the feature graphic, the check output and the `look.py` home shot: `docs/archive/2026-12-20-a3-store-again/`.
+
+Decided by the agent
+- Settings shot at the top of the sheet, not at its foot as in A2: the colour swatches are the sheet's new face, and the medical-device line is in the listing text.
+- Listen and Play look alike now that the pattern card is gone from both; both kept, as the row lists them.
+- The listing describes the Breathe cards by their own lines and makes no health claim (CLAUDE.md).
+
+Rejected: a sixth screenshot of a running Breathe card (not in the row's list); changing the feature graphic's words (they still hold).
+
+Check: `npm test` 57 of 57. `tools/look.py`: no script error, peaks 0.440 to 0.502, all six scenes within the draw budget. Every store image's size and mode checked in code; the contact sheet and the icon looked at once. Not verified: the APK build with the new icons until the workflow after this push finishes; the icon on a phone's launcher; that the Play Console accepts the kit (nothing uploaded); whether the listing reads right to Pedro.
+
 ## 0.21 — 2026-12-20 — V5 Wind, Ink, Drift
 Chat: bundle 10 "scenes", main chat Claude Sonnet 5.5 (thin); row V5 by one fresh Claude Opus 5.5 agent.
 

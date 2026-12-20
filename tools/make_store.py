@@ -12,13 +12,12 @@ from playwright.sync_api import sync_playwright
 # name, mood, steps, wait (ms). A step is a CSS selector to click ('#go' is the play button), or 'end:SEL' to scroll SEL
 # to its end.
 SHOTS = [
-    ("01-listen", "calm", ["#go"], 6000),                                        # Listen: the pan, Tide behind the glass
-    ("02-play", "relax", ['#mode button[data-mode="play"]', "#go"], 5000),       # Play: the pan grows, Rings
-    ("03-breathe", "happy", ['#mode button[data-mode="breathe"]'], 2600),        # Breathe: the ring, the word, the count
+    ("01-listen", "calm", ["#go"], 4000),                                        # Listen: the pan on Lagoon (no scene: SPEC §11.4)
+    ("02-play", "relax", ['#mode button[data-mode="play"]', "#go"], 4000),       # Play: the pan grown, on Reef
+    ("03-breathe", "happy", ['#mode button[data-mode="breathe"]'], 1200),        # Breathe: "What do you need?", the four cards
     ("04-see", "energy", ["#go", "#eye"], 7000),                                 # See: controls hidden, Wind
-    ("05-settings", "mystic", ["#go", "#menu", "end:#sheet"], 2500),             # the sheet, scrolled to the medical-device line
+    ("05-settings", "mystic", ["#go", "#menu"], 1500),                           # the sheet: sounds, pace of change, colour swatches
 ]
-
 
 def main():
     if not os.path.exists("dist/index.html"):
