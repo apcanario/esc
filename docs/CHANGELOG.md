@@ -4,6 +4,7 @@
 Chat: Learning Project, model Fable 5.2, no agents.
 
 - The AI had written that esc is "made for Pedro first, published free for anyone". Pedro: "No, every app is 'made by one user, for everybody to use'". It is his rule for every app of his, not only esc.
+- Same minute: "Everything I'm making is supposed to be released for free." Free is his rule for everything he makes, not a choice made for esc.
 - Corrected in `CLAUDE.md` and `docs/SPEC.md` §1. Consequence for the rows: defaults, words and checks are made for any person and any phone, not for his.
 
 ## The why — 2026-12-20 (no app change)
