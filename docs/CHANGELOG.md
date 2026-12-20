@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.24 — 2026-12-20 — T1 The voice: thump, twang, tail
+Chat: Claude Fable 5.2, in the Learning Project, on Pedro's direct order while he tested 0.23. No agent ran. His words: SPEC §13.
+
+Done
+- `engine/pan.js` `strike`: the bright click is replaced by a thump (noise under 600 Hz, 60 ms); two inharmonic tones 10 ms later make the twang (0.24 s and 0.15 s); the body tones last 6.5 s (ding 9 s) with a fast first drop and a slow ring; upper tones 3 to 3.6 s. `tap` is now only the ghost tap.
+- `docs/SPEC.md` §13, `README.md`, `package.json` 0.24.0.
+
+Decided by the chat: every number. They come from his description, not from a measured note. The twang is kept between 1,800 and 5,200 Hz so that low fields also cut through on a phone speaker.
+
+Rejected: handpan samples (he said the engine's sound is fine; no CC0 set exists); a longer reverb in place of a longer note (the note itself ended early).
+
+Check: `npm test` 63 of 63. `tools/look.py`: no script error, peaks 0.445 to 0.511. Archived first: `docs/archive/2026-12-20-v23-before-t1/`.
+
+Not verified: how it sounds. Known cost: a note now has 7 oscillators (8 for the ding) and lives 6.5 to 9 s, so more of them are live at once. Row X2 (crackles) must measure this, and row M1 (more notes) adds to it.
+
 ## 0.23 — 2026-12-20 — G1 A formula for each mood
 Chat: Claude Fable 5.2, in the Learning Project, on Pedro's direct order ("I would like you to follow them before we move on to the tasks ... and let's see if this works"). Not a bundle of `docs/RUN.md`; no agent ran. The brief is Gemini's, pasted by Pedro: `docs/archive/2026-12-20-gemini-melody-brief.md`.
 

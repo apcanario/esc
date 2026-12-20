@@ -1,5 +1,6 @@
 // Handpan voice: modal synthesis. One note = fundamental + octave + fifth above the octave
-// (the three partials that a handpan tone field is tuned to), plus a short hand noise.
+// (the three partials that a handpan tone field is tuned to). A strike is: a dull thump of the hand, a short metallic
+// twang 10 ms later, then the tuned tones with a long tail.
 // Scales: ding (low centre note) + 8 tone fields, as MIDI numbers. Sources: docs/scales.md.
 export const SCALES = {
   'D Kurd':      { ding: 50, notes: [57, 58, 60, 62, 64, 65, 67, 69], kind: 'natural minor' },
@@ -65,27 +66,49 @@ export function strike(ctx, out, midi, t, vel = 0.7, { ding = false, bright = 1,
   const high = midi < 67 ? 1 : Math.max(0.55, 1 - 0.45 * (midi - 67) / 7); // the high fields stay warm on a phone speaker
   // Partial levels and decays follow a measured real note (audio/pan/c-sharp-3.mp3): strong fifth-above
   // and double octave, which also carry the note on a phone speaker; a short low body tone on the ding.
+  // Tail: the two body tones drop fast at first (to 0.38 in 0.3 s) and then ring out slowly, as struck steel does.
   const parts = [
-    [1, 1, ding ? 5.5 : 3.8],
-    [1.0025, 0.28, ding ? 4.5 : 3.0],              // slow beat = shimmer
-    [2, (ding ? 0.5 : 0.42) * bright * (0.6 + 0.4 * v), ding ? 3.2 : 2.3],
-    [3, 0.42 * bright * (0.5 + 0.5 * v) * high, 2.0],
-    [4, 0.2 * bright * v * high, 3.0],
+    [1, 1, ding ? 9 : 6.5, true],
+    [1.0025, 0.28, ding ? 7.5 : 5.2, true],        // slow beat = shimmer
+    [2, (ding ? 0.5 : 0.42) * bright * (0.6 + 0.4 * v), ding ? 5 : 3.6],
+    [3, 0.42 * bright * (0.5 + 0.5 * v) * high, 3.0],
+    [4, 0.2 * bright * v * high, 3.6],
   ];
   if (ding) parts.push([0.55, 0.3, 0.7]);
   let end = 0;
-  for (const [ratio, amp, dec] of parts) {
-    const o = ctx.createOscillator(), e = ctx.createGain();
+  for (const [ratio, amp, dec, body] of parts) {
+    const o = ctx.createOscillator(), e = ctx.createGain(), peak = 0.17 * v * amp;
     o.frequency.value = f * ratio; e.gain.setValueAtTime(0, t);
-    e.gain.linearRampToValueAtTime(0.17 * v * amp, t + attack);
+    e.gain.linearRampToValueAtTime(peak, t + attack);
+    if (body) e.gain.exponentialRampToValueAtTime(peak * 0.38, t + attack + 0.3);
     e.gain.exponentialRampToValueAtTime(0.0001, t + dec);
     o.connect(e); e.connect(g); o.start(t); o.stop(t + dec + 0.05); end = Math.max(end, dec);
   }
-  tap(ctx, g, t, v * tapGain, Math.min(f * 5, 4500));
+  // Twang: two short tones that are not in tune with the note, 10 ms after the hand lands, so the metal cuts through
+  // after the thump. Harder hits ring more. They are gone in a quarter of a second.
+  const tw = Math.max(1800, Math.min(5200, f * 5.4));
+  for (const [fr, amp, dec] of [[tw, 0.2, 0.24], [tw * 1.47, 0.11, 0.15]]) {
+    const o = ctx.createOscillator(), e = ctx.createGain(), t1 = t + 0.01;
+    o.frequency.value = fr; e.gain.setValueAtTime(0, t1);
+    e.gain.linearRampToValueAtTime(0.17 * amp * bright * v ** 1.5, t1 + 0.003);
+    e.gain.exponentialRampToValueAtTime(0.0001, t1 + dec);
+    o.connect(e); e.connect(g); o.start(t1); o.stop(t1 + dec + 0.02);
+  }
+  thump(ctx, g, t, v * tapGain);
   setTimeout(() => { g.disconnect(); end0.disconnect(); }, (t - ctx.currentTime + end + 0.3) * 1000);
 }
 
-// Unpitched hand tap (ghost note), also the attack of each strike.
+// The hand on the steel: a short, dull thump (noise under 600 Hz). It comes first; the twang follows.
+function thump(ctx, out, t, vel) {
+  const s = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), e = ctx.createGain();
+  s.buffer = noise(ctx); lp.type = 'lowpass'; lp.frequency.value = 600; lp.Q.value = 0.7;
+  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(0.5 * vel, t + 0.003);
+  e.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+  s.connect(lp); lp.connect(e); e.connect(out);
+  s.start(t, Math.random() * 4); s.stop(t + 0.08);
+}
+
+// Unpitched hand tap (ghost note).
 export function tap(ctx, out, t, vel = 0.3, freq = 2400) {
   const s = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), e = ctx.createGain();
   s.buffer = noise(ctx); bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = 1.1;

@@ -206,3 +206,12 @@ Pedro was not satisfied with the melodies of 0.22, asked Gemini for a way to imp
 - Sleep has 16 steps, density 0.22 and 6 tone fields (was 8, 0.34, 5).
 - Not changed by this section: the note pace. It stays near 0.5 to 1.1 notes a second (measured, `docs/archive/2026-12-20-g1-four-cycles.txt`). Row M1 of the backlog changes it.
 
+## 13. The voice: thump, twang, tail (Pedro, 20 Dec 2026, 21:01)
+His words: the handpan "needs more tail end"; "a bit more twang when it hits on the attack, so that it sounds a little bit more metallic on the way in"; "because it's played by hand, the attack needs to be a little bit muffled, but it needs to have a metallic twang that is kind of sharp cutting through it after that little muffled thump of the hit"; then "a tail end with some decay and some release", because "it's ending too abruptly and too early". The voice stays synthesised ("It's fine if we generate it with our engine").
+
+A strike in `engine/pan.js` has three parts, in this order:
+- Thump: noise under 600 Hz, 60 ms. It replaces the bright click of 0.23. Its level follows the mood's `tapGain`.
+- Twang: two short tones that are not in tune with the note (5.4 × the note, kept between 1,800 and 5,200 Hz, and 1.47 × that), 10 ms after the thump, gone in 0.24 s and 0.15 s. Harder hits and brighter moods ring more.
+- Tail: the two body tones last 6.5 s (9 s for the ding), were 3.8 s (5.5 s); they drop to 0.38 in the first 0.3 s and then ring out slowly. The upper tones last 3 to 3.6 s, were 2 to 3 s.
+The numbers are a first setting from his words, not from a measurement. His ears decide.
+
