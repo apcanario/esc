@@ -13,8 +13,8 @@ Writes:
   .../ic_launcher.png, ic_launcher_round.png                                         48 dp legacy icons
   android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml, ic_launcher_round.xml
   android/app/src/main/res/values/ic_launcher_background.xml
-  store/icon-512.png                    Play Store icon, full bleed, no alpha
-  store/feature-graphic-1024x500.png    Play Store feature graphic
+  fastlane/metadata/android/en-US/images/icon.png            Play Store icon, full bleed, no alpha
+  fastlane/metadata/android/en-US/images/featureGraphic.png  Play Store feature graphic
 Run from the repo root: python3 tools/make_icon.py   (needs Pillow and numpy)
 """
 import math
@@ -180,8 +180,8 @@ def main():
     open(f"{RES}/values/ic_launcher_background.xml", "w").write(
         '<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by tools/make_icon.py. -->\n<resources>\n'
         '    <color name="ic_launcher_background">#0B3558</color>\n</resources>\n')
-    save(store_icon(512), "store/icon-512.png")
-    save(feature_graphic(), "store/feature-graphic-1024x500.png")
+    save(store_icon(512), "fastlane/metadata/android/en-US/images/icon.png")
+    save(feature_graphic(), "fastlane/metadata/android/en-US/images/featureGraphic.png")
     print(f"{len(written)} images written")
 
 

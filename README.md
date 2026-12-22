@@ -36,10 +36,11 @@ Run: serve the folder (`python3 -m http.server`) and open `index.html`. Test: `n
 | `tools/tokens.mjs` | Copy of `tokens/check.mjs` of `apcanario/toolkit`: writes `tokens.css`, and fails `npm test` when it is not what the token file gives |
 | `tools/build.mjs` | Copies the app's files into `dist/` for Pages and the APK. Not a build step: nothing is changed |
 | `tools/make_icon.py`, `tools/make_store.py` | The launcher icons, store icon and feature graphic; the store screenshots from `dist/` |
-| `store/` | The Play Store kit: graphics, screenshots, listing text, `privacy.md` |
+| `fastlane/metadata/android/` | The Play Store listing: text and pictures |
+| `store/` | Play Store notes and `privacy.md` |
 | `android/` | The Capacitor wrap: full screen, upright on phones, vibration permission, `ScreenPlugin.java` (screen on while playing) |
 
 ## How the melody works
 A phrase line fills one cycle of the breath clock. With Settle (the default) a cycle is 10 s (6 breaths a minute) and loudness follows the clock's "size": it rises for 4 s and falls for 6 s. Another pattern changes the cycle length, the steps in a cycle (the mood's steps × cycle ÷ 10, to a multiple of the mood's beat group) and the loudness curve; in a hold only a ding at its start sounds. The synthesised waves stand-in swells with the same "size". Each mood has a formula (`engine/moods.js`, SPEC §12): its rhythm is a Euclidean pattern, its notes are chosen by weight (chord, distance, contour, no close semitones), and one base is read as A, A', A, B while the chord moves on each breath. After N cycles the phrase clock makes a new base. Each fourth change is a near-silent cycle first. The "pace of change" slider in the settings sheet sets N from 30 cycles (5 minutes) to 2 cycles (20 seconds).
 
-Rules for agents: `AGENTS.md` (the shared process of `apcanario/personal-assistant-vault`, plus what is special to esc). Next step: `docs/NEXT.md`. Specification: `docs/SPEC.md`. Queue: `docs/BACKLOG.md`. Scales and their sources: `docs/scales.md`. Dated artifacts: `docs/archive/`.
+Rules for agents: `AGENTS.md` (the shared process of `apcanario/personal-assistant-vault`, plus what is special to esc). Next step: `docs/NEXT.md`. Specification: `docs/SPEC.md`. Queue: `backlog/` (view: `docs/BACKLOG.md`). Scales and their sources: `docs/scales.md`. Dated artifacts: `docs/archive/`.

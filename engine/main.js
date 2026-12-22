@@ -350,6 +350,7 @@ function init() {
   document.addEventListener('visibilitychange', async () => { if (S.playing && document.visibilityState === 'visible') try { wake = await navigator.wakeLock?.request('screen'); } catch {} });
   try { vis = new Visual($('#scene'), look); } catch { /* no canvas: the sound goes on */ }
   render(); ready = true;
+  console.log('release: page ready'); // the first screen is drawn (scripts/release/smoke.sh reads it)
   void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade
 }
 init();

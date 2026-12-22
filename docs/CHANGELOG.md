@@ -1,5 +1,26 @@
 # Changelog
 
+## [Unreleased]
+
+## 2026-12-22 · the shared pipeline (restructure step P12)
+
+Model: Claude Sonnet 5.6, a worker session of the restructure run, no agents. No row: the run's direct instruction. The app looks and sounds the same. No new dependency.
+
+- **Template, guard, board, gate.** `template/adopt.py` of `apcanario/toolkit` 7fe836b (v0.26.1): `scripts/guard/`, `scripts/release/`, `gate.yml`, `guard.yml`, `release.yml`, `dependabot.yml`, `.agent/`, `.copier-answers.yml`, `marketing/product.md`, `design/README.md`, `docs/decisions/`, `.gitleaks.toml`. It replaces `.claude/hooks/print-next.sh`. The copied files are changed in the toolkit, not here. `tools/tokens.mjs` was already equal byte for byte.
+- **Board.** `docs/BACKLOG.md` is now made from `backlog/`, one file per row; `adopt.py`: 25 lines in, lines lost 0. The 8 rows under "For Pedro" are `waiting`, each with their own words and six action lines. The 4 carried lines are `inbox`. One new row: the signing secrets (13). The text that is no row is in `backlog/README.md`; in its starter prompt, "the first bundle in the Queue" became `board.py next --agent`. The file as it was: `docs/archive/2026-12-22-v29-before-pipeline/BACKLOG.md`.
+- **Gate.** `npm test` (2 s, Node alone) is the whole check; a docs-only change runs nothing. The gate part `release` checks the store listing. No nightly run.
+- **Workflows.** Each action in `apk.yml` and `pages.yml` is pinned by commit. Checkout keeps no token. In `pages.yml` only the deploy job may write.
+- **Release.** `[release]` in the profile, `code_base = 1000` (the highest run of `apk.yml` was 26). `versionName` is now `package.json`'s version alone: it held the run number, which `release.py` refuses. The installer still sees an update by `versionCode`. `engine/main.js` logs `release: page ready` after the first draw. The changelog has `[Unreleased]`.
+- **Listing.** The store text and pictures moved from `store/` to `fastlane/metadata/android/en-US/`, the only place `release.py` reads. `make_store.py` and `make_icon.py` write there.
+- **Rules.** `AGENTS.md`, `docs/RUN.md`, `README.md`: work on a branch and a pull request; the board commands; how a new session runs `tools/look.py`.
+- **Archived** first: `docs/archive/2026-12-22-v29-before-pipeline/`.
+- **Ruling:** the four carried lines stay `inbox`: they are notes, not work. Cost if wrong: four words.
+- **Ruling:** the six older "For Pedro" rows stay `waiting`, though later versions may have answered them: only Pedro can say. Cost if wrong: six files to close.
+- **Ruling:** `apk.yml` keeps reading the `ESC_*` secrets: it works or skips as before, and row 13 is Pedro's. Cost if wrong: four names.
+- **Ruling:** `tools/look.py` is not a gate step: it needs a browser, and `npm test` is the rule here. Cost if wrong: one smoke part.
+- **Not done.** The shared component kit. The ruleset on `main` (a script that Pedro runs on the laptop).
+- **Deploy.** The merge starts Pages and the APK build.
+
 ## 0.29 — 2026-12-22 — G4 design values come from one token file (nothing visible changes)
 A Claude Code session (claude-opus-5-6), step G4 of the restructure run, no agents. No row in the backlog: the step comes from the run. On a branch with a pull request.
 
