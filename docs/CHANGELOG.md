@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-22 — token file, lean report, `design/**` in the deploy filter (no app change)
+A Claude Code session (claude-sonnet-5-6), token step and step H2 of the restructure run. No row in the backlog. On a branch with a pull request.
+
+- `design/tokens.json` and `design/tokens-report.md`, from `style.css` with `tokens/extract.py` of `apcanario/toolkit`. The extractor skips `@property`, so the page's six colours, white and mint were added by hand. No semantic name: the CSS names no role. No CSS, JS or HTML changed.
+- Contrast: white and mint pass on the base gradient (7.3 to 12.6). Against the three light colours at full strength, 2.0 to 4.2, under 4.5. That is a near worst case on a moving gradient, not a measurement.
+- `docs/lean-report.md` from `lean/report.py`: 15 findings. The one of priority 20 (`liveVoices`) is false: `tools/look.py` imports it. No code changed.
+- `pages.yml` and `apk.yml`: the push trigger also ignores `design/**`, which nothing builds from.
+- The token file went in with two commits before this entry, not with it.
+- Check: `npm test` 76 of 76; `dist/` equal before and after (`diff -r`).
+
 ## 2026-12-22 — F6 image kit tried, both scripts stay (no app change)
 A Claude Code session (claude-sonnet-5-6), step F6 of the restructure run. No row in the backlog: the step comes from the run. On a branch with a pull request.
 
