@@ -62,6 +62,8 @@
   --slider-thumb-border: var(--border) solid rgba(255, 255, 255, .7);
 }
 body {
-  --bg: radial-gradient(110vw 48vh at 88% 6%, color-mix(in srgb, var(--c1) 80%, transparent), transparent 70%), radial-gradient(120vw 52vh at 2% 42%, color-mix(in srgb, var(--c2) 85%, transparent), transparent 70%), radial-gradient(130vw 56vh at 82% 80%, color-mix(in srgb, var(--c3) 80%, transparent), transparent 70%), radial-gradient(90vw 40vh at 8% 100%, color-mix(in srgb, var(--c4) 70%, transparent), transparent 70%), linear-gradient(170deg, var(--b1), color-mix(in srgb, var(--b1), var(--b2)) 55%, var(--b2)); /** On body, not on :root: main.js sets the palette slots on body, and a var() is worked out where the token stands. */
-  --sheet-bg: linear-gradient(145deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .05)), linear-gradient(165deg, color-mix(in srgb, var(--c1) 45%, var(--b1)), color-mix(in srgb, var(--c2) 35%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 30%, var(--b2)));
+  --bg: radial-gradient(110vw 48vh at 88% 6%, color-mix(in srgb, var(--c1) 80%, transparent), transparent 70%), radial-gradient(120vw 52vh at 2% 42%, color-mix(in srgb, var(--c2) 85%, transparent), transparent 70%), radial-gradient(130vw 56vh at 82% 80%, color-mix(in srgb, var(--c3) 80%, transparent), transparent 70%), radial-gradient(90vw 40vh at 8% 100%, color-mix(in srgb, var(--c4) 70%, transparent), transparent 70%), linear-gradient(170deg, var(--b1), color-mix(in srgb, var(--b1), var(--b2)) 55%, var(--b2)); /** On body, where main.js sets the palette slots. It is not inherited (style.css): a child that needs it says --bg: inherit. */
+}
+#sheet {
+  --sheet-bg: linear-gradient(145deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .05)), linear-gradient(165deg, color-mix(in srgb, var(--c1) 45%, var(--b1)), color-mix(in srgb, var(--c2) 35%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 30%, var(--b2))); /** On the sheet, which takes the slots from body. */
 }

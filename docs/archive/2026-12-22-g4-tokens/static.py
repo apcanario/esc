@@ -1,5 +1,5 @@
 """Old style.css against new style.css with each token put in: the same declarations? Covers what Chromium does not show (-moz-)."""
-import re,sys
+import difflib,re,sys
 old,new,tok=(open(p).read() for p in sys.argv[1:4])
 nc=lambda s:re.sub(r"/\*.*?\*/","",s,flags=re.S)
 T=dict(re.findall(r"--([\w-]+):\s*([^;]+);",nc(tok)))
@@ -15,5 +15,5 @@ def norm(s):
     s=s.replace("#ffffff","#fff"); return s.replace("}","}\n").strip().split("\n")
 o=nc(old).replace("--gap:clamp(8px,1.7vh,16px);","").replace("var(--gap)","clamp(8px,1.7vh,16px)")
 a=norm(o); b=norm(sub(nc(new).replace("@import url(tokens.css);","")))
-d=[(x,y) for x,y in zip(a,b) if x!=y]
-print(len(a),len(b),"rules;",len(d),"differ"); [print(" -",x,"\n +",y) for x,y in d]
+d=[x for x in difflib.unified_diff(a,b,lineterm="",n=0) if x[0] in "+-" and x[:3] not in ("+++","---")]
+print(len(a),"rules before,",len(b),"after; lines that differ:"); print("\n".join(d))

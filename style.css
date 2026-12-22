@@ -9,13 +9,17 @@
 @font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-latin-400-normal.woff2)}
 @font-face{font-family:'Instrument Serif';font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2)}
 /* The registration of the palette slots, so that they can cross-fade. It cannot read a token: the values are those of
-   tokens.json (test/tokens.test.mjs). */
-@property --c1{syntax:'<color>';inherits:true;initial-value:#2a7fd0}
-@property --c2{syntax:'<color>';inherits:true;initial-value:#19b3b0}
-@property --c3{syntax:'<color>';inherits:true;initial-value:#35c48e}
-@property --c4{syntax:'<color>';inherits:true;initial-value:#2a7fd0}
-@property --b1{syntax:'<color>';inherits:true;initial-value:#0b3558}
-@property --b2{syntax:'<color>';inherits:true;initial-value:#0f5a4c}
+   tokens.json (test/tokens.test.mjs). Not inherited: a fade changes them each frame, and an inherited value would give each
+   element of the page a new style each frame. Only body and #sheet read them; #sheet asks for them. The two gradients made
+   of them are not inherited for the same reason. */
+@property --bg{syntax:'*';inherits:false}
+@property --sheet-bg{syntax:'*';inherits:false}
+@property --c1{syntax:'<color>';inherits:false;initial-value:#2a7fd0}
+@property --c2{syntax:'<color>';inherits:false;initial-value:#19b3b0}
+@property --c3{syntax:'<color>';inherits:false;initial-value:#35c48e}
+@property --c4{syntax:'<color>';inherits:false;initial-value:#2a7fd0}
+@property --b1{syntax:'<color>';inherits:false;initial-value:#0b3558}
+@property --b2{syntax:'<color>';inherits:false;initial-value:#0f5a4c}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{font-family:var(--font);color:var(--fg);-webkit-font-smoothing:antialiased;user-select:none;touch-action:manipulation;
@@ -184,6 +188,7 @@ body[data-need=done] #again{display:block}
    fades in; glass and relief like the cards, on a darker base of the palette's colours and its own base so the page under it does not show
    through (no backdrop blur). Reduced motion: fades only. */
 #scrim{position:fixed;inset:0;z-index:2;background:var(--scrim);opacity:0;visibility:hidden;transition:opacity var(--time-state) ease,visibility 0s var(--time-state)}
+#sheet{--c1:inherit;--c2:inherit;--c3:inherit;--c4:inherit;--b1:inherit;--b2:inherit}
 #sheet{position:fixed;z-index:3;left:0;right:0;bottom:0;max-width:var(--page-width);max-height:var(--sheet-height);margin:0 auto;overflow-y:auto;overscroll-behavior:contain;
   border-radius:var(--sheet-radius);padding:16px 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:var(--gap);
   background:var(--sheet-bg);

@@ -2,7 +2,9 @@
 
 Second report, step G4 (2026-12-22). The first one, with the 143 values before it, is `docs/archive/2026-12-22-g4-tokens/tokens-report-before.md`.
 
-`design/tokens.json` is the source. `npm run tokens` writes `tokens.css`; `npm test` fails when the two differ. The set `base` prints on `:root`. The set `body` prints on `body`, because `engine/main.js` sets the palette slots there and a `var()` is worked out where the token stands.
+`design/tokens.json` is the source. `npm run tokens` writes `tokens.css`; `npm test` fails when the two differ. The set `base` prints on `:root`. `bg` prints on `body` and `sheet-bg` on `#sheet`: `engine/main.js` sets the palette slots on `body`, and a `var()` is worked out where the token stands.
+
+The six slots, `bg` and `sheet-bg` are **not inherited**. A palette fade changes them each frame, and an inherited value gives each element of the page a new style each frame. An element that needs one asks for it: `--c1: inherit` from its parent, or `--bg: inherit`. The kit's `--ks-bg` must follow the same rule, or a fade gets slow again.
 
 ## Tokens and their names in the kit
 
@@ -100,85 +102,85 @@ Also literal, and not in the count: `.96` of the halo and of a hidden pan (the s
 
 | Type | Value | Count | Properties | Lines |
 |---|---|---:|---|---|
-| color | `rgba(200,255,245,.14)` | 2 | box-shadow | 57, 162 |
-| color | `rgba(255,255,255,.5)` | 2 | border, box-shadow | 47, 168 |
-| color | `rgba(255,255,255,.6)` | 2 | box-shadow, background | 46, 53 |
-| color | `rgba(3,40,55,.14)` | 2 | background | 45, 167 |
-| color | `#9ff3df` | 1 | filter | 103 |
-| color | `#eaf8f5` | 1 | background | 77 |
-| color | `rgba(160,255,230,.7)` | 1 | text-shadow | 88 |
-| color | `rgba(170,255,232,.75)` | 1 | box-shadow | 80 |
-| color | `rgba(180,255,235,.6)` | 1 | box-shadow | 54 |
-| color | `rgba(190,255,245,.14)` | 1 | box-shadow | 168 |
-| color | `rgba(190,255,245,.16)` | 1 | box-shadow | 46 |
-| color | `rgba(210,255,240,.85)` | 1 | border | 127 |
-| color | `rgba(220,255,245,.5)` | 1 | background | 125 |
-| color | `rgba(220,255,245,.8)` | 1 | border | 166 |
-| color | `rgba(225,255,246,.95)` | 1 | background | 54 |
-| color | `rgba(255,255,255,.07)` | 1 | background | 167 |
-| color | `rgba(255,255,255,.08)` | 1 | background | 45 |
-| color | `rgba(255,255,255,.12)` | 1 | background | 53 |
-| color | `rgba(255,255,255,.26)` | 1 | background | 167 |
-| color | `rgba(255,255,255,.3)` | 1 | box-shadow | 204 |
-| color | `rgba(255,255,255,.9)` | 1 | box-shadow | 80 |
-| color | `rgba(3,30,45,.4)` | 1 | box-shadow | 57 |
-| color | `rgba(3,30,45,.45)` | 1 | box-shadow | 162 |
-| color | `rgba(3,30,45,.5)` | 1 | box-shadow | 168 |
-| color | `rgba(3,30,45,.6)` | 1 | box-shadow | 46 |
-| color | `rgba(3,35,50,.26)` | 1 | background | 57 |
-| color | `rgba(3,40,55,.2)` | 1 | box-shadow | 46 |
-| dimension | `2px` | 9 | box-shadow, border, margin-bottom, margin, outline, outline-offset, gap | 46, 127, 166, 168, 193, 195, 205, 205 … |
-| dimension | `4px` | 8 | box-shadow, margin-bottom, padding, margin | 57, 80, 89, 91, 162, 195, 206, 214 |
-| dimension | `10px` | 7 | gap, box-shadow, padding, margin-top, width, margin | 37, 54, 56, 70, 94, 196, 214 |
-| dimension | `14px` | 6 | border-radius, box-shadow, transform, padding, font-size, margin-top | 57, 80, 155, 194, 195, 208 |
-| dimension | `5px` | 6 | padding, left, top, bottom, margin-left, gap | 90, 94, 94, 94, 101, 203 |
-| dimension | `22px` | 5 | padding, box-shadow, height, font-size | 28, 46, 103, 158, 168 |
-| dimension | `-2px` | 4 | box-shadow | 57, 57, 162, 162 |
-| dimension | `3px` | 4 | box-shadow, margin-top | 57, 80, 159, 162 |
-| dimension | `8px` | 4 | box-shadow, margin, margin-top | 57, 162, 195, 206 |
-| dimension | `-1px` | 3 | inset | 112, 127, 129 |
-| dimension | `11px` | 3 | padding, font-size, border-radius | 91, 197, 204 |
-| dimension | `20px` | 3 | border-left, width, padding | 101, 103, 156 |
-| dimension | `34px` | 3 | font-size, border-radius | 39, 56, 158 |
-| dimension | `36px` | 3 | box-shadow, height | 54, 168, 204 |
-| dimension | `7px` | 3 | padding | 160, 194, 203 |
-| dimension | `-.5px` | 2 | letter-spacing | 38, 39 |
-| dimension | `-10px` | 2 | box-shadow | 46, 46 |
-| dimension | `-8px` | 2 | box-shadow | 168, 168 |
-| dimension | `1.6px` | 2 | border-right, border-bottom | 210, 210 |
-| dimension | `11.5px` | 2 | font-size | 159, 196 |
-| dimension | `21px` | 2 | width, height | 223, 223 |
-| dimension | `26px` | 2 | font-size, box-shadow | 38, 46 |
-| dimension | `40px` | 2 | width, height | 222, 222 |
-| dimension | `44px` | 2 | box-shadow, font-size | 46, 169 |
-| dimension | `66px` | 2 | width, height | 98, 98 |
-| dimension | `-18px` | 1 | box-shadow | 46 |
-| dimension | `-4px` | 1 | margin-top | 41 |
-| dimension | `1.5px` | 1 | border | 129 |
-| dimension | `10.5px` | 1 | font-size | 203 |
-| dimension | `12.5px` | 1 | font-size | 160 |
-| dimension | `13.5px` | 1 | font-size | 159 |
-| dimension | `132px` | 1 | max-height | 156 |
-| dimension | `46px` | 1 | font-size | 39 |
-| duration | `4s` | 2 | transition | 48, 48 |
-| duration | `6s` | 2 | transition | 49, 49 |
-| duration | `1.4s` | 1 | animation | 55 |
-| fontWeight | `600` | 1 | font-weight | 38 |
-| shadow | `inset -2px -2px 6px rgba(200,255,245,.14)` | 2 | box-shadow | 57, 162 |
-| shadow | `-10px -10px 26px rgba(190,255,245,.16)` | 1 | box-shadow | 46 |
-| shadow | `-8px -8px 22px rgba(190,255,245,.14)` | 1 | box-shadow | 168 |
-| shadow | `0 0 12px rgba(160,255,230,.7)` | 1 | text-shadow | 88 |
-| shadow | `0 0 14px 3px rgba(170,255,232,.75)` | 1 | box-shadow | 80 |
-| shadow | `0 0 36px 10px rgba(180,255,235,.6)` | 1 | box-shadow | 54 |
-| shadow | `0 0 4px rgba(255,255,255,.9)` | 1 | box-shadow | 80 |
-| shadow | `12px 18px 36px rgba(3,30,45,.5)` | 1 | box-shadow | 168 |
-| shadow | `16px 22px 44px rgba(3,30,45,.6)` | 1 | box-shadow | 46 |
-| shadow | `inset 0 -18px 30px rgba(3,40,55,.2)` | 1 | box-shadow | 46 |
-| shadow | `inset 0 0 0 1px rgba(255,255,255,.3)` | 1 | box-shadow | 204 |
-| shadow | `inset 0 2px 1px rgba(255,255,255,.5)` | 1 | box-shadow | 168 |
-| shadow | `inset 0 2px 1px rgba(255,255,255,.6)` | 1 | box-shadow | 46 |
-| shadow | `inset 3px 4px 8px rgba(3,30,45,.4)` | 1 | box-shadow | 57 |
-| shadow | `inset 3px 4px 8px rgba(3,30,45,.45)` | 1 | box-shadow | 162 |
+| color | `rgba(200,255,245,.14)` | 2 | box-shadow | 61, 166 |
+| color | `rgba(255,255,255,.5)` | 2 | border, box-shadow | 51, 172 |
+| color | `rgba(255,255,255,.6)` | 2 | box-shadow, background | 50, 57 |
+| color | `rgba(3,40,55,.14)` | 2 | background | 49, 171 |
+| color | `#9ff3df` | 1 | filter | 107 |
+| color | `#eaf8f5` | 1 | background | 81 |
+| color | `rgba(160,255,230,.7)` | 1 | text-shadow | 92 |
+| color | `rgba(170,255,232,.75)` | 1 | box-shadow | 84 |
+| color | `rgba(180,255,235,.6)` | 1 | box-shadow | 58 |
+| color | `rgba(190,255,245,.14)` | 1 | box-shadow | 172 |
+| color | `rgba(190,255,245,.16)` | 1 | box-shadow | 50 |
+| color | `rgba(210,255,240,.85)` | 1 | border | 131 |
+| color | `rgba(220,255,245,.5)` | 1 | background | 129 |
+| color | `rgba(220,255,245,.8)` | 1 | border | 170 |
+| color | `rgba(225,255,246,.95)` | 1 | background | 58 |
+| color | `rgba(255,255,255,.07)` | 1 | background | 171 |
+| color | `rgba(255,255,255,.08)` | 1 | background | 49 |
+| color | `rgba(255,255,255,.12)` | 1 | background | 57 |
+| color | `rgba(255,255,255,.26)` | 1 | background | 171 |
+| color | `rgba(255,255,255,.3)` | 1 | box-shadow | 209 |
+| color | `rgba(255,255,255,.9)` | 1 | box-shadow | 84 |
+| color | `rgba(3,30,45,.4)` | 1 | box-shadow | 61 |
+| color | `rgba(3,30,45,.45)` | 1 | box-shadow | 166 |
+| color | `rgba(3,30,45,.5)` | 1 | box-shadow | 172 |
+| color | `rgba(3,30,45,.6)` | 1 | box-shadow | 50 |
+| color | `rgba(3,35,50,.26)` | 1 | background | 61 |
+| color | `rgba(3,40,55,.2)` | 1 | box-shadow | 50 |
+| dimension | `2px` | 9 | box-shadow, border, margin-bottom, margin, outline, outline-offset, gap | 50, 131, 170, 172, 198, 200, 210, 210 … |
+| dimension | `4px` | 8 | box-shadow, margin-bottom, padding, margin | 61, 84, 93, 95, 166, 200, 211, 219 |
+| dimension | `10px` | 7 | gap, box-shadow, padding, margin-top, width, margin | 41, 58, 60, 74, 98, 201, 219 |
+| dimension | `14px` | 6 | border-radius, box-shadow, transform, padding, font-size, margin-top | 61, 84, 159, 199, 200, 213 |
+| dimension | `5px` | 6 | padding, left, top, bottom, margin-left, gap | 94, 98, 98, 98, 105, 208 |
+| dimension | `22px` | 5 | padding, box-shadow, height, font-size | 32, 50, 107, 162, 172 |
+| dimension | `-2px` | 4 | box-shadow | 61, 61, 166, 166 |
+| dimension | `3px` | 4 | box-shadow, margin-top | 61, 84, 163, 166 |
+| dimension | `8px` | 4 | box-shadow, margin, margin-top | 61, 166, 200, 211 |
+| dimension | `-1px` | 3 | inset | 116, 131, 133 |
+| dimension | `11px` | 3 | padding, font-size, border-radius | 95, 202, 209 |
+| dimension | `20px` | 3 | border-left, width, padding | 105, 107, 160 |
+| dimension | `34px` | 3 | font-size, border-radius | 43, 60, 162 |
+| dimension | `36px` | 3 | box-shadow, height | 58, 172, 209 |
+| dimension | `7px` | 3 | padding | 164, 199, 208 |
+| dimension | `-.5px` | 2 | letter-spacing | 42, 43 |
+| dimension | `-10px` | 2 | box-shadow | 50, 50 |
+| dimension | `-8px` | 2 | box-shadow | 172, 172 |
+| dimension | `1.6px` | 2 | border-right, border-bottom | 215, 215 |
+| dimension | `11.5px` | 2 | font-size | 163, 201 |
+| dimension | `21px` | 2 | width, height | 228, 228 |
+| dimension | `26px` | 2 | font-size, box-shadow | 42, 50 |
+| dimension | `40px` | 2 | width, height | 227, 227 |
+| dimension | `44px` | 2 | box-shadow, font-size | 50, 173 |
+| dimension | `66px` | 2 | width, height | 102, 102 |
+| dimension | `-18px` | 1 | box-shadow | 50 |
+| dimension | `-4px` | 1 | margin-top | 45 |
+| dimension | `1.5px` | 1 | border | 133 |
+| dimension | `10.5px` | 1 | font-size | 208 |
+| dimension | `12.5px` | 1 | font-size | 164 |
+| dimension | `13.5px` | 1 | font-size | 163 |
+| dimension | `132px` | 1 | max-height | 160 |
+| dimension | `46px` | 1 | font-size | 43 |
+| duration | `4s` | 2 | transition | 52, 52 |
+| duration | `6s` | 2 | transition | 53, 53 |
+| duration | `1.4s` | 1 | animation | 59 |
+| fontWeight | `600` | 1 | font-weight | 42 |
+| shadow | `inset -2px -2px 6px rgba(200,255,245,.14)` | 2 | box-shadow | 61, 166 |
+| shadow | `-10px -10px 26px rgba(190,255,245,.16)` | 1 | box-shadow | 50 |
+| shadow | `-8px -8px 22px rgba(190,255,245,.14)` | 1 | box-shadow | 172 |
+| shadow | `0 0 12px rgba(160,255,230,.7)` | 1 | text-shadow | 92 |
+| shadow | `0 0 14px 3px rgba(170,255,232,.75)` | 1 | box-shadow | 84 |
+| shadow | `0 0 36px 10px rgba(180,255,235,.6)` | 1 | box-shadow | 58 |
+| shadow | `0 0 4px rgba(255,255,255,.9)` | 1 | box-shadow | 84 |
+| shadow | `12px 18px 36px rgba(3,30,45,.5)` | 1 | box-shadow | 172 |
+| shadow | `16px 22px 44px rgba(3,30,45,.6)` | 1 | box-shadow | 50 |
+| shadow | `inset 0 -18px 30px rgba(3,40,55,.2)` | 1 | box-shadow | 50 |
+| shadow | `inset 0 0 0 1px rgba(255,255,255,.3)` | 1 | box-shadow | 209 |
+| shadow | `inset 0 2px 1px rgba(255,255,255,.5)` | 1 | box-shadow | 172 |
+| shadow | `inset 0 2px 1px rgba(255,255,255,.6)` | 1 | box-shadow | 50 |
+| shadow | `inset 3px 4px 8px rgba(3,30,45,.4)` | 1 | box-shadow | 61 |
+| shadow | `inset 3px 4px 8px rgba(3,30,45,.45)` | 1 | box-shadow | 166 |
 
 </details>
 

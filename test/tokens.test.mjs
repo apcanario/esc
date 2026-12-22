@@ -32,3 +32,9 @@ test('the palette slots before the script runs are Lagoon, in the token file and
   assert.deepEqual(first, hex);
   assert.deepEqual(Object.values(hex), [...slots(PALETTES.lagoon.c), ...PALETTES.lagoon.b]); });
 test('the canvas and the page cross-fade a palette in the same time', () => assert.equal(tokens['time-palette'].$value.value, FADE));
+test('a palette fade gives a new style to body and the sheet only: the slots and their gradients are not inherited', () => {
+  const slots = ['c1', 'c2', 'c3', 'c4', 'b1', 'b2'], sheet = css.match(/#sheet\{(--c1:[^}]*)\}/)?.[1] ?? '';
+  for (const n of [...slots, 'bg', 'sheet-bg']) assert.match(css, new RegExp(`@property --${n}\\{[^}]*inherits:false`), '--' + n);
+  for (const n of slots) { assert.ok(sheet.split(';').includes(`--${n}:inherit`), '#sheet does not take --' + n); assert.ok(!css.includes(`var(--${n})`), '--' + n + ' is read outside the two gradients'); }
+  const readers = Object.values(sets).flatMap(s => Object.values(s)).flatMap(Object.entries).filter(([, t]) => /\{semantic\.[cb]\d\}/.test(t.$value)).map(([n]) => n);
+  assert.deepEqual(readers, ['bg', 'sheet-bg']); assert.ok(sets.body.semantic.bg && sets.sheet.semantic['sheet-bg']); });

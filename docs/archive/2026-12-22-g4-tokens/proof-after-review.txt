@@ -1,0 +1,43 @@
+The branch after the review: palette slots not inherited
+
+main against main
+EQUAL, 160 files
+
+main against branch
+EQUAL, 160 files
+
+old style.css against new style.css with the tokens put in (static.py)
+155 rules before, 158 after; lines that differ:
+-@property --c1{syntax:'<color>';inherits:true;initial-value:#2a7fd0}
+-@property --c2{syntax:'<color>';inherits:true;initial-value:#19b3b0}
+-@property --c3{syntax:'<color>';inherits:true;initial-value:#35c48e}
+-@property --c4{syntax:'<color>';inherits:true;initial-value:#2a7fd0}
+-@property --b1{syntax:'<color>';inherits:true;initial-value:#0b3558}
+-@property --b2{syntax:'<color>';inherits:true;initial-value:#0f5a4c}
++@property --bg{syntax:'*';inherits:false}
++@property --sheet-bg{syntax:'*';inherits:false}
++@property --c1{syntax:'<color>';inherits:false;initial-value:#2a7fd0}
++@property --c2{syntax:'<color>';inherits:false;initial-value:#19b3b0}
++@property --c3{syntax:'<color>';inherits:false;initial-value:#35c48e}
++@property --c4{syntax:'<color>';inherits:false;initial-value:#2a7fd0}
++@property --b1{syntax:'<color>';inherits:false;initial-value:#0b3558}
++@property --b2{syntax:'<color>';inherits:false;initial-value:#0f5a4c}
+-.chips button.on{background:linear-gradient(145deg,rgba(3,35,50,.42),rgba(255,255,255,.12));border-color:rgba(255,255,255,.18);color:#c6ffee;text-shadow:0 0 12px rgba(160,255,230,.7)}
++.chips button.on{background:linear-gradient(145deg,rgba(3,35,50,.42),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.18);color:#c6ffee;text-shadow:0 0 12px rgba(160,255,230,.7)}
++#sheet{--c1:inherit;--c2:inherit;--c3:inherit;--c4:inherit;--b1:inherit;--b2:inherit}
+
+an update with a warm cache (cache.mjs)
+main, empty cache                                        28cd048bdf
+branch, empty cache                                      28cd048bdf page new | from the server: index.html tokens.css style.css | errors 0
+warm cache, all of it fresh: the old app                 28cd048bdf page old | from the server: nothing | errors 0
+new page, old style.css from the cache                   28cd048bdf page new | from the server: index.html tokens.css | errors 0
+reload with a warm cache                                 28cd048bdf page new | from the server: index.html tokens.css | errors 0
+old page from the cache, new style.css                   28cd048bdf page old | from the server: style.css tokens.css | errors 0
+all of it stale                                          28cd048bdf page new | from the server: index.html tokens.css style.css | errors 0
+control: old page, new style.css without the import      b19f133478 page old | from the server: style.css | errors 0
+OK: all equal to main, the control differs
+
+style work of a palette fade, processor slowed 6 times (cost.mjs): main, the branch before the review (3701120), the branch now
+main/dist              page 21.4 / 26.8 ms a frame, 90 / 77 frames | sheet 34.9 / 24.7 ms a frame, 57 / 74 frames
+branch      page 41.5 / 41.2 ms a frame, 54 / 54 frames | sheet 35.2 / 41.9 ms a frame, 58 / 53 frames
+branch2     page 4.8 / 6.2 ms a frame, 151 / 149 frames | sheet 6.4 / 7.8 ms a frame, 118 / 116 frames
