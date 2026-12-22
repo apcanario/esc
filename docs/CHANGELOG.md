@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-22 — B6 deploy filter (no app change)
+A Claude Code session (claude-sonnet-5-6), step B6 of the restructure run. No row in the backlog: the step comes from the run. On a branch with a pull request; the conductor session merges it.
+
+- `pages.yml` and `apk.yml`: the push trigger ignores `docs/**`, `portfolio/**`, `.agent/**`, `.agents/**`, `.claude/**` and `**/*.md`. A push of only these starts no deploy and no APK build. `workflow_dispatch` stays. Same change as `apcanario/rdr`.
+- Checked: none of these is read by `tools/build.mjs`, the app, `privacy.html`, the tests or the Android build. `privacy.html` is not ignored.
+- A push of only docs no longer moves the release `latest`, so its tag can be behind `main`.
+- Check: `dist/` before and after is the same (`diff -r`); `npm test` 76 of 76; both files parse as YAML.
+- Rejected: `AGENTS.md`, `.agent/` or another process file (the rule "No outside process"; Pedro has not decided).
+- Archived: `docs/archive/2026-12-22-b6-before-deploy-filter/`, `docs/archive/2026-12-22-b6-brief.md`.
+- Not verified: that GitHub skips a docs-only push.
+
 ## 0.28 — 2026-12-22 — F3 capture hook behind `?capture=1`
 A Claude Code session, step F3 of the restructure run (motion of a running app). The model is in the commit trailer. No row in the backlog: the step comes from the run. On a branch with a pull request, not on `main`: the change ships, so Pedro decides the merge.
 
