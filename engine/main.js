@@ -208,10 +208,10 @@ function now() { // the audio clock at the speaker: the output timestamp, moved 
   const ts = ctx.getOutputTimestamp?.(), t = ts && ts.performanceTime > 0 ? ts.contextTime + (performance.now() - ts.performanceTime) / 1000 : ctx.currentTime;
   return (lastT = Math.max(lastT, t));
 }
-function look() {
-  const t = now(); let size = 0.5;
+function look(t = now(), played = notes) {
+  let size = 0.5;
   if (S.playing) { const s = B.at(S.breath, Math.max(0, t - origin)).size; size = running() ? s : 0.5 + (s - 0.5) * DEPTH; }
-  return { t, size, c: colours(C.colour, S.mood).c, notes, speed: slow() ? 0.5 : 1, drift: !slow(), scene: sceneFor(C.scene, MOODS[S.mood].scene) };
+  return { t, size, c: colours(C.colour, S.mood).c, notes: played, speed: slow() ? 0.5 : 1, drift: !slow(), scene: sceneFor(C.scene, MOODS[S.mood].scene) };
 }
 // See: the eye hides the controls and starts the scene; a tap brings them back and stops it (the last frame fades out,
 // style.css); with auto-hide the controls fade again 5 s after the last touch and the scene runs again.
@@ -353,3 +353,4 @@ function init() {
   void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade
 }
 init();
+if (new URLSearchParams(location.search).get('capture') === '1') import('./capture.js').then(m => m.start({ S, vis, look, mood, render, ahead: AHEAD })); // a recording tool

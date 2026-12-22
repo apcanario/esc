@@ -131,6 +131,7 @@ engine/ambient.js  ambient layers
 engine/moods.js    melody moods, scene name
 engine/visual.js   canvas loop
 engine/scenes/     one file for each scene
+engine/capture.js  the capture hook, loaded only with ?capture=1
 engine/theme.js    palettes
 engine/store.js    settings
 engine/haptic.js   vibration patterns

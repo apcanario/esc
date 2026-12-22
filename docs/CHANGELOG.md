@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.28 — 2026-12-22 — F3 capture hook behind `?capture=1`
+A Claude Code session, step F3 of the restructure run (motion of a running app). The model is in the commit trailer. No row in the backlog: the step comes from the run. On a branch with a pull request, not on `main`: the change ships, so Pedro decides the merge.
+
+- `engine/capture.js`, new: `window.__capture = { duration: 600, seek(t) }` for `media/motion.py` of `apcanario/toolkit`. `seek(t)` shows See with the controls hidden, as it is t seconds after play. The time is the caller's, the notes come from `engine/gen.js` with seed 1, and the colours apply at once. No sound.
+- `engine/main.js`: `look()` takes the time and the notes as arguments, with the audio clock and the played notes as defaults; one last line loads the hook when the address has `?capture=1`.
+- Without the flag: six screens (home, See paused with Calm and with Mystic, Breathe, Play, Settings) have equal pixels before and after, the page asks for the same 25 files, and `window.__capture` does not exist.
+- What ships grows by 2,012 bytes: `engine/capture.js` 1,822 (new), `engine/main.js` 190.
+- Rejected: the hook inside `main.js` (every visitor would load it); a stand-in for the audio context (`now()` never goes back, so a frame would depend on the order of the calls).
+- Check: `npm test` 76 of 76 (three new); `tools/look.py` no script error, highest peak 0.664. Two recordings of 6 s of Relax have the same hash for each of the 180 frames.
+- Archived first: `docs/archive/2026-12-22-v27-before-f3/`.
+- Not verified: the page on his phone; the APK.
+
 ## 2026-12-20, 23:10 — Privacy page for Google Play (no app change)
 Chat: Claude Opus 5.5, in the Learning Project, on Pedro's direct order. No row; no agent ran.
 
