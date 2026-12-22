@@ -1,10 +1,11 @@
 {
   "name": "esc",
   "private": true,
-  "version": "0.28.0",
+  "version": "0.29.0",
   "type": "module",
   "scripts": {
-    "test": "node --test test/gen.test.mjs test/haptic.test.mjs test/breath.test.mjs test/store.test.mjs test/theme.test.mjs test/visual.test.mjs test/capture.test.mjs",
+    "test": "node --test test/gen.test.mjs test/haptic.test.mjs test/breath.test.mjs test/store.test.mjs test/theme.test.mjs test/visual.test.mjs test/capture.test.mjs test/tokens.test.mjs && node tools/tokens.mjs",
+    "tokens": "node tools/tokens.mjs --write",
     "build": "node tools/build.mjs",
     "build:android": "npm run build && cap sync android"
   },

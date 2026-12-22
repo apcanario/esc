@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.29 — 2026-12-22 — G4 design values come from one token file (nothing visible changes)
+A Claude Code session (claude-opus-5-6), step G4 of the restructure run, no agents. No row in the backlog: the step comes from the run. On a branch with a pull request.
+
+- `design/tokens.json`: 63 tokens in place of 11, named after the shared component kit (`ui/` of `apcanario/toolkit`) where the meaning is equal. `tokens.css` is built from it and committed. `style.css` reads it. The table of names, and the 79 values that stay literal (143 before), are in `design/tokens-report.md`.
+- `tools/tokens.mjs`: a copy of `tokens/check.mjs` of `apcanario/toolkit` at 5ca5644. `npm run tokens` writes `tokens.css`; `npm test` ends with the check. No dependency.
+- `index.html` links `tokens.css` before `style.css`; `tools/build.mjs` copies it, so Pages and the APK have it. There is no service worker.
+- `style.css` also imports `tokens.css`. Pages lets a browser keep a file for 10 minutes, so an old page can meet the new `style.css`; without the import that page loses its look (tried, the control in `cache.mjs`).
+- `test/tokens.test.mjs`, eight tests: the link in each page, the import, the build list, no `var()` without a value and no unread token, the six palette slots equal in three places, the cross-fade time equal on the canvas and the page, no inheritance of the slots.
+- No JS of the app reads a custom property, so there is no empty string to guard.
+- Rejected: the palettes in the token file (data: the user picks them, the scenes draw with them); one token for near values (alpha .4 and .45, opacity .82 and .85); a token for each of the 143 values; a colour `muted`, because esc quiets text with opacity.
+- Ruling: the token names have no `--ks-` prefix. The app's CSS does not depend on the kit, and the kit's file maps them in one line each. Cost if wrong: a rename.
+- Ruling: a value used once is a token only when the kit names it. Cost if wrong: 14 names.
+- Ruling: `--n` and `--i` leave the token file; they are the state of the mode bar. Cost if wrong: two lines.
+- Ruling: `code_lines` in the profile goes up by the 260 lines of the copied tool. Cost if wrong: one number.
+- A palette fade is now cheaper than before. The first version of this step made it slower (style work up by half); this session measured that and only reported it. A review session found the cause and a repair: the six slots were inherited, so each frame gave each element a new style, and each element then worked out its tokens again. Now the slots and the two gradients are not inherited; body and the sheet alone read them. On a processor slowed 6 times: 5 to 6 ms of style work a frame on the page, 21 to 27 on main, 41 before the review. With the sheet open: 6 to 8, 25 to 35, 35 to 42. The colours at 0, 0.6, 1.25 and 2.4 s of the fade are equal to main.
+- Rejected from the review: the two gradients written in `style.css` again. As tokens that are not inherited they cost the same, and the kit needs the name `bg`.
+- Check: `npm test` 84 of 84 (eight new) and the token check. `tokens/capture.mjs` of the toolkit, 40 states at 375 and 1280 px, five of them with reduced motion: main against main equal, main against branch equal, 160 files each; the control differs in 16 of 16. An update with a warm cache, six cases: equal to main. `style.css` with the tokens put in: equal as text but for the `@property` rules, one new rule for the sheet, and `border` in place of `border-color` with the same border. All of this was run again after the review (`proof-after-review.txt`). The APK's web folder has `tokens.css` (`cap sync`; no APK built here). `tools/look.py`: no script error, highest peak 0.651, slowest scene 2.41 ms.
+- What went wrong in the proof: the first run of main against main differed in 9 of 160 files, the second in 4. Causes: parts of esc that run on real time (audio start, note rings, smooth scroll), a drag that the browser had not handled yet, and edge pixels of tiles drawn again in part. `states.mjs` and `browser.sh` hold them; the capture tool is unchanged. After the last fix only the state `slider-held` was taken again, on both sides.
+- Archived: `docs/archive/2026-12-22-v28-before-g4/`; `docs/archive/2026-12-22-g4-tokens/` (brief, the token file and report before, the states and scripts of the proof, the output).
+- Not verified: the page and the APK on a phone; that a token of the wrong kind fails a test (only the capture sees it); a browser other than Chromium (the rules for Firefox are equal as text); a scene's look, which only Pedro judges.
+
 ## 2026-12-22 — the shared process (no app change)
 A Claude Code session (claude-sonnet-5-6), step D2 of the restructure run, no agents. No row in the backlog: the step comes from the run. On a branch with a pull request.
 

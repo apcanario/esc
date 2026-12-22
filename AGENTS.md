@@ -24,6 +24,7 @@ Plain JavaScript modules and the Web Audio API. Canvas 2D for the visuals. No fr
 
 ## Commands
 - `npm test` runs the pure modules' checks with Node alone. It must pass before any commit.
+- `npm run tokens` writes `tokens.css` from `design/tokens.json`. Change a design value there, never in `tokens.css`; commit both. A value that repeats, or that the shared kit names, is a token (`design/tokens-report.md`).
 - `python3 tools/look.py` serves the repo, loads the page in headless Chrome, presses play, saves a phone screenshot to `/tmp/esc-look.jpg`, prints script errors, the output peak of each mood and the mean draw time of each scene (fails over 12 ms, SPEC §11.6). Needs Python Playwright and Chrome.
 
 ## Rules
