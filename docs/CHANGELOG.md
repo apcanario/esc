@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## 2026-12-22 · PF2: the case study checked against the record (no app change)
+
+Model: Claude Sonnet 5.6, a worker session of the portfolio plan; fresh agents as verifier and as stranger. No row: the plan's direct instruction. No page changes. No new dependency.
+
+- **New:** `portfolio/ledger.jsonl` (the record read from an empty mark, private rows left out), `portfolio/proposed/2026-12-22.md` (11 numbered changes and 5 questions) and `portfolio/proposed/facts-allow.txt`. `portfolio/case.toml` gains `last_read` and nothing else.
+- **Found:** the recorded nature sounds never followed the breath clock, so the call "One breath clock" says too much. 73 tests are 84. "A signing key" under Next is out of date. Anxiety is named outside `why`, in one change of course.
+- **Ruling:** the ledger also reads `docs/HISTORY.md`, `README.md` and `AGENTS.md`, because a stat cites each. Cost if wrong: fewer rows.
+- **Ruling:** "Panic" stays on the page: it is the name of a card. Cost if wrong: two texts.
+- **Not done.** No proposal is on the page. `tools/check.py` of the portfolio refuses the folder as it is today with the new ledger, until Pedro adds the lines of `proposed/facts-allow.txt`; the site keeps its last copy. So the pull request waits.
+
 ## 2026-12-22 · the shared pipeline (restructure step P12)
 
 Model: Claude Sonnet 5.6, a worker session of the restructure run, no agents. No row: the run's direct instruction. The app looks and sounds the same. No new dependency.

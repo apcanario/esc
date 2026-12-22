@@ -11,6 +11,7 @@ summary = "A free phone app for a hard moment: a self-playing handpan, nature so
 status = "live"
 started = 2026-12-20
 updated = 2026-12-20
+last_read = "c4c8ef7dde092e5d1d63e9effaedb3c99fe049a9"
 
 [links]
 live = "https://apcanario.github.io/esc/"
