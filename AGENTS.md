@@ -17,13 +17,17 @@ esc, from "escape". An instant anxiety relief source for Pedro's phone: a genera
 ## Read first
 - `docs/SPEC.md` is what the app is and how v1 must work. Decisions there are settled; do not reopen them.
 - `docs/RUN.md` is how a chat works a bundle of rows. Follow it.
-- `docs/BACKLOG.md` is the queue. `docs/CHANGELOG.md` is the record. `docs/HISTORY.md` is the story for the case study. `portfolio/notes.md` holds dated notes for the case study.
+- `backlog/` is the queue, one file per row; `docs/BACKLOG.md` is made from it (`python3 .agent/board.py view`), never edited. `docs/CHANGELOG.md` is the record. `docs/HISTORY.md` is the story for the case study. `portfolio/notes.md` holds dated notes for the case study.
 
 ## Stack
 Plain JavaScript modules and the Web Audio API. Canvas 2D for the visuals. No framework, no runtime dependency, no build step. Adding any dependency needs a changelog line that says why.
 
 ## Commands
 - `npm test` runs the pure modules' checks with Node alone. It must pass before any commit.
+- `npm run gate` runs `npm test` only when a changed file can break it (`.agent/gate.toml`). `sh scripts/guard/verify.sh` is what the check `gate` runs on a pull request: changelog, guard files, board, secrets, workflows, gate.
+- `python3 .agent/board.py next` shows what waits for Pedro; `next --agent` gives the row an agent works.
+- `python3 scripts/release/release.py open --bump minor --dry-run` shows the next release; without `--dry-run` it opens its pull request, and Pedro's merge of that releases it. Settings: `[release]` in `.agent/profile.toml`.
+- `npm test`, `npm run gate` and `verify.sh` need no package (Node and Python alone). `tools/look.py` needs Python Playwright: in a new session run it as `CHROME=/opt/pw-browsers/chromium uvx --from python --with playwright python tools/look.py`. The APK build needs `npm ci` first.
 - `npm run tokens` writes `tokens.css` from `design/tokens.json`. Change a design value there, never in `tokens.css`; commit both. A value that repeats, or that the shared kit names, is a token (`design/tokens-report.md`).
 - `python3 tools/look.py` serves the repo, loads the page in headless Chrome, presses play, saves a phone screenshot to `/tmp/esc-look.jpg`, prints script errors, the output peak of each mood and the mean draw time of each scene (fails over 12 ms, SPEC §11.6). Needs Python Playwright and Chrome.
 
@@ -38,10 +42,10 @@ Plain JavaScript modules and the Web Audio API. Canvas 2D for the visuals. No fr
 - Feel: every control follows `docs/SPEC.md` §8 (motion, light, haptics). A control with no haptic and no press motion is not finished.
 - Look: lagoon glass with soft relief. The palette's gradient over its own base (`engine/theme.js`, SPEC §11.5), translucent raised and pressed surfaces, white text, Inter with Instrument Serif for details. No backdrop blur, no blur filters on the canvas.
 - The app's name is written lowercase: esc.
-- Work on `main`. A push to `main` runs `npm test` and deploys to GitHub Pages: https://apcanario.github.io/esc/
+- Work on a branch and open a pull request: the checks `gate` and `guard` run there. A merge to `main` deploys to GitHub Pages (https://apcanario.github.io/esc/) and builds the APK.
 - Record everything in the repo. Every session and every change gets a `docs/CHANGELOG.md` entry in the same commit: what was done, decided, rejected and why, and the models that actually ran. Every artifact a chat produces (specs, mockups, plans, reviews, prompts, earlier versions) is saved dated under `docs/archive/` as `YYYY-MM-DD-what`, never edited or deleted afterwards. Nothing lives only in a chat.
 - Each row also adds dated lines to `portfolio/notes.md`: who said what, what was cut, what went wrong and who caught it.
-- Backlog: nothing is worked that is not a row, and no done row stays in the queue. Pedro adds the rows.
+- Backlog: nothing is worked that is not a row, and no done row stays open: `board.py done <id>`, then `view`. Pedro adds the rows. What a user notices also gets one plain line under `[Unreleased]`, at the top of the changelog: the release notes are made from it.
 - `README.md` says what the app is and does. A row that changes what the app does updates it in the same commit.
 - Tone: direct. No flattery, no filler.
 

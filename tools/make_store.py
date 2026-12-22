@@ -4,13 +4,15 @@
 Method of apcanario/rdr's tools/make_store.py. Run from the repo root after `npm run build`:
   python3 tools/make_store.py   (needs Python Playwright and Chrome; CHROME= sets the browser, as tools/look.py)
 Each shot opens a fresh page (nothing saved from the shot before), sets a mood, presses Play or a state, waits for the
-sound and the scene, and saves store/phone/NN-name.png. Recordings load from dist/audio as in the app.
+sound and the scene, and saves OUT/NN-name.png. Recordings load from dist/audio as in the app.
 """
 import functools, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
 
 # name, mood, steps, wait (ms). A step is a CSS selector to click ('#go' is the play button), or 'end:SEL' to scroll SEL
 # to its end.
+OUT = "fastlane/metadata/android/en-US/images/phoneScreenshots"
+
 SHOTS = [
     ("01-listen", "calm", ["#go"], 4000),                                        # Listen: the pan on Lagoon (no scene: SPEC §11.4)
     ("02-play", "relax", ['#mode button[data-mode="play"]', "#go"], 4000),       # Play: the pan grown, on Reef
@@ -22,7 +24,7 @@ SHOTS = [
 def main():
     if not os.path.exists("dist/index.html"):
         sys.exit("dist/ is missing: run npm run build first")
-    os.makedirs("store/phone", exist_ok=True)
+    os.makedirs(OUT, exist_ok=True)
 
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
@@ -47,9 +49,9 @@ def main():
                     pg.click(sel)
                 pg.wait_for_timeout(400)
             pg.wait_for_timeout(wait)
-            pg.screenshot(path=f"store/phone/{name}.png")
+            pg.screenshot(path=f"{OUT}/{name}.png")
             ctx.close()
-            print(f"store/phone/{name}.png")
+            print(f"{OUT}/{name}.png")
         b.close()
     srv.shutdown()
     print("script errors:", errors)

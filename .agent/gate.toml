@@ -1,0 +1,31 @@
+# Gate config. Format: toolkit gate/README.md. First version by toolkit `template/adopt.py`, from the tracked files.
+# One step: commands.check of the profile. A docs-only change runs nothing; a change of each other file runs all of it.
+[gate]
+# Markdown outside docs/ is content of the site here, so only the root files are docs.
+docs = ["*.md", "design/*.md", "docs/**", "portfolio/**", "backlog/**", "marketing/**", ".agent/**", ".agents/**", ".claude/**", "scripts/guard/**", ".copier-answers.yml", ".gitignore", "store/**", "fastlane/**", "audio/README.md"]
+# design/ is here, not in docs: a change of design/tokens.json must run the checks.
+# In no standard list, so named one by one: audio/**, fonts/**
+# Each runs the checks: move one that needs no test to docs.
+force = ["package.json", "package-lock.json", ".github/**", "design/**", "*.toml", "android/**", "*.json", "engine/**", "*.html", "scripts/**", "*.css", "test/**", "tools/**", "audio/**", "fonts/**"]
+source = []
+shared = []
+
+[unit]
+full = "npm test"
+slow = []
+
+[smoke]
+command = "python3 scripts/release/release.py part"
+parts_env = "GATE_PART"
+parts = ["release"]
+
+# A change of the store listing starts the Play length checks (toolkit release/README.md).
+[smoke.map]
+"fastlane/**" = ["release"]
+
+[seed]
+small = {}
+
+[quarantine]
+parts = []
+tests = []
