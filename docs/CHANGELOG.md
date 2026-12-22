@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-22 — the shared process (no app change)
+A Claude Code session (claude-sonnet-5-6), step D2 of the restructure run, no agents. No row in the backlog: the step comes from the run. On a branch with a pull request.
+
+- `AGENTS.md`: the router, word for word from the vault at 519b5c5, then the rules from `CLAUDE.md`. `CLAUDE.md` is `@AGENTS.md`. New: `.agent/` (profile, skills lock, lock check), a `SessionStart` hook that prints `docs/NEXT.md`, and `docs/NEXT.md`. `docs/RUN.md` points to the shared process. `README.md` and `portfolio/case.toml` name `AGENTS.md`.
+- Replaced, kept as a record: "No proposals" and "No outside process" (last section of `AGENTS.md`, and the same two points in `docs/RUN.md`). No other rule deleted. Pedro, asked in this session "Do you want me to replace those two esc rules and finish D2?": "Sure".
+- Before that answer the conductor of the run had ruled that Pedro's word to the whole run covered esc. The permission check of the session refused the change on that basis, and the conductor withdrew the ruling.
+- Not added: a CI job for the lock check, because a change under `.github/` starts a deploy. Skills: none.
+- Ruling: `docs/RUN.md` keeps all its steps, because a session on this repo alone cannot read the stage files. Cost if wrong: a few lines said twice.
+- Ruling: in the profile, `code_lines` is the 2472 that `docs/lean-report.md` proposes, `full_minutes` is 0 (there is no full run) and `modules` is empty, as in rdr. Cost if wrong: three values.
+- Ruling: the intro of `docs/BACKLOG.md` ("a chat never proposes any") is left as it is, as in rdr. Cost if wrong: one line that restates a replaced rule.
+
 ## 2026-12-22 — token file, lean report, `design/**` in the deploy filter (no app change)
 A Claude Code session (claude-sonnet-5-6), token step and step H2 of the restructure run. No row in the backlog. On a branch with a pull request.
 
