@@ -1,0 +1,67 @@
+:root {
+  --c1: #2a7fd0; /** The page's four light slots and two base slots. Here: Lagoon, before the script runs. main.js sets them from the palette the user picks (engine/theme.js). */
+  --c2: #19b3b0;
+  --c3: #35c48e;
+  --c4: #2a7fd0;
+  --b1: #0b3558;
+  --b2: #0f5a4c;
+  --fg: #ffffff;
+  --muted-opacity: 0.82; /** Kit: muted. esc makes quiet text with opacity, not with a colour. */
+  --accent: #c6ffee;
+  --line: rgba(255, 255, 255, 0.34);
+  --line-sunk: rgba(255, 255, 255, 0.14); /** Not in the kit: the edge of a sunk surface is weaker than that of a raised one. */
+  --surface: linear-gradient(145deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .07));
+  --surface-sunk: linear-gradient(145deg, rgba(3, 35, 50, .36), rgba(255, 255, 255, .10)); /** Not in the kit: the second glass layer, pressed into the page (track, card badge). */
+  --shadow: -6px -6px 16px rgba(190, 255, 245, .14), 9px 13px 26px rgba(3, 30, 45, .48), inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -10px 18px rgba(3, 40, 55, .16);
+  --shadow-sunk: inset 5px 6px 12px rgba(3, 30, 45, .5), inset -4px -4px 10px rgba(200, 255, 245, .16); /** Not in the kit: relief shadow and light of a sunk surface at rest. */
+  --shadow-pressed: inset 5px 6px 12px rgba(3, 30, 45, .55), inset -4px -4px 10px rgba(200, 255, 245, .16); /** Kit: chip-on-shadow. Here also each raised button under a finger. */
+  --scrim: rgba(2, 22, 34, 0.55);
+  --font: Inter, system-ui, sans-serif;
+  --font-display: 'Instrument Serif', serif; /** Not in the kit: titles, the word of the breath and small captions. */
+  --text-s: 12px; /** Three text sizes that repeat; the kit has one, control-size. */
+  --text-m: 13px;
+  --text-l: 15px;
+  --control-weight: 500;
+  --display-weight: 400; /** Not in the kit: the one weight of font-display. */
+  --radius: 16px;
+  --radius-pill: 99px; /** Kit: button-radius, choice-track-radius, tab-radius. */
+  --border: 1px;
+  --gap: 6px;
+  --gap-wide: 12px; /** Not in the kit as a global: the gap between unlike parts of one row. */
+  --page-gap: clamp(8px, 1.7vh, 16px); /** Not in the kit: the gap between the parts of the page, less on a low screen. */
+  --page-width: 440px; /** Kit: sheet-width. The page column has the same width. */
+  --press-scale: 0.96;
+  --disabled-opacity: 0.42;
+  --ease-slide: cubic-bezier(.3, .8, .3, 1); /** Not in the kit: the curve of what slides to a new place. */
+  --time-press: 0.12s; /** SPEC section 8. The kit has motion-release and motion-sheet only. */
+  --time-release: 0.26s;
+  --time-morph: 0.22s; /** Play and pause change into each other. */
+  --time-slide: 0.28s; /** The thumb of the mode bar, the chevron. */
+  --time-state: 0.32s; /** A state or layout change. */
+  --time-palette: 2.5s; /** The cross-fade between palettes; FADE in engine/visual.js is the same. */
+  --chip-on-bg: linear-gradient(145deg, rgba(3, 35, 50, .42), rgba(255, 255, 255, .12));
+  --seg-on-bg: linear-gradient(145deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .12)); /** Kit: chip-on-bg inside .k-seg. */
+  --seg-on-shadow: 4px 6px 12px rgba(3, 30, 45, .5), inset 0 1px 0 rgba(255, 255, 255, .55); /** Kit: chip-on-shadow inside .k-seg. */
+  --button-pad: 11px 26px;
+  --card-radius: 24px;
+  --sheet-radius: 30px 30px 0 0;
+  --sheet-height: 92%;
+  --more-radius: 18px;
+  --more-pad: 13px 18px;
+  --slider-fill: rgba(255, 255, 255, 0.85);
+  --slider-track: rgba(3, 35, 50, 0.4);
+  --slider-track-size: 12px;
+  --slider-track-radius: 9px;
+  --slider-track-shadow: inset 3px 4px 8px rgba(3, 30, 45, .5), inset -2px -2px 6px rgba(200, 255, 245, .16);
+  --slider-thumb: radial-gradient(circle at 35% 30%, #fff, #cfeee9);
+  --slider-thumb-size: 30px;
+  --slider-thumb-shadow: 5px 7px 14px rgba(3, 30, 45, .55), -3px -3px 8px rgba(190, 255, 245, .2);
+  --motion-release: var(--time-release) cubic-bezier(.2, .9, .3, 1.2);
+  --motion-sheet: var(--time-state) var(--ease-slide);
+  --chip-on-border: var(--border) solid rgba(255, 255, 255, .18);
+  --slider-thumb-border: var(--border) solid rgba(255, 255, 255, .7);
+}
+body {
+  --bg: radial-gradient(110vw 48vh at 88% 6%, color-mix(in srgb, var(--c1) 80%, transparent), transparent 70%), radial-gradient(120vw 52vh at 2% 42%, color-mix(in srgb, var(--c2) 85%, transparent), transparent 70%), radial-gradient(130vw 56vh at 82% 80%, color-mix(in srgb, var(--c3) 80%, transparent), transparent 70%), radial-gradient(90vw 40vh at 8% 100%, color-mix(in srgb, var(--c4) 70%, transparent), transparent 70%), linear-gradient(170deg, var(--b1), color-mix(in srgb, var(--b1), var(--b2)) 55%, var(--b2)); /** On body, not on :root: main.js sets the palette slots on body, and a var() is worked out where the token stands. */
+  --sheet-bg: linear-gradient(145deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .05)), linear-gradient(165deg, color-mix(in srgb, var(--c1) 45%, var(--b1)), color-mix(in srgb, var(--c2) 35%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 30%, var(--b2)));
+}

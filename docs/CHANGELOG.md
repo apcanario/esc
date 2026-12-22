@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.29 — 2026-12-22 — G4 design values come from one token file (nothing visible changes)
+A Claude Code session (claude-opus-5-6), step G4 of the restructure run, no agents. No row in the backlog: the step comes from the run. On a branch with a pull request.
+
+- `design/tokens.json`: 63 tokens in place of 11, named after the shared component kit (`ui/` of `apcanario/toolkit`) where the meaning is equal. `tokens.css` is built from it and committed. `style.css` reads it. The table of names, and the 79 values that stay literal (143 before), are in `design/tokens-report.md`.
+- `tools/tokens.mjs`: a copy of `tokens/check.mjs` of `apcanario/toolkit` at 5ca5644. `npm run tokens` writes `tokens.css`; `npm test` ends with the check. No dependency.
+- `index.html` links `tokens.css` before `style.css`; `tools/build.mjs` copies it, so Pages and the APK have it. There is no service worker.
+- `style.css` also imports `tokens.css`. Pages lets a browser keep a file for 10 minutes, so an old page can meet the new `style.css`; without the import that page loses its look (tried, the control in `cache.mjs`).
+- `test/tokens.test.mjs`, seven tests: the link in each page, the import, the build list, no `var()` without a value and no unread token, the six palette slots equal in three places, the cross-fade time equal on the canvas and the page.
+- No JS of the app reads a custom property, so there is no empty string to guard.
+- Rejected: the palettes in the token file (data: the user picks them, the scenes draw with them); one token for near values (alpha .4 and .45, opacity .82 and .85); a token for each of the 143 values; a colour `muted`, because esc quiets text with opacity.
+- Ruling: the token names have no `--ks-` prefix. The app's CSS does not depend on the kit, and the kit's file maps them in one line each. Cost if wrong: a rename.
+- Ruling: a value used once is a token only when the kit names it. Cost if wrong: 14 names.
+- Ruling: `--n` and `--i` leave the token file; they are the state of the mode bar. Cost if wrong: two lines.
+- Ruling: `code_lines` in the profile goes up by the 260 lines of the copied tool. Cost if wrong: one number.
+- Cost found: while a palette cross-fades (2.5 s), the browser's style work is about 3.4 ms a frame, 2.3 before (cloud machine, three runs). The computed colours at 0, 0.6, 1.25 and 2.4 s are equal. Moving the two gradient tokens did not lower it. At rest nothing runs.
+- Check: pending: the full capture is still running; this line gets its result before the pull request.
+- Archived: `docs/archive/2026-12-22-v28-before-g4/`; `docs/archive/2026-12-22-g4-tokens/` (brief, the token file and report before, the states and scripts of the proof, the output).
+- Not verified: the page and the APK on a phone; a browser other than Chromium (the rules for Firefox are equal as text); a scene's look, which only Pedro judges.
+
 ## 2026-12-22 — the shared process (no app change)
 A Claude Code session (claude-sonnet-5-6), step D2 of the restructure run, no agents. No row in the backlog: the step comes from the run. On a branch with a pull request.
 

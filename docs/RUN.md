@@ -19,7 +19,7 @@ RULE: record everything in the repo. Changelog entry in the same commit; every a
 
 ## The agent
 1. Read the row. Read only the files that the row touches.
-2. Before changing the app, copy `index.html`, `style.css` and `engine/` into `docs/archive/YYYY-MM-DD-vNN-name/` if that version is not archived yet, with a phone screenshot from `tools/look.py`.
+2. Before changing the app, copy `index.html`, `tokens.css`, `style.css` and `engine/` into `docs/archive/YYYY-MM-DD-vNN-name/` if that version is not archived yet, with a phone screenshot from `tools/look.py`.
 3. Make the change. Follow `docs/SPEC.md` to the letter where it gives numbers or words.
 4. `npm test` must pass. `python3 tools/look.py` must print no script error and no peak over 0.9. Look at the screenshot once. That is the whole check.
 5. In the same commit: a short entry in `docs/CHANGELOG.md` (what, why, what was rejected, the model), the row out of `docs/BACKLOG.md`, `README.md` if what the app does changed, dated lines in `portfolio/notes.md`.

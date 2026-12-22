@@ -31,7 +31,9 @@ Run: serve the folder (`python3 -m http.server`) and open `index.html`. Test: `n
 | `engine/capture.js` | The capture hook, loaded only with `?capture=1`: `window.__capture = { duration, seek(t) }` for `media/motion.py` of `apcanario/toolkit`. The time is the caller's and the melody comes from a fixed seed. The melody part is tested in node |
 | `engine/scenes/` | One file for each scene (Tide, Rings, Light, Wind, Ink, Drift), the bokeh, shared colour maths. Pure functions of the frame, tested in node |
 | `engine/haptic.js` | Vibration patterns (SPEC §8), one call inside try/catch. Tested in node |
+| `design/tokens.json`, `tokens.css` | The design values, and the CSS built from them (`npm run tokens`). `design/tokens-report.md` maps the names to the shared kit |
 | `style.css` | The look: lagoon glass + soft relief; press, slide and sweep motion, See |
+| `tools/tokens.mjs` | Copy of `tokens/check.mjs` of `apcanario/toolkit`: writes `tokens.css`, and fails `npm test` when it is not what the token file gives |
 | `tools/build.mjs` | Copies the app's files into `dist/` for Pages and the APK. Not a build step: nothing is changed |
 | `tools/make_icon.py`, `tools/make_store.py` | The launcher icons, store icon and feature graphic; the store screenshots from `dist/` |
 | `store/` | The Play Store kit: graphics, screenshots, listing text, `privacy.md` |
