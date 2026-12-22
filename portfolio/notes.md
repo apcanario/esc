@@ -127,3 +127,4 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-20: Pedro on the two lines that name his anxiety in public: "That's fine. I don't have to hide my anxiety. Shit happens. I just don't want to make that my whole personality."
 - 2026-12-22: F3, a hook lets a recording tool ask for the See screen at any second, so a clip of the app is the same pixels each time. It works only with `?capture=1` in the address; visitors do not load it.
 - 2026-12-22: F3, what went wrong: the first "before" check of the app ran while its files were being edited, so it proved nothing. The session that ran it caught it and repeated it on two clean copies.
+- 2026-12-22: B6, a push that changes only docs or notes no longer rebuilds the site or the APK. The conductor of the restructure run asked for it; Pedro's "No outside process" rule kept process files out of the step.
