@@ -1,0 +1,40 @@
+main against main
+EQUAL, 160 files
+
+main against branch
+EQUAL, 160 files
+
+control: branch with --line at .35 in place of .34, four states
+DIFFERENT, 16 of 16 files
+  1280-breathe-cards.png: pixels differ
+  1280-breathe-cards.txt: 6 BUTTON#menu: border-block-end-color:rgba(255, 255, 255, 0.34) -> border-block-end-color:rgba(255, 255, 255, 0.35)
+  1280-low-sheet.png: pixels differ
+  1280-low-sheet.txt: 6 BUTTON#menu: border-block-end-color:rgba(255, 255, 255, 0.34) -> border-block-end-color:rgba(255, 255, 255, 0.35)
+  1280-sheet.png: pixels differ
+  1280-sheet.txt: 6 BUTTON#menu: border-block-end-color:rgba(255, 255, 255, 0.34) -> border-block-end-color:rgba(255, 255, 255, 0.35)
+  1280-start.png: pixels differ
+  1280-start.txt: 6 BUTTON#menu: border-block-end-color:rgba(255, 255, 255, 0.34) -> border-block-end-color:rgba(255, 255, 255, 0.35)
+  375-breathe-cards.png: pixels differ
+  375-breathe-cards.txt: 6 BUTTON#menu: border-block-end-color:rgba(255, 255, 255, 0.34) -> border-block-end-color:rgba(255, 255, 255, 0.35)
+  375-low-sheet.png: pixels differ
+  375-low-sheet.txt: 6 BUTTON#menu: border-block-end-color:rgba(255, 255, 255, 0.34) -> border-block-end-color:rgba(255, 255, 255, 0.35)
+  375-sheet.png: pixels differ
+  375-sheet.txt: 6 BUTTON#menu: border-block-end-color:rgba(255, 255, 255, 0.34) -> border-block-end-color:rgba(255, 255, 255, 0.35)
+  375-start.png: pixels differ
+  375-start.txt: 6 BUTTON#menu: border-block-end-color:rgba(255, 255, 255, 0.34) -> border-block-end-color:rgba(255, 255, 255, 0.35)
+
+old style.css against new style.css with the tokens put in (static.py)
+155 155 rules; 1 differ
+ - .chips button.on{background:linear-gradient(145deg,rgba(3,35,50,.42),rgba(255,255,255,.12));border-color:rgba(255,255,255,.18);color:#c6ffee;text-shadow:0 0 12px rgba(160,255,230,.7)} 
+ + .chips button.on{background:linear-gradient(145deg,rgba(3,35,50,.42),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.18);color:#c6ffee;text-shadow:0 0 12px rgba(160,255,230,.7)}
+
+an update with a warm cache (cache.mjs)
+main, empty cache                                        28cd048bdf
+branch, empty cache                                      28cd048bdf page new | from the server: index.html tokens.css style.css | errors 0
+warm cache, all of it fresh: the old app                 28cd048bdf page old | from the server: nothing | errors 0
+new page, old style.css from the cache                   28cd048bdf page new | from the server: index.html tokens.css | errors 0
+reload with a warm cache                                 28cd048bdf page new | from the server: index.html tokens.css | errors 0
+old page from the cache, new style.css                   28cd048bdf page old | from the server: style.css tokens.css | errors 0
+all of it stale                                          28cd048bdf page new | from the server: index.html tokens.css style.css | errors 0
+control: old page, new style.css without the import      b19f133478 page old | from the server: style.css | errors 0
+OK: all equal to main, the control differs

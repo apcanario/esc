@@ -32,7 +32,7 @@ const all = {
   sheet, 'sheet-more': more,
   'sheet-end': async (p, run) => { await more(p, run); await p.evaluate(() => { const s = document.querySelector('#sheet'); s.scrollTop = s.scrollHeight; }); },
   'sheet-disabled': async (p, run) => { await sheet(p, run); await p.evaluate(() => document.querySelectorAll('#sScene button').forEach((b, i) => { b.disabled = i % 2; })); },
-  'slider-held': async (p, run) => { await sheet(p, run); await hold(p, '#bg'); },
+  'slider-held': async (p, run) => { await sheet(p, run); await hold(p, '#bg'); for (let i = 0; i < 100 && await p.inputValue('#bg') === '70'; i++) await p.waitForTimeout(20); },
   'focus-start': (p) => tab(p, 2), 'focus-chip': (p) => tab(p, 5),
   'focus-slider': async (p, run) => { await sheet(p, run); await p.focus('#rate'); await p.keyboard.press('ArrowRight'); },
   'pressed-go': (p) => hold(p, '#go'), 'pressed-chip': (p) => hold(p, '#moods button:nth-child(3)'), 'pressed-seg': (p) => hold(p, '#mode [data-mode=play]'),
