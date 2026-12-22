@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-22 — F6 image kit tried, both scripts stay (no app change)
+A Claude Code session (claude-sonnet-5-6), step F6 of the restructure run. No row in the backlog: the step comes from the run. On a branch with a pull request.
+
+- `tools/make_icon.py` stays. The media kit of `apcanario/toolkit` (`577c78d` and later) has no drawing: its `icons.py` runs the app's own script and then `@capacitor/assets`, which gives other pixels. Run on a copy: 27 images, every pixel equal to the committed ones (the file bytes differ).
+- `tools/make_store.py` stays. Tried: a 30-line `media.toml` with the kit's `shots.py`. 03 Breathe and 05 settings are pixel-equal to the script's. 01, 02 and 04 are not: the sound and the scene run while the picture is taken. The script varies too (01, 02 and 04 differ between two runs); the kit varied in 01 and 04, and its 01 has no lit field.
+- What the kit lacks: a timed wait or a hold on the audio clock, so a running screen cannot repeat. With a harness as `apcanario/rdr` has (32 lines), the repo would hold more lines than the 60 of the script.
+- No `media.toml` or `media.lock` added: nothing was replaced.
+- The committed `store/phone/` pictures are from 0.22 and stay. Old and new side by side: `docs/archive/2026-12-22-f6-store-shots-compare.jpg` (05 lacks the Background slider that the app has now).
+- Archived: `docs/archive/2026-12-22-lane2-brief.md`.
+
 ## 2026-12-22 — B6 deploy filter (no app change)
 A Claude Code session (claude-sonnet-5-6), step B6 of the restructure run. No row in the backlog: the step comes from the run. On a branch with a pull request; the conductor session merges it.
 
