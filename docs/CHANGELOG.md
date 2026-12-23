@@ -4,6 +4,19 @@
 - With a keyboard, the arrow keys move in each row of choices, and Tab goes from row to row.
 - A screen reader says which mood, mode and setting is chosen.
 - With a keyboard, the focus stays in the open settings.
+- A screen reader says the word of each slider ("present", "unhurried"), not a bare number.
+
+## 2026-12-23 · the two sliders on the behaviour library (restructure step G11, session 3 of 3, commit A)
+
+Model: Claude Opus 5.6, a worker session of the restructure run. No row: the run's direct instruction. Nothing that a person sees or feels changes, but for the fault that the library repairs.
+
+- **`slider`**: Background and pace of change. `lib/slider.js` writes the place of a slider, `--at` from 0 to 1, in place of `--p`. The app keeps the vibration at each tenth, the glow and the two words. `lib/` is taken at 0f12ff4; the three files that were there did not change.
+- **Repaired by it:** a screen reader says the word of a slider. The app writes `aria-valuetext` itself, one line: the library reads the word only from an element inside the part, and esc has it in the heading above. A wrapper would have moved the names of ten places in the proof.
+- **The double work of a slider is gone.** Session 2 left it: each step wrote the title, the line under it and both words again, the library heard each write, and looked at the nine rows of choices in the settings. Now only a word that is new is written. One step: 0.16 ms before the library, 0.26 ms on main, 0.13 ms now. One slow drag: 486 to 495 looks at a row before, 36 now. Frames, the fill under the finger and the calls to the sound (one for each step of Background, none for pace) are as before or better: `docs/archive/2026-12-23-g11-session-3/slide.txt`.
+- Proof: `npm run front` equal, 388 states, 388 pictures, 90 cases, no new rule in `known.json`. `behaviour.txt`, by hand: two lines changed, two are new, and the block of the names lost its FAULT. The proof was blind for this repair, because the browser's tree prints the number and not the word: it asks for the word now. Three new planted faults, all found.
+- A page that is older than the script asks for itself again: the check looks for the parts of the sliders now.
+- Ruling: the title is written only when the mood or the question changes. Cost if wrong: one condition.
+- Not verified: a phone; a real screen reader; Safari and Firefox.
 
 ## 2026-12-23 · the settings sheet on the behaviour library (restructure step G11, session 2 of 3, commit B)
 

@@ -73,14 +73,14 @@ body[data-mode=play][data-layout=slide] #halo{visibility:hidden}
    in Play the pan grows to the stage (limit: the stage width = screen less side padding). */
 .slider{position:relative;margin-top:10px}
 input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:var(--slider-track-size);border-radius:var(--slider-track-radius);outline:0;
-  background:linear-gradient(90deg,var(--slider-fill) var(--p),var(--slider-track) var(--p));
+  background:linear-gradient(90deg,var(--slider-fill) calc(var(--at)*100%),var(--slider-track) calc(var(--at)*100%));
   box-shadow:var(--slider-track-shadow)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:var(--slider-thumb-size);height:var(--slider-thumb-size);border-radius:50%;border:var(--slider-thumb-border);
   background:var(--slider-thumb);box-shadow:var(--slider-thumb-shadow);
   transition:transform var(--motion-release)}
 input[type=range]::-moz-range-thumb{width:var(--slider-thumb-size);height:var(--slider-thumb-size);border-radius:50%;border:var(--slider-thumb-border);background:#eaf8f5;transition:transform var(--motion-release)}
 /* held: the thumb grows to 1.15 and the fill glows (a glow layer fades in; no animated shadow) */
-.slider .glow{position:absolute;left:0;top:0;height:var(--slider-track-size);width:var(--p);border-radius:var(--slider-track-radius);pointer-events:none;opacity:0;
+.slider .glow{position:absolute;left:0;top:0;height:var(--slider-track-size);width:calc(var(--at)*100%);border-radius:var(--slider-track-radius);pointer-events:none;opacity:0;
   box-shadow:0 0 14px 3px rgba(170,255,232,.75),0 0 4px rgba(255,255,255,.9);transition:opacity var(--time-release) ease}
 .slider.held .glow{opacity:1;transition-duration:var(--time-press)}
 .slider.held input::-webkit-slider-thumb{transform:scale(1.15);transition-duration:var(--time-press);transition-timing-function:ease-out}

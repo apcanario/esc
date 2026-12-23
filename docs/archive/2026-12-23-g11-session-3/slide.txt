@@ -1,0 +1,15 @@
+RUNS=2 node slide.mjs main=<dist of main> now=<dist of commit A>: a finger, the CPU six times slower, music on
+median of the runs           frames | gap p95, longest ms | ms from the event to the next frame | fill minus value, max | ends at | script, style ms for one input | in one drag: input, audio, stored, buzz, rows that the library goes over
+fast #bg main                62.0 |   33.4   39.1 |    7.5 |    0.0 | 1 | 4.81 10.21 | 39 39 39 37 351
+fast #bg now                 72.0 |   28.5   37.0 |    5.4 |    0.0 | 1 | 4.68 8.62 | 40 40 40 36 171
+fast #rate main              64.0 |   32.0   35.3 |    9.8 |    0.0 | 1 | 4.90 11.40 | 35 0 0 34 315
+fast #rate now               70.0 |   27.9   34.4 |    5.6 |    0.0 | 1 | 3.62 7.55 | 40 0 0 37 171
+slow #bg main                87.0 |   28.1   31.7 |    7.0 |    0.0 | 99 | 4.78 8.67 | 54 54 54 10 486
+slow #bg now                 94.0 |   25.6   29.1 |    5.8 |    0.0 | 99 | 3.76 6.79 | 64 64 64 10 36
+slow #rate main              91.0 |   30.0   33.9 |    7.9 |    0.0 | 99 | 4.90 9.97 | 55 0 0 10 495
+slow #rate now              100.0 |   28.1   34.6 |    4.7 |    0.0 | 99 | 3.73 7.17 | 64 0 0 10 36
+
+node cost.mjs before=<dist of c4c8ef7, no library> main=<dist of main> now=<dist of commit A>
+before   ms for one step: script 0.163 | with style and layout 0.406
+main     ms for one step: script 0.259 | with style and layout 0.634
+now      ms for one step: script 0.130 | with style and layout 0.233

@@ -2517,10 +2517,10 @@ TODAY: FAULT: a tap on More in the 0.2 s in which it closes does not open it: it
     told: sheet hidden: true -> false
     told: settings expanded: false -> true
     moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
-- #bg from 0 to 100: 0 off, 1 faint, 35 soft, 60 present, 85 full
+- #bg from 0 to 100: 0 off, 1 faint, 35 soft, 60 present, 85 full, a screen reader is told the same words
     background: 70 present -> 100 full
     fill: 70% 30% -> 100% 30%
-- #rate from 0 to 100: 0 still, 20 unhurried, 45 moving, 70 restless
+- #rate from 0 to 100: 0 still, 20 unhurried, 45 moving, 70 restless, a screen reader is told the same words
     pace: 30 unhurried -> 100 restless
     fill: 100% 30% -> 100% 100%
 
@@ -3036,7 +3036,6 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
       - button "Play or pause"
 
 ## names: the sheet
-TODAY: FAULT: the value of a slider is a bare number
 - tap #menu
     vibrates 12
     sheet: closed -> open
@@ -3148,6 +3147,8 @@ TODAY: FAULT: the value of a slider is a bare number
         - radio "On, 5 s" [checked]
         - radio "Off"
       - paragraph: esc guides a pace. It is not a medical device.
+    Background level is told as "present"
+    Pace of change is told as "unhurried"
 
 ## names: the cards and the ring
 - tap #mode [data-mode=breathe]

@@ -78,7 +78,7 @@ The kit is `ui/` of `apcanario/toolkit` (`contract.json`). A name with an equal 
 
 63 tokens. The kit's names with no value in esc: `--ks-on-accent`, `--ks-danger`, `--k-hit` and the focus ring (esc has no text on its accent, no error, no least size of a control, and the browser's own focus ring).
 
-Not tokens: `--p`, `--n` and `--i` (the slider's place, the count and the place of the mode bar). `engine/main.js` sets them; they are state.
+Not tokens: `--at`, `--n` and `--i` (the slider's place, the count and the place of the mode bar). `lib/slider.js` sets the first, `engine/main.js` the others; they are state.
 
 ## The palettes are data
 

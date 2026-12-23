@@ -21,7 +21,7 @@ test('the page check fails without the link, with the link after style.css, or i
 test('a page older than the link gets the tokens from style.css: the import is its first rule', () => assert.match(css.trim(), /^@import url\(tokens\.css\);/));
 test('the build copies tokens.css', () => { assert.match(read('tools/build.mjs'), /'tokens\.css'/); assert.ok(existsSync(new URL('../tokens.css', import.meta.url))); });
 test('each var() of style.css has a value, and each token is read', () => {
-  const live = ['p', 'n', 'i']; // main.js sets these: the slider's place, the count and the place of the mode bar
+  const live = ['at', 'n', 'i']; // lib/slider.js and main.js set these: the slider's place, the count and the place of the mode bar
   const used = new Set([...css.matchAll(/var\(--([\w-]+)/g)].map(m => m[1]));
   for (const n of used) assert.ok(tokens[n] || live.includes(n), '--' + n + ' has no value');
   const all = css + JSON.stringify(sets);

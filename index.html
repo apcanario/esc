@@ -34,9 +34,9 @@
   <div class="row"><b id="sheetTitle" data-el="heading">Settings</b><button id="done" class="raise" data-el="close">done</button></div>
   <h3>sounds, any mix</h3><div id="amb" class="chips" data-part="choice" data-many aria-label="Ambient sounds"></div>
   <div class="row pace"><h3>background · <span id="bgWord"></span></h3></div>
-  <div id="bgSlider" class="slider" style="--p:70%"><input id="bg" type="range" min="0" max="100" value="70" aria-label="Background level"><i class="glow"></i></div>
+  <div id="bgSlider" class="slider" data-part="slider" style="--at:.7"><input id="bg" data-el="input" type="range" min="0" max="100" value="70" aria-label="Background level"><i class="glow"></i></div>
   <div class="row pace"><h3>pace of change · <span id="rateWord"></span></h3><button id="next" class="raise" aria-label="Next pattern">next</button></div>
-  <div id="slider" class="slider" style="--p:30%"><input id="rate" type="range" min="0" max="100" value="30" aria-label="Pace of change"><i class="glow"></i></div>
+  <div id="slider" class="slider" data-part="slider" style="--at:.3"><input id="rate" data-el="input" type="range" min="0" max="100" value="30" aria-label="Pace of change"><i class="glow"></i></div>
   <h3>colour</h3><div id="sColour" class="chips" data-part="choice" aria-label="Colour"></div>
   <h3>scene</h3><div id="sScene" class="chips" data-part="choice" aria-label="Scene"></div>
   <button id="more" class="raise" aria-expanded="false" aria-controls="moreBox"><span>More<small>pad, haptics, stop after, play starts, motion</small></span><i class="chev" aria-hidden="true"></i></button>
