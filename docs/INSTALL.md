@@ -2,7 +2,7 @@
 
 ## Download
 
-Every push to `main` builds a fresh APK. Get it from the release `latest`:
+Every push to `main` that changes more than docs builds a fresh APK. Get it from the release `latest`:
 
 https://github.com/apcanario/esc/releases/tag/latest
 
@@ -33,7 +33,7 @@ The site (https://apcanario.github.io/esc/) runs in the browser with the browser
 - The screen stays on while esc plays. Paused, it may sleep as usual.
 - No background audio: the sound stops when you leave the app or lock the phone (SPEC §9).
 - Vibration: the app asks Android for the vibration permission, which needs no prompt. The strength is the phone's own short buzz; the app sets only the lengths (SPEC §8).
-- The launcher icon is Capacitor's default until the Play Store kit (row A2) makes esc's own.
+- The launcher icon is esc's own: the pan seen from above, with a monochrome layer for themed icons.
 
 ## How it is built
 

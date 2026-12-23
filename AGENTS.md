@@ -45,7 +45,7 @@ Plain JavaScript modules and the Web Audio API. Canvas 2D for the visuals. No fr
 - Feel: every control follows `docs/SPEC.md` §8 (motion, light, haptics). A control with no haptic and no press motion is not finished.
 - Look: lagoon glass with soft relief. The palette's gradient over its own base (`engine/theme.js`, SPEC §11.5), translucent raised and pressed surfaces, white text, Inter with Instrument Serif for details. No backdrop blur, no blur filters on the canvas.
 - The app's name is written lowercase: esc.
-- Work on a branch and open a pull request: the checks `gate` and `guard` run there. A merge to `main` deploys to GitHub Pages (https://apcanario.github.io/esc/) and builds the APK.
+- Work on a branch and open a pull request: the checks `gate` and `guard` run there. A merge to `main` deploys to GitHub Pages (https://apcanario.github.io/esc/) and builds the APK, unless it changes only docs and records (`paths-ignore` in `pages.yml` and `apk.yml`).
 - Record everything in the repo. Every session and every change gets a `docs/CHANGELOG.md` entry in the same commit: what was done, decided, rejected and why, and the models that actually ran. Every artifact a chat produces (specs, mockups, plans, reviews, prompts, earlier versions) is saved dated under `docs/archive/` as `YYYY-MM-DD-what`, never edited or deleted afterwards. Nothing lives only in a chat.
 - Each row also adds dated lines to `portfolio/notes.md`: who said what, what was cut, what went wrong and who caught it.
 - Backlog: nothing is worked that is not a row, and no done row stays open: `board.py done <id>`, then `view`. Pedro adds the rows. What a user notices also gets one plain line under `[Unreleased]`, at the top of the changelog: the release notes are made from it.

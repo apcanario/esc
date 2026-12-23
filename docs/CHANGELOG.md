@@ -6,6 +6,28 @@
 - With a keyboard, the focus stays in the open settings.
 - A screen reader says the word of each slider ("present", "unhurried"), not a bare number.
 
+## 2026-12-23 · the record brought up to date (restructure row CL, no app change)
+
+Model: in the commit trailer. A worker session of the restructure run, no agents. No row: the run's direct instruction. No file that the app ships was changed, and a merge of this starts no deploy.
+
+- **Compared:** each merged pull request (#1 to #15) and each commit of `main` since 20 December against this file. Missing: #11, #13, #14 and #15, the entry below. Pull request #12 was a test of the guard and was closed; #7 is open.
+- **False lines repaired:** `README.md` (the version, where the store kit is, the release key, what starts a build, how the work of 22 and 23 December ran; new: 0.29 and the library), `docs/INSTALL.md` (what starts a build, the icon), `docs/SPEC.md` §10 (`lib/` and `front/` were not in the list of files), `AGENTS.md` (a merge of docs alone deploys nothing), `store/README.md` (the address of the privacy page, the key), `docs/NEXT.md`.
+- **Case folder:** `portfolio/ledger.jsonl`, 2,392 rows of the record up to `167b026`, with 118 private or process rows left out, the same ones as in #7. `case.toml` gets `last_read` and the date in `updated`; no text of the case changes. New notes in `portfolio/notes.md`.
+- **The site does not take the folder yet.** With a ledger, its check asks for each name in the case, and four are in no row. The four lines wait in `portfolio/proposed/facts-allow.txt`, the same file as in #7, because `facts-allow.txt` is Pedro's. Until then the site keeps the copy that it has.
+- Ruling: the number 73 (tests) stays on the page, though `npm test` has 93 now. Its label says "of the maths", and the new tests are not, so the number cannot change without the text. Cost if wrong: one number.
+- Ruling: §2 of the spec stays, because its title says "version 0.4". Cost if wrong: one heading.
+- Check: `npm test` 93 of 93; `dist/` equal before and after, 43 files.
+
+## 2026-12-23 · guard v0.27.0, v0.28.0, v0.28.1 and the project template (pull requests #11, #13, #14, #15; no app change)
+
+Written afterwards, from the pull requests and the changelog of `apcanario/toolkit`. Made by its scripts, nothing by hand; no check was dropped.
+
+- **v0.27.0** (#11, `945d386`): a test that fails because a package is missing says so; the start of a session names the missing packages.
+- **Template** (#13, `93614ef`): `.copier-answers.yml` names the newest commit of the template. One line.
+- **v0.28.0** (#14, `232adbf`): the check `gate` can run its steps on several machines at the same time, when that saves more than 2 minutes.
+- **v0.28.1** (#15, `167b026`): a slow download of the browser's packages is stopped and goes on from another server.
+- Changed: `.agent/gate.py`, `.agent/guard.lock`, `gate.yml`, `scripts/guard/guard.py`, `scripts/guard/tools.sh`, `.copier-answers.yml`. None of them starts a deploy; the live site is the one of `475ccd8` (#10).
+
 ## 2026-12-23 · the look of the parts moves to `front/` (restructure step G11, session 3 of 3, commit C)
 
 Model: Claude Opus 5.6, the same session as commits A and B. A move only: the app looks as before, with its faults.
