@@ -1,0 +1,15 @@
+node update.mjs <dist of main> <dist of the branch>
+KNOWN: old page and script from the cache, style.css alone gone from it    BROKEN old | look BROKEN (0px 0px static | fit-content 0px absolute) | from the server 2 | settings kept true {"mood":true,"open":true,"more":false,"closed":false,"at":"/index.html"}
+KNOWN: the same, and it does not look at the ?                             BROKEN old/new/old | look BROKEN (0px 0px static | fit-content 0px absolute) | from the server 33 | settings kept true {"mood":true,"open":true,"more":false,"closed":false,"at":"/index.html"}
+a first visit, the server's cache still has the old page                   works  new | look whole | from the server 33 | settings kept true 
+all stale                                                                  works  new | look whole | from the server 27 | settings kept true 
+all stale, the server's cache still has the old page                       works  new | look whole | from the server 35 | settings kept true 
+empty cache                                                                works  new | look whole | from the server 27 | settings kept true 
+old page from the cache, main.js gone from it                              works  new | look whole | from the server 28 | settings kept true 
+page stale, the rest fresh                                                 works  new | look whole | from the server 27 | settings kept true 
+reload: a new page, old files in the cache                                 works  new | look whole | from the server 27 | settings kept true 
+the new app, offline after the load                                        works  new | look whole | from the server 27 | settings kept true 
+the new app, then offline: from the cache                                  works  new | look whole | from the server 0 | settings kept true 
+the same, offline                                                          works  old | look whole | from the server 0 | settings kept true 
+warm cache, all fresh: the old app, whole                                  works  old | look whole | from the server 0 | settings kept true 
+OK

@@ -1,6 +1,6 @@
 // Planted faults: a change of the app that a person could see or feel. `npm run front -- plant` puts each one in the app that
 // the test serves (never on the disk) and looks if the record finds it. see: states to look at; feel: cases of behaviour.
-const css = (from, to) => ({ 'style.css': t => t.replace(from, to) }), add = rule => ({ 'style.css': t => `${t}\n${rule}\n` });
+const css = (from, to) => ({ 'front/parts.css': t => t.replace(from, to) }), add = rule => ({ 'style.css': t => `${t}\n${rule}\n` });
 const token = (from, to) => ({ 'tokens.css': t => t.replace(from, to) }), main = (from, to) => ({ 'engine/main.js': t => t.replace(from, to) });
 export const PLANTS = [
   { name: 'a chip is 1 px higher', files: css('padding:12px 0;font-size', 'padding:12px 0 13px;font-size'), see: ['p390 home'] },
@@ -14,7 +14,7 @@ export const PLANTS = [
   { name: 'the focus mark of a chip is gone', files: add('.chips button:focus-visible{outline:0}'), see: ['p390 focus-chip'] },
   { name: 'a hover rule for a mouse', files: add('@media (hover:hover){.chips button:hover{border-color:#fff}}'), see: ['desk hover-mood'] },
   { name: 'a rule for wide screens alone', files: add('@media (min-width:700px){#sheet{padding-top:17px}}'), see: ['tablet sheet'] },
-  { name: 'reduced motion slides the mode bar', files: css('.seg .thumb,#go .tri,#go .bars{transition:opacity', '#go .tri,#go .bars{transition:opacity'), see: ['p390 low-mode-sliding'] },
+  { name: 'reduced motion slides the mode bar', files: css('.seg .thumb,.go .tri,.go .bars{transition:opacity', '.go .tri,.go .bars{transition:opacity'), see: ['p390 low-mode-sliding'] },
   { name: 'the thumb of a slider springs back in 300 ms', files: css('transition:transform var(--motion-release)}\ninput[type=range]::-moz', 'transition:transform 300ms}\ninput[type=range]::-moz'), feel: ['slider: a hold'] },
   { name: 'one palette colour, one step', files: { 'engine/theme.js': t => t.replace("'#5a4fa6'", "'#5a4fa7'") }, see: ['p390 palette-dusk'] },
   { name: 'the drawing of the eye', files: { 'index.html': t => t.replace('M2 12c2.6-4.4', 'M2 12c2.6-4.6') }, see: ['p390 home'] },

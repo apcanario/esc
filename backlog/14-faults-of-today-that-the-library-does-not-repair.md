@@ -14,4 +14,4 @@ claim:
 
 # Faults of today that the library does not repair
 
-Found by the proof of step G11 (test/front/record/behaviour.txt, the blocks with TODAY: FAULT). A tap on the settings button is lost for 0.32 s after the sheet closes. A tap on More while it closes does not open it. No key leaves See. The tone fields have no name and a key makes no sound on them. A note within 1.5 s after pause is cut. On a phone on its side the four Breathe cards lie on each other. Chips, done and next are under 44 px high.
+Found by the proof of step G11 (test/front/record/behaviour.txt, the blocks with TODAY: FAULT). A tap on the settings button is lost for 0.32 s after the sheet closes. A tap on More while it closes does not open it. No key leaves See. The tone fields have no name and a key makes no sound on them. A note within 1.5 s after pause is cut. On a phone on its side the four Breathe cards lie on each other. Chips, done and next are under 44 px high. A browser that puts back an old value of the pace slider after a reload shows a thumb that the pace does not follow (simulated; Firefox may do it).

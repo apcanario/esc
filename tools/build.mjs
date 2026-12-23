@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');
-for (const f of ['index.html', 'tokens.css', 'style.css', 'lib', 'engine', 'fonts', 'audio']) cpSync(f, `dist/${f}`, { recursive: true });
+for (const f of ['index.html', 'tokens.css', 'style.css', 'front/parts.css', 'lib', 'engine', 'fonts', 'audio']) cpSync(f, `dist/${f}`, { recursive: true });
 // Pages lets a browser keep each file for 10 minutes. The copy asks for each script and style with one stamp, made from all of
 // them, so a page never meets a file of another version: a new page gets all new files, a page from the cache all old ones.
 const code = readdirSync('dist', { recursive: true }).filter(f => /\.(html|css|js)$/.test(f)).sort(), text = code.map(f => readFileSync(`dist/${f}`, 'utf8'));

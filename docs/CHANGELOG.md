@@ -6,6 +6,21 @@
 - With a keyboard, the focus stays in the open settings.
 - A screen reader says the word of each slider ("present", "unhurried"), not a bare number.
 
+## 2026-12-23 · the look of the parts moves to `front/` (restructure step G11, session 3 of 3, commit C)
+
+Model: Claude Opus 5.6, the same session as commits A and B. A move only: the app looks as before, with its faults.
+
+- **`front/parts.css`**: the rules of the parts, out of `style.css`: 85 of 140 rules, 47 of them on an id. Each id is a class now. `style.css` keeps the page, the pan, the breath guide and See. The page loads both.
+- **`front/markup/`** (six parts), `roles.json`, `app.toml`: for the board of the toolkit and for a reader; the site does not get them. `test/look.test.mjs` holds them to the app: no id in `parts.css`, no class that the app does not have, no class with no place.
+- **No `front/gallery.css`.** The board needs a change that cannot be tested from here: it reads one `components.css`, the tokens on `:host`, and all twelve parts in two modes.
+- Proof: `npm run front` equal at the first run, 388 states, 388 pictures, 90 cases, no new rule in `known.json`. An id is stronger than a class, so eight forced states of each button were compared too (chosen, pressed, off): 8,480 styles, 0 differ. Two selectors have `button` in front for this: without it a chosen round button is lighter while it is pressed. No state of the proof holds that one.
+- **An update from the live version** works in each of the ten ways that were tried, offline too: `docs/archive/2026-12-23-g11-session-3/update.txt`. The one stamp covers `front/parts.css`.
+- **A page that is older than the script** would have lost its whole look, not a part of it. It asks for itself again, and when the server's own cache still gives the old one, it asks one time with `?new`, and takes that word out of the address.
+- **A fresh agent** of the same model looked for a difference that a person can feel, in real time and in 60 states made by chance (about 64,000 comparisons): none in normal use, so no repair. Two edges: a browser that puts back an old value of the pace slider now shows the fill at the thumb (before: at 30), and the word is wrong in both, a fault of today that was simulated and not seen in Chromium; and the first paint waits for one more CSS file, which shows only when that file alone is slow.
+- Ruling: one case stays open. When only `style.css` is gone from a browser's cache, in the ten minutes in which the old page and the old script are in it, the old page has no look until the next load. Cost if wrong: a broken page for ten minutes after a deploy, for few people.
+- Ruling: `.sheet` is written `dialog.sheet`, because `body.sheet` says that it is open. Cost if wrong: a rename.
+- Not verified: Pages itself (it cannot be reached from here); the APK; a phone.
+
 ## 2026-12-23 · More stays as it is: `disclosure` tried and dropped (restructure step G11, session 3 of 3, commit B)
 
 Model: Claude Opus 5.6, the same session as commit A. No file of the app changed.

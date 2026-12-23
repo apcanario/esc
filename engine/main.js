@@ -362,7 +362,7 @@ function init() {
     arm();
   }, true);
   buildSheet(chip, key);
-  // press and release: the pressed control sinks; it springs back on release (style.css)
+  // press and release: the pressed control sinks; it springs back on release (front/parts.css)
   const held = new Map();
   addEventListener('pointerdown', e => { const b = e.target.closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
   for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); document.querySelectorAll('.slider.held').forEach(x => x.classList.remove('held')); }, true);
@@ -372,6 +372,9 @@ function init() {
   console.log('release: page ready'); // the first screen is drawn (scripts/release/smoke.sh reads it)
   void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade
 }
-// A page from the browser's cache that is older than this file has no parts: ask for it again, one time.
-if (!$('.slider[data-part]') && performance.getEntriesByType('navigation')[0]?.type !== 'reload') location.reload(); else init();
+// A page from a cache that is older than this file has not the classes of front/parts.css: ask for it again, one time. When the
+// server's own cache still gives the old one, ask with an address that no cache knows, one time too.
+const old = !$('dialog.sheet') && location.search !== '?new';
+if (old) performance.getEntriesByType('navigation')[0]?.type === 'reload' ? location.replace('?new') : location.reload();
+else { init(); if (location.search === '?new') history.replaceState(null, '', location.pathname); }
 if (new URLSearchParams(location.search).get('capture') === '1') import('./capture.js').then(m => m.start({ S, vis, look, mood, render, ahead: AHEAD })); // a recording tool

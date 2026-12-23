@@ -5,7 +5,7 @@ import { PALETTES, slots } from '../engine/theme.js';
 import { FADE } from '../engine/visual.js';
 
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const css = read('style.css').replace(/\/\*[\s\S]*?\*\//g, ''), sets = JSON.parse(read('design/tokens.json')).sets;
+const css = (read('style.css') + read('front/parts.css')).replace(/\/\*[\s\S]*?\*\//g, ''), sets = JSON.parse(read('design/tokens.json')).sets;
 const tokens = Object.assign({}, ...Object.values(sets).flatMap(s => Object.values(s)));
 const sheets = html => [...html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<link\b[^>]*>/g)].map(m => m[0]).filter(l => /rel="?stylesheet/.test(l)).map(l => /href="([^"]*)"/.exec(l)?.[1]);
 const linked = html => { const s = sheets(html), i = s.indexOf('tokens.css'); return i >= 0 && i < s.indexOf('style.css'); };
@@ -20,7 +20,7 @@ test('the page check fails without the link, with the link after style.css, or i
   assert.ok(!linked(page.replace(link, '').replace('</head>', link + '</head>'))); });
 test('a page older than the link gets the tokens from style.css: the import is its first rule', () => assert.match(css.trim(), /^@import url\(tokens\.css\);/));
 test('the build copies tokens.css', () => { assert.match(read('tools/build.mjs'), /'tokens\.css'/); assert.ok(existsSync(new URL('../tokens.css', import.meta.url))); });
-test('each var() of style.css has a value, and each token is read', () => {
+test('each var() of the CSS has a value, and each token is read', () => {
   const live = ['at', 'n', 'i']; // lib/slider.js and main.js set these: the slider's place, the count and the place of the mode bar
   const used = new Set([...css.matchAll(/var\(--([\w-]+)/g)].map(m => m[1]));
   for (const n of used) assert.ok(tokens[n] || live.includes(n), '--' + n + ' has no value');
@@ -33,8 +33,8 @@ test('the palette slots before the script runs are Lagoon, in the token file and
   assert.deepEqual(Object.values(hex), [...slots(PALETTES.lagoon.c), ...PALETTES.lagoon.b]); });
 test('the canvas and the page cross-fade a palette in the same time', () => assert.equal(tokens['time-palette'].$value.value, FADE));
 test('a palette fade gives a new style to body and the sheet only: the slots and their gradients are not inherited', () => {
-  const slots = ['c1', 'c2', 'c3', 'c4', 'b1', 'b2'], sheet = css.match(/#sheet\{(--c1:[^}]*)\}/)?.[1] ?? '';
+  const slots = ['c1', 'c2', 'c3', 'c4', 'b1', 'b2'], sheet = css.match(/dialog\.sheet\{(--c1:[^}]*)\}/)?.[1] ?? '';
   for (const n of [...slots, 'bg', 'sheet-bg']) assert.match(css, new RegExp(`@property --${n}\\{[^}]*inherits:false`), '--' + n);
-  for (const n of slots) { assert.ok(sheet.split(';').includes(`--${n}:inherit`), '#sheet does not take --' + n); assert.ok(!css.includes(`var(--${n})`), '--' + n + ' is read outside the two gradients'); }
+  for (const n of slots) { assert.ok(sheet.split(';').includes(`--${n}:inherit`), 'the sheet does not take --' + n); assert.ok(!css.includes(`var(--${n})`), '--' + n + ' is read outside the two gradients'); }
   const readers = Object.values(sets).flatMap(s => Object.values(s)).flatMap(Object.entries).filter(([, t]) => /\{semantic\.[cb]\d\}/.test(t.$value)).map(([n]) => n);
   assert.deepEqual(readers, ['bg', 'sheet-bg']); assert.ok(sets.body.semantic.bg && sets.sheet.semantic['sheet-bg']); });

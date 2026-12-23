@@ -142,3 +142,5 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-23: G11, session 3: the two sliders run on the shared library. A finger feels nothing new; a screen reader now says "present" and not "70".
 - 2026-12-23: G11, session 3, a cost that the step before had left: each step of a slider made the library look at nine rows of buttons that had not changed. A measurement on a slowed machine found it. One step now takes less time than before the library came.
 - 2026-12-23: G11, session 3, what was cut: More stays a plain button. The shared part was tried in a copy; it changed twenty thousand measured values and repaired nothing.
+- 2026-12-23: G11, session 3: the look of esc's buttons, chips, sliders, cards and sheet now lives in one folder, apart from the page. Not one pixel moved: 388 screens equal at the first run.
+- 2026-12-23: G11, session 3, the second agent tried sixty screens made by chance and every kind of drag, and found nothing that a finger or an eye would notice.

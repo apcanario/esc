@@ -1,0 +1,143 @@
+/* The parts of esc, as the app shows them: this look is used by index.html and engine/main.js, and front/markup/ has the markup
+   of each part. No rule here names an id. The place of a part on the page, the pan, the guide and See: style.css. */
+
+/* the two materials */
+.raise{background:var(--surface);border:var(--border) solid var(--line);
+  box-shadow:var(--shadow)}
+.sink{background:var(--surface-sunk);border:var(--border) solid var(--line-sunk);
+  box-shadow:var(--shadow-sunk)}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:var(--text-m)}
+.row b{font-weight:var(--control-weight)}
+.next{margin-left:12px;font-size:var(--text-s);padding:6px 12px;border-radius:var(--radius-pill)}
+
+/* slider: lib/slider.js writes --at, 0 to 1 */
+.slider{position:relative;margin-top:10px}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:var(--slider-track-size);border-radius:var(--slider-track-radius);outline:0;
+  background:linear-gradient(90deg,var(--slider-fill) calc(var(--at)*100%),var(--slider-track) calc(var(--at)*100%));
+  box-shadow:var(--slider-track-shadow)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:var(--slider-thumb-size);height:var(--slider-thumb-size);border-radius:50%;border:var(--slider-thumb-border);
+  background:var(--slider-thumb);box-shadow:var(--slider-thumb-shadow);
+  transition:transform var(--motion-release)}
+input[type=range]::-moz-range-thumb{width:var(--slider-thumb-size);height:var(--slider-thumb-size);border-radius:50%;border:var(--slider-thumb-border);background:#eaf8f5;transition:transform var(--motion-release)}
+/* held: the thumb grows to 1.15 and the fill glows (a glow layer fades in; no animated shadow) */
+.slider .glow{position:absolute;left:0;top:0;height:var(--slider-track-size);width:calc(var(--at)*100%);border-radius:var(--slider-track-radius);pointer-events:none;opacity:0;
+  box-shadow:0 0 14px 3px rgba(170,255,232,.75),0 0 4px rgba(255,255,255,.9);transition:opacity var(--time-release) ease}
+.slider.held .glow{opacity:1;transition-duration:var(--time-press)}
+.slider.held input::-webkit-slider-thumb{transform:scale(1.15);transition-duration:var(--time-press);transition-timing-function:ease-out}
+.slider.held input::-moz-range-thumb{transform:scale(1.15);transition-duration:var(--time-press);transition-timing-function:ease-out}
+
+/* choice: a row of chips, or the mode bar with one thumb */
+.chips{display:flex;gap:var(--gap);position:relative}
+.chips button{flex:1;min-width:0;border-radius:var(--radius);padding:12px 0;font-size:var(--text-s);font-weight:var(--control-weight)}
+.chips button.on{background:var(--chip-on-bg);border:var(--chip-on-border);color:var(--accent);
+  text-shadow:0 0 12px rgba(160,255,230,.7)}
+.seg{--n:2;--i:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:relative;border-radius:var(--radius-pill);padding:5px;font-size:var(--text-m);flex:1 1 auto;min-width:0}
+.seg button{position:relative;padding:11px 4px;border-radius:var(--radius-pill);font-weight:var(--control-weight);opacity:.75;transition:opacity var(--time-slide) ease,scale var(--motion-release)}
+.seg button.on{opacity:1}
+/* one thumb slides between the positions, 280 ms; the buttons are equal width so it never changes size */
+.seg .thumb{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px) / var(--n));border-radius:var(--radius-pill);pointer-events:none;
+  background:var(--seg-on-bg);border:var(--border) solid var(--line);
+  box-shadow:var(--seg-on-shadow);
+  transform:translateX(calc(100% * var(--i)));transition:transform var(--time-slide) var(--ease-slide)}
+
+/* play */
+.go{margin-left:auto;flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center}
+.go>i{grid-area:1/1;pointer-events:none}
+/* the triangle and the bars morph into each other, 220 ms, transform and opacity only */
+.go .tri{width:0;height:0;border-left:20px solid var(--fg);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px;
+  transition:opacity var(--time-morph) ease,transform var(--time-morph) ease}
+.go .bars{width:20px;height:22px;border-left:6px solid var(--accent);border-right:6px solid var(--accent);filter:drop-shadow(0 0 6px #9ff3df);
+  opacity:0;transform:scaleY(.3) rotate(-90deg);transition:opacity var(--time-morph) ease,transform var(--time-morph) ease}
+.playing .go .tri{opacity:0;transform:scaleX(.3) rotate(90deg)}
+.playing .go .bars{opacity:1;transform:none}
+
+/* Press and release (SPEC §8): the surface sinks to .96 in 120 ms and springs back in 260 ms. A raised button's
+   shadow and highlight live on ::before, the pressed shadow on ::after; press cross-fades the two layers, so no
+   box-shadow is animated. A selected chip rests in the pressed state. */
+button.raise{position:relative;isolation:isolate;box-shadow:none}
+button.raise::before,button.raise::after{content:'';position:absolute;inset:-1px;border-radius:inherit;z-index:-1;pointer-events:none;
+  transition:opacity var(--time-release) ease}
+button.raise::before{box-shadow:var(--shadow)}
+button.raise::after{opacity:0;box-shadow:var(--shadow-pressed)}
+button.raise.down::before{opacity:.25}
+button.raise.down::after,.chips button.on::after{opacity:1}
+.chips button.on::before{opacity:0}
+button.raise.down::before,button.raise.down::after{transition-duration:var(--time-press)}
+button.raise,button.sink{scale:1;transition:scale var(--motion-release)}
+button.down{scale:var(--press-scale);transition:scale var(--time-press) ease-out,opacity var(--time-slide) ease}
+/* a chip that becomes selected: one sweep of light, 400 ms (run from main.js) */
+.chips .sweep{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.chips .sweep i{position:absolute;top:0;bottom:0;left:0;width:60%;opacity:0;
+  background:linear-gradient(100deg,transparent,rgba(220,255,245,.5),transparent)}
+/* play: one ring of light leaves the button (run from main.js) */
+.ring{position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(210,255,240,.85);opacity:0;pointer-events:none}
+/* prefers-reduced-motion: no springs, no sweeps; fades only */
+@media (prefers-reduced-motion:reduce){
+  button.down,.slider.held input::-webkit-slider-thumb{scale:1;transform:none}
+  .slider.held input::-moz-range-thumb{transform:none}
+  .seg .thumb,.go .tri,.go .bars{transition:opacity var(--time-morph) ease}
+  .playing .go .tri,.go .bars{transform:none}
+}
+
+/* card: the four of Breathe (SPEC §11.3) */
+.need{flex:1 1 0;min-height:0;max-height:132px;border-radius:var(--card-radius);padding:0 18px 0 20px;text-align:left;
+  display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:var(--gap-wide);align-content:center}
+.need b{grid-column:1;font-family:var(--font-display);font-weight:var(--display-weight);font-size:clamp(22px,7cqh,34px);line-height:1.05}
+.need span{grid-column:1;font-size:clamp(11.5px,3cqh,13.5px);line-height:1.3;opacity:.86;margin-top:3px}
+.need em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-size:12.5px;font-weight:var(--control-weight);padding:7px 12px;border-radius:var(--radius-pill);white-space:nowrap;
+  background:var(--surface-sunk);border:var(--border) solid var(--line-sunk);
+  box-shadow:inset 3px 4px 8px rgba(3,30,45,.45),inset -2px -2px 6px rgba(200,255,245,.14)}
+
+.again{position:relative;pointer-events:auto;margin-top:6px;padding:var(--button-pad);border-radius:var(--radius-pill);font-size:var(--text-l);font-weight:var(--control-weight);display:none}
+
+/* Settings sheet (SPEC §11.2): opened from the settings button. It slides up from the bottom (transform, 320 ms) over a scrim that
+   fades in; glass and relief like the cards, on a darker base of the palette's colours and its own base so the page under it does not show
+   through (no backdrop blur). Reduced motion: fades only. */
+.scrim{position:fixed;inset:0;z-index:2;background:var(--scrim);opacity:0;visibility:hidden;transition:opacity var(--time-state) ease,visibility 0s var(--time-state)}
+dialog.sheet{--c1:inherit;--c2:inherit;--c3:inherit;--c4:inherit;--b1:inherit;--b2:inherit}
+dialog.sheet{position:fixed;z-index:3;left:0;right:0;bottom:0;max-width:var(--page-width);max-height:var(--sheet-height);margin:0 auto;overflow-y:auto;overscroll-behavior:contain;
+  border-radius:var(--sheet-radius);padding:16px 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:var(--gap);
+  background:var(--sheet-bg);
+  transform:translateY(104%);visibility:hidden;transition:transform var(--motion-sheet),visibility 0s var(--time-state)}
+/* what the browser gives a dialog and esc does not want. `.scrim` is the scrim, so that it can fade out */
+dialog.sheet{width:auto;height:auto;top:auto;color:inherit;user-select:none;outline-style:none}
+dialog.sheet::backdrop{background:none}
+body.sheet .scrim{opacity:1;visibility:visible;transition:opacity var(--time-state) ease,visibility 0s}
+body.sheet dialog.sheet{transform:none;visibility:visible;transition:transform var(--motion-sheet),visibility 0s}
+dialog.sheet>.row{font-size:var(--text-l);margin-bottom:2px}
+.done{font-size:var(--text-s);padding:7px 14px;border-radius:var(--radius-pill)}
+dialog.sheet h3{font-family:var(--font-display);font-style:italic;font-weight:var(--display-weight);font-size:14px;line-height:1;opacity:.8;margin:8px 0 2px 4px}
+dialog.sheet .chips button{padding:10px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:11.5px}
+dialog.sheet small{font-family:var(--font-display);font-style:italic;font-size:11px;font-weight:var(--display-weight);opacity:.75}
+dialog.sheet .chips button:disabled{opacity:var(--disabled-opacity);cursor:default}
+.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Colour (SPEC §11.5): a grid of swatches, five a row: each raised cell holds the palette's gradient, its name under it
+   (mock-up 03). The selected one sinks like a chip and its swatch gets a white ring. */
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+dialog.sheet .swatches button{padding:6px 6px 7px;font-size:10.5px;gap:5px}
+.swatches .sw{display:block;align-self:stretch;height:36px;border-radius:11px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.swatches button.on .sw{outline:2px solid var(--fg);outline-offset:2px}
+dialog.sheet .pace{margin-top:8px}
+dialog.sheet .pace h3{margin:0 0 0 4px}
+/* More: one raised row; its rows unfold below it (main.js: slide and fade, 320 ms); the chevron turns, 280 ms */
+.more{display:flex;justify-content:space-between;align-items:center;gap:var(--gap-wide);margin-top:14px;padding:var(--more-pad);border-radius:var(--more-radius);font-size:var(--text-m);font-weight:var(--control-weight);text-align:left}
+.more span{display:flex;flex-direction:column;gap:2px}
+.more .chev{flex:none;width:9px;height:9px;border-right:1.6px solid var(--fg);border-bottom:1.6px solid var(--fg);transform:rotate(-45deg);transition:transform var(--time-slide) var(--ease-slide)}
+.more.on .chev{transform:rotate(45deg)}
+button.more.on::before{opacity:.25}
+button.more.on::after{opacity:1}
+.more-box{display:flex;flex-direction:column;gap:var(--gap)}
+.more-box[hidden]{display:none}
+dialog.sheet .note{font-size:var(--text-s);opacity:.8;margin:10px 4px 0;line-height:1.4}
+@media (prefers-reduced-motion:reduce){
+  dialog.sheet{transform:none;opacity:0;transition:opacity var(--time-state) ease,visibility 0s var(--time-state)}
+  body.sheet dialog.sheet{opacity:1;transition:opacity var(--time-state) ease,visibility 0s}
+}
+
+/* the settings button and the eye */
+.round{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.round svg{width:21px;height:21px;fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+button.round.on::before{opacity:0}
+button.round.on::after{opacity:1}
+.round.on svg{stroke:var(--accent)}
+@media (prefers-reduced-motion:reduce){.more .chev{transition:none}}
