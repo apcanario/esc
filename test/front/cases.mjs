@@ -68,9 +68,9 @@ export const CASES = [
   // ---- the keys (a desk, or a phone with a keyboard) ----
   { name: 'keys: Tab over the home screen', screen: 'desk', go: tabs(21) },
   { name: 'keys: Tab over the sheet, More open', screen: 'desk', go: async r => { await openMore(r); await r.focus('#done'); await tabs(46)(r); } },
-  { name: 'keys: arrows on a row of chips', screen: 'desk', fault: 'a row of one choice has no arrow keys, and each chip is a Tab stop', go: async r => { await openSheet(r); await r.focus(nth('#sScene', 1)); for (const k of ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'End', 'Home']) await r.key(k); } },
-  { name: 'keys: arrows on the moods', screen: 'desk', fault: 'a row of one choice has no arrow keys', go: async r => { await r.focus(nth('#moods', 1)); for (const k of ['ArrowRight', 'ArrowDown', 'End']) await r.key(k); } },
-  { name: 'keys: arrows on the mode bar', screen: 'desk', fault: 'a row of one choice has no arrow keys', go: async r => { await r.focus('#mode [data-mode=listen]'); for (const k of ['ArrowRight', 'ArrowLeft', 'End']) await r.key(k); } },
+  { name: 'keys: arrows on a row of chips', screen: 'desk', go: async r => { await openSheet(r); await r.focus(nth('#sScene', 1)); for (const k of ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'End', 'Home']) await r.key(k); } },
+  { name: 'keys: arrows on the moods', screen: 'desk', go: async r => { await r.focus(nth('#moods', 1)); for (const k of ['ArrowRight', 'ArrowDown', 'End']) await r.key(k); } },
+  { name: 'keys: arrows on the mode bar', screen: 'desk', go: async r => { await r.focus('#mode [data-mode=listen]'); for (const k of ['ArrowRight', 'ArrowLeft', 'End']) await r.key(k); } },
   { name: 'keys: Enter and Space on a chip, a sound, a mode', screen: 'desk', go: async r => { await r.focus('#mode [data-mode=play]'); await r.key('Enter'); await openSheet(r); await r.focus(nth('#sScene', 3)); await r.key('Enter'); await r.focus(nth('#sScene', 4)); await r.key('Space'); await r.focus(nth('#amb', 2)); await r.key('Space'); } },
   { name: 'keys: Enter and Space on More, the button of the sheet and done', screen: 'desk', go: async r => { await r.focus('#menu'); await r.key('Enter'); await r.focus('#more'); await r.key('Enter'); await r.key('Space'); await r.focus('#done'); await r.key('Space'); } },
   { name: 'keys: Enter on a tone field', screen: 'desk', fault: 'a tone field and the ding take the focus, but a key makes no sound', go: async r => { await r.focus('#ding'); await r.key('Enter'); await r.key('Space'); } },
@@ -99,8 +99,8 @@ export const CASES = [
   { name: 'later: motion low, notes and See', saved: { motion: 'low' }, go: async r => { await r.tap('#go'); await r.tap('#eye'); await r.wait(3000); } },
   { name: 'low motion: the sheet, More, a chip, a mode', low: true, go: async r => { await r.tap('#mode [data-mode=play]'); await openMore(r); await r.tap(nth('#sEnd', 2)); await r.tap('#more'); await r.tap('#done'); } },
   // ---- what a screen reader is told ----
-  { name: 'names: the home screen', fault: 'which mood and which mode is chosen is not told; the mode bar has no name; eight tone fields have no name', go: r => r.tree() },
-  { name: 'names: the sheet', fault: 'which chips are chosen is not told; the value of a slider is a bare number', go: async r => { await openMore(r); await r.tree(); } },
+  { name: 'names: the home screen', fault: 'eight tone fields have no name', go: r => r.tree() },
+  { name: 'names: the sheet', fault: 'the value of a slider is a bare number', go: async r => { await openMore(r); await r.tree(); } },
   { name: 'names: the cards and the ring', go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.tree(); await r.tap('#needs [data-need=panic]'); await r.tree(); } },
 ];
 

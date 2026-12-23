@@ -1,1 +1,6 @@
-{ "names": {}, "looks": [] }
+{
+  "names": {},
+  "looks": [
+    { "states": ".*", "where": "#(moods|amb|sColour|sScene|sPad|sHaptics|sEnd|sStart|sMotion|sHide)", "what": "tag", "why": "nav to div: the row is a radiogroup or a group now, and a nav may not have these roles. Each computed value and box is equal" }
+  ]
+}

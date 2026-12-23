@@ -7,6 +7,8 @@ import { load, save, CHOICES } from './store.js';
 import * as B from './breath.js';
 import { PALETTES, colours, slots } from './theme.js';
 import { Visual, sceneFor, NOTES } from './visual.js';
+import '../lib/choice.js';
+import { mount } from '../lib/core.js';
 
 const $ = s => document.querySelector(s);
 // C: the saved settings (SPEC §5, engine/store.js). S: the state now. breath: the pattern the clock runs (Settle, or the
@@ -239,7 +241,7 @@ function buildSheet(chip, key) {
     if (k === 'colour') b.insertAdjacentHTML('afterbegin', `<i class="sw" style="background:${v === 'mood' ? MOOD_SW : swatch(PALETTES[v].c)}"></i>`);
   }
   for (const [v, text] of [['circle', 'Tap'], ['slide', 'Slide']]) chip($('#sPad'), 'pad', v, text);
-  $('#sPad').addEventListener('click', e => { const v = key(e, 'pad'); if (!v) return; S.layout = v; render(); buzz('tap'); });
+  $('#sPad').addEventListener('partchange', e => { S.layout = key(e, 'pad'); render(); buzz('tap'); });
   // "More" unfolds below its row: the rows slide down and fade in, 320 ms; folding fades them out. No size is animated.
   const more = $('#more'), box = $('#moreBox');
   more.addEventListener('click', () => {
@@ -249,11 +251,10 @@ function buildSheet(chip, key) {
     try { box.animate([...frames].reverse(), { duration: 200, easing: 'ease-in' }).finished.then(() => { if (more.getAttribute('aria-expanded') === 'false') box.hidden = true; }, () => { box.hidden = true; }); }
     catch { box.hidden = true; }
   });
-  sheet.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b || b.disabled) return;
-    if (b.id === 'done') return close();
-    const k = b.dataset.k; if (!k) return;
-    const v = CHOICES[k].find(x => String(x) === b.dataset.v); C[k] = v; save(C);
+  $('#done').addEventListener('click', () => close());
+  sheet.addEventListener('partchange', e => {
+    const k = key(e, 'k'); if (!k) return;
+    const v = CHOICES[k].find(x => String(x) === key(e, 'v')); C[k] = v; save(C);
     if (k === 'haptics') setLevel(v); // the tap below already feels the new level
     if (k === 'end') plan();
     render(); buzz('tap');
@@ -291,37 +292,41 @@ function render() {
   shownMood = head; $('#sub').textContent = `${m.scale} · ${scale().kind}`;
   $('#ding span').textContent = NAMES[scale().ding % 12]; $('#rateWord').textContent = rateWord(S.rate); $('#bgWord').textContent = bgWord(C.bg);
   if (!S.playing) $('#halo').className = '';
-  const select = (x, on) => { const was = x.classList.contains('on'); x.classList.toggle('on', on); if (on && !was && ready) sweep(x); };
+  const mark = (x, on, state = 'aria-checked') => { x.classList.toggle('on', on); x.setAttribute(state, on); };
+  const select = (x, on, state) => { const was = x.classList.contains('on'); mark(x, on, state); if (on && !was && ready) sweep(x); };
   document.querySelectorAll('#moods button').forEach(x => select(x, x.dataset.mood === S.mood));
-  document.querySelectorAll('#amb button').forEach(x => select(x, S.amb.has(x.dataset.amb)));
+  document.querySelectorAll('#amb button').forEach(x => select(x, S.amb.has(x.dataset.amb), 'aria-pressed'));
   document.querySelectorAll('#sheet button[data-k]').forEach(x => select(x, String(C[x.dataset.k]) === x.dataset.v));
   document.querySelectorAll('#sPad button').forEach(x => select(x, x.dataset.pad === S.layout));
   if (!raf) guide();
   const modes = [...document.querySelectorAll('#mode button')];
-  modes.forEach(x => x.classList.toggle('on', x.dataset.mode === S.mode));
+  modes.forEach(x => mark(x, x.dataset.mode === S.mode));
   $('#mode').style.setProperty('--n', modes.length); $('#mode').style.setProperty('--i', modes.findIndex(x => x.dataset.mode === S.mode));
 }
 function init() {
   const moods = $('#moods');
-  const chip = (row, key, val, text) => { const b = document.createElement('button'); b.className = 'raise'; b.dataset[key] = val; b.textContent = text;
+  const chip = (row, key, val, text) => { const b = document.createElement('button'); b.className = 'raise'; b.dataset.el = 'item'; b.dataset[key] = val; b.textContent = text;
     b.insertAdjacentHTML('beforeend', '<i class="sweep"><i></i></i>'); row.append(b); };
   for (const [k, m] of Object.entries(MOODS)) chip(moods, 'mood', k, m.name);
   const ambRow = $('#amb');
   for (const n of LAYERS) chip(ambRow, 'amb', n, n[0].toUpperCase() + n.slice(1));
-  const key = (e, k) => e.target.closest('button')?.dataset[k];
-  ambRow.addEventListener('click', e => { const n = key(e, 'amb'); if (!n) return; S.amb.has(n) ? S.amb.delete(n) : S.amb.add(n); applyAmb(1.5); render(); buzz(S.amb.has(n) ? 'on' : 'off'); });
+  // The rows of chips and the mode bar are choices of the library (lib/choice.js): partchange comes before the change, and
+  // render() draws the new one. A tap on the one that is chosen changes nothing, so it sends none; it still vibrates.
+  const key = (e, k) => e.detail.item.dataset[k];
+  addEventListener('click', e => { if (e.target.closest?.('[role=radio][aria-checked=true]')) buzz('tap'); }, true);
+  ambRow.addEventListener('partchange', e => { const n = key(e, 'amb'); S.amb.has(n) ? S.amb.delete(n) : S.amb.add(n); applyAmb(1.5); render(); buzz(S.amb.has(n) ? 'on' : 'off'); });
   buildPan();
   // Breathe by need (SPEC §11.3): four cards; one tap starts one. No pattern names, no length choice.
   const needs = $('#needs');
   for (const id of B.NEED_ORDER) { const n = B.NEEDS[id], b = document.createElement('button'); b.className = 'need raise'; b.dataset.need = id;
     b.innerHTML = `<b>${n.name}</b><span>${n.line}</span><em>${n.min} min</em>`; needs.append(b); }
-  needs.addEventListener('click', e => { const id = key(e, 'need'); if (!id) return; buzz('tap'); startNeed(id); });
+  needs.addEventListener('click', e => { const id = e.target.closest('button')?.dataset.need; if (!id) return; buzz('tap'); startNeed(id); });
   $('#gring').addEventListener('click', () => { if (!S.need) return; buzz('tap'); stopNeed(); render(); });
   $('#again').addEventListener('click', () => { if (!S.need) return; buzz('tap'); startNeed(S.need); });
-  moods.addEventListener('click', e => { const k = key(e, 'mood'); if (!k) return; S.mood = k; if (ctx) applyMood(); render(); buzz('tap'); });
-  $('#mode').addEventListener('click', e => { const k = key(e, 'mode'); if (!k) return; const moved = k !== S.mode; S.mode = k;
-    if (moved) stopNeed(); // Breathe always opens on the four cards; leaving it ends a card
-    render(); buzz(moved ? 'state' : 'tap'); });
+  moods.addEventListener('partchange', e => { S.mood = key(e, 'mood'); if (ctx) applyMood(); render(); buzz('tap'); });
+  $('#mode').addEventListener('partchange', e => { S.mode = key(e, 'mode');
+    stopNeed(); // Breathe always opens on the four cards; leaving it ends a card
+    render(); buzz('state'); });
   // slider: the thumb grows and the fill glows while held; one short vibration for each 10 % crossed
   const bind = (box, input, on) => { let tenth = Math.floor(input.value / 10);
     input.addEventListener('input', e => { const v = +e.target.value; box.style.setProperty('--p', v + '%'); on(v); render();
@@ -349,9 +354,10 @@ function init() {
   for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); document.querySelectorAll('.slider.held').forEach(x => x.classList.remove('held')); }, true);
   document.addEventListener('visibilitychange', async () => { if (S.playing && document.visibilityState === 'visible') try { wake = await navigator.wakeLock?.request('screen'); } catch {} });
   try { vis = new Visual($('#scene'), look); } catch { /* no canvas: the sound goes on */ }
-  render(); ready = true;
+  render(); mount(); ready = true;
   console.log('release: page ready'); // the first screen is drawn (scripts/release/smoke.sh reads it)
   void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade
 }
-init();
+// A page from the browser's cache that is older than this file has no parts: ask for it again, one time.
+if (!$('#mode[data-part]') && performance.getEntriesByType('navigation')[0]?.type !== 'reload') location.reload(); else init();
 if (new URLSearchParams(location.search).get('capture') === '1') import('./capture.js').then(m => m.start({ S, vis, look, mood, render, ahead: AHEAD })); // a recording tool

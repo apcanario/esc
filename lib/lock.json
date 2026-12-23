@@ -1,0 +1,10 @@
+{
+  "repo": "apcanario/toolkit",
+  "path": "ui/lib",
+  "commit": "30c9205f73b0443528d085d18782cce03d3c6b7d",
+  "files": {
+    "core.js": "29389f3c0f36f54617112e2d4f9e58033b1d2cba38d230221bb689334470c567",
+    "choice.js": "399dc22518bd14886fa4dc13fd74e593851123b2e70e87166b3b9578141c60b2",
+    "lib.css": "6cf5839598c34532f8bf54be0851ece543c8e15e9e1c8d021a90792f3af6c9dc"
+  }
+}

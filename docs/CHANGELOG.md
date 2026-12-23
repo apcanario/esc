@@ -1,6 +1,22 @@
 # Changelog
 
 ## [Unreleased]
+- With a keyboard, the arrow keys move in each row of choices, and Tab goes from row to row.
+- A screen reader says which mood, mode and setting is chosen.
+
+## 2026-12-23 · the rows of choices on the behaviour library (restructure step G11, session 2 of 3, commit A)
+
+Model: Claude Opus 5.6, a worker session of the restructure run. No row: the run's direct instruction. Nothing that a person sees or feels changes, but for the faults that the library repairs.
+
+- **`lib/`**: `core.js`, `choice.js`, `lib.css` of `apcanario/toolkit` at 30c9205, byte for byte. `lib/lock.json` has the commit and each sha256, `test/lib.test.mjs` holds the copy to it, `tools/lib.mjs` takes it. A dependency in the shipped app? No: 6 kB of our own code, no package.
+- **`choice`**: the moods, the six sounds (`data-many`), eight settings and the mode bar. The app listens to `partchange` in place of `click`. The rows are `div` and not `nav`: a `nav` may not have the role of a radio group.
+- **Repaired by it:** arrow keys, Home and End in a row; one Tab stop for each row of one choice; "chosen" and "pressed" told to a screen reader. The mode bar has a name, "Mode".
+- **A second tap on the chosen one** vibrates 10 ms, as before. It no longer stores the same settings again, and a second tap on the chosen mood no longer gives the audio the values that it has.
+- **An update.** There is no service worker and there was no version in the addresses. Pages lets a browser keep each file for 10 minutes, so after a reload the new page could meet the old script; until now the page and the script did not depend on each other so much. `tools/build.mjs` now gives each address of a script and a style in `dist/` one stamp, made from all of them. A page that is older than the script asks for itself again, one time.
+- Proof: `npm run front` equal, 388 states and 388 pictures. `known.json` has one rule (the tag of the ten rows). `behaviour.txt`: the blocks of the arrow keys, of Tab, of the names and of the first tap on a chosen chip, each read before it went in.
+- Ruling: the class `on` stays beside `aria-checked`. Cost if wrong: one word in one function.
+- Ruling: the stamp is made at the copy, not in the source, so nobody has to raise a number. Cost if wrong: four lines of `tools/build.mjs`.
+- Ruling: `code_lines` in the profile goes up by the lines of the copy, its tool and its test. Cost if wrong: one number.
 
 ## 2026-12-23 · proof before the move to the behaviour library (restructure step G11, session 1 of 3)
 
