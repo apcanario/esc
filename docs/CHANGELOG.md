@@ -3,6 +3,24 @@
 ## [Unreleased]
 - With a keyboard, the arrow keys move in each row of choices, and Tab goes from row to row.
 - A screen reader says which mood, mode and setting is chosen.
+- With a keyboard, the focus stays in the open settings.
+
+## 2026-12-23 · the settings sheet on the behaviour library (restructure step G11, session 2 of 3, commit B)
+
+Model: Claude Opus 5.6, the same session as commit A; one fresh agent of the same model looked for a difference that a person can feel. No row: the run's direct instruction.
+
+- **`sheet`**: the settings are a native `dialog`. `lib/sheet.js` opens it, closes it from done and from the scrim, holds the focus and gives it back. The vibrations and the motion begin in the tap itself, and not in the later event `close`. `#scrim` stays the scrim, because a native one cannot fade out in each browser.
+- **Repaired by it:** Tab and Shift+Tab stay in the open sheet; nothing behind it can be used with the keys. The three blocks lost their word FAULT.
+- **The place in the sheet stays.** The browser goes to the top of a dialog that it opens; the last listener of the same tap puts the place back.
+- **The back button of Android** does what it did: it leaves the app. A native dialog takes it to close itself, in Chromium through its close watcher. `closedby="none"` turns that off (read in Chromium's `close_watcher.cc`; tried here: with it a browser that does not hear esc's own listener keeps the sheet open on Escape, without it the sheet closes). Escape is then esc's line, as it was. The wrap has no code for back, in esc or in Capacitor's core. A Chrome from 126 to 133 does not know `closedby`: there back may close the sheet first. A test holds the attribute.
+- Proof: `npm run front` equal, 388 states, 388 pictures, 90 cases. `known.json` has four more rules, each with its reason: the tag and the isolation of the words, the top layer, the empty backdrop, the border of the settings button in forced colours. The proof itself had a blind spot: its step `click` did not wait for an event of the browser, so it missed `close`; it waits now. Seven planted faults named old lines and name the new ones; two are new. 31 of 31 found.
+- An update was tried with the cache headers of Pages, ten ways, with and without a network: each time the app works and the settings stay. The control with no stamp gives the new page with the old script. The scripts, their output and a picture: `docs/archive/2026-12-23-g11-session-2/`.
+- **The fresh agent found four differences and one risk**, all where the proof is blind (real time). Repaired in one round, and measured again (`felt.txt`): a ring of the browser round the whole sheet after a tap on an empty place in it and a key; the place in the sheet lost when it was closed while it still scrolled to More; the sheet 2 to 3 frames behind the scrim when it was closed while it opened; twice the work for each step of a slider, because `aria-checked` was written also when it was the same; and on an iPhone a tap beside the sheet could give no click, because only the document listened. The last one is from its memory of Safari, and is not tested.
+- Left: from a fully open sheet the way down begins one frame later (33 ms after the tap, before 16) on this machine, because the browser makes the layers again.
+- Went wrong, and the proof found it: the place in the sheet was read before the settings button got its chosen look, which began one more transition with a mouse.
+- Ruling: back leaves the app, because that is today's behaviour. Cost if wrong: one attribute and one line.
+- Ruling: `aria-hidden` stays on the sheet: for 0.32 s after a close it still slides, and it should not be read then. Cost if wrong: one attribute.
+- Not verified: a phone; the APK and its back button; a screen reader; Safari and Firefox.
 
 ## 2026-12-23 · the rows of choices on the behaviour library (restructure step G11, session 2 of 3, commit A)
 

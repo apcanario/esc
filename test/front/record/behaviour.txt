@@ -387,12 +387,12 @@ TODAY: FAULT: after Enter on the eye the controls and the focus are gone: no key
     told: settings expanded: false -> true
     moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
 - tap #sheetTitle
-    focus: #done -> nothing
+    focus: #done -> #sheet
 - tap at 195,30
     vibrates 8
     sheet: open -> closed
     scrim: shown -> none
-    focus: nothing -> #menu
+    focus: #sheet -> #menu
     told: sheet hidden: false -> true
     told: settings expanded: true -> false
     moves #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
@@ -1220,7 +1220,6 @@ TODAY: FAULT: for 0.32 s after a close the scrim still lies over the page: a tap
 - right button on #sScene button:nth-child(2)
 
 ## sheet: Tab from the last control
-TODAY: FAULT: the focus goes out of the open sheet, to the page behind it
 - tap #menu
     vibrates 12
     sheet: closed -> open
@@ -1232,17 +1231,15 @@ TODAY: FAULT: the focus goes out of the open sheet, to the page behind it
 - focus #more
     focus: #done -> #more
 - key Tab
-    focus: #more -> nothing
+    focus: #more -> #done (ring)
 - key Tab
-    focus: nothing -> #menu (ring)
-    behind: no -> focus is behind the open sheet
+    focus: #done (ring) -> #amb/0 (ring)
 - key Tab
-    focus: #menu (ring) -> #eye (ring)
+    focus: #amb/0 (ring) -> #amb/1 (ring)
 - key Tab
-    focus: #eye (ring) -> #ding (ring)
+    focus: #amb/1 (ring) -> #amb/2 (ring)
 
 ## sheet: Shift+Tab from the first control
-TODAY: FAULT: the focus goes out of the open sheet, to the page behind it
 - tap #menu
     vibrates 12
     sheet: closed -> open
@@ -1252,15 +1249,13 @@ TODAY: FAULT: the focus goes out of the open sheet, to the page behind it
     told: settings expanded: false -> true
     moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
 - key Shift+Tab
-    focus: #done -> #go (ring)
-    behind: no -> focus is behind the open sheet
+    focus: #done -> #more (ring)
 - key Shift+Tab
-    focus: #go (ring) -> #mode/1 (ring)
+    focus: #more (ring) -> #sScene/0 (ring)
 - key Shift+Tab
-    focus: #mode/1 (ring) -> #moods/0 (ring)
+    focus: #sScene/0 (ring) -> #sColour/0 (ring)
 
 ## sheet: Enter on a control behind it
-TODAY: FAULT: a control behind the open sheet can be used with the keys
 - tap #menu
     vibrates 12
     sheet: closed -> open
@@ -1270,15 +1265,14 @@ TODAY: FAULT: a control behind the open sheet can be used with the keys
     told: settings expanded: false -> true
     moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
 - key Shift+Tab
-    focus: #done -> #go (ring)
-    behind: no -> focus is behind the open sheet
+    focus: #done -> #more (ring)
 - key Enter
-    vibrates 20 after the sound
-    sound: off -> plays
-    moves #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
-    notes light up 8 places
-    wake on
-    audio 393 calls, 24ef9beb3b
+    vibrates 12
+    more: closed -> open
+    scrolled: 0 -> 326
+    told: More expanded: false -> true
+    moves #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 260ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
 
 ## chips: sounds, each off and on
 - tap #menu
@@ -1742,13 +1736,13 @@ TODAY: FAULT: a control behind the open sheet can be used with the keys
     scroll #sheet smooth
 - disable #sEnd button:nth-child(3)
 - tap #sEnd button:nth-child(3)
-    focus: #more -> nothing
+    focus: #more -> #sheet
     moves #sEnd/2 scale 120ms ease-out · #sEnd/2::after opacity 120ms ease · #sEnd/2::before opacity 120ms ease
 - tap #sEnd button:nth-child(4)
     vibrates 10
     stores esc {"start":"sound","haptics":"full","end":30,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
     end: Off -> 30 min
-    focus: nothing -> #sEnd/3
+    focus: #sheet -> #sEnd/3
     moves #sEnd/0::after opacity 260ms ease · #sEnd/0::before opacity 260ms ease · #sEnd/3 scale 120ms ease-out · #sEnd/3/0/0 sweep · #sEnd/3::after opacity 120ms ease · #sEnd/3::after opacity 260ms ease · #sEnd/3::before opacity 120ms ease · #sEnd/3::before opacity 260ms ease
 
 ## chips: a hold, then the finger leaves it
@@ -1949,39 +1943,7 @@ TODAY: FAULT: a control behind the open sheet can be used with the keys
 - key Tab
     focus: #sMotion/0 (ring) -> #sHide/0 (ring)
 - key Tab
-    focus: #sHide/0 (ring) -> nothing
-- key Tab
-    focus: nothing -> #menu (ring)
-    behind: no -> focus is behind the open sheet
-- key Tab
-    focus: #menu (ring) -> #eye (ring)
-- key Tab
-    focus: #eye (ring) -> #ding (ring)
-- key Tab
-    focus: #ding (ring) -> #pan/1 (ring)
-- key Tab
-    focus: #pan/1 (ring) -> #pan/2 (ring)
-- key Tab
-    focus: #pan/2 (ring) -> #pan/3 (ring)
-- key Tab
-    focus: #pan/3 (ring) -> #pan/4 (ring)
-- key Tab
-    focus: #pan/4 (ring) -> #pan/5 (ring)
-- key Tab
-    focus: #pan/5 (ring) -> #pan/6 (ring)
-- key Tab
-    focus: #pan/6 (ring) -> #pan/7 (ring)
-- key Tab
-    focus: #pan/7 (ring) -> #pan/8 (ring)
-- key Tab
-    focus: #pan/8 (ring) -> #moods/0 (ring)
-- key Tab
-    focus: #moods/0 (ring) -> #mode/1 (ring)
-- key Tab
-    focus: #mode/1 (ring) -> #go (ring)
-- key Tab
-    focus: #go (ring) -> #done (ring)
-    behind: focus is behind the open sheet -> no
+    focus: #sHide/0 (ring) -> #done (ring)
     scrolled: 366 -> 0
 - key Tab
     focus: #done (ring) -> #amb/0 (ring)
@@ -2007,6 +1969,39 @@ TODAY: FAULT: a control behind the open sheet can be used with the keys
     focus: #sColour/0 (ring) -> #sScene/0 (ring)
 - key Tab
     focus: #sScene/0 (ring) -> #more (ring)
+- key Tab
+    focus: #more (ring) -> #sPad/0 (ring)
+- key Tab
+    focus: #sPad/0 (ring) -> #sHaptics/2 (ring)
+    scrolled: 0 -> 30
+- key Tab
+    focus: #sHaptics/2 (ring) -> #sEnd/0 (ring)
+    scrolled: 30 -> 366
+- key Tab
+    focus: #sEnd/0 (ring) -> #sStart/0 (ring)
+- key Tab
+    focus: #sStart/0 (ring) -> #sMotion/0 (ring)
+- key Tab
+    focus: #sMotion/0 (ring) -> #sHide/0 (ring)
+- key Tab
+    focus: #sHide/0 (ring) -> #done (ring)
+    scrolled: 366 -> 0
+- key Tab
+    focus: #done (ring) -> #amb/0 (ring)
+- key Tab
+    focus: #amb/0 (ring) -> #amb/1 (ring)
+- key Tab
+    focus: #amb/1 (ring) -> #amb/2 (ring)
+- key Tab
+    focus: #amb/2 (ring) -> #amb/3 (ring)
+- key Tab
+    focus: #amb/3 (ring) -> #amb/4 (ring)
+- key Tab
+    focus: #amb/4 (ring) -> #amb/5 (ring)
+- key Tab
+    focus: #amb/5 (ring) -> #bg (ring)
+- key Tab
+    focus: #bg (ring) -> #next (ring)
 
 ## keys: arrows on a row of chips (desk, mouse)
 - tap #menu

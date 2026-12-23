@@ -1,0 +1,5 @@
+node felt.mjs <dist of main> <dist of the branch>
+old closed while it opens: last frame up, ms after the tap: scrim 15 16 16 15 16 15 15 16 | sheet 15 16 16 15 16 15 15 16
+old place after a close at 60 150 250 500 ms: 325 325 325 325 | ring round the sheet: none | ms for one input of a slider: 0.12
+new closed while it opens: last frame up, ms after the tap: scrim 16 16 16 16 16 16 15 16 | sheet 16 16 16 16 16 16 15 16
+new place after a close at 60 150 250 500 ms: 325 325 325 325 | ring round the sheet: none | ms for one input of a slider: 0.18

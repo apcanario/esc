@@ -8,7 +8,8 @@ import * as B from './breath.js';
 import { PALETTES, colours, slots } from './theme.js';
 import { Visual, sceneFor, NOTES } from './visual.js';
 import '../lib/choice.js';
-import { mount } from '../lib/core.js';
+import '../lib/sheet.js';
+import { mount, set } from '../lib/core.js';
 
 const $ = s => document.querySelector(s);
 // C: the saved settings (SPEC §5, engine/store.js). S: the state now. breath: the pattern the clock runs (Settle, or the
@@ -244,14 +245,17 @@ function buildSheet(chip, key) {
   $('#sPad').addEventListener('partchange', e => { S.layout = key(e, 'pad'); render(); buzz('tap'); });
   // "More" unfolds below its row: the rows slide down and fade in, 320 ms; folding fades them out. No size is animated.
   const more = $('#more'), box = $('#moreBox');
+  let moving = false, cut = false; // the scroll to More runs; the close of the sheet stopped it
+  const toMore = () => { const top = Math.min(more.offsetTop - 12, sheet.scrollHeight - sheet.clientHeight); moving = 'onscrollend' in sheet && Math.abs(top - sheet.scrollTop) > 1;
+    sheet.scrollTo({ top, behavior: still.matches ? 'auto' : 'smooth' }); };
+  sheet.addEventListener('scrollend', () => { moving = false; });
   more.addEventListener('click', () => {
     const open = box.hidden; more.setAttribute('aria-expanded', String(open)); more.classList.toggle('on', open); buzz(open ? 'on' : 'off');
     const frames = still.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }];
-    if (open) { box.hidden = false; fx(box, frames, 320); sheet.scrollTo({ top: more.offsetTop - 12, behavior: still.matches ? 'auto' : 'smooth' }); return; }
+    if (open) { box.hidden = false; fx(box, frames, 320); toMore(); return; }
     try { box.animate([...frames].reverse(), { duration: 200, easing: 'ease-in' }).finished.then(() => { if (more.getAttribute('aria-expanded') === 'false') box.hidden = true; }, () => { box.hidden = true; }); }
     catch { box.hidden = true; }
   });
-  $('#done').addEventListener('click', () => close());
   sheet.addEventListener('partchange', e => {
     const k = key(e, 'k'); if (!k) return;
     const v = CHOICES[k].find(x => String(x) === key(e, 'v')); C[k] = v; save(C);
@@ -259,13 +263,18 @@ function buildSheet(chip, key) {
     if (k === 'end') plan();
     render(); buzz('tap');
   });
-  const open = () => { document.body.classList.add('sheet'); sheet.setAttribute('aria-hidden', 'false'); $('#menu').setAttribute('aria-expanded', 'true'); $('#menu').classList.add('on');
-    buzz('open'); $('#done').focus({ preventScroll: true }); };
-  const close = () => { if (!document.body.classList.contains('sheet')) return; document.body.classList.remove('sheet');
-    sheet.setAttribute('aria-hidden', 'true'); $('#menu').setAttribute('aria-expanded', 'false'); $('#menu').classList.remove('on'); buzz('close'); $('#menu').focus({ preventScroll: true }); arm(); };
-  $('#menu').addEventListener('click', () => (document.body.classList.contains('sheet') ? close() : open()));
-  $('#scrim').addEventListener('click', close);
-  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  // A native dialog of the library (lib/sheet.js): a tap on the settings button opens it, done and a tap beside it close it, and
+  // the focus stays in it and goes back. Each way out calls shut() in the same tap, so the motion does not wait for the `close`
+  // event. The listener is on the sheet itself: iOS gives no click to a place that only the document listens for. The browser
+  // goes to the top of a dialog that it opens: the last listener of the same tap puts the place back. closedby="none" in
+  // index.html leaves the back button of Android alone (it leaves the app, as before); with it Escape is the app's to hear.
+  const told = open => { document.body.classList.toggle('sheet', open); sheet.setAttribute('aria-hidden', !open); $('#menu').setAttribute('aria-expanded', open); $('#menu').classList.toggle('on', open); buzz(open ? 'open' : 'close'); };
+  $('#menu').addEventListener('click', () => { told(true); const y = sheet.scrollTop; addEventListener('click', () => { sheet.scrollTop = y; }, { once: true }); });
+  const shut = () => { if (!document.body.classList.contains('sheet')) return; cut = moving; told(false); void sheet.offsetWidth; arm(); }; // offsetWidth: the motion begins before the dialog leaves the top layer, or the sheet waits 2 frames
+  sheet.addEventListener('click', e => { if (e.target.closest('#done')) shut(); });
+  sheet.addEventListener('cancel', shut); // a tap on the scrim
+  sheet.addEventListener('close', () => { shut(); if (cut) toMore(); }); // the browser stops a scroll in a dialog that closes: it goes on
+  addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.open) { shut(); sheet.close(); } });
 }
 function endSession() { // the ring rests and shows "again"; the sound continues on Settle, except Sleep, which stops
   S.done = true; S.held = 0; lastKey = null;
@@ -292,7 +301,7 @@ function render() {
   shownMood = head; $('#sub').textContent = `${m.scale} · ${scale().kind}`;
   $('#ding span').textContent = NAMES[scale().ding % 12]; $('#rateWord').textContent = rateWord(S.rate); $('#bgWord').textContent = bgWord(C.bg);
   if (!S.playing) $('#halo').className = '';
-  const mark = (x, on, state = 'aria-checked') => { x.classList.toggle('on', on); x.setAttribute(state, on); };
+  const mark = (x, on, state = 'aria-checked') => { x.classList.toggle('on', on); set(x, state, on); }; // set: only when it is another value
   const select = (x, on, state) => { const was = x.classList.contains('on'); mark(x, on, state); if (on && !was && ready) sweep(x); };
   document.querySelectorAll('#moods button').forEach(x => select(x, x.dataset.mood === S.mood));
   document.querySelectorAll('#amb button').forEach(x => select(x, S.amb.has(x.dataset.amb), 'aria-pressed'));
@@ -359,5 +368,5 @@ function init() {
   void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade
 }
 // A page from the browser's cache that is older than this file has no parts: ask for it again, one time.
-if (!$('#mode[data-part]') && performance.getEntriesByType('navigation')[0]?.type !== 'reload') location.reload(); else init();
+if (!$('#sheet[data-part]') && performance.getEntriesByType('navigation')[0]?.type !== 'reload') location.reload(); else init();
 if (new URLSearchParams(location.search).get('capture') === '1') import('./capture.js').then(m => m.start({ S, vis, look, mood, render, ahead: AHEAD })); // a recording tool

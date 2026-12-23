@@ -13,7 +13,7 @@
 <body class="boot">
 <canvas id="scene" aria-hidden="true"></canvas>
 <main>
-  <header><span class="wm">esc</span><button id="menu" class="raise" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h11M19 5.5h2M3 12h3M10 12h11M3 18.5h9M17 18.5h4"/><circle cx="16.5" cy="5.5" r="2.2"/><circle cx="8" cy="12" r="2.2"/><circle cx="14.5" cy="18.5" r="2.2"/></svg></button><button id="eye" class="raise" aria-label="See" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.6-4.4 6-6.6 10-6.6s7.4 2.2 10 6.6c-2.6 4.4-6 6.6-10 6.6S4.6 16.4 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></button></header>
+  <header><span class="wm">esc</span><button id="menu" class="raise" data-opens="sheet" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h11M19 5.5h2M3 12h3M10 12h11M3 18.5h9M17 18.5h4"/><circle cx="16.5" cy="5.5" r="2.2"/><circle cx="8" cy="12" r="2.2"/><circle cx="14.5" cy="18.5" r="2.2"/></svg></button><button id="eye" class="raise" aria-label="See" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.6-4.4 6-6.6 10-6.6s7.4 2.2 10 6.6c-2.6 4.4-6 6.6-10 6.6S4.6 16.4 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></button></header>
   <h1 id="title"></h1>
   <p id="sub"></p>
   <section id="stage">
@@ -30,8 +30,8 @@
   </footer>
 </main>
 <div id="scrim" aria-hidden="true"></div>
-<section id="sheet" class="raise" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
-  <div class="row"><b id="sheetTitle">Settings</b><button id="done" class="raise">done</button></div>
+<dialog id="sheet" class="raise" data-part="sheet" closedby="none" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="row"><b id="sheetTitle" data-el="heading">Settings</b><button id="done" class="raise" data-el="close">done</button></div>
   <h3>sounds, any mix</h3><div id="amb" class="chips" data-part="choice" data-many aria-label="Ambient sounds"></div>
   <div class="row pace"><h3>background · <span id="bgWord"></span></h3></div>
   <div id="bgSlider" class="slider" style="--p:70%"><input id="bg" type="range" min="0" max="100" value="70" aria-label="Background level"><i class="glow"></i></div>
@@ -49,7 +49,7 @@
     <h3>auto-hide in See</h3><div id="sHide" class="chips" data-part="choice" aria-label="Auto-hide in See"></div>
   </div>
   <p class="note">esc guides a pace. It is not a medical device.</p>
-</section>
+</dialog>
 <script type="module" src="engine/main.js"></script>
 </body>
 </html>
