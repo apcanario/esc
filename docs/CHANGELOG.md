@@ -6,6 +6,17 @@
 - With a keyboard, the focus stays in the open settings.
 - A screen reader says the word of each slider ("present", "unhurried"), not a bare number.
 
+## 2026-12-23 · More stays as it is: `disclosure` tried and dropped (restructure step G11, session 3 of 3, commit B)
+
+Model: Claude Opus 5.6, the same session as commit A. No file of the app changed.
+
+- **Tried in a throwaway copy, then dropped.** 22 lines go, 25 come, and 16 of the library. A part of the proof (30 states, 32 cases): each state differs, 20,796 values, and 13 cases of behaviour. None of them repairs a fault.
+- **Why it gives nothing here:** More folds in 0.2 s before it closes. So the app must refuse the change of the library and write `open` itself. What is left of the part is one event, where a `click` is today.
+- **What it costs:** the closed box has a size that nobody sees, so `known.json` needs one rule for all that is in it, and the proof is blind there in each state. `summary` is no button: seven rules of the press, two lists in the script, the text and the forced colours must name it.
+- **A trap that the map did not name:** `partchange` goes up from More to the sheet, whose own listener expects an item. It stopped with an error.
+- The patch and the output: `docs/archive/2026-12-23-g11-session-3/disclosure-trial.*`.
+- Ruling: More stays a button and a box. Cost if wrong: about an hour; the patch is there.
+
 ## 2026-12-23 · the two sliders on the behaviour library (restructure step G11, session 3 of 3, commit A)
 
 Model: Claude Opus 5.6, a worker session of the restructure run. No row: the run's direct instruction. Nothing that a person sees or feels changes, but for the fault that the library repairs.

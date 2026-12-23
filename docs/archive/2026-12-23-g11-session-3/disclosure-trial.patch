@@ -1,0 +1,121 @@
+diff --git a/engine/main.js b/engine/main.js
+index 96d12fe..693bdd9 100644
+--- a/engine/main.js
++++ b/engine/main.js
+@@ -10,6 +10,7 @@ import { Visual, sceneFor, NOTES } from './visual.js';
+ import '../lib/choice.js';
+ import '../lib/sheet.js';
+ import '../lib/slider.js';
++import '../lib/disclosure.js';
+ import { mount, set } from '../lib/core.js';
+ 
+ const $ = s => document.querySelector(s);
+@@ -245,20 +246,21 @@ function buildSheet(chip, key) {
+   for (const [v, text] of [['circle', 'Tap'], ['slide', 'Slide']]) chip($('#sPad'), 'pad', v, text);
+   $('#sPad').addEventListener('partchange', e => { S.layout = key(e, 'pad'); render(); buzz('tap'); });
+   // "More" unfolds below its row: the rows slide down and fade in, 320 ms; folding fades them out. No size is animated.
+-  const more = $('#more'), box = $('#moreBox');
++  const more = $('#more'), box = $('#moreBox'), row = $('#moreDet');
+   let moving = false, cut = false; // the scroll to More runs; the close of the sheet stopped it
+   const toMore = () => { const top = Math.min(more.offsetTop - 12, sheet.scrollHeight - sheet.clientHeight); moving = 'onscrollend' in sheet && Math.abs(top - sheet.scrollTop) > 1;
+     sheet.scrollTo({ top, behavior: still.matches ? 'auto' : 'smooth' }); };
+   sheet.addEventListener('scrollend', () => { moving = false; });
+-  more.addEventListener('click', () => {
+-    const open = box.hidden; more.setAttribute('aria-expanded', String(open)); more.classList.toggle('on', open); buzz(open ? 'on' : 'off');
++  row.addEventListener('partchange', e => {
++    if (e.target !== row) return;
++    const open = !more.classList.contains('on'); e.preventDefault(); more.classList.toggle('on', open); buzz(open ? 'on' : 'off');
+     const frames = still.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }];
+-    if (open) { box.hidden = false; fx(box, frames, 320); toMore(); return; }
+-    try { box.animate([...frames].reverse(), { duration: 200, easing: 'ease-in' }).finished.then(() => { if (more.getAttribute('aria-expanded') === 'false') box.hidden = true; }, () => { box.hidden = true; }); }
+-    catch { box.hidden = true; }
++    if (open) { row.open = true; fx(box, frames, 320); toMore(); return; }
++    try { box.animate([...frames].reverse(), { duration: 200, easing: 'ease-in' }).finished.then(() => { if (!more.classList.contains('on')) row.open = false; }, () => { row.open = false; }); }
++    catch { row.open = false; }
+   });
+   sheet.addEventListener('partchange', e => {
+-    const k = key(e, 'k'); if (!k) return;
++    const k = e.detail.item && key(e, 'k'); if (!k) return;
+     const v = CHOICES[k].find(x => String(x) === key(e, 'v')); C[k] = v; save(C);
+     if (k === 'haptics') setLevel(v); // the tap below already feels the new level
+     if (k === 'end') plan();
+@@ -358,13 +360,13 @@ function init() {
+   addEventListener('pointerdown', e => {
+     if (!S.see) return;
+     if (S.hush) { S.hush = false; e.preventDefault(); render(); }
+-    else if (!e.target.closest?.('button,input,#pan,#slide,#sheet,#scrim')) { S.hush = true; render(); }
++    else if (!e.target.closest?.('button,summary,input,#pan,#slide,#sheet,#scrim')) { S.hush = true; render(); }
+     arm();
+   }, true);
+   buildSheet(chip, key);
+   // press and release: the pressed control sinks; it springs back on release (style.css)
+   const held = new Map();
+-  addEventListener('pointerdown', e => { const b = e.target.closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
++  addEventListener('pointerdown', e => { const b = e.target.closest?.('button, summary'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
+   for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); document.querySelectorAll('.slider.held').forEach(x => x.classList.remove('held')); }, true);
+   document.addEventListener('visibilitychange', async () => { if (S.playing && document.visibilityState === 'visible') try { wake = await navigator.wakeLock?.request('screen'); } catch {} });
+   try { vis = new Visual($('#scene'), look); } catch { /* no canvas: the sound goes on */ }
+diff --git a/index.html b/index.html
+index 52622c3..e016deb 100644
+--- a/index.html
++++ b/index.html
+@@ -39,15 +39,15 @@
+   <div id="slider" class="slider" data-part="slider" style="--at:.3"><input id="rate" data-el="input" type="range" min="0" max="100" value="30" aria-label="Pace of change"><i class="glow"></i></div>
+   <h3>colour</h3><div id="sColour" class="chips" data-part="choice" aria-label="Colour"></div>
+   <h3>scene</h3><div id="sScene" class="chips" data-part="choice" aria-label="Scene"></div>
+-  <button id="more" class="raise" aria-expanded="false" aria-controls="moreBox"><span>More<small>pad, haptics, stop after, play starts, motion</small></span><i class="chev" aria-hidden="true"></i></button>
+-  <div id="moreBox" hidden>
++  <details id="moreDet" data-part="disclosure"><summary id="more" class="raise"><span>More<small>pad, haptics, stop after, play starts, motion</small></span><i class="chev" aria-hidden="true"></i></summary>
++  <div id="moreBox">
+     <h3>pad</h3><div id="sPad" class="chips" data-part="choice" aria-label="Pad"></div>
+     <h3>haptics</h3><div id="sHaptics" class="chips" data-part="choice" aria-label="Haptics"></div>
+     <h3>stop after</h3><div id="sEnd" class="chips" data-part="choice" aria-label="Stop after"></div>
+     <h3>play starts</h3><div id="sStart" class="chips" data-part="choice" aria-label="What play starts"></div>
+     <h3>motion</h3><div id="sMotion" class="chips" data-part="choice" aria-label="Motion"></div>
+     <h3>auto-hide in See</h3><div id="sHide" class="chips" data-part="choice" aria-label="Auto-hide in See"></div>
+-  </div>
++  </div></details>
+   <p class="note">esc guides a pace. It is not a medical device.</p>
+ </dialog>
+ <script type="module" src="engine/main.js"></script>
+diff --git a/style.css b/style.css
+index ef98e06..69e23b2 100644
+--- a/style.css
++++ b/style.css
+@@ -112,17 +112,17 @@ footer{display:flex;align-items:center;gap:var(--gap-wide);margin-bottom:4px}
+ /* Press and release (SPEC §8): the surface sinks to .96 in 120 ms and springs back in 260 ms. A raised button's
+    shadow and highlight live on ::before, the pressed shadow on ::after; press cross-fades the two layers, so no
+    box-shadow is animated. A selected chip rests in the pressed state. */
+-button.raise{position:relative;isolation:isolate;box-shadow:none}
+-button.raise::before,button.raise::after{content:'';position:absolute;inset:-1px;border-radius:inherit;z-index:-1;pointer-events:none;
++.raise:is(button,summary){position:relative;isolation:isolate;box-shadow:none}
++.raise:is(button,summary)::before,.raise:is(button,summary)::after{content:'';position:absolute;inset:-1px;border-radius:inherit;z-index:-1;pointer-events:none;
+   transition:opacity var(--time-release) ease}
+-button.raise::before{box-shadow:var(--shadow)}
+-button.raise::after{opacity:0;box-shadow:var(--shadow-pressed)}
+-button.raise.down::before{opacity:.25}
+-button.raise.down::after,.chips button.on::after{opacity:1}
++.raise:is(button,summary)::before{box-shadow:var(--shadow)}
++.raise:is(button,summary)::after{opacity:0;box-shadow:var(--shadow-pressed)}
++.raise:is(button,summary).down::before{opacity:.25}
++.raise:is(button,summary).down::after,.chips button.on::after{opacity:1}
+ .chips button.on::before{opacity:0}
+-button.raise.down::before,button.raise.down::after{transition-duration:var(--time-press)}
+-button.raise,button.sink,.field{scale:1;transition:scale var(--motion-release)}
+-button.down,.field.down{scale:var(--press-scale);transition:scale var(--time-press) ease-out,opacity var(--time-slide) ease}
++.raise:is(button,summary).down::before,.raise:is(button,summary).down::after{transition-duration:var(--time-press)}
++.raise:is(button,summary),button.sink,.field{scale:1;transition:scale var(--motion-release)}
++button.down,summary.down,.field.down{scale:var(--press-scale);transition:scale var(--time-press) ease-out,opacity var(--time-slide) ease}
+ /* a chip that becomes selected: one sweep of light, 400 ms (run from main.js) */
+ .chips .sweep{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+ .chips .sweep i{position:absolute;top:0;bottom:0;left:0;width:60%;opacity:0;
+@@ -217,7 +217,8 @@ body.sheet #sheet{transform:none;visibility:visible;transition:transform var(--m
+ #more .chev{flex:none;width:9px;height:9px;border-right:1.6px solid var(--fg);border-bottom:1.6px solid var(--fg);transform:rotate(-45deg);transition:transform var(--time-slide) var(--ease-slide)}
+ #more.on .chev{transform:rotate(45deg)}
+ #more.on::before{opacity:.25}#more.on::after{opacity:1}
+-#moreBox{display:flex;flex-direction:column;gap:var(--gap)}#moreBox[hidden]{display:none}
++#moreBox{display:flex;flex-direction:column;gap:var(--gap);padding-top:var(--gap)}#more{list-style:none;cursor:pointer;color:inherit;line-height:normal}#moreDet>*{color:inherit}
++@media (forced-colors:active){#more{color:ButtonText}}
+ #sheet .note{font-size:var(--text-s);opacity:.8;margin:10px 4px 0;line-height:1.4}
+ @media (prefers-reduced-motion:reduce){
+   #sheet{transform:none;opacity:0;transition:opacity var(--time-state) ease,visibility 0s var(--time-state)}

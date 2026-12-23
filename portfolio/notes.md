@@ -141,3 +141,4 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-23: G11, session 2, what the second agent caught: four small things in real time that 388 frozen pictures cannot show, for example a sheet that turned back three frames later than its shadow. All four are repaired and measured again.
 - 2026-12-23: G11, session 3: the two sliders run on the shared library. A finger feels nothing new; a screen reader now says "present" and not "70".
 - 2026-12-23: G11, session 3, a cost that the step before had left: each step of a slider made the library look at nine rows of buttons that had not changed. A measurement on a slowed machine found it. One step now takes less time than before the library came.
+- 2026-12-23: G11, session 3, what was cut: More stays a plain button. The shared part was tried in a copy; it changed twenty thousand measured values and repaired nothing.
