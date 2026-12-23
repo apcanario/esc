@@ -1,1 +1,10 @@
-{ "names": {}, "looks": [] }
+{
+  "names": {},
+  "looks": [
+    { "states": ".*", "where": "#(moods|amb|sColour|sScene|sPad|sHaptics|sEnd|sStart|sMotion|sHide)", "what": "tag", "why": "nav to div: the row is a radiogroup or a group now, and a nav may not have these roles. Each computed value and box is equal" },
+    { "states": ".*", "where": "#sheet", "what": "tag|unicode-bidi", "why": "section to dialog: the native modal dialog of the library. The browser isolates the direction of a section and not of a dialog; all words here go from left to right" },
+    { "states": ".*", "where": "#sheet", "what": "overlay", "why": "the open dialog is in the browser's top layer. It was over everything before too, by z-index" },
+    { "states": ".*", "where": "#sheet::backdrop", "what": "place", "why": "the browser gives an open dialog a backdrop; it has no background, #scrim is the scrim as before. The pictures hold it" },
+    { "states": "p390 forced-colours", "where": "#menu", "what": "border-(top|right|bottom|left|block-start|block-end|inline-start|inline-end)-color", "why": "the browser marks a button under the pointer in forced colours, and a touch leaves that mark. The page behind a modal dialog has no pointer, so the settings button under the scrim has its usual border" }
+  ]
+}

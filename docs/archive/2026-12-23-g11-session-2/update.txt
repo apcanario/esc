@@ -1,0 +1,13 @@
+node update.mjs <dist of main> <dist of the branch> <the branch with no stamp>
+empty cache                                                            works new | from the server 25 | settings kept true 
+warm cache, all fresh: the old app, whole                              works old | from the server 0 | settings kept true 
+warm cache, all fresh, offline: the old app, whole                     works old | from the server 0 | settings kept true 
+reload: a new page, old files in the cache                             works new | from the server 25 | settings kept true 
+page stale, the rest fresh                                             works new | from the server 25 | settings kept true 
+all stale                                                              works new | from the server 25 | settings kept true 
+old page from the cache, main.js gone from it                          works new | from the server 26 | settings kept true 
+old page and script from the cache, style.css gone from it             works old/old/new | from the server 2 | settings kept true 
+the new app, then offline: from the cache                              works new | from the server 0 | settings kept true 
+the new app, offline after the load                                    works new | from the server 25 | settings kept true 
+CONTROL: reload, no stamp in the addresses                             BROKEN new/old/old | from the server 2 | settings kept true {"version":"new/old/old","mood":true,"open":true,"stored":true,"closed":true}
+OK

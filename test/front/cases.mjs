@@ -50,9 +50,9 @@ export const CASES = [
   { name: 'sheet: a phone that turns while it is open', go: async r => { await openSheet(r); await r.turn(844, 390); await r.tap('#done'); await r.turn(390, 844); } },
   { name: 'sheet: opened three times, then each kind of control', go: async r => { for (let i = 0; i < 3; i++) { await openSheet(r); await r.key('Escape'); } await openSheet(r); await r.tap(nth('#sScene', 2)); await r.tap(nth('#amb', 1)); await r.tap('#bg', [0.3, 0.5]); await r.tap('#more'); await r.tap(nth('#sEnd', 2)); await r.tap('#done'); await r.tap(nth('#moods', 2)); await r.tap('#mode [data-mode=play]'); await r.tree(); } },
   { name: 'sheet: the other buttons of a mouse', screen: 'desk', go: async r => { await openSheet(r); for (const k of ['middle', 'right']) await r.button(nth('#sScene', 2), k); } },
-  { name: 'sheet: Tab from the last control', fault: 'the focus goes out of the open sheet, to the page behind it', go: async r => { await openSheet(r); await r.focus('#more'); await tabs(4)(r); } },
-  { name: 'sheet: Shift+Tab from the first control', fault: 'the focus goes out of the open sheet, to the page behind it', go: async r => { await openSheet(r); await tabs(3, 'Shift+Tab')(r); } },
-  { name: 'sheet: Enter on a control behind it', fault: 'a control behind the open sheet can be used with the keys', go: async r => { await openSheet(r); await tabs(1, 'Shift+Tab')(r); await r.key('Enter'); } },
+  { name: 'sheet: Tab from the last control', go: async r => { await openSheet(r); await r.focus('#more'); await tabs(4)(r); } },
+  { name: 'sheet: Shift+Tab from the first control', go: async r => { await openSheet(r); await tabs(3, 'Shift+Tab')(r); } },
+  { name: 'sheet: Enter on a control behind it', go: async r => { await openSheet(r); await tabs(1, 'Shift+Tab')(r); await r.key('Enter'); } },
   // ---- the chips of the sheet: one tap on each value ----
   { name: 'chips: sounds, each off and on', go: async r => { await openSheet(r); for (const n of [1, 1, 2, 3, 4, 5, 6]) await r.tap(nth('#amb', n)); } },
   { name: 'chips: sounds while the music plays', go: async r => { await r.tap('#go'); await openSheet(r); await r.tap(nth('#amb', 1)); await r.tap(nth('#amb', 3)); } },
@@ -68,9 +68,9 @@ export const CASES = [
   // ---- the keys (a desk, or a phone with a keyboard) ----
   { name: 'keys: Tab over the home screen', screen: 'desk', go: tabs(21) },
   { name: 'keys: Tab over the sheet, More open', screen: 'desk', go: async r => { await openMore(r); await r.focus('#done'); await tabs(46)(r); } },
-  { name: 'keys: arrows on a row of chips', screen: 'desk', fault: 'a row of one choice has no arrow keys, and each chip is a Tab stop', go: async r => { await openSheet(r); await r.focus(nth('#sScene', 1)); for (const k of ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'End', 'Home']) await r.key(k); } },
-  { name: 'keys: arrows on the moods', screen: 'desk', fault: 'a row of one choice has no arrow keys', go: async r => { await r.focus(nth('#moods', 1)); for (const k of ['ArrowRight', 'ArrowDown', 'End']) await r.key(k); } },
-  { name: 'keys: arrows on the mode bar', screen: 'desk', fault: 'a row of one choice has no arrow keys', go: async r => { await r.focus('#mode [data-mode=listen]'); for (const k of ['ArrowRight', 'ArrowLeft', 'End']) await r.key(k); } },
+  { name: 'keys: arrows on a row of chips', screen: 'desk', go: async r => { await openSheet(r); await r.focus(nth('#sScene', 1)); for (const k of ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'End', 'Home']) await r.key(k); } },
+  { name: 'keys: arrows on the moods', screen: 'desk', go: async r => { await r.focus(nth('#moods', 1)); for (const k of ['ArrowRight', 'ArrowDown', 'End']) await r.key(k); } },
+  { name: 'keys: arrows on the mode bar', screen: 'desk', go: async r => { await r.focus('#mode [data-mode=listen]'); for (const k of ['ArrowRight', 'ArrowLeft', 'End']) await r.key(k); } },
   { name: 'keys: Enter and Space on a chip, a sound, a mode', screen: 'desk', go: async r => { await r.focus('#mode [data-mode=play]'); await r.key('Enter'); await openSheet(r); await r.focus(nth('#sScene', 3)); await r.key('Enter'); await r.focus(nth('#sScene', 4)); await r.key('Space'); await r.focus(nth('#amb', 2)); await r.key('Space'); } },
   { name: 'keys: Enter and Space on More, the button of the sheet and done', screen: 'desk', go: async r => { await r.focus('#menu'); await r.key('Enter'); await r.focus('#more'); await r.key('Enter'); await r.key('Space'); await r.focus('#done'); await r.key('Space'); } },
   { name: 'keys: Enter on a tone field', screen: 'desk', fault: 'a tone field and the ding take the focus, but a key makes no sound', go: async r => { await r.focus('#ding'); await r.key('Enter'); await r.key('Space'); } },
@@ -99,8 +99,8 @@ export const CASES = [
   { name: 'later: motion low, notes and See', saved: { motion: 'low' }, go: async r => { await r.tap('#go'); await r.tap('#eye'); await r.wait(3000); } },
   { name: 'low motion: the sheet, More, a chip, a mode', low: true, go: async r => { await r.tap('#mode [data-mode=play]'); await openMore(r); await r.tap(nth('#sEnd', 2)); await r.tap('#more'); await r.tap('#done'); } },
   // ---- what a screen reader is told ----
-  { name: 'names: the home screen', fault: 'which mood and which mode is chosen is not told; the mode bar has no name; eight tone fields have no name', go: r => r.tree() },
-  { name: 'names: the sheet', fault: 'which chips are chosen is not told; the value of a slider is a bare number', go: async r => { await openMore(r); await r.tree(); } },
+  { name: 'names: the home screen', fault: 'eight tone fields have no name', go: r => r.tree() },
+  { name: 'names: the sheet', fault: 'the value of a slider is a bare number', go: async r => { await openMore(r); await r.tree(); } },
   { name: 'names: the cards and the ring', go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.tree(); await r.tap('#needs [data-need=panic]'); await r.tree(); } },
 ];
 
@@ -140,7 +140,7 @@ async function play(b, url, { name, fault, go, ...how }, names) {
     cancel: async () => { await a.cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] }); await a.page.evaluate(() => window.__still.frames()); await after('the system takes the touch', 400); },
     key: async (k, ms = 400) => { await a.key(k); await after(`key ${k}`, ms); }, wait: ms => after(`wait ${ms / 1000} s`, ms),
     focus: async s => { await a.page.focus(s); await a.run(0); await after(`focus ${s}`, 0); }, off: async s => { await a.page.evaluate(q => { document.querySelector(q).disabled = true; }, s); await after(`disable ${s}`, 400); },
-    click: async s => { await a.page.evaluate(q => document.querySelector(q).click(), s); await a.run(0); await after(`click ${s}`, 400); },
+    click: async s => { await a.page.evaluate(q => document.querySelector(q).click(), s); await a.page.evaluate(() => window.__still.frames()); await a.run(0); await after(`click ${s}`, 400); },
     scroll: async y => { await a.page.evaluate(v => { document.querySelector('#sheet').scrollTop = v; }, y); await after(`the sheet at ${y}`, 0); },
     wheel: async (s, y) => { await a.move(s); await a.page.mouse.wheel(0, y); await a.page.waitForFunction(() => document.querySelector('#sheet').scrollTop > 0, undefined, { polling: 50, timeout: 3000 }).catch(() => {}); await after(`wheel ${y > 0 ? 'down' : 'up'}`, 0); },
     turn: async (width, height) => { await a.page.setViewportSize({ width, height }); await a.page.evaluate(() => window.__still.frames()); await after(`the screen is ${width} x ${height}`, 400); },

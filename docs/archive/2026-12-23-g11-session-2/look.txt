@@ -1,0 +1,30 @@
+touch: open                                  {"open":true,"modal":true,"top":0,"box":169,"focus":"done","V":[12]}
+More                                         {"open":true,"modal":true,"top":325,"box":68,"focus":"more","V":[12]}
+row sPad                                     {"on":["Slide:true:0"],"v":[10]}
+row sHaptics                                 {"on":["Light:true:0"],"v":[5]}
+row sEnd                                     {"on":["10 min:true:0"],"v":[5]}
+row sStart                                   {"on":["+ Breathe:true:0"],"v":[5]}
+row sMotion                                  {"on":["Low:true:0"],"v":[5]}
+row sHide                                    {"on":["Off:true:0"],"v":[5]}
+row sScene                                   {"on":["Tide:true:0"],"v":[5]}
+row sColour                                  {"on":["Lagoon:true:0"],"v":[5]}
+row amb                                      {"on":["Rain:true:0","Leaves:true:0","Waves:true:0"],"v":[6]}
+at 200                                       {"open":true,"modal":true,"top":200,"box":68,"focus":"sHaptics/Full","V":[10]}
+scrim, 60 ms                                 {"open":false,"modal":false,"top":200,"box":181,"focus":"menu","V":[8]}
+scrim, after                                 {"open":false,"modal":false,"top":200,"box":875,"focus":"menu","V":[]}
+open again: the place                        {"open":true,"modal":true,"top":200,"box":68,"focus":"done","V":[12]}
+done                                         {"open":false,"modal":false,"top":0,"box":875,"focus":"menu","V":[8]}
+mode bar                                     {"open":false,"modal":false,"top":0,"box":875,"focus":"mode/Breathe","V":[15]}
+errors                                       ["Failed to load resource: the server responded with a status of 404 (Not Found)"]
+keys: Tab, Enter                             {"open":true,"modal":true,"top":0,"box":169,"focus":"done","V":[12]}
+Tab 2                                        {"open":true,"modal":true,"top":0,"box":169,"focus":"amb/Leaves","V":[]}
+Space on a sound                             {"open":true,"modal":true,"top":0,"box":169,"focus":"amb/Leaves","V":[12]}
+to the colours                               {"open":true,"modal":true,"top":0,"box":169,"focus":"sColour/Mood","V":[]}
+arrow 2                                      {"open":true,"modal":true,"top":0,"box":169,"focus":"sColour/Sunset","V":[10,10]}
+Escape                                       {"open":false,"modal":false,"top":0,"box":871,"focus":"menu","V":[8]}
+open, Shift+Tab                              {"open":true,"modal":true,"top":0,"box":169,"focus":"more","V":[12]}
+Tab                                          {"open":true,"modal":true,"top":0,"box":169,"focus":"done","V":[]}
+Enter on done                                {"open":false,"modal":false,"top":0,"box":871,"focus":"menu","V":[8]}
+errors                                       []
+closedby none, Escape not heard by esc       {"open":true,"modal":true,"top":0,"box":169,"focus":"done","V":[12]}
+control: closedby any                        {"open":false,"modal":false,"top":0,"box":865,"focus":"menu","V":[8]}
