@@ -27,12 +27,12 @@ The text is in `../fastlane/metadata/android/en-US/`, one file each: `title.txt`
 
 ## Privacy
 
-The privacy text is `privacy.md`. Play needs it at a public address; the repo is public, so this file's page on GitHub serves: https://github.com/apcanario/esc/blob/main/store/privacy.md
+The privacy text is `privacy.md`. Play needs it at a public address, and that is the page that the site serves: https://apcanario.github.io/esc/privacy.html (`privacy.html`, made from this text).
 
 **Data safety form:** no data collected, no data shared. The app stores its settings on the device only (`localStorage`, one key) and sends nothing.
 
 ## Before a release
 
-- A private signing key and a release build (AAB). The APK on GitHub is debug-signed (`android/app/debug.keystore`, public) and must not go to the store.
+- A signed release build (AAB). The upload key exists since 20 December 2026; the secrets that `release.yml` reads wait for Pedro (backlog row 13). The APK on GitHub is debug-signed (`android/app/debug.keystore`, public) and must not go to the store.
 - Content rating questionnaire and target audience.
 - The manifest lists `INTERNET` (Capacitor's default) and `VIBRATE`. The app makes no network request; `privacy.md` says so.
