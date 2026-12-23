@@ -12,8 +12,7 @@ Model: in the commit trailer. A worker session of the restructure run, no agents
 
 - **Compared:** each merged pull request (#1 to #15) and each commit of `main` since 20 December against this file. Missing: #11, #13, #14 and #15, the entry below. Pull request #12 was a test of the guard and was closed; #7 is open.
 - **False lines repaired:** `README.md` (the version, where the store kit is, the release key, what starts a build, how the work of 22 and 23 December ran; new: 0.29 and the library), `docs/INSTALL.md` (what starts a build, the icon), `docs/SPEC.md` §10 (`lib/` and `front/` were not in the list of files), `AGENTS.md` (a merge of docs alone deploys nothing), `store/README.md` (the address of the privacy page, the key), `docs/NEXT.md`.
-- **Case folder:** `portfolio/ledger.jsonl`, 2,392 rows of the record up to `167b026`, with 118 private or process rows left out, the same ones as in #7. `case.toml` gets `last_read` and the date in `updated`; no text of the case changes. New notes in `portfolio/notes.md`.
-- **The site does not take the folder yet.** With a ledger, its check asks for each name in the case, and four are in no row. The four lines wait in `portfolio/proposed/facts-allow.txt`, the same file as in #7, because `facts-allow.txt` is Pedro's. Until then the site keeps the copy that it has.
+- **Case folder:** new notes in `portfolio/notes.md`, and the date in `updated` of `case.toml`. No text of the case changes.
 - Ruling: the number 73 (tests) stays on the page, though `npm test` has 93 now. Its label says "of the maths", and the new tests are not, so the number cannot change without the text. Cost if wrong: one number.
 - Ruling: §2 of the spec stays, because its title says "version 0.4". Cost if wrong: one heading.
 - Check: `npm test` 93 of 93; `dist/` equal before and after, 43 files.
