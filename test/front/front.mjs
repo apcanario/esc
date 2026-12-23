@@ -28,10 +28,10 @@ async function shoot(b, url, job) {
   try {
     await job.go(a); await a.run(0);
     const bad = (await a.log()).filter(l => l[0] === 'error'); if (bad.length) throw new Error(`${job.id}: ${bad.map(l => l[1])}`);
-    const { list, values, styles, out, theme } = await a.look(), rows = styles.map(s => Object.fromEntries(s.split(',').map((v, i) => [list[i], values[v]])));
+    const { list, values, styles, out, head } = await a.look(), rows = styles.map(s => Object.fromEntries(s.split(',').map((v, i) => [list[i], values[v]])));
     for (const o of Object.values(out)) o.style = rows[o.style];
     for (const [k, v] of Object.entries(await a.ranges())) out[k] = { tag: 'part', box: '', text: '', style: Object.fromEntries(v.map(p => [p.name, p.value])) };
-    out.html.text = `theme ${theme}`;
+    out.html.text = head;
     const png = await a.picture(); // time stands, so nothing moves in it
     if (shots) { mkdirSync(shots, { recursive: true }); writeFileSync(join(shots, `${job.screen}-${job.name}.png`), png); }
     return { looks: out, picture: sha(png) };
@@ -105,8 +105,8 @@ try {
     if (p.length) { base = process.env.FRONT_BASE || git('merge-base', 'origin/main', 'HEAD'); const o = await serve(`git:${base}`), old = await looks(o.url, p, b); o.close();
       const q = p.filter(j => old[j.id].picture !== got[j.id].picture && !known.looks.some(x => x.what === 'picture' && new RegExp(x.states).test(j.id))); if (q.length) fail(`${q.length} pictures: ${q.slice(0, 12).map(j => j.id).join(', ')}`); }
     const w = pick(readFileSync(WORDS, 'utf8'), only), now = await behaviour(b, s.url, WORKERS, known.names, only); s.close();
-    if (w !== now) fail(`behaviour\n${lines(w, now).join('\n')}`);
-    console.log(`${bad ? 'DIFFERENT' : 'EQUAL'}: ${jobs.length} states (${t} s), ${p.length ? `${p.length} pictures drawn again from ${base.slice(0, 7)}, ` : 'all pictures as in the record, '}${now.split('\n## ').length} cases of behaviour; ${secs()} s`);
+    if (w.trim() !== now.trim()) fail(`behaviour\n${lines(w, now).join('\n')}`);
+    console.log(`${bad ? 'DIFFERENT' : 'EQUAL'}: ${jobs.length} states (${t} s), ${p.length ? `${p.length} pictures drawn again from ${base.slice(0, 7)}, ` : 'all pictures as in the record, '}${now.split(/^## /m).length - 1} cases of behaviour; ${secs()} s`);
   }
 } finally { await b.close(); }
 process.exitCode = bad ? 1 : 0;

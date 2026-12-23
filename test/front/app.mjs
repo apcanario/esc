@@ -21,8 +21,10 @@ export async function serve(from = ROOT, plant = {}) {
     if (plant[file]) { const text = body.toString(), next = plant[file](text); if (next === text) throw new Error(`the plant in ${file} changes nothing`); body = Buffer.from(next); }
     kept.set(file, body); } return kept.get(file); };
   for (const file of Object.keys(plant)) read(file);
+  // only what tools/build.mjs copies to the site and the APK is served: a new file that it does not name is missing here too
+  const shipped = /for \(const f of \[(.*?)\]\)/.exec(read('tools/build.mjs').toString())[1].match(/[^', ]+/g);
   const server = createServer((req, res) => { const file = decodeURIComponent(new URL(req.url, 'http://x').pathname).slice(1) || 'index.html';
-    try { const body = read(file); res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }); res.end(body); }
+    try { if (!shipped.some(f => file === f || file.startsWith(f + '/'))) throw new Error('not shipped'); const body = read(file); res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }); res.end(body); }
     catch { res.writeHead(file === 'favicon.ico' ? 204 : 404); res.end(); } });
   await new Promise(done => server.listen(0, '127.0.0.1', done));
   return { url: `http://127.0.0.1:${server.address().port}/index.html`, close: () => server.close() };

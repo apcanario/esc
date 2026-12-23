@@ -100,7 +100,8 @@
         out[key + p] = { tag: p, style: all(q), box: '', text: q.content };
       }
     }
-    return { list, values: [...values.keys()], styles: [...styles.keys()], out, theme: document.querySelector('meta[name=theme-color]')?.content };
+    const head = [`title ${document.title}`, `lang ${document.documentElement.lang}`, ...[...document.querySelectorAll('meta[name=theme-color], meta[name=viewport]')].map(m => `${m.name} ${m.content}`)].join(' | ');
+    return { list, values: [...values.keys()], styles: [...styles.keys()], out, head };
   }
 
   // ---- what the app is in, in the words of a person. Read from the look or from ARIA, so it says the same after a change of parts ----
