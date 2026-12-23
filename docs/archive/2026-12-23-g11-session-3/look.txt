@@ -1,0 +1,19 @@
+touch: open                            {"#bg":"70 fill 70 \"present\" told \"present\"","#rate":"30 fill 30 \"unhurried\" told \"unhurried\"","held":0,"more":false,"focus":"done","V":[20,12]}
+drag #bg, held                         {"#bg":"88 fill 88 \"full\" told \"full\"","#rate":"30 fill 30 \"unhurried\" told \"unhurried\"","held":1,"more":false,"focus":"done","V":[5,5,5,5,5,5,5]}
+let go                                 {"#bg":"88 fill 88 \"full\" told \"full\"","#rate":"30 fill 30 \"unhurried\" told \"unhurried\"","held":0,"more":false,"focus":"done","V":[]}
+drag #rate, held                       {"#bg":"88 fill 88 \"full\" told \"full\"","#rate":"88 fill 88 \"restless\" told \"restless\"","held":1,"more":false,"focus":"done","V":[5,5,5,5,5,5,5]}
+let go                                 {"#bg":"88 fill 88 \"full\" told \"full\"","#rate":"88 fill 88 \"restless\" told \"restless\"","held":0,"more":false,"focus":"done","V":[]}
+next, More                             {"#bg":"88 fill 88 \"full\" told \"full\"","#rate":"88 fill 88 \"restless\" told \"restless\"","held":0,"more":true,"focus":"more","V":[10,12]}
+More again                             {"#bg":"88 fill 88 \"full\" told \"full\"","#rate":"88 fill 88 \"restless\" told \"restless\"","held":0,"more":false,"focus":"more","V":[8]}
+errors                                 []
+keys: Tab to Background                {"#bg":"70 fill 70 \"present\" told \"present\"","#rate":"30 fill 30 \"unhurried\" told \"unhurried\"","held":0,"more":false,"focus":"bg","V":[12]}
+right 3                                {"#bg":"73 fill 73 \"present\" told \"present\"","#rate":"30 fill 30 \"unhurried\" told \"unhurried\"","held":0,"more":false,"focus":"bg","V":[]}
+End                                    {"#bg":"100 fill 100 \"full\" told \"full\"","#rate":"30 fill 30 \"unhurried\" told \"unhurried\"","held":0,"more":false,"focus":"bg","V":[5]}
+Home                                   {"#bg":"0 fill 0 \"off\" told \"off\"","#rate":"30 fill 30 \"unhurried\" told \"unhurried\"","held":0,"more":false,"focus":"bg","V":[5]}
+Tab 2                                  {"#bg":"0 fill 0 \"off\" told \"off\"","#rate":"30 fill 30 \"unhurried\" told \"unhurried\"","held":0,"more":false,"focus":"rate","V":[]}
+PageUp                                 {"#bg":"0 fill 0 \"off\" told \"off\"","#rate":"40 fill 40 \"unhurried\" told \"unhurried\"","held":0,"more":false,"focus":"rate","V":[5]}
+Tab 3                                  {"#bg":"0 fill 0 \"off\" told \"off\"","#rate":"40 fill 40 \"unhurried\" told \"unhurried\"","held":0,"more":false,"focus":"more","V":[]}
+Enter                                  {"#bg":"0 fill 0 \"off\" told \"off\"","#rate":"40 fill 40 \"unhurried\" told \"unhurried\"","held":0,"more":true,"focus":"more","V":[12]}
+Space                                  {"#bg":"0 fill 0 \"off\" told \"off\"","#rate":"40 fill 40 \"unhurried\" told \"unhurried\"","held":0,"more":false,"focus":"more","V":[8]}
+Escape                                 {"#bg":"0 fill 0 \"off\" told \"off\"","#rate":"40 fill 40 \"unhurried\" told \"unhurried\"","held":0,"more":false,"focus":"menu","V":[8]}
+errors                                 []

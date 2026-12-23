@@ -1,0 +1,16 @@
+# The look of esc, for the board of apcanario/toolkit (ui/gallery/). The app reads parts.css alone.
+name = "esc"
+line = "A generative handpan that plays slow music for a break."
+live = "https://apcanario.github.io/esc/"
+source = "https://github.com/apcanario/esc"
+case = "esc"
+tokens = "../design/tokens.json"
+page = ["../tokens.css", "../style.css"]   # what parts.css stands on: the values, the fonts, the reset, the palette slots
+
+# The app does not have these: what the board shows of them is drawn for the board (the same key as in ui/fronts/ there).
+[new]
+modes = ["light"]
+parts = ["switch", "tabs", "row", "pager", "field", "toast"]
+
+[not_shown]
+traits = ["11 haptic patterns", "the canvas scenes of See", "the nine palettes", "the pan, the halo and the breath ring: they are no part"]

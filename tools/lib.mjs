@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
-const FILES = ['core.js', 'choice.js', 'sheet.js', 'lib.css'];
+const FILES = ['core.js', 'choice.js', 'sheet.js', 'slider.js', 'lib.css'];
 const clone = process.argv[2]; if (!clone) throw new Error('node tools/lib.mjs <clone of apcanario/toolkit>');
 const git = (...a) => execFileSync('git', ['-C', clone, ...a]);
 const commit = git('rev-parse', 'HEAD').toString().trim(), dir = new URL('../lib/', import.meta.url), files = {};

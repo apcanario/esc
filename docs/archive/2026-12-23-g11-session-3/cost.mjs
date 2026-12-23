@@ -1,0 +1,9 @@
+// The work of one step of a slider, with nothing else going on: 600 steps, 8 rounds, the versions in turn.
+import { createRequire } from 'node:module'; const { chromium } = createRequire(process.cwd() + '/x.js')('playwright-core');
+import { createServer } from 'node:http'; import { readFileSync } from 'node:fs';
+const T = { html: 'text/html', css: 'text/css', js: 'text/javascript', woff2: 'font/woff2' }, br = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }), P = [];
+for (const a of process.argv.slice(2)) { const [name, root] = a.split('='); const srv = createServer((q, s) => { const p = new URL(q.url, 'http://x').pathname.slice(1) || 'index.html'; try { const b = readFileSync(`${root}/${p}`); s.writeHead(200, { 'content-type': T[p.split('.').pop()] ?? 'audio/mpeg' }).end(b); } catch { s.writeHead(404).end(); } }); await new Promise(r => srv.listen(0, r));
+  const p = await br.newPage({ viewport: { width: 390, height: 844 } }); await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`); await p.waitForTimeout(300); await p.click('#menu'); await p.waitForTimeout(400); P.push({ name, p, srv, js: [], all: [] }); }
+for (let i = 0; i < 9; i++) for (const x of i % 2 ? [...P].reverse() : P) { await x.p.bringToFront(); const [js, all] = await x.p.evaluate(async () => { const i = document.querySelector('#rate'); let js = 0; const t = performance.now(); for (let k = 0; k < 600; k++) { i.value = k % 100; const a = performance.now(); i.dispatchEvent(new Event('input', { bubbles: true })); await null; await null; js += performance.now() - a; void i.offsetWidth; } return [js / 600, (performance.now() - t) / 600]; }); if (i) { x.js.push(js); x.all.push(all); } }
+const mid = a => a.sort((p, q) => p - q)[a.length >> 1].toFixed(3);
+for (const x of P) { console.log(x.name.padEnd(8), 'ms for one step: script', mid(x.js), '| with style and layout', mid(x.all)); x.srv.close(); } await br.close();

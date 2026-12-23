@@ -1,6 +1,6 @@
 // Planted faults: a change of the app that a person could see or feel. `npm run front -- plant` puts each one in the app that
 // the test serves (never on the disk) and looks if the record finds it. see: states to look at; feel: cases of behaviour.
-const css = (from, to) => ({ 'style.css': t => t.replace(from, to) }), add = rule => ({ 'style.css': t => `${t}\n${rule}\n` });
+const css = (from, to) => ({ 'front/parts.css': t => t.replace(from, to) }), add = rule => ({ 'style.css': t => `${t}\n${rule}\n` });
 const token = (from, to) => ({ 'tokens.css': t => t.replace(from, to) }), main = (from, to) => ({ 'engine/main.js': t => t.replace(from, to) });
 export const PLANTS = [
   { name: 'a chip is 1 px higher', files: css('padding:12px 0;font-size', 'padding:12px 0 13px;font-size'), see: ['p390 home'] },
@@ -14,7 +14,7 @@ export const PLANTS = [
   { name: 'the focus mark of a chip is gone', files: add('.chips button:focus-visible{outline:0}'), see: ['p390 focus-chip'] },
   { name: 'a hover rule for a mouse', files: add('@media (hover:hover){.chips button:hover{border-color:#fff}}'), see: ['desk hover-mood'] },
   { name: 'a rule for wide screens alone', files: add('@media (min-width:700px){#sheet{padding-top:17px}}'), see: ['tablet sheet'] },
-  { name: 'reduced motion slides the mode bar', files: css('.seg .thumb,#go .tri,#go .bars{transition:opacity', '#go .tri,#go .bars{transition:opacity'), see: ['p390 low-mode-sliding'] },
+  { name: 'reduced motion slides the mode bar', files: css('.seg .thumb,.go .tri,.go .bars{transition:opacity', '.go .tri,.go .bars{transition:opacity'), see: ['p390 low-mode-sliding'] },
   { name: 'the thumb of a slider springs back in 300 ms', files: css('transition:transform var(--motion-release)}\ninput[type=range]::-moz', 'transition:transform 300ms}\ninput[type=range]::-moz'), feel: ['slider: a hold'] },
   { name: 'one palette colour, one step', files: { 'engine/theme.js': t => t.replace("'#5a4fa6'", "'#5a4fa7'") }, see: ['p390 palette-dusk'] },
   { name: 'the drawing of the eye', files: { 'index.html': t => t.replace('M2 12c2.6-4.4', 'M2 12c2.6-4.6') }, see: ['p390 home'] },
@@ -25,6 +25,9 @@ export const PLANTS = [
   { name: 'the light over a chosen chip is gone', files: main('if (on && !was && ready) sweep(x);', ''), feel: ['chips: scene'] },
   { name: 'the focus goes out of the sheet', files: { 'lib/sheet.js': t => t.replace("e.key !== 'Tab'", 'true') }, feel: ['sheet: Tab from'] },
   { name: 'a second tap on the chosen one does not vibrate', files: main('[role=radio][aria-checked=true]', '[role=none]'), feel: ['chips: a second tap'] },
+  { name: 'the fill of a slider stops 1 % before the thumb', files: css('var(--slider-fill) calc(var(--at)*100%)', 'var(--slider-fill) calc(var(--at)*99%)'), see: ['p390 slider-middle'] },
+  { name: 'the fill does not follow the finger', files: { 'lib/slider.js': t => t.replace('input(e)', 'change(e)') }, feel: ['slider: a drag from'] },
+  { name: 'a slider says its number and not its word', files: main("'aria-valuetext', w", "'aria-valuetext', $('#' + id).value"), feel: ['slider: the word'] },
   // found by a fresh reader who tried to break the proof, and not seen before the repair
   { name: 'leaving Breathe does not end the card', files: main('stopNeed(); // Breathe always', '// Breathe always'), feel: ['breathe: a card, then another'] },
   { name: 'chips vibrate again after each opening', files: main('told(true);', "told(true); sheet.addEventListener('click', () => { if (sheet.n++) buzz('tap'); }); sheet.n ??= -2;"), feel: ['sheet: opened three'] },

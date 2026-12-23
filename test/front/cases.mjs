@@ -100,7 +100,7 @@ export const CASES = [
   { name: 'low motion: the sheet, More, a chip, a mode', low: true, go: async r => { await r.tap('#mode [data-mode=play]'); await openMore(r); await r.tap(nth('#sEnd', 2)); await r.tap('#more'); await r.tap('#done'); } },
   // ---- what a screen reader is told ----
   { name: 'names: the home screen', fault: 'eight tone fields have no name', go: r => r.tree() },
-  { name: 'names: the sheet', fault: 'the value of a slider is a bare number', go: async r => { await openMore(r); await r.tree(); } },
+  { name: 'names: the sheet', go: async r => { await openMore(r); await r.tree(); } },
   { name: 'names: the cards and the ring', go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.tree(); await r.tap('#needs [data-need=panic]'); await r.tree(); } },
 ];
 
@@ -150,9 +150,10 @@ async function play(b, url, { name, fault, go, ...how }, names) {
     // the browser itself measures a long press, on real time
     press: async (s, ms) => { await a.down(s); await new Promise(done => { setTimeout(done, ms); }); await a.up(); await after(`press ${s} for ${ms / 1000} s and let go`, 400); },
     button: async (s, button) => { await a.move(s); await a.page.mouse.down({ button }); await a.page.mouse.up({ button }); await a.page.evaluate(() => window.__still.frames()); await after(`${button} button on ${s}`, 400); },
-    words: async (s, w) => { const seen = await a.page.evaluate(([q, o]) => { const i = document.querySelector(q), list = []; for (let v = 0; v <= 100; v++) { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); const x = document.querySelector(o).textContent; if (!list.length || !list.at(-1).endsWith(` ${x}`)) list.push(`${v} ${x}`); } return list; }, [s, w]); await a.log(); await after(`${s} from 0 to 100: ${seen.join(', ')}`, 0); },
+    words: async (s, w) => { const seen = await a.page.evaluate(([q, o]) => { const i = document.querySelector(q), list = []; let told = true; for (let v = 0; v <= 100; v++) { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); const x = document.querySelector(o).textContent; told &&= i.getAttribute('aria-valuetext') === x; if (!list.length || !list.at(-1).endsWith(` ${x}`)) list.push(`${v} ${x}`); } if (told) list.push('a screen reader is told the same words'); return list; }, [s, w]); await a.log(); await after(`${s} from 0 to 100: ${seen.join(', ')}`, 0); },
     place: s => a.page.evaluate(q => { const x = document.querySelector(q).getBoundingClientRect(); return [x.x + x.width / 2, x.y + x.height / 2]; }, s),
-    reload: async () => { await a.reload(); await after('reload', 0); }, tree: async () => { out.push(...(await a.page.locator('body').ariaSnapshot()).split('\n').map(l => `    ${l}`)); } };
+    reload: async () => { await a.reload(); await after('reload', 0); }, tree: async () => { out.push(...(await a.page.locator('body').ariaSnapshot()).split('\n').map(l => `    ${l}`)); // the tree prints the number of a slider and not its words
+      out.push(...await a.page.evaluate(() => [...document.querySelectorAll('[aria-valuetext]')].filter(x => x.checkVisibility({ visibilityProperty: true })).map(x => `    ${x.ariaLabel} is told as "${x.getAttribute('aria-valuetext')}"`))); } };
   try { await go(r); return out.join('\n'); } catch (e) { throw new Error(`case "${name}": ${e.message}`); } finally { await a.close(); }
 }
 /** The behaviour of the app as text. only: the cases whose name begins with one of these. */

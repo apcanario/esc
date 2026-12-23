@@ -4,6 +4,45 @@
 - With a keyboard, the arrow keys move in each row of choices, and Tab goes from row to row.
 - A screen reader says which mood, mode and setting is chosen.
 - With a keyboard, the focus stays in the open settings.
+- A screen reader says the word of each slider ("present", "unhurried"), not a bare number.
+
+## 2026-12-23 · the look of the parts moves to `front/` (restructure step G11, session 3 of 3, commit C)
+
+Model: Claude Opus 5.6, the same session as commits A and B. A move only: the app looks as before, with its faults.
+
+- **`front/parts.css`**: the rules of the parts, out of `style.css`: 85 of 140 rules, 47 of them on an id. Each id is a class now. `style.css` keeps the page, the pan, the breath guide and See. The page loads both.
+- **`front/markup/`** (six parts), `roles.json`, `app.toml`: for the board of the toolkit and for a reader; the site does not get them. `test/look.test.mjs` holds them to the app: no id in `parts.css`, no class that the app does not have, no class with no place.
+- **No `front/gallery.css`.** The board needs a change that cannot be tested from here: it reads one `components.css`, the tokens on `:host`, and all twelve parts in two modes.
+- Proof: `npm run front` equal at the first run, 388 states, 388 pictures, 90 cases, no new rule in `known.json`. An id is stronger than a class, so eight forced states of each button were compared too (chosen, pressed, off): 8,480 styles, 0 differ. Two selectors have `button` in front for this: without it a chosen round button is lighter while it is pressed. No state of the proof holds that one.
+- **An update from the live version** works in each of the ten ways that were tried, offline too: `docs/archive/2026-12-23-g11-session-3/update.txt`. The one stamp covers `front/parts.css`.
+- **A page that is older than the script** would have lost its whole look, not a part of it. It asks for itself again, and when the server's own cache still gives the old one, it asks one time with `?new`, and takes that word out of the address.
+- **A fresh agent** of the same model looked for a difference that a person can feel, in real time and in 60 states made by chance (about 64,000 comparisons): none in normal use, so no repair. Two edges: a browser that puts back an old value of the pace slider now shows the fill at the thumb (before: at 30), and the word is wrong in both, a fault of today that was simulated and not seen in Chromium; and the first paint waits for one more CSS file, which shows only when that file alone is slow.
+- Ruling: one case stays open. When only `style.css` is gone from a browser's cache, in the ten minutes in which the old page and the old script are in it, the old page has no look until the next load. Cost if wrong: a broken page for ten minutes after a deploy, for few people.
+- Ruling: `.sheet` is written `dialog.sheet`, because `body.sheet` says that it is open. Cost if wrong: a rename.
+- Not verified: Pages itself (it cannot be reached from here); the APK; a phone.
+
+## 2026-12-23 · More stays as it is: `disclosure` tried and dropped (restructure step G11, session 3 of 3, commit B)
+
+Model: Claude Opus 5.6, the same session as commit A. No file of the app changed.
+
+- **Tried in a throwaway copy, then dropped.** 22 lines go, 25 come, and 16 of the library. A part of the proof (30 states, 32 cases): each state differs, 20,796 values, and 13 cases of behaviour. None of them repairs a fault.
+- **Why it gives nothing here:** More folds in 0.2 s before it closes. So the app must refuse the change of the library and write `open` itself. What is left of the part is one event, where a `click` is today.
+- **What it costs:** the closed box has a size that nobody sees, so `known.json` needs one rule for all that is in it, and the proof is blind there in each state. `summary` is no button: seven rules of the press, two lists in the script, the text and the forced colours must name it.
+- **A trap that the map did not name:** `partchange` goes up from More to the sheet, whose own listener expects an item. It stopped with an error.
+- The patch and the output: `docs/archive/2026-12-23-g11-session-3/disclosure-trial.*`.
+- Ruling: More stays a button and a box. Cost if wrong: about an hour; the patch is there.
+
+## 2026-12-23 · the two sliders on the behaviour library (restructure step G11, session 3 of 3, commit A)
+
+Model: Claude Opus 5.6, a worker session of the restructure run. No row: the run's direct instruction. Nothing that a person sees or feels changes, but for the fault that the library repairs.
+
+- **`slider`**: Background and pace of change. `lib/slider.js` writes the place of a slider, `--at` from 0 to 1, in place of `--p`. The app keeps the vibration at each tenth, the glow and the two words. `lib/` is taken at 0f12ff4; the three files that were there did not change.
+- **Repaired by it:** a screen reader says the word of a slider. The app writes `aria-valuetext` itself, one line: the library reads the word only from an element inside the part, and esc has it in the heading above. A wrapper would have moved the names of ten places in the proof.
+- **The double work of a slider is gone.** Session 2 left it: each step wrote the title, the line under it and both words again, the library heard each write, and looked at the nine rows of choices in the settings. Now only a word that is new is written. One step: 0.16 ms before the library, 0.26 ms on main, 0.13 ms now. One slow drag: 486 to 495 looks at a row before, 36 now. Frames, the fill under the finger and the calls to the sound (one for each step of Background, none for pace) are as before or better: `docs/archive/2026-12-23-g11-session-3/slide.txt`.
+- Proof: `npm run front` equal, 388 states, 388 pictures, 90 cases, no new rule in `known.json`. `behaviour.txt`, by hand: two lines changed, two are new, and the block of the names lost its FAULT. The proof was blind for this repair, because the browser's tree prints the number and not the word: it asks for the word now. Three new planted faults, all found.
+- A page that is older than the script asks for itself again: the check looks for the parts of the sliders now.
+- Ruling: the title is written only when the mood or the question changes. Cost if wrong: one condition.
+- Not verified: a phone; a real screen reader; Safari and Firefox.
 
 ## 2026-12-23 · the settings sheet on the behaviour library (restructure step G11, session 2 of 3, commit B)
 

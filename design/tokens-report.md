@@ -78,13 +78,13 @@ The kit is `ui/` of `apcanario/toolkit` (`contract.json`). A name with an equal 
 
 63 tokens. The kit's names with no value in esc: `--ks-on-accent`, `--ks-danger`, `--k-hit` and the focus ring (esc has no text on its accent, no error, no least size of a control, and the browser's own focus ring).
 
-Not tokens: `--p`, `--n` and `--i` (the slider's place, the count and the place of the mode bar). `engine/main.js` sets them; they are state.
+Not tokens: `--at`, `--n` and `--i` (the slider's place, the count and the place of the mode bar). `lib/slider.js` sets the first, `engine/main.js` the others; they are state.
 
 ## The palettes are data
 
 The nine palettes of `engine/theme.js` stay there. The user picks one, a mood picks one, the scenes draw with them, and `test/theme.test.mjs` proves them. They are not design values of the page. The token file holds only the six slots (`c1` to `c4`, `b1`, `b2`) with the values before the script runs, which are Lagoon. An `@property` rule cannot read a token, so `style.css` states these six again; `test/tokens.test.mjs` fails when the token file, the `@property` rules and Lagoon differ.
 
-## Values that stay in style.css
+## Values that stay in style.css (and in front/parts.css, since 2026-12-23)
 
 79 distinct values that equal no token (143 before). `extract.py` finds them; its count of lengths does not see a padding that happens to equal a token, for example the 12 px of the `next` button.
 

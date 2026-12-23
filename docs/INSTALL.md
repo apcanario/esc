@@ -37,4 +37,4 @@ The site (https://apcanario.github.io/esc/) runs in the browser with the browser
 
 ## How it is built
 
-`npm run build` copies `index.html`, `tokens.css`, `style.css`, `engine/`, `fonts/` and `audio/` into `dist/` (`tools/build.mjs`); GitHub Pages serves `dist/`, and `npm run build:android` (`cap sync android`) wraps it into `android/`. The workflow `.github/workflows/apk.yml` builds `assembleDebug` with Java 21 and Android SDK 36, checks that the APK holds the vibration permission, and puts the APK on the release `latest`. The method is the one of `apcanario/rdr`.
+`npm run build` copies `index.html`, `tokens.css`, `style.css`, `front/parts.css`, `lib/`, `engine/`, `fonts/` and `audio/` into `dist/` (`tools/build.mjs`); GitHub Pages serves `dist/`, and `npm run build:android` (`cap sync android`) wraps it into `android/`. The workflow `.github/workflows/apk.yml` builds `assembleDebug` with Java 21 and Android SDK 36, checks that the APK holds the vibration permission, and puts the APK on the release `latest`. The method is the one of `apcanario/rdr`.

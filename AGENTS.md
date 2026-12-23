@@ -34,6 +34,7 @@ Plain JavaScript modules and the Web Audio API. Canvas 2D for the visuals. No fr
 
 ## Rules
 - `lib/` is a copy (`lib/lock.json`). Never edit it here: change it in `apcanario/toolkit`, then `node tools/lib.mjs <clone>`. A part of it takes `data-part` and `data-el`; the state is in ARIA, and the app listens to `partchange`.
+- `front/parts.css` is the look of the parts, `style.css` that of the page. No rule in `front/` names an id. A new class of a part goes in `front/markup/` too (`test/look.test.mjs`).
 - Lean is the point. rdr's rule applies: a new number in an existing formula goes in; a new formula is a new module, or it waits.
 - One breath clock (`engine/breath.js`) drives the melody, the ambient swell, the visuals and the guide. Nothing keeps its own timer for a breath.
 - Pure modules (`gen.js`, `breath.js`, each scene's maths) have no audio, no DOM and no clock. Random choices in them come from the seed, never `Math.random()`.

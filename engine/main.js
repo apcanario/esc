@@ -9,6 +9,7 @@ import { PALETTES, colours, slots } from './theme.js';
 import { Visual, sceneFor, NOTES } from './visual.js';
 import '../lib/choice.js';
 import '../lib/sheet.js';
+import '../lib/slider.js';
 import { mount, set } from '../lib/core.js';
 
 const $ = s => document.querySelector(s);
@@ -283,6 +284,9 @@ function endSession() { // the ring rests and shows "again"; the sound continues
 }
 const rateWord = r => (r < 0.2 ? 'still' : r < 0.45 ? 'unhurried' : r < 0.7 ? 'moving' : 'restless');
 const bgWord = v => (v === 0 ? 'off' : v < 35 ? 'faint' : v < 60 ? 'soft' : v < 85 ? 'present' : 'full');
+// Write only new words: a slider calls render() for each step, and the library looks again at each part that is written in.
+const say = (sel, w) => { const el = $(sel); if (el.textContent !== w) el.textContent = w; };
+const word = (id, w) => { say(`#${id}Word`, w); set($('#' + id), 'aria-valuetext', w); }; // of a slider: for the eye and for a screen reader
 function render() {
   const m = mood(), b = document.body;
   b.dataset.mood = S.mood; b.dataset.mode = S.mode; b.dataset.layout = S.layout; b.classList.toggle('playing', S.playing);
@@ -295,11 +299,12 @@ function render() {
   slots(col.c).forEach((c, i) => b.style.setProperty('--c' + (i + 1), c)); col.b.forEach((c, i) => b.style.setProperty('--b' + (i + 1), c));
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', col.b[0]);
   const ask = S.mode === 'breathe', head = ask ? 'need' : S.mood; // Breathe asks one question
-  $('#title').innerHTML = ask ? 'What do you <i>need?</i>' : `${m.title[0]} <i>${m.title[1]}</i>`;
+  if (shownMood !== head) $('#title').innerHTML = ask ? 'What do you <i>need?</i>' : `${m.title[0]} <i>${m.title[1]}</i>`;
   b.dataset.need = S.need ? (S.done ? 'done' : 'run') : '';
   if (ready && shownMood !== head) fx($('#title'), still.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 300);
-  shownMood = head; $('#sub').textContent = `${m.scale} · ${scale().kind}`;
-  $('#ding span').textContent = NAMES[scale().ding % 12]; $('#rateWord').textContent = rateWord(S.rate); $('#bgWord').textContent = bgWord(C.bg);
+  shownMood = head; say('#sub', `${m.scale} · ${scale().kind}`);
+  say('#ding span', NAMES[scale().ding % 12]);
+  word('rate', rateWord(S.rate)); word('bg', bgWord(C.bg));
   if (!S.playing) $('#halo').className = '';
   const mark = (x, on, state = 'aria-checked') => { x.classList.toggle('on', on); set(x, state, on); }; // set: only when it is another value
   const select = (x, on, state) => { const was = x.classList.contains('on'); mark(x, on, state); if (on && !was && ready) sweep(x); };
@@ -336,14 +341,14 @@ function init() {
   $('#mode').addEventListener('partchange', e => { S.mode = key(e, 'mode');
     stopNeed(); // Breathe always opens on the four cards; leaving it ends a card
     render(); buzz('state'); });
-  // slider: the thumb grows and the fill glows while held; one short vibration for each 10 % crossed
+  // slider: the library writes its place, --at (lib/slider.js); the thumb grows and the fill glows while held; one short vibration for each 10 % crossed
   const bind = (box, input, on) => { let tenth = Math.floor(input.value / 10);
-    input.addEventListener('input', e => { const v = +e.target.value; box.style.setProperty('--p', v + '%'); on(v); render();
+    input.addEventListener('input', e => { const v = +e.target.value; on(v); render();
       if (Math.floor(v / 10) !== tenth) { tenth = Math.floor(v / 10); buzz('step'); } });
     input.addEventListener('pointerdown', () => box.classList.add('held')); };
   bind($('#slider'), $('#rate'), v => { S.rate = v / 100; });
   // Background (SPEC §14): one level for all ambient layers; saved
-  $('#bg').value = C.bg; $('#bgSlider').style.setProperty('--p', C.bg + '%');
+  $('#bg').value = C.bg;
   bind($('#bgSlider'), $('#bg'), v => { C.bg = v; save(C); amb?.level(v); });
   $('#next').addEventListener('click', () => { stream?.skip(); buzz('tap'); });
   $('#go').addEventListener('click', () => { const was = S.playing; was ? pause() : play(true); buzz(was ? 'pause' : 'play'); ring($('#go')); });
@@ -357,7 +362,7 @@ function init() {
     arm();
   }, true);
   buildSheet(chip, key);
-  // press and release: the pressed control sinks; it springs back on release (style.css)
+  // press and release: the pressed control sinks; it springs back on release (front/parts.css)
   const held = new Map();
   addEventListener('pointerdown', e => { const b = e.target.closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
   for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); document.querySelectorAll('.slider.held').forEach(x => x.classList.remove('held')); }, true);
@@ -367,6 +372,9 @@ function init() {
   console.log('release: page ready'); // the first screen is drawn (scripts/release/smoke.sh reads it)
   void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade
 }
-// A page from the browser's cache that is older than this file has no parts: ask for it again, one time.
-if (!$('#sheet[data-part]') && performance.getEntriesByType('navigation')[0]?.type !== 'reload') location.reload(); else init();
+// A page from a cache that is older than this file has not the classes of front/parts.css: ask for it again, one time. When the
+// server's own cache still gives the old one, ask with an address that no cache knows, one time too.
+const old = !$('dialog.sheet') && location.search !== '?new';
+if (old) performance.getEntriesByType('navigation')[0]?.type === 'reload' ? location.replace('?new') : location.reload();
+else { init(); if (location.search === '?new') history.replaceState(null, '', location.pathname); }
 if (new URLSearchParams(location.search).get('capture') === '1') import('./capture.js').then(m => m.start({ S, vis, look, mood, render, ahead: AHEAD })); // a recording tool
