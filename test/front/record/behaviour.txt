@@ -1,0 +1,2282 @@
+## mood: a tap on each
+- tap #moods button:nth-child(2)
+    vibrates 10
+    mood: Calm -> Relax
+    title: Slow water -> Low tide
+    sub: D Kurd · natural minor -> D Celtic · minor, six notes
+    focus: nothing -> #moods/1
+    theme: #0b3558 -> #12285e
+    moves #moods/0::after opacity 260ms ease · #moods/0::before opacity 260ms ease · #moods/1 scale 120ms ease-out · #moods/1/0/0 sweep · #moods/1::after opacity 120ms ease · #moods/1::after opacity 260ms ease · #moods/1::before opacity 120ms ease · #moods/1::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #moods button:nth-child(3)
+    vibrates 10
+    mood: Relax -> Happy
+    title: Low tide -> First light
+    sub: D Celtic · minor, six notes -> D SaBye · major
+    focus: #moods/1 -> #moods/2
+    theme: #12285e -> #2a1040
+    moves #moods/1::after opacity 260ms ease · #moods/1::before opacity 260ms ease · #moods/2 scale 120ms ease-out · #moods/2/0/0 sweep · #moods/2::after opacity 120ms ease · #moods/2::after opacity 260ms ease · #moods/2::before opacity 120ms ease · #moods/2::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #moods button:nth-child(4)
+    vibrates 10
+    mood: Happy -> Energy
+    title: First light -> Desert wind
+    sub: D SaBye · major -> D Hijaz · Middle Eastern
+    focus: #moods/2 -> #moods/3
+    theme: #2a1040 -> #1c1a40
+    moves #moods/2::after opacity 260ms ease · #moods/2::before opacity 260ms ease · #moods/3 scale 120ms ease-out · #moods/3/0/0 sweep · #moods/3::after opacity 120ms ease · #moods/3::after opacity 260ms ease · #moods/3::before opacity 120ms ease · #moods/3::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #moods button:nth-child(5)
+    vibrates 10
+    mood: Energy -> Mystic
+    title: Desert wind -> Quiet dawn
+    sub: D Hijaz · Middle Eastern -> D Akebono · Japanese, five notes
+    focus: #moods/3 -> #moods/4
+    theme: #1c1a40 -> #0a2433
+    moves #moods/3::after opacity 260ms ease · #moods/3::before opacity 260ms ease · #moods/4 scale 120ms ease-out · #moods/4/0/0 sweep · #moods/4::after opacity 120ms ease · #moods/4::after opacity 260ms ease · #moods/4::before opacity 120ms ease · #moods/4::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #moods button:nth-child(6)
+    vibrates 10
+    mood: Mystic -> Sleep
+    title: Quiet dawn -> Night swell
+    sub: D Akebono · Japanese, five notes -> F Low Pygmy · five notes
+    focus: #moods/4 -> #moods/5
+    theme: #0a2433 -> #05070d
+    moves #moods/4::after opacity 260ms ease · #moods/4::before opacity 260ms ease · #moods/5 scale 120ms ease-out · #moods/5/0/0 sweep · #moods/5::after opacity 120ms ease · #moods/5::after opacity 260ms ease · #moods/5::before opacity 120ms ease · #moods/5::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #moods button:nth-child(1)
+    vibrates 10
+    mood: Sleep -> Calm
+    title: Night swell -> Slow water
+    sub: F Low Pygmy · five notes -> D Kurd · natural minor
+    focus: #moods/5 -> #moods/0
+    theme: #05070d -> #0b3558
+    moves #moods/0 scale 120ms ease-out · #moods/0/0/0 sweep · #moods/0::after opacity 120ms ease · #moods/0::after opacity 260ms ease · #moods/0::before opacity 120ms ease · #moods/0::before opacity 260ms ease · #moods/5::after opacity 260ms ease · #moods/5::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #moods button:nth-child(1)
+    vibrates 10
+    moves #moods/0 scale 120ms ease-out
+
+## mood: a tap while the music plays
+- tap #go
+    vibrates 20 after the sound
+    sound: off -> plays
+    focus: nothing -> #go
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 177 calls, 7902f2b446
+- tap #moods button:nth-child(4)
+    vibrates 10 after the sound
+    mood: Calm -> Energy
+    title: Slow water -> Desert wind
+    sub: D Kurd · natural minor -> D Hijaz · Middle Eastern
+    focus: #go -> #moods/3
+    theme: #0b3558 -> #1c1a40
+    moves #moods/0::after opacity 260ms ease · #moods/0::before opacity 260ms ease · #moods/3 scale 120ms ease-out · #moods/3/0/0 sweep · #moods/3::after opacity 120ms ease · #moods/3::after opacity 260ms ease · #moods/3::before opacity 120ms ease · #moods/3::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    audio 9 calls, 0f925b1c17
+- tap #moods button:nth-child(4)
+    vibrates 10 after the sound
+    moves #moods/3 scale 120ms ease-out
+    audio 89 calls, 87130d6eee
+
+## mode: a tap on each, and on the chosen one
+- tap #mode [data-mode=play]
+    vibrates 15
+    mode: Listen -> Play
+    focus: nothing -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out
+- tap #mode [data-mode=play]
+    vibrates 10
+    moves #mode/2 scale 120ms ease-out
+- tap #mode [data-mode=breathe]
+    vibrates 15
+    mode: Play -> Breathe
+    title: Slow water -> What do you need?
+    focus: #mode/2 -> #mode/3
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/2 opacity 280ms ease · #mode/3 opacity 280ms ease · #mode/3 scale 120ms ease-out · #needs opacity+transform 320ms ease · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #title title in
+- tap #mode [data-mode=listen]
+    vibrates 15
+    mode: Breathe -> Listen
+    title: What do you need? -> Slow water
+    focus: #mode/3 -> #mode/1
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/1 scale 120ms ease-out · #mode/3 opacity 280ms ease · #needs opacity+transform 320ms ease · #needs visibility 0ms after 320ms ease · #pan opacity+scale 320ms ease · #title title in
+- tap #mode [data-mode=listen]
+    vibrates 10
+    moves #mode/1 scale 120ms ease-out
+
+## play: on, off, on
+- tap #go
+    vibrates 20 after the sound
+    sound: off -> plays
+    focus: nothing -> #go
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 177 calls, 7902f2b446
+- tap #go
+    vibrates [10,40,10] after the sound
+    sound: plays -> off
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease
+    wake off
+    audio 9 calls, f5fb409b1e
+- wait 2 s
+    audio 1 calls, f516e6c264
+- tap #go
+    vibrates 20 after the sound
+    sound: off -> plays
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 101 calls, 3374c157f5
+
+## pan: a tap on a field, on the ding, between them
+- tap #pan [data-n="3"]
+    vibrates 16 after the sound
+    moves #pan/4 scale 120ms ease-out
+    notes light up 4 places
+    audio 112 calls, 3646e73f63
+- tap #ding
+    vibrates 22 after the sound
+    moves #ding scale 120ms ease-out · #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
+    notes light up 4 places
+    audio 80 calls, 7c8ccf8c95
+- tap #pan at 0.5,0.3
+
+## pan: Slide, a finger over the bands
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sPad button:nth-child(2)
+    vibrates 10
+    pad: Tap -> Slide
+    focus: #more -> #sPad/1
+    moves #sPad/0::after opacity 260ms ease · #sPad/0::before opacity 260ms ease · #sPad/1 scale 120ms ease-out · #sPad/1/0/0 sweep · #sPad/1::after opacity 120ms ease · #sPad/1::after opacity 260ms ease · #sPad/1::before opacity 120ms ease · #sPad/1::before opacity 260ms ease
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #sPad/1 -> #menu
+    scrolled: yes -> no
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #mode [data-mode=play]
+    vibrates 15
+    mode: Listen -> Play
+    focus: #menu -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #slide opacity+scale 320ms ease · #slide visibility 0ms after 320ms ease
+- press #slide at 0.5,0.05
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 112 calls, 1045b0a9a3
+- move to #slide at 0.5,0.15
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, b6f9d74826
+- move to #slide at 0.5,0.17
+- move to #slide at 0.5,0.3
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, ed18544ed0
+- move to #slide at 0.5,0.95
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 80 calls, 68c168ed9e
+- let go
+
+## breathe: a card, its phases, the ring stops it
+- tap #mode [data-mode=breathe]
+    vibrates 15
+    mode: Listen -> Breathe
+    title: Slow water -> What do you need?
+    focus: nothing -> #mode/3
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/3 opacity 280ms ease · #mode/3 scale 120ms ease-out · #needs opacity+transform 320ms ease · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #title title in
+- tap #needs [data-need=panic]
+    vibrates 10 before the sound
+    sound: off -> plays
+    need: - -> run
+    word:  -> small in
+    left:  -> Panic · 5:00 left
+    focus: #mode/3 -> nothing
+    moves #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #guide opacity 320ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out · #needs opacity+transform 320ms ease · #needs visibility 0ms after 320ms ease · #needs/0 scale 120ms ease-out · #needs/0::after opacity 120ms ease · #needs/0::before opacity 120ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease
+    notes light up 8 places
+    wake on
+    audio 249 calls, 74132e27f5
+- wait 9 s
+    vibrates 2 times: 15
+    left: Panic · 5:00 left -> Panic · 4:51 left
+    moves #halo opacity 4000ms ease · #halo opacity 6000ms ease · #halo transform 3615.037072957347ms ease-in-out · #halo transform 4000ms ease-in-out
+    notes light up 38 places
+    audio 2146 calls, d2124d285b
+- tap #gring
+    vibrates 10 before the sound
+    need: run -> -
+    word: small in -> 
+    left: Panic · 4:51 left -> 
+    moves #gring scale 120ms ease-out · #guide opacity 320ms ease · #guide visibility 0ms after 320ms ease · #needs opacity+transform 320ms ease
+    notes light up 16 places
+    audio 329 calls, 4b9b58302f
+
+## breathe: to the end, then again
+- tap #mode [data-mode=breathe]
+    vibrates 15
+    mode: Listen -> Breathe
+    title: Slow water -> What do you need?
+    focus: nothing -> #mode/3
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/3 opacity 280ms ease · #mode/3 scale 120ms ease-out · #needs opacity+transform 320ms ease · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #title title in
+- tap #needs [data-need=calm]
+    vibrates 10 before the sound
+    sound: off -> plays
+    need: - -> run
+    word:  -> in
+    left:  -> Calm down · 5:00 left
+    focus: #mode/3 -> nothing
+    moves #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #guide opacity 320ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out · #needs opacity+transform 320ms ease · #needs visibility 0ms after 320ms ease · #needs/1 scale 120ms ease-out · #needs/1::after opacity 120ms ease · #needs/1::before opacity 120ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease
+    notes light up 8 places
+    wake on
+    audio 395 calls, fe03410c35
+- wait 301 s
+    vibrates 90 times: 15
+    need: run -> done
+    word: in -> 
+    left: Calm down · 5:00 left -> Calm down
+    moves #halo opacity 4000ms ease · #halo opacity 6000ms ease · #halo transform 3926.049722815235ms ease-in-out · #halo transform 3974.3425459901455ms ease-in-out · #halo transform 3983.4176753249612ms ease-in-out · #halo transform 3984.9387162335624ms ease-in-out · #halo transform 3985.1875845746263ms ease-in-out · #halo transform 3985.228136087454ms ease-in-out · #halo transform 3985.234739224423ms ease-in-out · #halo transform 3985.235814316325ms ease-in-out · #halo transform 3985.2359893546163ms ease-in-out · #halo transform 3985.236017852937ms ease-in-out · #halo transform 3985.236022492801ms ease-in-out · #halo transform 3985.2360232482256ms ease-in-out · #halo transform 3985.236023371218ms ease-in-out · #halo transform 3985.2360233912427ms ease-in-out · #halo transform 3985.236023394503ms ease-in-out · #halo transform 3985.236023395034ms ease-in-out · #halo transform 3985.23602339512ms ease-in-out · #halo transform 3985.2360233951345ms ease-in-out · #halo transform 3985.2360233951363ms ease-in-out · #halo transform 5245.3830318785385ms ease-in-out · #halo transform 5245.383031878541ms ease-in-out · #halo transform 5245.38303187856ms ease-in-out · #halo transform 5245.383031878679ms ease-in-out · #halo transform 5245.383031879406ms ease-in-out · #halo transform 5245.38303188388ms ease-in-out · #halo transform 5245.383031911352ms ease-in-out · #halo transform 5245.383032080083ms ease-in-out · #halo transform 5245.3830331164445ms ease-in-out · #halo transform 5245.383039481835ms ease-in-out · #halo transform 5245.383078578443ms ease-in-out · #halo transform 5245.3833187119935ms ease-in-out · #halo transform 5245.384793620852ms ease-in-out · #halo transform 5245.393852381375ms ease-in-out · #halo transform 5245.449483609872ms ease-in-out · #halo transform 5245.7908643298015ms ease-in-out · #halo transform 5247.876083002211ms ease-in-out · #halo transform 5260.272799483616ms ease-in-out · #halo transform 5324.935365997485ms ease-in-out · #halo transform 5559.098126386674ms ease-in-out
+    notes light up 54 places
+    audio 52545 calls, 20736ef33c
+- tap #again
+    vibrates 10 before the sound
+    need: done -> run
+    word:  -> in
+    left: Calm down -> Calm down · 5:00 left
+    moves #again scale 120ms ease-out · #again::after opacity 120ms ease · #again::before opacity 120ms ease
+    notes light up 10 places
+    audio 190 calls, cd84e72c4d
+
+## breathe: Sleep, to the end
+- tap #mode [data-mode=breathe]
+    vibrates 15
+    mode: Listen -> Breathe
+    title: Slow water -> What do you need?
+    focus: nothing -> #mode/3
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/3 opacity 280ms ease · #mode/3 scale 120ms ease-out · #needs opacity+transform 320ms ease · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #title title in
+- tap #needs [data-need=sleep]
+    vibrates 10 before the sound
+    sound: off -> plays
+    need: - -> run
+    word:  -> in
+    left:  -> Sleep · 10:00 left
+    focus: #mode/3 -> nothing
+    theme: #0b3558 -> #05070d
+    moves #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #guide opacity 320ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out · #needs opacity+transform 320ms ease · #needs visibility 0ms after 320ms ease · #needs/3 scale 120ms ease-out · #needs/3::after opacity 120ms ease · #needs/3::before opacity 120ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    notes light up 8 places
+    wake on
+    audio 393 calls, 24ef9beb3b
+- wait 570 s
+    vibrates 114 times: 15
+    left: Sleep · 10:00 left -> Sleep · 0:30 left
+    moves #halo opacity 4000ms ease · #halo opacity 6000ms ease · #halo transform 3926.049722815235ms ease-in-out · #halo transform 3974.3425459901455ms ease-in-out · #halo transform 3983.4176753249612ms ease-in-out · #halo transform 3984.9387162335624ms ease-in-out · #halo transform 3985.1875845746263ms ease-in-out · #halo transform 3985.228136087454ms ease-in-out · #halo transform 3985.234739224423ms ease-in-out · #halo transform 3985.235814316325ms ease-in-out · #halo transform 3985.2359893546163ms ease-in-out · #halo transform 3985.236017852937ms ease-in-out · #halo transform 3985.236022492801ms ease-in-out · #halo transform 3985.2360232482256ms ease-in-out · #halo transform 3985.236023371218ms ease-in-out · #halo transform 3985.2360233912427ms ease-in-out · #halo transform 3985.236023394503ms ease-in-out · #halo transform 3985.236023395034ms ease-in-out · #halo transform 3985.23602339512ms ease-in-out · #halo transform 3985.2360233951345ms ease-in-out · #halo transform 3985.2360233951363ms ease-in-out · #halo transform 5245.3830318785385ms ease-in-out · #halo transform 5245.383031878541ms ease-in-out · #halo transform 5245.38303187856ms ease-in-out · #halo transform 5245.383031878679ms ease-in-out · #halo transform 5245.383031879406ms ease-in-out · #halo transform 5245.38303188388ms ease-in-out · #halo transform 5245.383031911352ms ease-in-out · #halo transform 5245.383032080083ms ease-in-out · #halo transform 5245.3830331164445ms ease-in-out · #halo transform 5245.383039481835ms ease-in-out · #halo transform 5245.383078578443ms ease-in-out · #halo transform 5245.3833187119935ms ease-in-out · #halo transform 5245.384793620852ms ease-in-out · #halo transform 5245.393852381375ms ease-in-out · #halo transform 5245.449483609872ms ease-in-out · #halo transform 5245.7908643298015ms ease-in-out · #halo transform 5247.876083002211ms ease-in-out · #halo transform 5260.272799483616ms ease-in-out · #halo transform 5324.935365997485ms ease-in-out · #halo transform 5559.098126386674ms ease-in-out
+    notes light up 52 places
+    audio 102407 calls, 44d125023e
+- wait 40 s
+    vibrates 6 times: 15
+    sound: plays -> off
+    need: run -> done
+    word: in -> 
+    left: Sleep · 0:30 left -> Sleep
+    moves #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #halo opacity 4000ms ease · #halo opacity 6000ms ease · #halo transform 3985.2360233951363ms ease-in-out · #halo transform 5245.3830318785385ms ease-in-out
+    notes light up 36 places
+    wake off
+    audio 5122 calls, a5bc66ad4c
+
+## see: the eye, a tap, a wait, the eye
+- tap #eye
+    vibrates 12
+    see: false/false -> true/true
+    moves #eye scale 120ms ease-out · #eye::after opacity 120ms ease · #eye::after opacity 260ms ease · #eye::before opacity 120ms ease · #eye::before opacity 260ms ease · #halo visibility 0ms after 320ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #pan opacity 320ms ease · #pan visibility 0ms after 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
+- tap at 5,300
+    see: true/true -> true/false
+    moves #moods opacity 320ms ease · #pan opacity 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #title opacity 320ms ease · body/1/0 opacity 320ms ease · body/1/5 opacity 320ms ease
+- wait 5.1 s
+    see: true/false -> true/true
+    moves #halo visibility 0ms after 320ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #pan opacity 320ms ease · #pan visibility 0ms after 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
+- tap at 5,300
+    see: true/true -> true/false
+    moves #moods opacity 172.00000000000003ms ease · #pan opacity 172.00000000000003ms ease · #scene opacity 172.00000000000003ms ease · #sub opacity 172.00000000000003ms ease · #title opacity 172.00000000000003ms ease · body/1/0 opacity 172.00000000000003ms ease · body/1/5 opacity 172.00000000000003ms ease
+- tap at 5,300
+    see: true/false -> true/true
+    moves #halo visibility 0ms after 320ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #pan opacity 320ms ease · #pan visibility 0ms after 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
+- tap at 5,300
+    see: true/true -> true/false
+    moves #moods opacity 320ms ease · #pan opacity 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #title opacity 320ms ease · body/1/0 opacity 320ms ease · body/1/5 opacity 320ms ease
+- tap #eye
+    vibrates 8
+    see: true/false -> false/false
+    focus: nothing -> #eye
+    moves #eye scale 120ms ease-out · #eye::after opacity 260ms ease · #eye::before opacity 260ms ease
+
+## see: with the sheet open the controls stay
+- tap #eye
+    vibrates 12
+    see: false/false -> true/true
+    moves #eye scale 120ms ease-out · #eye::after opacity 120ms ease · #eye::after opacity 260ms ease · #eye::before opacity 120ms ease · #eye::before opacity 260ms ease · #halo visibility 0ms after 320ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #pan opacity 320ms ease · #pan visibility 0ms after 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
+- tap at 5,300
+    see: true/true -> true/false
+    moves #moods opacity 320ms ease · #pan opacity 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #title opacity 320ms ease · body/1/0 opacity 320ms ease · body/1/5 opacity 320ms ease
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- wait 5.1 s
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #done -> #menu
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- wait 5.1 s
+    see: true/false -> true/true
+    moves #halo visibility 0ms after 320ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #pan opacity 320ms ease · #pan visibility 0ms after 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
+
+## sheet: the button opens it, done closes it
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #done -> #menu
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+
+## sheet: a tap on the scrim closes it
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap at 195,30
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #done -> #menu
+    moves #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+
+## sheet: a tap where its button is closes it, by the scrim
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap at 298,44
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #done -> #menu
+    moves #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap at 298,44
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #menu -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+
+## sheet: Escape closes it, one time
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- key Escape
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #done -> #menu (ring)
+    moves #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- key Escape
+
+## sheet: Escape with the focus on a chip, a range, More
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- focus #sScene button:nth-child(2)
+    focus: #done -> #sScene/1
+- key Escape
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #sScene/1 -> #menu (ring)
+    moves #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #menu (ring) -> #done (ring)
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- focus #rate
+    focus: #done (ring) -> #rate (ring)
+- key Escape
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #rate (ring) -> #menu (ring)
+    moves #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #menu (ring) -> #done (ring)
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- focus #more
+    focus: #done (ring) -> #more (ring)
+- key Escape
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #more (ring) -> #menu (ring)
+    moves #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+
+## sheet: closed while it opens, opened while it closes
+TODAY: FAULT: for 0.32 s after a close the scrim still lies over the page: a tap on the settings button is lost
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- key Escape
+    vibrates 8
+    focus: #done -> #menu (ring)
+    behind: no -> focus is behind the open sheet
+    moves #menu::after opacity 171.60464996044846ms ease · #menu::before opacity 171.60464996044846ms ease · #scrim opacity 172.00000000000003ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 239.97627558987475ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #menu
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #menu (ring) -> nothing
+    behind: focus is behind the open sheet -> no
+
+## sheet: a press in it that ends on the scrim
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- press #sheetTitle at 0.5,0.5
+- move to #sheetTitle at 0.5,-4
+- let go
+
+## sheet: a press on the scrim that ends in it
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- press #sheetTitle at 0.5,-4
+- move to #sheetTitle at 0.5,0.5
+- let go
+
+## sheet: a finger that moves up on a chip scrolls and chooses nothing
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- press #sEnd button:nth-child(3) at 0.5,0.5
+    down: - -> #sEnd/2
+    moves #sEnd/2 scale 120ms ease-out · #sEnd/2::after opacity 120ms ease · #sEnd/2::before opacity 120ms ease
+- move to #sEnd button:nth-child(3) at 0.5,0
+    moves #sEnd/2 scale 178.00724909100595ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #sEnd/2::after opacity 208.62488167555938ms ease · #sEnd/2::before opacity 208.62488167555938ms ease
+- move to #sEnd button:nth-child(3) at 0.5,-1
+- move to #sEnd button:nth-child(3) at 0.5,-2
+    down: #sEnd/2 -> -
+- move to #sEnd button:nth-child(3) at 0.5,-4
+- let go
+
+## sheet: More stays open and the place stays when it opens again
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #more -> #menu
+    scrolled: yes -> no
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #menu -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+
+## sheet: Tab from the last control
+TODAY: FAULT: the focus goes out of the open sheet, to the page behind it
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- focus #more
+    focus: #done -> #more
+- key Tab
+    focus: #more -> nothing
+- key Tab
+    focus: nothing -> #menu (ring)
+    behind: no -> focus is behind the open sheet
+- key Tab
+    focus: #menu (ring) -> #eye (ring)
+- key Tab
+    focus: #eye (ring) -> #ding (ring)
+
+## sheet: Shift+Tab from the first control
+TODAY: FAULT: the focus goes out of the open sheet, to the page behind it
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- key Shift+Tab
+    focus: #done -> #go (ring)
+    behind: no -> focus is behind the open sheet
+- key Shift+Tab
+    focus: #go (ring) -> #mode/3 (ring)
+- key Shift+Tab
+    focus: #mode/3 (ring) -> #mode/2 (ring)
+
+## sheet: Enter on a control behind it
+TODAY: FAULT: a control behind the open sheet can be used with the keys
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- key Shift+Tab
+    focus: #done -> #go (ring)
+    behind: no -> focus is behind the open sheet
+- key Enter
+    vibrates 20 after the sound
+    sound: off -> plays
+    moves #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 8 places
+    wake on
+    audio 393 calls, 24ef9beb3b
+
+## chips: sounds, each off and on
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #amb button:nth-child(1)
+    vibrates 8
+    sounds: Rain+Waves -> Waves
+    focus: #done -> #amb/0
+    moves #amb/0 scale 120ms ease-out · #amb/0::after opacity 260ms ease · #amb/0::before opacity 260ms ease
+- tap #amb button:nth-child(1)
+    vibrates 12
+    sounds: Waves -> Rain+Waves
+    moves #amb/0 scale 120ms ease-out · #amb/0/0/0 sweep · #amb/0::after opacity 120ms ease · #amb/0::after opacity 260ms ease · #amb/0::before opacity 120ms ease · #amb/0::before opacity 260ms ease
+- tap #amb button:nth-child(2)
+    vibrates 12
+    sounds: Rain+Waves -> Rain+Leaves+Waves
+    focus: #amb/0 -> #amb/1
+    moves #amb/1 scale 120ms ease-out · #amb/1/0/0 sweep · #amb/1::after opacity 120ms ease · #amb/1::after opacity 260ms ease · #amb/1::before opacity 120ms ease · #amb/1::before opacity 260ms ease
+- tap #amb button:nth-child(3)
+    vibrates 12
+    sounds: Rain+Leaves+Waves -> Rain+Leaves+Birds+Waves
+    focus: #amb/1 -> #amb/2
+    moves #amb/2 scale 120ms ease-out · #amb/2/0/0 sweep · #amb/2::after opacity 120ms ease · #amb/2::after opacity 260ms ease · #amb/2::before opacity 120ms ease · #amb/2::before opacity 260ms ease
+- tap #amb button:nth-child(4)
+    vibrates 12
+    sounds: Rain+Leaves+Birds+Waves -> Rain+Leaves+Birds+River+Waves
+    focus: #amb/2 -> #amb/3
+    moves #amb/3 scale 120ms ease-out · #amb/3/0/0 sweep · #amb/3::after opacity 120ms ease · #amb/3::after opacity 260ms ease · #amb/3::before opacity 120ms ease · #amb/3::before opacity 260ms ease
+- tap #amb button:nth-child(5)
+    vibrates 8
+    sounds: Rain+Leaves+Birds+River+Waves -> Rain+Leaves+Birds+River
+    focus: #amb/3 -> #amb/4
+    moves #amb/4 scale 120ms ease-out · #amb/4::after opacity 260ms ease · #amb/4::before opacity 260ms ease
+- tap #amb button:nth-child(6)
+    vibrates 12
+    sounds: Rain+Leaves+Birds+River -> Rain+Leaves+Birds+River+Brown
+    focus: #amb/4 -> #amb/5
+    moves #amb/5 scale 120ms ease-out · #amb/5/0/0 sweep · #amb/5::after opacity 120ms ease · #amb/5::after opacity 260ms ease · #amb/5::before opacity 120ms ease · #amb/5::before opacity 260ms ease
+
+## chips: sounds while the music plays
+- tap #go
+    vibrates 20 after the sound
+    sound: off -> plays
+    focus: nothing -> #go
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 177 calls, 7902f2b446
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #go -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #amb button:nth-child(1)
+    vibrates 8 after the sound
+    sounds: Rain+Waves -> Waves
+    focus: #done -> #amb/0
+    moves #amb/0 scale 120ms ease-out · #amb/0::after opacity 260ms ease · #amb/0::before opacity 260ms ease
+    audio 86 calls, cb3fb206d7
+- tap #amb button:nth-child(3)
+    vibrates 12 after the sound
+    sounds: Waves -> Birds+Waves
+    focus: #amb/0 -> #amb/2
+    moves #amb/2 scale 120ms ease-out · #amb/2/0/0 sweep · #amb/2::after opacity 120ms ease · #amb/2::after opacity 260ms ease · #amb/2::before opacity 120ms ease · #amb/2::before opacity 260ms ease
+    notes light up 4 places
+    audio 78 calls, 0251c6008d
+
+## chips: colour
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sColour button:nth-child(1)
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    focus: #more -> #sColour/0
+    scrolled: yes -> no
+    moves #sColour/0 scale 120ms ease-out
+- tap #sColour button:nth-child(2)
+    vibrates 10
+    stores colour lagoon
+    colour: Mood -> Lagoon
+    focus: #sColour/0 -> #sColour/1
+    moves #sColour/0::after opacity 260ms ease · #sColour/0::before opacity 260ms ease · #sColour/1 scale 120ms ease-out · #sColour/1/1/0 sweep · #sColour/1::after opacity 120ms ease · #sColour/1::after opacity 260ms ease · #sColour/1::before opacity 120ms ease · #sColour/1::before opacity 260ms ease
+- tap #sColour button:nth-child(3)
+    vibrates 10
+    stores colour sunset
+    colour: Lagoon -> Sunset
+    focus: #sColour/1 -> #sColour/2
+    theme: #0b3558 -> #2a1040
+    moves #sColour/1::after opacity 260ms ease · #sColour/1::before opacity 260ms ease · #sColour/2 scale 120ms ease-out · #sColour/2/1/0 sweep · #sColour/2::after opacity 120ms ease · #sColour/2::after opacity 260ms ease · #sColour/2::before opacity 120ms ease · #sColour/2::before opacity 260ms ease · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #sColour button:nth-child(4)
+    vibrates 10
+    stores colour reef
+    colour: Sunset -> Reef
+    focus: #sColour/2 -> #sColour/3
+    theme: #2a1040 -> #12285e
+    moves #sColour/2::after opacity 260ms ease · #sColour/2::before opacity 260ms ease · #sColour/3 scale 120ms ease-out · #sColour/3/1/0 sweep · #sColour/3::after opacity 120ms ease · #sColour/3::after opacity 260ms ease · #sColour/3::before opacity 120ms ease · #sColour/3::before opacity 260ms ease · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #sColour button:nth-child(5)
+    vibrates 10
+    stores colour aurora
+    colour: Reef -> Aurora
+    focus: #sColour/3 -> #sColour/4
+    theme: #12285e -> #0a2433
+    moves #sColour/3::after opacity 260ms ease · #sColour/3::before opacity 260ms ease · #sColour/4 scale 120ms ease-out · #sColour/4/1/0 sweep · #sColour/4::after opacity 120ms ease · #sColour/4::after opacity 260ms ease · #sColour/4::before opacity 120ms ease · #sColour/4::before opacity 260ms ease · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #sColour button:nth-child(6)
+    vibrates 10
+    stores colour dusk
+    colour: Aurora -> Dusk
+    focus: #sColour/4 -> #sColour/5
+    theme: #0a2433 -> #1c1a40
+    moves #sColour/4::after opacity 260ms ease · #sColour/4::before opacity 260ms ease · #sColour/5 scale 120ms ease-out · #sColour/5/1/0 sweep · #sColour/5::after opacity 120ms ease · #sColour/5::after opacity 260ms ease · #sColour/5::before opacity 120ms ease · #sColour/5::before opacity 260ms ease · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #sColour button:nth-child(7)
+    vibrates 10
+    stores colour deep
+    colour: Dusk -> Deep sea
+    focus: #sColour/5 -> #sColour/6
+    theme: #1c1a40 -> #081a38
+    moves #sColour/5::after opacity 260ms ease · #sColour/5::before opacity 260ms ease · #sColour/6 scale 120ms ease-out · #sColour/6/1/0 sweep · #sColour/6::after opacity 120ms ease · #sColour/6::after opacity 260ms ease · #sColour/6::before opacity 120ms ease · #sColour/6::before opacity 260ms ease · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #sColour button:nth-child(8)
+    vibrates 10
+    stores colour forest
+    colour: Deep sea -> Forest
+    focus: #sColour/6 -> #sColour/7
+    theme: #081a38 -> #0c2a20
+    moves #sColour/6::after opacity 260ms ease · #sColour/6::before opacity 260ms ease · #sColour/7 scale 120ms ease-out · #sColour/7/1/0 sweep · #sColour/7::after opacity 120ms ease · #sColour/7::after opacity 260ms ease · #sColour/7::before opacity 120ms ease · #sColour/7::before opacity 260ms ease · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #sColour button:nth-child(9)
+    vibrates 10
+    stores colour sand
+    colour: Forest -> Sand
+    focus: #sColour/7 -> #sColour/8
+    theme: #0c2a20 -> #3a2a1c
+    moves #sColour/7::after opacity 260ms ease · #sColour/7::before opacity 260ms ease · #sColour/8 scale 120ms ease-out · #sColour/8/1/0 sweep · #sColour/8::after opacity 120ms ease · #sColour/8::after opacity 260ms ease · #sColour/8::before opacity 120ms ease · #sColour/8::before opacity 260ms ease · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #sColour button:nth-child(10)
+    vibrates 10
+    stores colour night
+    colour: Sand -> Night
+    focus: #sColour/8 -> #sColour/9
+    theme: #3a2a1c -> #05070d
+    moves #sColour/8::after opacity 260ms ease · #sColour/8::before opacity 260ms ease · #sColour/9 scale 120ms ease-out · #sColour/9/1/0 sweep · #sColour/9::after opacity 120ms ease · #sColour/9::after opacity 260ms ease · #sColour/9::before opacity 120ms ease · #sColour/9::before opacity 260ms ease · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+
+## chips: scene
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sScene button:nth-child(1)
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    focus: #more -> #sScene/0
+    moves #sScene/0 scale 120ms ease-out
+- tap #sScene button:nth-child(2)
+    vibrates 10
+    stores scene tide
+    scene: Mood -> Tide
+    focus: #sScene/0 -> #sScene/1
+    moves #sScene/0::after opacity 260ms ease · #sScene/0::before opacity 260ms ease · #sScene/1 scale 120ms ease-out · #sScene/1/0/0 sweep · #sScene/1::after opacity 120ms ease · #sScene/1::after opacity 260ms ease · #sScene/1::before opacity 120ms ease · #sScene/1::before opacity 260ms ease
+- tap #sScene button:nth-child(3)
+    vibrates 10
+    stores scene rings
+    scene: Tide -> Rings
+    focus: #sScene/1 -> #sScene/2
+    moves #sScene/1::after opacity 260ms ease · #sScene/1::before opacity 260ms ease · #sScene/2 scale 120ms ease-out · #sScene/2/0/0 sweep · #sScene/2::after opacity 120ms ease · #sScene/2::after opacity 260ms ease · #sScene/2::before opacity 120ms ease · #sScene/2::before opacity 260ms ease
+- tap #sScene button:nth-child(4)
+    vibrates 10
+    stores scene light
+    scene: Rings -> Light
+    focus: #sScene/2 -> #sScene/3
+    moves #sScene/2::after opacity 260ms ease · #sScene/2::before opacity 260ms ease · #sScene/3 scale 120ms ease-out · #sScene/3/0/0 sweep · #sScene/3::after opacity 120ms ease · #sScene/3::after opacity 260ms ease · #sScene/3::before opacity 120ms ease · #sScene/3::before opacity 260ms ease
+- tap #sScene button:nth-child(5)
+    vibrates 10
+    stores scene wind
+    scene: Light -> Wind
+    focus: #sScene/3 -> #sScene/4
+    moves #sScene/3::after opacity 260ms ease · #sScene/3::before opacity 260ms ease · #sScene/4 scale 120ms ease-out · #sScene/4/0/0 sweep · #sScene/4::after opacity 120ms ease · #sScene/4::after opacity 260ms ease · #sScene/4::before opacity 120ms ease · #sScene/4::before opacity 260ms ease
+- tap #sScene button:nth-child(6)
+    vibrates 10
+    stores scene ink
+    scene: Wind -> Ink
+    focus: #sScene/4 -> #sScene/5
+    moves #sScene/4::after opacity 260ms ease · #sScene/4::before opacity 260ms ease · #sScene/5 scale 120ms ease-out · #sScene/5/0/0 sweep · #sScene/5::after opacity 120ms ease · #sScene/5::after opacity 260ms ease · #sScene/5::before opacity 120ms ease · #sScene/5::before opacity 260ms ease
+- tap #sScene button:nth-child(7)
+    vibrates 10
+    stores scene drift
+    scene: Ink -> Drift
+    focus: #sScene/5 -> #sScene/6
+    moves #sScene/5::after opacity 260ms ease · #sScene/5::before opacity 260ms ease · #sScene/6 scale 120ms ease-out · #sScene/6/0/0 sweep · #sScene/6::after opacity 120ms ease · #sScene/6::after opacity 260ms ease · #sScene/6::before opacity 120ms ease · #sScene/6::before opacity 260ms ease
+
+## chips: pad
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sPad button:nth-child(1)
+    vibrates 10
+    focus: #more -> #sPad/0
+    moves #sPad/0 scale 120ms ease-out
+- tap #sPad button:nth-child(2)
+    vibrates 10
+    pad: Tap -> Slide
+    focus: #sPad/0 -> #sPad/1
+    moves #sPad/0::after opacity 260ms ease · #sPad/0::before opacity 260ms ease · #sPad/1 scale 120ms ease-out · #sPad/1/0/0 sweep · #sPad/1::after opacity 120ms ease · #sPad/1::after opacity 260ms ease · #sPad/1::before opacity 120ms ease · #sPad/1::before opacity 260ms ease
+
+## chips: haptics
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sHaptics button:nth-child(1)
+    stores esc {"start":"sound","haptics":"off","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    haptics: Full -> Off
+    focus: #more -> #sHaptics/0
+    moves #sHaptics/0 scale 120ms ease-out · #sHaptics/0/0/0 sweep · #sHaptics/0::after opacity 120ms ease · #sHaptics/0::after opacity 260ms ease · #sHaptics/0::before opacity 120ms ease · #sHaptics/0::before opacity 260ms ease · #sHaptics/2::after opacity 260ms ease · #sHaptics/2::before opacity 260ms ease
+- tap #sHaptics button:nth-child(2)
+    vibrates 5
+    stores haptics light
+    haptics: Off -> Light
+    focus: #sHaptics/0 -> #sHaptics/1
+    moves #sHaptics/0::after opacity 260ms ease · #sHaptics/0::before opacity 260ms ease · #sHaptics/1 scale 120ms ease-out · #sHaptics/1/0/0 sweep · #sHaptics/1::after opacity 120ms ease · #sHaptics/1::after opacity 260ms ease · #sHaptics/1::before opacity 120ms ease · #sHaptics/1::before opacity 260ms ease
+- tap #sHaptics button:nth-child(3)
+    vibrates 10
+    stores haptics full
+    haptics: Light -> Full
+    focus: #sHaptics/1 -> #sHaptics/2
+    moves #sHaptics/1::after opacity 260ms ease · #sHaptics/1::before opacity 260ms ease · #sHaptics/2 scale 120ms ease-out · #sHaptics/2/0/0 sweep · #sHaptics/2::after opacity 120ms ease · #sHaptics/2::after opacity 260ms ease · #sHaptics/2::before opacity 120ms ease · #sHaptics/2::before opacity 260ms ease
+
+## chips: stop after
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sEnd button:nth-child(1)
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    focus: #more -> #sEnd/0
+    moves #sEnd/0 scale 120ms ease-out
+- tap #sEnd button:nth-child(2)
+    vibrates 10
+    stores end 10
+    end: Off -> 10 min
+    focus: #sEnd/0 -> #sEnd/1
+    moves #sEnd/0::after opacity 260ms ease · #sEnd/0::before opacity 260ms ease · #sEnd/1 scale 120ms ease-out · #sEnd/1/0/0 sweep · #sEnd/1::after opacity 120ms ease · #sEnd/1::after opacity 260ms ease · #sEnd/1::before opacity 120ms ease · #sEnd/1::before opacity 260ms ease
+- tap #sEnd button:nth-child(3)
+    vibrates 10
+    stores end 20
+    end: 10 min -> 20 min
+    focus: #sEnd/1 -> #sEnd/2
+    moves #sEnd/1::after opacity 260ms ease · #sEnd/1::before opacity 260ms ease · #sEnd/2 scale 120ms ease-out · #sEnd/2/0/0 sweep · #sEnd/2::after opacity 120ms ease · #sEnd/2::after opacity 260ms ease · #sEnd/2::before opacity 120ms ease · #sEnd/2::before opacity 260ms ease
+- tap #sEnd button:nth-child(4)
+    vibrates 10
+    stores end 30
+    end: 20 min -> 30 min
+    focus: #sEnd/2 -> #sEnd/3
+    moves #sEnd/2::after opacity 260ms ease · #sEnd/2::before opacity 260ms ease · #sEnd/3 scale 120ms ease-out · #sEnd/3/0/0 sweep · #sEnd/3::after opacity 120ms ease · #sEnd/3::after opacity 260ms ease · #sEnd/3::before opacity 120ms ease · #sEnd/3::before opacity 260ms ease
+- tap #sEnd button:nth-child(5)
+    vibrates 10
+    stores end 60
+    end: 30 min -> 60 min
+    focus: #sEnd/3 -> #sEnd/4
+    moves #sEnd/3::after opacity 260ms ease · #sEnd/3::before opacity 260ms ease · #sEnd/4 scale 120ms ease-out · #sEnd/4/0/0 sweep · #sEnd/4::after opacity 120ms ease · #sEnd/4::after opacity 260ms ease · #sEnd/4::before opacity 120ms ease · #sEnd/4::before opacity 260ms ease
+
+## chips: play starts
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sStart button:nth-child(1)
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    focus: #more -> #sStart/0
+    moves #sStart/0 scale 120ms ease-out
+- tap #sStart button:nth-child(2)
+    vibrates 10
+    stores start breathe
+    start: Sound -> + Breathe
+    focus: #sStart/0 -> #sStart/1
+    moves #sStart/0::after opacity 260ms ease · #sStart/0::before opacity 260ms ease · #sStart/1 scale 120ms ease-out · #sStart/1/0/0 sweep · #sStart/1::after opacity 120ms ease · #sStart/1::after opacity 260ms ease · #sStart/1::before opacity 120ms ease · #sStart/1::before opacity 260ms ease
+- tap #sStart button:nth-child(3)
+    vibrates 10
+    stores start see
+    start: + Breathe -> + See
+    focus: #sStart/1 -> #sStart/2
+    moves #sStart/1::after opacity 260ms ease · #sStart/1::before opacity 260ms ease · #sStart/2 scale 120ms ease-out · #sStart/2/0/0 sweep · #sStart/2::after opacity 120ms ease · #sStart/2::after opacity 260ms ease · #sStart/2::before opacity 120ms ease · #sStart/2::before opacity 260ms ease
+
+## chips: motion
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sMotion button:nth-child(1)
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    focus: #more -> #sMotion/0
+    moves #sMotion/0 scale 120ms ease-out
+- tap #sMotion button:nth-child(2)
+    vibrates 10
+    stores motion low
+    motion: Normal -> Low
+    focus: #sMotion/0 -> #sMotion/1
+    moves #sMotion/0::after opacity 260ms ease · #sMotion/0::before opacity 260ms ease · #sMotion/1 scale 120ms ease-out · #sMotion/1/0/0 sweep · #sMotion/1::after opacity 120ms ease · #sMotion/1::after opacity 260ms ease · #sMotion/1::before opacity 120ms ease · #sMotion/1::before opacity 260ms ease
+
+## chips: auto-hide
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sHide button:nth-child(1)
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    focus: #more -> #sHide/0
+    moves #sHide/0 scale 120ms ease-out
+- tap #sHide button:nth-child(2)
+    vibrates 10
+    stores autohide false
+    hide: On, 5 s -> Off
+    focus: #sHide/0 -> #sHide/1
+    moves #sHide/0::after opacity 260ms ease · #sHide/0::before opacity 260ms ease · #sHide/1 scale 120ms ease-out · #sHide/1/0/0 sweep · #sHide/1::after opacity 120ms ease · #sHide/1::after opacity 260ms ease · #sHide/1::before opacity 120ms ease · #sHide/1::before opacity 260ms ease
+
+## chips: a second tap on the chosen one
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sEnd button:nth-child(2)
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":10,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    end: Off -> 10 min
+    focus: #more -> #sEnd/1
+    moves #sEnd/0::after opacity 260ms ease · #sEnd/0::before opacity 260ms ease · #sEnd/1 scale 120ms ease-out · #sEnd/1/0/0 sweep · #sEnd/1::after opacity 120ms ease · #sEnd/1::after opacity 260ms ease · #sEnd/1::before opacity 120ms ease · #sEnd/1::before opacity 260ms ease
+- tap #sEnd button:nth-child(2)
+    vibrates 10
+    stores the same again
+    moves #sEnd/1 scale 120ms ease-out
+
+## chips: one that is off (disabled)
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- disable #sEnd button:nth-child(3)
+- tap #sEnd button:nth-child(3)
+    focus: #more -> nothing
+    moves #sEnd/2 scale 120ms ease-out · #sEnd/2::after opacity 120ms ease · #sEnd/2::before opacity 120ms ease
+- tap #sEnd button:nth-child(4)
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":30,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    end: Off -> 30 min
+    focus: nothing -> #sEnd/3
+    moves #sEnd/0::after opacity 260ms ease · #sEnd/0::before opacity 260ms ease · #sEnd/3 scale 120ms ease-out · #sEnd/3/0/0 sweep · #sEnd/3::after opacity 120ms ease · #sEnd/3::after opacity 260ms ease · #sEnd/3::before opacity 120ms ease · #sEnd/3::before opacity 260ms ease
+
+## chips: a hold, then the finger leaves it
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- press #sScene button:nth-child(6)
+    down: - -> #sScene/5
+    moves #sScene/5 scale 120ms ease-out · #sScene/5::after opacity 120ms ease · #sScene/5::before opacity 120ms ease
+- move to #sScene button:nth-child(6) at 0.5,0.5
+- move to #sScene button:nth-child(6) at 2.5,0.5
+    moves #sScene/5 scale 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #sScene/5::after opacity 260ms ease · #sScene/5::before opacity 260ms ease
+- let go
+    down: #sScene/5 -> -
+
+## chips: a tap in the gap between two
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #sScene button:nth-child(2) at 1.03,0.5
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"tide","motion":"normal","autohide":true,"bg":70}
+    scene: Mood -> Tide
+    focus: #done -> #sScene/1
+    moves #sScene/0::after opacity 260ms ease · #sScene/0::before opacity 260ms ease · #sScene/1 scale 120ms ease-out · #sScene/1/0/0 sweep · #sScene/1::after opacity 120ms ease · #sScene/1::after opacity 260ms ease · #sScene/1::before opacity 120ms ease · #sScene/1::before opacity 260ms ease
+
+## chips: a hold of 2 s with a mouse, then the release (desk, mouse)
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
+    scroll #sheet smooth
+- press #sEnd button:nth-child(3)
+    down: - -> #sEnd/2
+    focus: #more -> #sEnd/2
+    moves #sEnd/2 scale 120ms ease-out · #sEnd/2::after opacity 120ms ease · #sEnd/2::before opacity 120ms ease
+- let go
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":20,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    end: Off -> 20 min
+    down: #sEnd/2 -> -
+    moves #sEnd/0::after opacity 260ms ease · #sEnd/0::before opacity 260ms ease · #sEnd/2 scale 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #sEnd/2/0/0 sweep · #sEnd/2::before opacity 260ms ease
+
+## keys: Tab over the home screen (desk, mouse)
+- key Tab
+    focus: nothing -> #menu (ring)
+- key Tab
+    focus: #menu (ring) -> #eye (ring)
+- key Tab
+    focus: #eye (ring) -> #ding (ring)
+- key Tab
+    focus: #ding (ring) -> #pan/1 (ring)
+- key Tab
+    focus: #pan/1 (ring) -> #pan/2 (ring)
+- key Tab
+    focus: #pan/2 (ring) -> #pan/3 (ring)
+- key Tab
+    focus: #pan/3 (ring) -> #pan/4 (ring)
+- key Tab
+    focus: #pan/4 (ring) -> #pan/5 (ring)
+- key Tab
+    focus: #pan/5 (ring) -> #pan/6 (ring)
+- key Tab
+    focus: #pan/6 (ring) -> #pan/7 (ring)
+- key Tab
+    focus: #pan/7 (ring) -> #pan/8 (ring)
+- key Tab
+    focus: #pan/8 (ring) -> #moods/0 (ring)
+- key Tab
+    focus: #moods/0 (ring) -> #moods/1 (ring)
+- key Tab
+    focus: #moods/1 (ring) -> #moods/2 (ring)
+- key Tab
+    focus: #moods/2 (ring) -> #moods/3 (ring)
+- key Tab
+    focus: #moods/3 (ring) -> #moods/4 (ring)
+- key Tab
+    focus: #moods/4 (ring) -> #moods/5 (ring)
+- key Tab
+    focus: #moods/5 (ring) -> #mode/1 (ring)
+- key Tab
+    focus: #mode/1 (ring) -> #mode/2 (ring)
+- key Tab
+    focus: #mode/2 (ring) -> #mode/3 (ring)
+- key Tab
+    focus: #mode/3 (ring) -> #go (ring)
+
+## keys: Tab over the sheet, More open (desk, mouse)
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
+    scroll #sheet smooth
+- focus #done
+    focus: #more -> #done
+    scrolled: yes -> no
+- key Tab
+    focus: #done -> #amb/0 (ring)
+- key Tab
+    focus: #amb/0 (ring) -> #amb/1 (ring)
+- key Tab
+    focus: #amb/1 (ring) -> #amb/2 (ring)
+- key Tab
+    focus: #amb/2 (ring) -> #amb/3 (ring)
+- key Tab
+    focus: #amb/3 (ring) -> #amb/4 (ring)
+- key Tab
+    focus: #amb/4 (ring) -> #amb/5 (ring)
+- key Tab
+    focus: #amb/5 (ring) -> #bg (ring)
+- key Tab
+    focus: #bg (ring) -> #next (ring)
+- key Tab
+    focus: #next (ring) -> #rate (ring)
+- key Tab
+    focus: #rate (ring) -> #sColour/0 (ring)
+- key Tab
+    focus: #sColour/0 (ring) -> #sColour/1 (ring)
+- key Tab
+    focus: #sColour/1 (ring) -> #sColour/2 (ring)
+- key Tab
+    focus: #sColour/2 (ring) -> #sColour/3 (ring)
+- key Tab
+    focus: #sColour/3 (ring) -> #sColour/4 (ring)
+- key Tab
+    focus: #sColour/4 (ring) -> #sColour/5 (ring)
+- key Tab
+    focus: #sColour/5 (ring) -> #sColour/6 (ring)
+- key Tab
+    focus: #sColour/6 (ring) -> #sColour/7 (ring)
+- key Tab
+    focus: #sColour/7 (ring) -> #sColour/8 (ring)
+- key Tab
+    focus: #sColour/8 (ring) -> #sColour/9 (ring)
+- key Tab
+    focus: #sColour/9 (ring) -> #sScene/0 (ring)
+- key Tab
+    focus: #sScene/0 (ring) -> #sScene/1 (ring)
+- key Tab
+    focus: #sScene/1 (ring) -> #sScene/2 (ring)
+- key Tab
+    focus: #sScene/2 (ring) -> #sScene/3 (ring)
+- key Tab
+    focus: #sScene/3 (ring) -> #sScene/4 (ring)
+- key Tab
+    focus: #sScene/4 (ring) -> #sScene/5 (ring)
+- key Tab
+    focus: #sScene/5 (ring) -> #sScene/6 (ring)
+- key Tab
+    focus: #sScene/6 (ring) -> #more (ring)
+- key Tab
+    focus: #more (ring) -> #sPad/0 (ring)
+- key Tab
+    focus: #sPad/0 (ring) -> #sPad/1 (ring)
+- key Tab
+    focus: #sPad/1 (ring) -> #sHaptics/0 (ring)
+    scrolled: no -> yes
+- key Tab
+    focus: #sHaptics/0 (ring) -> #sHaptics/1 (ring)
+- key Tab
+    focus: #sHaptics/1 (ring) -> #sHaptics/2 (ring)
+- key Tab
+    focus: #sHaptics/2 (ring) -> #sEnd/0 (ring)
+- key Tab
+    focus: #sEnd/0 (ring) -> #sEnd/1 (ring)
+- key Tab
+    focus: #sEnd/1 (ring) -> #sEnd/2 (ring)
+- key Tab
+    focus: #sEnd/2 (ring) -> #sEnd/3 (ring)
+- key Tab
+    focus: #sEnd/3 (ring) -> #sEnd/4 (ring)
+- key Tab
+    focus: #sEnd/4 (ring) -> #sStart/0 (ring)
+- key Tab
+    focus: #sStart/0 (ring) -> #sStart/1 (ring)
+- key Tab
+    focus: #sStart/1 (ring) -> #sStart/2 (ring)
+- key Tab
+    focus: #sStart/2 (ring) -> #sMotion/0 (ring)
+- key Tab
+    focus: #sMotion/0 (ring) -> #sMotion/1 (ring)
+- key Tab
+    focus: #sMotion/1 (ring) -> #sHide/0 (ring)
+- key Tab
+    focus: #sHide/0 (ring) -> #sHide/1 (ring)
+- key Tab
+    focus: #sHide/1 (ring) -> nothing
+- key Tab
+    focus: nothing -> #menu (ring)
+    behind: no -> focus is behind the open sheet
+
+## keys: arrows on a row of chips (desk, mouse)
+TODAY: FAULT: a row of one choice has no arrow keys, and each chip is a Tab stop
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- focus #sScene button:nth-child(1)
+    focus: #done -> #sScene/0
+- key ArrowRight
+    focus: #sScene/0 -> #sScene/0 (ring)
+- key ArrowLeft
+- key ArrowDown
+- key End
+- key Home
+
+## keys: arrows on the moods (desk, mouse)
+TODAY: FAULT: a row of one choice has no arrow keys
+- focus #moods button:nth-child(1)
+    focus: nothing -> #moods/0 (ring)
+- key ArrowRight
+- key ArrowDown
+- key End
+
+## keys: arrows on the mode bar (desk, mouse)
+TODAY: FAULT: a row of one choice has no arrow keys
+- focus #mode [data-mode=listen]
+    focus: nothing -> #mode/1 (ring)
+- key ArrowRight
+- key ArrowLeft
+- key End
+
+## keys: Enter and Space on a chip, a sound, a mode (desk, mouse)
+- focus #mode [data-mode=play]
+    focus: nothing -> #mode/2 (ring)
+- key Enter
+    vibrates 15
+    mode: Listen -> Play
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #mode/2 (ring) -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- focus #sScene button:nth-child(3)
+    focus: #done -> #sScene/2
+- key Enter
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"rings","motion":"normal","autohide":true,"bg":70}
+    scene: Mood -> Rings
+    focus: #sScene/2 -> #sScene/2 (ring)
+    moves #sScene/0::after opacity 260ms ease · #sScene/0::before opacity 260ms ease · #sScene/2/0/0 sweep · #sScene/2::after opacity 260ms ease · #sScene/2::before opacity 260ms ease
+- focus #sScene button:nth-child(4)
+    focus: #sScene/2 (ring) -> #sScene/3 (ring)
+- key Space
+    vibrates 10
+    stores scene light
+    scene: Rings -> Light
+    moves #sScene/2::after opacity 260ms ease · #sScene/2::before opacity 260ms ease · #sScene/3/0/0 sweep · #sScene/3::after opacity 260ms ease · #sScene/3::before opacity 260ms ease
+- focus #amb button:nth-child(2)
+    focus: #sScene/3 (ring) -> #amb/1 (ring)
+- key Space
+    vibrates 12
+    sounds: Rain+Waves -> Rain+Leaves+Waves
+    moves #amb/1/0/0 sweep · #amb/1::after opacity 260ms ease · #amb/1::before opacity 260ms ease
+
+## keys: Enter and Space on More, the button of the sheet and done (desk, mouse)
+- focus #menu
+    focus: nothing -> #menu (ring)
+- key Enter
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #menu (ring) -> #done (ring)
+    moves #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- focus #more
+    focus: #done (ring) -> #more (ring)
+- key Enter
+    vibrates 12
+    more: closed -> open
+    scrolled: no -> yes
+    moves #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 260ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- key Space
+    vibrates 8
+    more: open -> closed
+    scrolled: yes -> no
+    moves #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 260ms ease · #more::before opacity 260ms ease · #moreBox fold
+- focus #done
+    focus: #more (ring) -> #done (ring)
+- key Space
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #done (ring) -> #menu (ring)
+    moves #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+
+## keys: Enter on a tone field (desk, mouse)
+TODAY: FAULT: a tone field and the ding take the focus, but a key makes no sound
+- focus #ding
+    focus: nothing -> #ding (ring)
+- key Enter
+- key Space
+
+## more: a tap opens it, a tap closes it
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #more
+    vibrates 8
+    more: open -> closed
+    scrolled: yes -> no
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 260ms ease · #more::before opacity 260ms ease · #moreBox fold
+
+## more: opened again while it closes
+TODAY: FAULT: a tap on More in the 0.2 s in which it closes does not open it: it vibrates as a close
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #more
+    vibrates 8
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 260ms ease · #more::before opacity 260ms ease · #moreBox fold
+- tap #more
+    vibrates 8
+    more: open -> closed
+    scrolled: yes -> no
+    moves #more scale 120ms ease-out · #more::after opacity 79.2021461355916ms ease · #more::after opacity 88.39535003955153ms ease · #more::before opacity 79.2021461355916ms ease · #more::before opacity 88.39535003955153ms ease · #moreBox fold
+
+## slider: a tap on the track
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #bg at 0.15,0.5
+    vibrates 5
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":12}
+    background: 70 present -> 12 faint
+    fill: 70% 30% -> 12% 30%
+    moves #bg::thumb transform 0ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #bg::thumb transform 120ms ease-out · #bgSlider/1 opacity 120ms ease
+- tap #rate at 0.8,0.5
+    vibrates 5
+    pace: 30 unhurried -> 83 restless
+    fill: 12% 30% -> 12% 83%
+    moves #rate::thumb transform 0ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #rate::thumb transform 120ms ease-out · #slider/1 opacity 120ms ease
+
+## slider: a drag from end to end and back
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- press #bg at 0.7,0.5
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":72}
+    background: 70 present -> 72 present
+    fill: 70% 30% -> 72% 30%
+    held: - -> #bgSlider
+    moves #bg::thumb transform 120ms ease-out · #bgSlider/1 opacity 120ms ease
+- move to #bg at 0.8,0.5
+    vibrates 5
+    stores bg 83
+    background: 72 present -> 83 present
+    fill: 72% 30% -> 83% 30%
+- move to #bg at 0.9,0.5
+    vibrates 5
+    stores bg 94
+    background: 83 present -> 94 full
+    fill: 83% 30% -> 94% 30%
+- move to #bg at 1.2,0.5
+    vibrates 5
+    stores bg 100
+    background: 94 full -> 100 full
+    fill: 94% 30% -> 100% 30%
+- move to #bg at 0.5,0.5
+    vibrates 5
+    stores bg 50
+    background: 100 full -> 50 soft
+    fill: 100% 30% -> 50% 30%
+- move to #bg at 0.2,0.5
+    vibrates 5
+    stores bg 17
+    background: 50 soft -> 17 faint
+    fill: 50% 30% -> 17% 30%
+- move to #bg at -0.2,0.5
+    vibrates 5
+    stores bg 0
+    background: 17 faint -> 0 off
+    fill: 17% 30% -> 0% 30%
+- move to #bg at 0.02,0.5
+- let go
+    held: #bgSlider -> -
+    moves #bg::thumb transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #bgSlider/1 opacity 260ms ease
+
+## slider: a drag inside one tenth
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- press #rate at 0.32,0.5
+    held: - -> #slider
+    moves #rate::thumb transform 120ms ease-out · #slider/1 opacity 120ms ease
+- move to #rate at 0.34,0.5
+- move to #rate at 0.36,0.5
+- move to #rate at 0.33,0.5
+- let go
+    held: #slider -> -
+    moves #rate::thumb transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #slider/1 opacity 260ms ease
+
+## slider: a hold with no move
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- press #bg
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":72}
+    background: 70 present -> 72 present
+    fill: 70% 30% -> 72% 30%
+    held: - -> #bgSlider
+    moves #bg::thumb transform 120ms ease-out · #bgSlider/1 opacity 120ms ease
+- let go
+    held: #bgSlider -> -
+    moves #bg::thumb transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #bgSlider/1 opacity 260ms ease
+
+## slider: a drag while the music plays
+- tap #go
+    vibrates 20 after the sound
+    sound: off -> plays
+    focus: nothing -> #go
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 177 calls, 7902f2b446
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #go -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- press #bg at 0.7,0.5
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":72}
+    background: 70 present -> 72 present
+    fill: 70% 30% -> 72% 30%
+    held: - -> #bgSlider
+    moves #bg::thumb transform 120ms ease-out · #bgSlider/1 opacity 120ms ease
+    audio 81 calls, c0643d8e4d
+- move to #bg at 0.4,0.5
+    vibrates 5 after the sound
+    stores bg 39
+    background: 72 present -> 39 soft
+    fill: 72% 30% -> 39% 30%
+    audio 1 calls, f75f08d0ab
+- let go
+    held: #bgSlider -> -
+    moves #bg::thumb transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #bgSlider/1 opacity 260ms ease
+    audio 72 calls, e249c2c086
+- press #rate at 0.3,0.5
+    vibrates 5
+    pace: 30 unhurried -> 28 unhurried
+    fill: 39% 30% -> 39% 28%
+    held: - -> #slider
+    moves #rate::thumb transform 120ms ease-out · #slider/1 opacity 120ms ease
+- move to #rate at 0.9,0.5
+    vibrates 5
+    pace: 28 unhurried -> 94 restless
+    fill: 39% 28% -> 39% 94%
+    notes light up 4 places
+- let go
+    held: #slider -> -
+    moves #rate::thumb transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #slider/1 opacity 260ms ease
+    notes light up 4 places
+    audio 72 calls, ee8fb0904b
+
+## slider: the finger is taken away by the system
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- press #bg at 0.7,0.5
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":72}
+    background: 70 present -> 72 present
+    fill: 70% 30% -> 72% 30%
+    held: - -> #bgSlider
+    moves #bg::thumb transform 120ms ease-out · #bgSlider/1 opacity 120ms ease
+- move to #bg at 0.6,0.5
+    vibrates 5
+    stores bg 61
+    background: 72 present -> 61 present
+    fill: 72% 30% -> 61% 30%
+- the system takes the touch
+    held: #bgSlider -> -
+    moves #bg::thumb transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #bgSlider/1 opacity 260ms ease
+
+## slider: the keys (desk, mouse)
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- focus #rate
+    focus: #done -> #rate
+- key ArrowRight
+    pace: 30 unhurried -> 31 unhurried
+    fill: 70% 30% -> 70% 31%
+    focus: #rate -> #rate (ring)
+- key ArrowUp
+    pace: 31 unhurried -> 32 unhurried
+    fill: 70% 31% -> 70% 32%
+- key ArrowLeft
+    pace: 32 unhurried -> 31 unhurried
+    fill: 70% 32% -> 70% 31%
+- key PageUp
+    vibrates 5
+    pace: 31 unhurried -> 41 unhurried
+    fill: 70% 31% -> 70% 41%
+- key PageDown
+    vibrates 5
+    pace: 41 unhurried -> 31 unhurried
+    fill: 70% 41% -> 70% 31%
+- key End
+    vibrates 5
+    pace: 31 unhurried -> 100 restless
+    fill: 70% 31% -> 70% 100%
+- key Home
+    vibrates 5
+    pace: 100 restless -> 0 still
+    fill: 70% 100% -> 70% 0%
+- key ArrowLeft
+- key ArrowRight
+    pace: 0 still -> 1 still
+    fill: 70% 0% -> 70% 1%
+- key ArrowRight
+    pace: 1 still -> 2 still
+    fill: 70% 1% -> 70% 2%
+- key ArrowRight
+    pace: 2 still -> 3 still
+    fill: 70% 2% -> 70% 3%
+- key ArrowRight
+    pace: 3 still -> 4 still
+    fill: 70% 3% -> 70% 4%
+- key ArrowRight
+    pace: 4 still -> 5 still
+    fill: 70% 4% -> 70% 5%
+- key ArrowRight
+    pace: 5 still -> 6 still
+    fill: 70% 5% -> 70% 6%
+- key ArrowRight
+    pace: 6 still -> 7 still
+    fill: 70% 6% -> 70% 7%
+- key ArrowRight
+    pace: 7 still -> 8 still
+    fill: 70% 7% -> 70% 8%
+- key ArrowRight
+    pace: 8 still -> 9 still
+    fill: 70% 8% -> 70% 9%
+- key ArrowRight
+    vibrates 5
+    pace: 9 still -> 10 still
+    fill: 70% 9% -> 70% 10%
+- key ArrowRight
+    pace: 10 still -> 11 still
+    fill: 70% 10% -> 70% 11%
+
+## next: a tap, silent and with music
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #next
+    vibrates 10
+    focus: #done -> #next
+    moves #next scale 120ms ease-out · #next::after opacity 120ms ease · #next::before opacity 120ms ease
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #next -> #menu
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #go
+    vibrates 20 after the sound
+    sound: off -> plays
+    focus: #menu -> #go
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 177 calls, 7da51a5b7b
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #go -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #next
+    vibrates 10 before the sound
+    focus: #done -> #next
+    moves #next scale 120ms ease-out · #next::after opacity 120ms ease · #next::before opacity 120ms ease
+    audio 80 calls, 6cce80fdaf
+- wait 10 s
+    moves #halo opacity 4000ms ease · #halo opacity 6000ms ease · #halo transform 3979.8582529202627ms ease-in-out · #halo transform 5287.286423026695ms ease-in-out
+    notes light up 26 places
+    audio 1372 calls, ed9419079c
+
+## later: haptics light, then off, on each kind of control
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sHaptics button:nth-child(2)
+    vibrates 5
+    stores esc {"start":"sound","haptics":"light","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    haptics: Full -> Light
+    focus: #more -> #sHaptics/1
+    moves #sHaptics/1 scale 120ms ease-out · #sHaptics/1/0/0 sweep · #sHaptics/1::after opacity 120ms ease · #sHaptics/1::after opacity 260ms ease · #sHaptics/1::before opacity 120ms ease · #sHaptics/1::before opacity 260ms ease · #sHaptics/2::after opacity 260ms ease · #sHaptics/2::before opacity 260ms ease
+- tap #more
+    vibrates 4
+    more: open -> closed
+    focus: #sHaptics/1 -> #more
+    scrolled: yes -> no
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 260ms ease · #more::before opacity 260ms ease · #moreBox fold
+- tap #amb button:nth-child(2)
+    vibrates 6
+    sounds: Rain+Waves -> Rain+Leaves+Waves
+    focus: #more -> #amb/1
+    moves #amb/1 scale 120ms ease-out · #amb/1/0/0 sweep · #amb/1::after opacity 120ms ease · #amb/1::after opacity 260ms ease · #amb/1::before opacity 120ms ease · #amb/1::before opacity 260ms ease
+- tap #bg at 0.4,0.5
+    vibrates 3
+    stores bg 39
+    background: 70 present -> 39 soft
+    fill: 70% 30% -> 39% 30%
+    moves #bg::thumb transform 0ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #bg::thumb transform 120ms ease-out · #bgSlider/1 opacity 120ms ease
+- tap #done
+    vibrates 4
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #amb/1 -> #menu
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #go
+    vibrates 10 after the sound
+    sound: off -> plays
+    focus: #menu -> #go
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 345 calls, fb3d5474f1
+- tap #go
+    vibrates [5,40,5] after the sound
+    sound: plays -> off
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease
+    notes light up 8 places
+    wake off
+    audio 9 calls, 77ce2c7d9b
+- tap #mode [data-mode=play]
+    vibrates 8
+    mode: Listen -> Play
+    focus: #go -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out
+- tap #ding
+    vibrates 11 after the sound
+    moves #ding scale 120ms ease-out · #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
+    notes light up 4 places
+    audio 80 calls, e72e295aa7
+- tap #pan [data-n="2"]
+    vibrates 8 after the sound
+    moves #pan/3 scale 120ms ease-out
+    notes light up 4 places
+    audio 73 calls, 2b8d740374
+- tap #mode [data-mode=listen]
+    vibrates 8
+    mode: Play -> Listen
+    focus: #mode/2 -> #mode/1
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/1 scale 120ms ease-out · #mode/2 opacity 280ms ease
+- tap #menu
+    vibrates 6
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #mode/1 -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 6
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sHaptics button:nth-child(1)
+    stores haptics off
+    haptics: Light -> Off
+    focus: #more -> #sHaptics/0
+    moves #sHaptics/0 scale 120ms ease-out · #sHaptics/0/0/0 sweep · #sHaptics/0::after opacity 120ms ease · #sHaptics/0::after opacity 260ms ease · #sHaptics/0::before opacity 120ms ease · #sHaptics/0::before opacity 260ms ease · #sHaptics/1::after opacity 260ms ease · #sHaptics/1::before opacity 260ms ease
+- tap #more
+    more: open -> closed
+    focus: #sHaptics/0 -> #more
+    scrolled: yes -> no
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 260ms ease · #more::before opacity 260ms ease · #moreBox fold
+- tap #amb button:nth-child(2)
+    sounds: Rain+Leaves+Waves -> Rain+Waves
+    focus: #more -> #amb/1
+    moves #amb/1 scale 120ms ease-out · #amb/1::after opacity 260ms ease · #amb/1::before opacity 260ms ease
+    audio 6 calls, fb095cd662
+- tap #bg at 0.2,0.5
+    stores bg 17
+    background: 39 soft -> 17 faint
+    fill: 39% 30% -> 17% 30%
+    moves #bg::thumb transform 0ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #bg::thumb transform 120ms ease-out · #bgSlider/1 opacity 120ms ease
+    audio 1 calls, c1ed19aee9
+- tap #done
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #amb/1 -> #menu
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #go
+    sound: off -> plays
+    focus: #menu -> #go
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 245 calls, b921eca0da
+- tap #go
+    sound: plays -> off
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease
+    notes light up 8 places
+    wake off
+    audio 9 calls, beed16efe4
+- tap #mode [data-mode=play]
+    mode: Listen -> Play
+    focus: #go -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out
+- tap #ding
+    moves #ding scale 120ms ease-out · #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
+    notes light up 4 places
+    audio 80 calls, 7898d18dc1
+- tap #pan [data-n="2"]
+    moves #pan/3 scale 120ms ease-out
+    notes light up 4 places
+    audio 73 calls, e762ece60c
+- tap #mode [data-mode=listen]
+    mode: Play -> Listen
+    focus: #mode/2 -> #mode/1
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/1 scale 120ms ease-out · #mode/2 opacity 280ms ease
+
+## later: play starts Breathe
+begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, colour Mood, scene Mood, pad Tap, haptics Full, end Off, start + Breathe, motion Normal, hide On, 5 s, mode Listen, sound off, need -, see false/false, title Slow water, sub D Kurd · natural minor, word , left , background 70 present, pace 30 unhurried, fill 70% 30%, held -, down -, focus nothing, behind no, theme #0b3558, scrolled no
+- tap #go
+    vibrates 20 after the sound
+    mode: Listen -> Breathe
+    sound: off -> plays
+    title: Slow water -> What do you need?
+    focus: nothing -> #go
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out · #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/3 opacity 280ms ease · #needs opacity+transform 320ms ease · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #title title in
+    notes light up 4 places
+    wake on
+    audio 177 calls, 7902f2b446
+
+## later: play starts See
+begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, colour Mood, scene Mood, pad Tap, haptics Full, end Off, start + See, motion Normal, hide On, 5 s, mode Listen, sound off, need -, see false/false, title Slow water, sub D Kurd · natural minor, word , left , background 70 present, pace 30 unhurried, fill 70% 30%, held -, down -, focus nothing, behind no, theme #0b3558, scrolled no
+- tap #go
+    vibrates 20 after the sound
+    mode: Listen -> Breathe
+    sound: off -> plays
+    see: false/false -> true/true
+    title: Slow water -> What do you need?
+    moves #eye::after opacity 260ms ease · #eye::before opacity 260ms ease · #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo visibility 0ms after 320ms ease · #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/3 opacity 280ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #pan opacity 320ms ease · #pan visibility 0ms after 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title title in · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
+    notes light up 4 places
+    wake on
+    audio 177 calls, 7902f2b446
+
+## later: stop after 10 min
+begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, colour Mood, scene Mood, pad Tap, haptics Full, end 10 min, start Sound, motion Normal, hide On, 5 s, mode Listen, sound off, need -, see false/false, title Slow water, sub D Kurd · natural minor, word , left , background 70 present, pace 30 unhurried, fill 70% 30%, held -, down -, focus nothing, behind no, theme #0b3558, scrolled no
+- tap #go
+    vibrates 20 after the sound
+    sound: off -> plays
+    focus: nothing -> #go
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 177 calls, 7902f2b446
+- wait 585 s
+    moves #halo opacity 4000ms ease · #halo opacity 6000ms ease · #halo transform 3926.049722815235ms ease-in-out · #halo transform 3974.3425459901455ms ease-in-out · #halo transform 3983.4176753249612ms ease-in-out · #halo transform 3984.9387162335624ms ease-in-out · #halo transform 3985.1875845746263ms ease-in-out · #halo transform 3985.228136087454ms ease-in-out · #halo transform 3985.234739224423ms ease-in-out · #halo transform 3985.235814316325ms ease-in-out · #halo transform 3985.2359893546163ms ease-in-out · #halo transform 3985.236017852937ms ease-in-out · #halo transform 3985.236022492801ms ease-in-out · #halo transform 3985.2360232482256ms ease-in-out · #halo transform 3985.236023371218ms ease-in-out · #halo transform 3985.2360233912427ms ease-in-out · #halo transform 3985.236023394503ms ease-in-out · #halo transform 3985.236023395034ms ease-in-out · #halo transform 3985.23602339512ms ease-in-out · #halo transform 3985.2360233951345ms ease-in-out · #halo transform 3985.2360233951363ms ease-in-out · #halo transform 5245.3830318785385ms ease-in-out · #halo transform 5245.383031878541ms ease-in-out · #halo transform 5245.38303187856ms ease-in-out · #halo transform 5245.383031878679ms ease-in-out · #halo transform 5245.383031879406ms ease-in-out · #halo transform 5245.38303188388ms ease-in-out · #halo transform 5245.383031911352ms ease-in-out · #halo transform 5245.383032080083ms ease-in-out · #halo transform 5245.3830331164445ms ease-in-out · #halo transform 5245.383039481835ms ease-in-out · #halo transform 5245.383078578443ms ease-in-out · #halo transform 5245.3833187119935ms ease-in-out · #halo transform 5245.384793620852ms ease-in-out · #halo transform 5245.393852381375ms ease-in-out · #halo transform 5245.449483609872ms ease-in-out · #halo transform 5245.7908643298015ms ease-in-out · #halo transform 5247.876083002211ms ease-in-out · #halo transform 5260.272799483616ms ease-in-out · #halo transform 5324.935365997485ms ease-in-out · #halo transform 5559.098126386674ms ease-in-out
+    notes light up 52 places
+    audio 91243 calls, f4bcced5d3
+- wait 20 s
+    sound: plays -> off
+    moves #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #halo opacity 4000ms ease · #halo opacity 6000ms ease · #halo transform 3985.2360233951363ms ease-in-out · #halo transform 5245.3830318785385ms ease-in-out
+    notes light up 40 places
+    wake off
+    audio 2170 calls, b3621b10d7
+
+## later: stop after, chosen while the music plays
+- tap #go
+    vibrates 20 after the sound
+    sound: off -> plays
+    focus: nothing -> #go
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 177 calls, 7902f2b446
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #go -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12 before the sound
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+    audio 80 calls, afc79ad13b
+- tap #sEnd button:nth-child(2)
+    vibrates 10 before the sound
+    stores esc {"start":"sound","haptics":"full","end":10,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    end: Off -> 10 min
+    focus: #more -> #sEnd/1
+    moves #sEnd/0::after opacity 260ms ease · #sEnd/0::before opacity 260ms ease · #sEnd/1 scale 120ms ease-out · #sEnd/1/0/0 sweep · #sEnd/1::after opacity 120ms ease · #sEnd/1::after opacity 260ms ease · #sEnd/1::before opacity 120ms ease · #sEnd/1::before opacity 260ms ease
+    notes light up 4 places
+    audio 72 calls, e249c2c086
+- wait 595 s
+    moves #halo opacity 4000ms ease · #halo opacity 6000ms ease · #halo transform 3865.010758630383ms ease-in-out · #halo transform 3960.8060829185315ms ease-in-out · #halo transform 3981.0364926785005ms ease-in-out · #halo transform 3984.545592905587ms ease-in-out · #halo transform 3985.123431484357ms ease-in-out · #halo transform 3985.2176872664472ms ease-in-out · #halo transform 3985.2330379282753ms ease-in-out · #halo transform 3985.2355373224177ms ease-in-out · #halo transform 3985.235944256658ms ease-in-out · #halo transform 3985.2360105104544ms ease-in-out · #halo transform 3985.236021297358ms ease-in-out · #halo transform 3985.2360230535933ms ease-in-out · #halo transform 3985.236023339529ms ease-in-out · #halo transform 3985.2360233860827ms ease-in-out · #halo transform 3985.2360233936624ms ease-in-out · #halo transform 3985.236023394896ms ease-in-out · #halo transform 3985.2360233950976ms ease-in-out · #halo transform 3985.2360233951304ms ease-in-out · #halo transform 3985.2360233951363ms ease-in-out · #halo transform 5245.3830318785385ms ease-in-out · #halo transform 5245.383031878546ms ease-in-out · #halo transform 5245.38303187859ms ease-in-out · #halo transform 5245.383031878868ms ease-in-out · #halo transform 5245.38303188056ms ease-in-out · #halo transform 5245.383031890958ms ease-in-out · #halo transform 5245.383031954827ms ease-in-out · #halo transform 5245.3830323470975ms ease-in-out · #halo transform 5245.383034756463ms ease-in-out · #halo transform 5245.3830495549255ms ease-in-out · #halo transform 5245.383140447952ms ease-in-out · #halo transform 5245.383698717531ms ease-in-out · #halo transform 5245.387127611476ms ease-in-out · #halo transform 5245.408186905286ms ease-in-out · #halo transform 5245.537489934979ms ease-in-out · #halo transform 5246.33000785403ms ease-in-out · #halo transform 5251.136190523462ms ease-in-out · #halo transform 5278.6209664857ms ease-in-out · #halo transform 5403.400569435434ms ease-in-out · #halo transform 5764.533931442021ms ease-in-out
+    notes light up 48 places
+    audio 93019 calls, 9096edf94e
+- tap #sEnd button:nth-child(1)
+    vibrates 10 after the sound
+    stores end 0
+    end: 10 min -> Off
+    focus: #sEnd/1 -> #sEnd/0
+    moves #sEnd/0 scale 120ms ease-out · #sEnd/0/0/0 sweep · #sEnd/0::after opacity 120ms ease · #sEnd/0::after opacity 260ms ease · #sEnd/0::before opacity 120ms ease · #sEnd/0::before opacity 260ms ease · #sEnd/1::after opacity 260ms ease · #sEnd/1::before opacity 260ms ease
+    notes light up 8 places
+    audio 3 calls, 944c143866
+- wait 30 s
+    moves #halo opacity 4000ms ease · #halo opacity 6000ms ease · #halo transform 3985.6115925887207ms ease-in-out · #halo transform 3987.555421462763ms ease-in-out · #halo transform 4000ms ease-in-out · #halo transform 5225.0284137162735ms ease-in-out · #halo transform 5242.198590373835ms ease-in-out · #halo transform 5244.867726609469ms ease-in-out
+    notes light up 40 places
+    audio 4896 calls, d7bcfe42c0
+
+## later: auto-hide off
+begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, colour Mood, scene Mood, pad Tap, haptics Full, end Off, start Sound, motion Normal, hide Off, mode Listen, sound off, need -, see false/false, title Slow water, sub D Kurd · natural minor, word , left , background 70 present, pace 30 unhurried, fill 70% 30%, held -, down -, focus nothing, behind no, theme #0b3558, scrolled no
+- tap #eye
+    vibrates 12
+    see: false/false -> true/true
+    moves #eye scale 120ms ease-out · #eye::after opacity 120ms ease · #eye::after opacity 260ms ease · #eye::before opacity 120ms ease · #eye::before opacity 260ms ease · #halo visibility 0ms after 320ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #pan opacity 320ms ease · #pan visibility 0ms after 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
+- tap at 5,300
+    see: true/true -> true/false
+    moves #moods opacity 320ms ease · #pan opacity 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #title opacity 320ms ease · body/1/0 opacity 320ms ease · body/1/5 opacity 320ms ease
+- wait 5.1 s
+
+## later: the settings after a reload
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sColour button:nth-child(4)
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"reef","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    colour: Mood -> Reef
+    focus: #more -> #sColour/3
+    theme: #0b3558 -> #12285e
+    scrolled: yes -> no
+    moves #sColour/0::after opacity 260ms ease · #sColour/0::before opacity 260ms ease · #sColour/3 scale 120ms ease-out · #sColour/3/1/0 sweep · #sColour/3::after opacity 120ms ease · #sColour/3::after opacity 260ms ease · #sColour/3::before opacity 120ms ease · #sColour/3::before opacity 260ms ease · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+- tap #sScene button:nth-child(3)
+    vibrates 10
+    stores scene rings
+    scene: Mood -> Rings
+    focus: #sColour/3 -> #sScene/2
+    moves #sScene/0::after opacity 260ms ease · #sScene/0::before opacity 260ms ease · #sScene/2 scale 120ms ease-out · #sScene/2/0/0 sweep · #sScene/2::after opacity 120ms ease · #sScene/2::after opacity 260ms ease · #sScene/2::before opacity 120ms ease · #sScene/2::before opacity 260ms ease
+- tap #sHaptics button:nth-child(2)
+    vibrates 5
+    stores haptics light
+    haptics: Full -> Light
+    focus: #sScene/2 -> #sHaptics/1
+    moves #sHaptics/1 scale 120ms ease-out · #sHaptics/1/0/0 sweep · #sHaptics/1::after opacity 120ms ease · #sHaptics/1::after opacity 260ms ease · #sHaptics/1::before opacity 120ms ease · #sHaptics/1::before opacity 260ms ease · #sHaptics/2::after opacity 260ms ease · #sHaptics/2::before opacity 260ms ease
+- tap #sEnd button:nth-child(4)
+    vibrates 5
+    stores end 30
+    end: Off -> 30 min
+    focus: #sHaptics/1 -> #sEnd/3
+    scrolled: no -> yes
+    moves #sEnd/0::after opacity 260ms ease · #sEnd/0::before opacity 260ms ease · #sEnd/3 scale 120ms ease-out · #sEnd/3/0/0 sweep · #sEnd/3::after opacity 120ms ease · #sEnd/3::after opacity 260ms ease · #sEnd/3::before opacity 120ms ease · #sEnd/3::before opacity 260ms ease
+- tap #sPad button:nth-child(2)
+    vibrates 5
+    pad: Tap -> Slide
+    focus: #sEnd/3 -> #sPad/1
+    moves #sPad/0::after opacity 260ms ease · #sPad/0::before opacity 260ms ease · #sPad/1 scale 120ms ease-out · #sPad/1/0/0 sweep · #sPad/1::after opacity 120ms ease · #sPad/1::after opacity 260ms ease · #sPad/1::before opacity 120ms ease · #sPad/1::before opacity 260ms ease
+- tap #amb button:nth-child(2)
+    vibrates 6
+    sounds: Rain+Waves -> Rain+Leaves+Waves
+    focus: #sPad/1 -> #amb/1
+    scrolled: yes -> no
+    moves #amb/1 scale 120ms ease-out · #amb/1/0/0 sweep · #amb/1::after opacity 120ms ease · #amb/1::after opacity 260ms ease · #amb/1::before opacity 120ms ease · #amb/1::before opacity 260ms ease
+- tap #bg at 0.4,0.5
+    vibrates 3
+    stores bg 39
+    background: 70 present -> 39 soft
+    fill: 70% 30% -> 39% 30%
+    moves #bg::thumb transform 0ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #bg::thumb transform 120ms ease-out · #bgSlider/1 opacity 120ms ease
+- reload
+    sheet: open -> closed
+    scrim: shown -> none
+    more: open -> closed
+    sounds: Rain+Leaves+Waves -> Rain+Waves
+    pad: Slide -> Tap
+    focus: #amb/1 -> nothing
+
+## later: old and wrong values in the storage
+begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, colour Mood, scene Wind, pad Tap, haptics Full, end Off, start Sound, motion Normal, hide On, 5 s, mode Listen, sound off, need -, see false/false, title Slow water, sub D Kurd · natural minor, word , left , background 70 present, pace 30 unhurried, fill 70% 30%, held -, down -, focus nothing, behind no, theme #0b3558, scrolled no
+- wait 0 s
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sEnd button:nth-child(3)
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":20,"colour":"mood","scene":"wind","motion":"normal","autohide":true,"bg":70}
+    end: Off -> 20 min
+    focus: #more -> #sEnd/2
+    moves #sEnd/0::after opacity 260ms ease · #sEnd/0::before opacity 260ms ease · #sEnd/2 scale 120ms ease-out · #sEnd/2/0/0 sweep · #sEnd/2::after opacity 120ms ease · #sEnd/2::after opacity 260ms ease · #sEnd/2::before opacity 120ms ease · #sEnd/2::before opacity 260ms ease
+
+## low motion: the sheet, More, a chip, a mode (reduced motion)
+begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, colour Mood, scene Mood, pad Tap, haptics Full, end Off, start Sound, motion Normal, hide On, 5 s, mode Listen, sound off, need -, see false/false, title Slow water, sub D Kurd · natural minor, word , left , background 70 present, pace 30 unhurried, fill 70% 30%, held -, down -, focus nothing, behind no, theme #0b3558, scrolled no
+- tap #mode [data-mode=play]
+    vibrates 15
+    mode: Listen -> Play
+    focus: nothing -> #mode/2
+    moves #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #mode/2 -> #done
+    moves #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet opacity 320ms ease
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox 0:opacity 0 > 1:opacity 1 320ms ease-out
+    scroll #sheet auto
+- tap #sEnd button:nth-child(2)
+    vibrates 10
+    stores esc {"start":"sound","haptics":"full","end":10,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":70}
+    end: Off -> 10 min
+    focus: #more -> #sEnd/1
+    moves #sEnd/0::after opacity 260ms ease · #sEnd/0::before opacity 260ms ease · #sEnd/1::after opacity 120ms ease · #sEnd/1::after opacity 260ms ease · #sEnd/1::before opacity 120ms ease · #sEnd/1::before opacity 260ms ease
+- tap #more
+    vibrates 8
+    more: open -> closed
+    focus: #sEnd/1 -> #more
+    scrolled: yes -> no
+    moves #more::after opacity 260ms ease · #more::before opacity 260ms ease · #moreBox 0:opacity 1 > 1:opacity 0 200ms ease-in
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #more -> #menu
+    moves #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet opacity 320ms ease · #sheet visibility 0ms after 320ms ease
+
+## names: the home screen
+TODAY: FAULT: which mood and which mode is chosen is not told; the mode bar has no name; eight tone fields have no name
+    - main:
+      - text: esc
+      - button "Settings"
+      - button "See"
+      - heading "Slow water" [level=1]
+      - paragraph: D Kurd · natural minor
+      - button "D"
+      - button
+      - button
+      - button
+      - button
+      - button
+      - button
+      - button
+      - button
+      - navigation "Melody mood":
+        - button "Calm"
+        - button "Relax"
+        - button "Happy"
+        - button "Energy"
+        - button "Mystic"
+        - button "Sleep"
+      - button "Listen"
+      - button "Play"
+      - button "Breathe"
+      - button "Play or pause"
+
+## names: the sheet
+TODAY: FAULT: which chips are chosen is not told; the value of a slider is a bare number
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: no -> yes
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::after opacity 260ms ease · #more::before opacity 120ms ease · #more::before opacity 260ms ease · #moreBox unfold
+    scroll #sheet smooth
+    - main:
+      - text: esc
+      - button "Settings" [expanded]
+      - button "See"
+      - heading "Slow water" [level=1]
+      - paragraph: D Kurd · natural minor
+      - button "D"
+      - button
+      - button
+      - button
+      - button
+      - button
+      - button
+      - button
+      - button
+      - navigation "Melody mood":
+        - button "Calm"
+        - button "Relax"
+        - button "Happy"
+        - button "Energy"
+        - button "Mystic"
+        - button "Sleep"
+      - button "Listen"
+      - button "Play"
+      - button "Breathe"
+      - button "Play or pause"
+    - dialog "Settings":
+      - text: Settings
+      - button "done"
+      - heading "sounds, any mix" [level=3]
+      - navigation "Ambient sounds":
+        - button "Rain"
+        - button "Leaves"
+        - button "Birds"
+        - button "River"
+        - button "Waves"
+        - button "Brown"
+      - heading "background · present" [level=3]
+      - slider "Background level": "70"
+      - heading "pace of change · unhurried" [level=3]
+      - button "Next pattern": next
+      - slider "Pace of change": "30"
+      - heading "colour" [level=3]
+      - navigation "Colour":
+        - button "Mood"
+        - button "Lagoon"
+        - button "Sunset"
+        - button "Reef"
+        - button "Aurora"
+        - button "Dusk"
+        - button "Deep sea"
+        - button "Forest"
+        - button "Sand"
+        - button "Night"
+      - heading "scene" [level=3]
+      - navigation "Scene":
+        - button "Mood"
+        - button "Tide"
+        - button "Rings"
+        - button "Light"
+        - button "Wind"
+        - button "Ink"
+        - button "Drift"
+      - button "More pad, haptics, stop after, play starts, motion" [expanded]
+      - heading "pad" [level=3]
+      - navigation "Pad":
+        - button "Tap"
+        - button "Slide"
+      - heading "haptics" [level=3]
+      - navigation "Haptics":
+        - button "Off"
+        - button "Light"
+        - button "Full"
+      - heading "stop after" [level=3]
+      - navigation "Stop after":
+        - button "Off"
+        - button "10 min"
+        - button "20 min"
+        - button "30 min"
+        - button "60 min"
+      - heading "play starts" [level=3]
+      - navigation "What play starts":
+        - button "Sound"
+        - button "+ Breathe"
+        - button "+ See"
+      - heading "motion" [level=3]
+      - navigation "Motion":
+        - button "Normal"
+        - button "Low"
+      - heading "auto-hide in See" [level=3]
+      - navigation "Auto-hide in See":
+        - button "On, 5 s"
+        - button "Off"
+      - paragraph: esc guides a pace. It is not a medical device.
+
+## names: the cards and the ring
+- tap #mode [data-mode=breathe]
+    vibrates 15
+    mode: Listen -> Breathe
+    title: Slow water -> What do you need?
+    focus: nothing -> #mode/3
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/3 opacity 280ms ease · #mode/3 scale 120ms ease-out · #needs opacity+transform 320ms ease · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #title title in
+    - main:
+      - text: esc
+      - button "Settings"
+      - button "See"
+      - heading "What do you need?" [level=1]
+      - paragraph: D Kurd · natural minor
+      - navigation "What do you need?":
+        - button "Panic Small, slow breaths through the nose. No deep breath. 5 min":
+          - text: Panic Small, slow breaths through the nose. No deep breath.
+          - emphasis: 5 min
+        - button "Calm down Two breaths in, one long breath out. 5 min":
+          - text: Calm down Two breaths in, one long breath out.
+          - emphasis: 5 min
+        - button "Unwind In for 4, out for 6. Slow and even. 5 min":
+          - text: Unwind In for 4, out for 6. Slow and even.
+          - emphasis: 5 min
+        - button "Sleep Long, slow out. The sound fades. 10 min":
+          - text: Sleep Long, slow out. The sound fades.
+          - emphasis: 10 min
+      - navigation "Melody mood":
+        - button "Calm"
+        - button "Relax"
+        - button "Happy"
+        - button "Energy"
+        - button "Mystic"
+        - button "Sleep"
+      - button "Listen"
+      - button "Play"
+      - button "Breathe"
+      - button "Play or pause"
+- tap #needs [data-need=panic]
+    vibrates 10 before the sound
+    sound: off -> plays
+    need: - -> run
+    word:  -> small in
+    left:  -> Panic · 5:00 left
+    focus: #mode/3 -> nothing
+    moves #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #guide opacity 320ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out · #needs opacity+transform 320ms ease · #needs visibility 0ms after 320ms ease · #needs/0 scale 120ms ease-out · #needs/0::after opacity 120ms ease · #needs/0::before opacity 120ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease
+    notes light up 8 places
+    wake on
+    audio 249 calls, 74132e27f5
+    - main:
+      - text: esc
+      - button "Settings"
+      - button "See"
+      - paragraph: D Kurd · natural minor
+      - button "Stop"
+      - text: small in Panic · 5:00 left
+      - navigation "Melody mood":
+        - button "Calm"
+        - button "Relax"
+        - button "Happy"
+        - button "Energy"
+        - button "Mystic"
+        - button "Sleep"
+      - button "Listen"
+      - button "Play"
+      - button "Breathe"
+      - button "Play or pause"

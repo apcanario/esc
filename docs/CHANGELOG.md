@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## 2026-12-23 · proof before the move to the behaviour library (restructure step G11, session 1 of 3)
+
+Model: Claude Opus 5.6, a worker session of the restructure run; one fresh agent of the same model tried to break the proof. No row: the run's direct instruction. No file that the app ships was changed.
+
+(entry in work)
+
 ## 2026-12-22 · the shared pipeline (restructure step P12)
 
 Model: Claude Sonnet 5.6, a worker session of the restructure run, no agents. No row: the run's direct instruction. The app looks and sounds the same. No new dependency.
