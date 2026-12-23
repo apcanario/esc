@@ -1,5 +1,6 @@
 # Gate config. Format: toolkit gate/README.md. First version by toolkit `template/adopt.py`, from the tracked files.
-# One step: commands.check of the profile. A docs-only change runs nothing; a change of each other file runs all of it.
+# Two steps: commands.check of the profile, and the front end proof (npm run front: 345 states in Chromium, about 2 min on 4
+# cores). A docs-only change runs nothing; a change of each other file runs all of it.
 [gate]
 # Markdown outside docs/ is content of the site here, so only the root files are docs.
 docs = ["*.md", "design/*.md", "docs/**", "portfolio/**", "backlog/**", "marketing/**", ".agent/**", ".agents/**", ".claude/**", "scripts/guard/**", ".copier-answers.yml", ".gitignore", "store/**", "fastlane/**", "audio/README.md"]
@@ -17,7 +18,7 @@ slow = []
 [smoke]
 command = "python3 scripts/release/release.py part"
 parts_env = "GATE_PART"
-parts = ["release"]
+parts = ["release", "front"]     # release.py runs `npm run <part>` for each part that is not its own
 
 # A change of the store listing starts the Play length checks (toolkit release/README.md).
 [smoke.map]

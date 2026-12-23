@@ -6,6 +6,7 @@
   "scripts": {
     "gate": "python3 .agent/gate.py run --base origin/main",
     "test": "node --test test/gen.test.mjs test/haptic.test.mjs test/breath.test.mjs test/store.test.mjs test/theme.test.mjs test/visual.test.mjs test/capture.test.mjs test/tokens.test.mjs && node tools/tokens.mjs",
+    "front": "node test/front/front.mjs",
     "tokens": "node tools/tokens.mjs --write",
     "build": "node tools/build.mjs",
     "build:android": "npm run build && cap sync android"
@@ -13,6 +14,7 @@
   "devDependencies": {
     "@capacitor/android": "8.6.3",
     "@capacitor/cli": "8.6.3",
-    "@capacitor/core": "8.6.3"
+    "@capacitor/core": "8.6.3",
+    "playwright-core": "1.63.0"
   }
 }

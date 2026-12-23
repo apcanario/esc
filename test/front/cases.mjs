@@ -1,0 +1,162 @@
+// What each control does today: a tap, a hold, a drag, Escape, Tab and the arrow keys; which vibration, when and how often;
+// what is stored; what moves, for how long. record/behaviour.txt is the answer of the app, one block for each case.
+// A case with `fault` shows a fault of today. A later session that repairs it changes the block and takes the word away.
+import { createHash } from 'node:crypto';
+import { open, pool } from './app.mjs';
+
+const nth = (row, n) => `${row} button:nth-child(${n})`;
+const openSheet = r => r.tap('#menu'), openMore = async r => { await r.tap('#menu'); await r.tap('#more'); };
+const each = (row, n) => async r => { await openMore(r); for (let i = 1; i <= n; i++) await r.tap(nth(row, i)); };
+const tabs = (n, k = 'Tab') => async r => { for (let i = 0; i < n; i++) await r.key(k, 0); };
+
+export const CASES = [
+  // ---- the home screen ----
+  { name: 'mood: a tap on each', go: async r => { for (const n of [2, 3, 4, 5, 6, 1, 1]) await r.tap(nth('#moods', n)); } },
+  { name: 'mood: a tap while the music plays', go: async r => { await r.tap('#go'); await r.tap(nth('#moods', 4)); await r.tap(nth('#moods', 4)); } },
+  { name: 'mode: a tap on each, and on the chosen one', go: async r => { for (const m of ['play', 'play', 'breathe', 'listen', 'listen']) await r.tap(`#mode [data-mode=${m}]`); } },
+  { name: 'play: on, off, on', go: async r => { await r.tap('#go'); await r.tap('#go'); await r.wait(2000); await r.tap('#go'); } },
+  { name: 'pan: a tap on a field, on the ding, between them', go: async r => { await r.tap('#pan [data-n="3"]'); await r.tap('#ding'); await r.tap('#pan', [0.5, 0.3]); } },
+  { name: 'pan: Slide, a finger over the bands', go: async r => { await openMore(r); await r.tap(nth('#sPad', 2)); await r.tap('#done'); await r.tap('#mode [data-mode=play]'); await r.drag('#slide', [[0.5, 0.05], [0.5, 0.15], [0.5, 0.17], [0.5, 0.3], [0.5, 0.95]]); await r.up(); } },
+  { name: 'breathe: a card, its phases, the ring stops it', go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.tap('#needs [data-need=panic]'); await r.wait(9000); await r.tap('#gring'); } },
+  { name: 'breathe: to the end, then again', go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.tap('#needs [data-need=calm]'); await r.wait(5 * 60000 + 1000); await r.tap('#again'); } },
+  { name: 'breathe: Sleep, to the end', go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.tap('#needs [data-need=sleep]'); await r.wait(9.5 * 60000); await r.wait(40000); } },
+  { name: 'see: the eye, a tap, a wait, the eye', go: async r => { await r.tap('#eye'); await r.at([5, 300]); await r.wait(5100); await r.at([5, 300]); await r.at([5, 300]); await r.at([5, 300]); await r.tap('#eye'); } },
+  { name: 'see: with the sheet open the controls stay', go: async r => { await r.tap('#eye'); await r.at([5, 300]); await openSheet(r); await r.wait(5100); await r.tap('#done'); await r.wait(5100); } },
+  { name: 'see: a keyboard gets out', screen: 'desk', fault: 'after Enter on the eye the controls and the focus are gone: no key brings them back', go: async r => { await r.focus('#eye'); for (const k of ['Enter', 'Escape', 'Tab', 'Enter', 'Space']) await r.key(k); } },
+  { name: 'see: a tap on the sheet and on its scrim keeps the controls', go: async r => { await r.tap('#eye'); await r.at([5, 300]); await openSheet(r); await r.tap('#sheetTitle'); await r.at([195, 30]); await r.wait(5100); } },
+  { name: 'breathe: a card, then another mode, then back', go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.tap('#needs [data-need=unwind]'); await r.wait(5000); await r.tap('#mode [data-mode=listen]'); await r.tap('#mode [data-mode=breathe]'); } },
+  { name: 'breathe: a card, then a tap on Breathe', go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.tap('#needs [data-need=calm]'); await r.tap('#mode [data-mode=breathe]'); } },
+  { name: 'breathe: a card, paused and played again', go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.tap('#needs [data-need=panic]'); await r.wait(20000); await r.tap('#go'); await r.wait(3000); await r.tap('#go'); await r.wait(5000); } },
+  { name: 'play: paused, and played after half a second', go: async r => { await r.tap('#go'); await r.wait(2000); await r.tap('#go', undefined, 500); await r.tap('#go'); await r.wait(3000); } },
+  { name: 'play: a note on the pan half a second after pause', fault: 'the pause goes on under the note: 1.5 s after the pause the sound is suspended, and the note is cut', go: async r => { await r.tap('#go'); await r.tap('#go', undefined, 500); await r.tap('#pan [data-n="3"]'); await r.wait(2000); } },
+  { name: 'play: the page comes back into view', go: async r => { await r.tap('#go'); await r.seen(); } },
+  { name: 'pan: two fingers', go: async r => { await r.two('#pan [data-n="2"]', '#pan [data-n="5"]'); } },
+  { name: 'fast: two taps in 0.1 s on moods, modes and chips', go: async r => { for (const [x, y] of [[nth('#moods', 2), nth('#moods', 3)], ['#mode [data-mode=play]', '#mode [data-mode=breathe]']]) { await r.tap(x, undefined, 100); await r.tap(y); } await openSheet(r); await r.tap(nth('#sScene', 2), undefined, 100); await r.tap(nth('#sScene', 3), undefined, 100); await r.tap(nth('#amb', 1), undefined, 50); await r.tap(nth('#amb', 1)); } },
+  { name: 'click: with no finger and no key, as a screen reader does it', go: async r => { for (const s of [nth('#moods', 2), '#mode [data-mode=play]', '#menu', nth('#sScene', 2), nth('#amb', 1), '#more', nth('#sEnd', 2), '#done', '#eye']) await r.click(s); } },
+  // ---- the sheet ----
+  { name: 'sheet: the button opens it, done closes it', go: async r => { await openSheet(r); await r.tap('#done'); } },
+  { name: 'sheet: a tap on the scrim closes it', go: async r => { await openSheet(r); await r.at([195, 30]); } },
+  { name: 'sheet: a tap where its button is closes it, by the scrim', go: async r => { const at = await r.place('#menu'); await openSheet(r); await r.at(at); await r.at(at); } },
+  { name: 'sheet: Escape closes it, one time', go: async r => { await openSheet(r); await r.key('Escape'); await r.key('Escape'); } },
+  { name: 'sheet: Escape with the focus on a chip, a range, More', go: async r => { for (const s of [nth('#sScene', 2), '#rate', '#more']) { await openSheet(r); await r.focus(s); await r.key('Escape'); } } },
+  { name: 'sheet: closed while it opens, opened while it closes', fault: 'for 0.32 s after a close the scrim still lies over the page: a tap on the settings button is lost', go: async r => { await r.tap('#menu', undefined, 100); await r.key('Escape', 100); await r.tap('#menu'); } },
+  { name: 'sheet: a press in it that ends on the scrim', go: async r => { await openSheet(r); await r.drag('#sheetTitle', [[0.5, 0.5], [0.5, -4]]); await r.up(); } },
+  { name: 'sheet: a press on the scrim that ends in it', go: async r => { await openSheet(r); await r.drag('#sheetTitle', [[0.5, -4], [0.5, 0.5]]); await r.up(); } },
+  { name: 'sheet: a finger that moves up on a chip scrolls and chooses nothing', go: async r => { await openMore(r); await r.drag(nth('#sEnd', 3), [[0.5, 0.5], [0.5, 0], [0.5, -1], [0.5, -2], [0.5, -4]]); await r.up(); } },
+  { name: 'sheet: More stays open and the place stays when it opens again', go: async r => { await openMore(r); await r.tap('#done'); await openSheet(r); } },
+  { name: 'sheet: the place in it after Escape and a new opening', go: async r => { await openMore(r); await r.scroll(300); await r.key('Escape'); await openSheet(r); } },
+  { name: 'sheet: a finger that moves up on the words scrolls', go: async r => { await openMore(r); await r.scroll(0); await r.drag('#sheet h3', [[0.5, 0.5], [0.5, -1], [0.5, -3], [0.5, -6]]); await r.up(); } },
+  { name: 'sheet: the wheel of a mouse', screen: 'desk', go: async r => { await openMore(r); await r.scroll(0); await r.wheel('#sheetTitle', 200); } },
+  { name: 'sheet: a phone that turns while it is open', go: async r => { await openSheet(r); await r.turn(844, 390); await r.tap('#done'); await r.turn(390, 844); } },
+  { name: 'sheet: opened three times, then each kind of control', go: async r => { for (let i = 0; i < 3; i++) { await openSheet(r); await r.key('Escape'); } await openSheet(r); await r.tap(nth('#sScene', 2)); await r.tap(nth('#amb', 1)); await r.tap('#bg', [0.3, 0.5]); await r.tap('#more'); await r.tap(nth('#sEnd', 2)); await r.tap('#done'); await r.tap(nth('#moods', 2)); await r.tap('#mode [data-mode=play]'); await r.tree(); } },
+  { name: 'sheet: the other buttons of a mouse', screen: 'desk', go: async r => { await openSheet(r); for (const k of ['middle', 'right']) await r.button(nth('#sScene', 2), k); } },
+  { name: 'sheet: Tab from the last control', fault: 'the focus goes out of the open sheet, to the page behind it', go: async r => { await openSheet(r); await r.focus('#more'); await tabs(4)(r); } },
+  { name: 'sheet: Shift+Tab from the first control', fault: 'the focus goes out of the open sheet, to the page behind it', go: async r => { await openSheet(r); await tabs(3, 'Shift+Tab')(r); } },
+  { name: 'sheet: Enter on a control behind it', fault: 'a control behind the open sheet can be used with the keys', go: async r => { await openSheet(r); await tabs(1, 'Shift+Tab')(r); await r.key('Enter'); } },
+  // ---- the chips of the sheet: one tap on each value ----
+  { name: 'chips: sounds, each off and on', go: async r => { await openSheet(r); for (const n of [1, 1, 2, 3, 4, 5, 6]) await r.tap(nth('#amb', n)); } },
+  { name: 'chips: sounds while the music plays', go: async r => { await r.tap('#go'); await openSheet(r); await r.tap(nth('#amb', 1)); await r.tap(nth('#amb', 3)); } },
+  { name: 'chips: colour', go: each('#sColour', 10) }, { name: 'chips: scene', go: each('#sScene', 7) }, { name: 'chips: pad', go: each('#sPad', 2) },
+  { name: 'chips: haptics', go: each('#sHaptics', 3) }, { name: 'chips: stop after', go: each('#sEnd', 5) }, { name: 'chips: play starts', go: each('#sStart', 3) },
+  { name: 'chips: motion', go: each('#sMotion', 2) }, { name: 'chips: auto-hide', go: each('#sHide', 2) },
+  { name: 'chips: a second tap on the chosen one', go: async r => { await openMore(r); await r.tap(nth('#sEnd', 2)); await r.tap(nth('#sEnd', 2)); } },
+  { name: 'chips: one that is off (disabled)', go: async r => { await openMore(r); await r.off(nth('#sEnd', 3)); await r.tap(nth('#sEnd', 3)); await r.tap(nth('#sEnd', 4)); } },
+  { name: 'chips: a hold, then the finger leaves it', go: async r => { await openMore(r); await r.down(nth('#sScene', 6)); await r.drag(nth('#sScene', 6), [[0.5, 0.5], [2.5, 0.5]], true); await r.up(); } },
+  { name: 'chips: a hold of 0.7 s with a finger, then the release', go: async r => { await openMore(r); await r.press(nth('#sEnd', 3), 700); } },
+  { name: 'chips: a tap in the gap between two', go: async r => { await openSheet(r); await r.tap(nth('#sScene', 2), [1.03, 0.5]); } },
+  { name: 'chips: a hold of 2 s with a mouse, then the release', screen: 'desk', go: async r => { await openMore(r); await r.down(nth('#sEnd', 3), 2000); await r.up(); } },
+  // ---- the keys (a desk, or a phone with a keyboard) ----
+  { name: 'keys: Tab over the home screen', screen: 'desk', go: tabs(21) },
+  { name: 'keys: Tab over the sheet, More open', screen: 'desk', go: async r => { await openMore(r); await r.focus('#done'); await tabs(46)(r); } },
+  { name: 'keys: arrows on a row of chips', screen: 'desk', fault: 'a row of one choice has no arrow keys, and each chip is a Tab stop', go: async r => { await openSheet(r); await r.focus(nth('#sScene', 1)); for (const k of ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'End', 'Home']) await r.key(k); } },
+  { name: 'keys: arrows on the moods', screen: 'desk', fault: 'a row of one choice has no arrow keys', go: async r => { await r.focus(nth('#moods', 1)); for (const k of ['ArrowRight', 'ArrowDown', 'End']) await r.key(k); } },
+  { name: 'keys: arrows on the mode bar', screen: 'desk', fault: 'a row of one choice has no arrow keys', go: async r => { await r.focus('#mode [data-mode=listen]'); for (const k of ['ArrowRight', 'ArrowLeft', 'End']) await r.key(k); } },
+  { name: 'keys: Enter and Space on a chip, a sound, a mode', screen: 'desk', go: async r => { await r.focus('#mode [data-mode=play]'); await r.key('Enter'); await openSheet(r); await r.focus(nth('#sScene', 3)); await r.key('Enter'); await r.focus(nth('#sScene', 4)); await r.key('Space'); await r.focus(nth('#amb', 2)); await r.key('Space'); } },
+  { name: 'keys: Enter and Space on More, the button of the sheet and done', screen: 'desk', go: async r => { await r.focus('#menu'); await r.key('Enter'); await r.focus('#more'); await r.key('Enter'); await r.key('Space'); await r.focus('#done'); await r.key('Space'); } },
+  { name: 'keys: Enter on a tone field', screen: 'desk', fault: 'a tone field and the ding take the focus, but a key makes no sound', go: async r => { await r.focus('#ding'); await r.key('Enter'); await r.key('Space'); } },
+  // ---- More ----
+  { name: 'more: a tap opens it, a tap closes it', go: async r => { await openSheet(r); await r.tap('#more'); await r.tap('#more'); } },
+  { name: 'more: opened again while it closes', fault: 'a tap on More in the 0.2 s in which it closes does not open it: it vibrates as a close', go: async r => { await openMore(r); await r.tap('#more', undefined, 100); await r.tap('#more'); } },
+  // ---- the sliders ----
+  { name: 'slider: a tap on the track', go: async r => { await openSheet(r); await r.tap('#bg', [0.15, 0.5]); await r.tap('#rate', [0.8, 0.5]); } },
+  { name: 'slider: a drag from end to end and back', go: async r => { await openSheet(r); await r.drag('#bg', [0.7, 0.8, 0.9, 1.2, 0.5, 0.2, -0.2, 0.02].map(x => [x, 0.5])); await r.up(); } },
+  { name: 'slider: a drag inside one tenth', go: async r => { await openSheet(r); await r.drag('#rate', [0.32, 0.34, 0.36, 0.33].map(x => [x, 0.5])); await r.up(); } },
+  { name: 'slider: a hold with no move', go: async r => { await openSheet(r); await r.down('#bg', 1000, [0.7, 0.5]); await r.up(); } },
+  { name: 'slider: a drag while the music plays', go: async r => { await r.tap('#go'); await openSheet(r); await r.drag('#bg', [0.7, 0.4].map(x => [x, 0.5])); await r.up(); await r.drag('#rate', [0.3, 0.9].map(x => [x, 0.5])); await r.up(); } },
+  { name: 'slider: the finger is taken away by the system', go: async r => { await openSheet(r); await r.drag('#bg', [0.7, 0.6].map(x => [x, 0.5])); await r.cancel(); } },
+  { name: 'slider: the keys', screen: 'desk', go: async r => { await openSheet(r); await r.focus('#rate'); for (const k of ['ArrowRight', 'ArrowUp', 'ArrowLeft', 'PageUp', 'PageDown', 'End', 'Home', 'ArrowLeft']) await r.key(k); for (let i = 0; i < 11; i++) await r.key('ArrowRight', 0); } },
+  { name: 'slider: a drag with a mouse, then a key', screen: 'desk', go: async r => { await openSheet(r); await r.drag('#rate', [0.3, 0.5].map(x => [x, 0.5])); await r.up(); await r.key('ArrowRight'); } },
+  { name: 'slider: the word at each value', go: async r => { await openSheet(r); await r.words('#bg', '#bgWord'); await r.words('#rate', '#rateWord'); } },
+  { name: 'next: a tap, silent and with music', go: async r => { await openSheet(r); await r.tap('#next'); await r.tap('#done'); await r.tap('#go'); await openSheet(r); await r.tap('#next'); await r.wait(10000); } },
+  // ---- what a setting does later ----
+  { name: 'later: haptics light, then off, on each kind of control', go: async r => { for (const n of [2, 1]) { await openMore(r); await r.tap(nth('#sHaptics', n)); await r.tap('#more'); await r.tap(nth('#amb', 2)); await r.tap('#bg', [0.2 * n, 0.5]); await r.tap('#done'); await r.tap('#go'); await r.tap('#go'); await r.tap('#mode [data-mode=play]'); await r.tap('#ding'); await r.tap('#pan [data-n="2"]'); await r.tap('#mode [data-mode=listen]'); } } },
+  { name: 'later: play starts Breathe', saved: { start: 'breathe' }, go: r => r.tap('#go') }, { name: 'later: play starts See', saved: { start: 'see' }, go: r => r.tap('#go') },
+  { name: 'later: stop after 10 min', saved: { end: 10 }, go: async r => { await r.tap('#go'); await r.wait(585000); await r.wait(20000); } },
+  { name: 'later: stop after, chosen while the music plays', go: async r => { await r.tap('#go'); await openMore(r); await r.tap(nth('#sEnd', 2)); await r.wait(595000); await r.tap(nth('#sEnd', 1)); await r.wait(30000); } },
+  { name: 'later: auto-hide off', saved: { autohide: false }, go: async r => { await r.tap('#eye'); await r.at([5, 300]); await r.wait(5100); } },
+  { name: 'later: the settings after a reload', go: async r => { await openMore(r); for (const s of [nth('#sColour', 4), nth('#sScene', 3), nth('#sHaptics', 2), nth('#sEnd', 4), nth('#sPad', 2), nth('#amb', 2)]) await r.tap(s); await r.tap('#bg', [0.4, 0.5]); await r.reload(); } },
+  { name: 'later: old and wrong values in the storage', saved: { scene: 'dunes', colour: 'pink', bg: 300, end: '10' }, go: async r => { await r.wait(0); await openMore(r); await r.tap(nth('#sEnd', 3)); } },
+  { name: 'later: motion low, notes and See', saved: { motion: 'low' }, go: async r => { await r.tap('#go'); await r.tap('#eye'); await r.wait(3000); } },
+  { name: 'low motion: the sheet, More, a chip, a mode', low: true, go: async r => { await r.tap('#mode [data-mode=play]'); await openMore(r); await r.tap(nth('#sEnd', 2)); await r.tap('#more'); await r.tap('#done'); } },
+  // ---- what a screen reader is told ----
+  { name: 'names: the home screen', fault: 'which mood and which mode is chosen is not told; the mode bar has no name; eight tone fields have no name', go: r => r.tree() },
+  { name: 'names: the sheet', fault: 'which chips are chosen is not told; the value of a slider is a bare number', go: async r => { await openMore(r); await r.tree(); } },
+  { name: 'names: the cards and the ring', go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.tree(); await r.tap('#needs [data-need=panic]'); await r.tree(); } },
+];
+
+// The effects that main.js runs by hand, by name. One that is not exactly this one is written in full.
+const EFFECTS = { sweep: '0:opacity 0,transform translateX(-100%) > 0.3:opacity 1 > 1:opacity 0,transform translateX(170%) 400ms ease-in-out', ring: '0:opacity 0.75,transform none > 1:opacity 0,transform scale(1.5) 320ms ease-out',
+  'title in': '0:opacity 0,transform translateY(14px) > 1:opacity 1,transform none 300ms ease-out', unfold: '0:opacity 0,transform translateY(-10px) > 1:opacity 1,transform none 320ms ease-out', fold: '0:opacity 1,transform none > 1:opacity 0,transform translateY(-10px) 200ms ease-in' };
+const shorter = moves => { // one place with one time is one entry: "#go opacity+transform 220ms ease"
+  const by = new Map();
+  for (const m of moves) { const cut = m.indexOf(' '), where = m.slice(0, cut), rest = m.slice(cut + 1), known = Object.keys(EFFECTS).find(k => EFFECTS[k] === rest), i = rest.search(/ [\d.]+ms/), what = known ?? (rest.includes(':') ? rest : rest.slice(0, i));
+    const key = `${where}\n${known || rest.includes(':') ? '' : rest.slice(i)}`; by.set(key, [...(by.get(key) ?? []), what]); }
+  return [...by].map(([k, w]) => { const [where, time] = k.split('\n'); return `${where} ${w.join('+')}${time}`; }); };
+
+async function play(b, url, { name, fault, go, ...how }, names) {
+  const a = await open(b, url, how.screen ?? 'p390', { ...how, names }), out = [`## ${name}${how.low ? ' (reduced motion)' : ''}${how.screen === 'desk' ? ' (desk, mouse)' : ''}`];
+  let was = await a.state(), kept = null;
+  if (fault) out.push(`TODAY: FAULT: ${fault}`);
+  if (how.saved || how.low || name.startsWith('names: the home')) out.push(`begins: ${Object.entries(was).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+  for (const l of a.loaded) out.push(`at the start: ${l.join(' ')}`);
+  const after = async (text, ms) => {
+    out.push(`- ${text}`);
+    const begun = await a.log(); await a.run(ms); const log = [...begun, ...await a.log()], of = k => log.filter(l => l[0] === k).map(l => l[1]), now = await a.state();
+    const buzz = of('buzz'), sound = of('audio'), hits = l => / hit 1400ms|scale\(2\.4\)|0:opacity 0\.9 > 1:opacity 0 700ms/.test(l), moves = [...new Set(of('motion'))];
+    if (buzz.length) out.push(`    vibrates ${buzz.length > 1 ? `${buzz.length} times: ` : ''}${buzz.every(x => x === buzz[0]) ? buzz[0] : buzz.join(', ')}${buzz.length === 1 && sound.length ? (log.findIndex(l => l[0] === 'audio') < log.findIndex(l => l[0] === 'buzz') ? ' after the sound' : ' before the sound') : ''}`);
+    for (const s of of('stored')) { const next = JSON.parse(s.slice(4)), diff = kept ? Object.keys(next).filter(k => next[k] !== kept[k]).map(k => `${k} ${next[k]}`).join(', ') || 'the same again' : s; out.push(`    stores ${diff}`); kept = next; }
+    for (const k of Object.keys(now)) if (now[k] !== was[k]) out.push(`    ${k}: ${was[k]} -> ${now[k]}`);
+    const quiet = shorter(moves.filter(m => !hits(m)).sort()); if (quiet.length) out.push(`    moves ${quiet.join(' · ')}`);
+    if (moves.some(hits)) out.push(`    notes light up ${moves.filter(hits).length} places${moves.some(m => /0:opacity 0\.9 > 1:opacity 0 700ms/.test(m)) ? ', with no growing ring' : ''}`);
+    for (const k of ['scroll', 'wake', 'error']) for (const l of of(k)) out.push(`    ${k} ${l}`);
+    if (sound.length) out.push(`    audio ${sound.length} calls, ${createHash('sha256').update(sound.join('\n')).digest('hex').slice(0, 10)}`);
+    was = now;
+  };
+  const nice = s => (Array.isArray(s) ? `at ${s.map(Math.round)}` : s), part = p => (p ? ` at ${p}` : '');
+  const r = {
+    tap: async (s, p, ms = 400) => { await a.tap(s, p); await after(`tap ${nice(s)}${part(p)}`, ms); }, at: async xy => { await a.tap(xy); await after(`tap ${nice(xy)}`, 400); },
+    down: async (s, ms = 400, p) => { await a.down(s, p); await after(`press ${nice(s)}`, ms); }, up: async () => { await a.up(); await after('let go', 400); },
+    drag: async (s, points, on = false) => { for (const [i, p] of points.entries()) { await (i || on ? a.move(s, p) : a.down(s, p)); await after(`${i || on ? 'move to' : 'press'} ${s} at ${p}`, 60); } },
+    cancel: async () => { await a.cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] }); await a.page.evaluate(() => window.__still.frames()); await after('the system takes the touch', 400); },
+    key: async (k, ms = 400) => { await a.key(k); await after(`key ${k}`, ms); }, wait: ms => after(`wait ${ms / 1000} s`, ms),
+    focus: async s => { await a.page.focus(s); await a.run(0); await after(`focus ${s}`, 0); }, off: async s => { await a.page.evaluate(q => { document.querySelector(q).disabled = true; }, s); await after(`disable ${s}`, 400); },
+    click: async s => { await a.page.evaluate(q => document.querySelector(q).click(), s); await a.run(0); await after(`click ${s}`, 400); },
+    scroll: async y => { await a.page.evaluate(v => { document.querySelector('#sheet').scrollTop = v; }, y); await after(`the sheet at ${y}`, 0); },
+    wheel: async (s, y) => { await a.move(s); await a.page.mouse.wheel(0, y); await a.page.waitForFunction(() => document.querySelector('#sheet').scrollTop > 0, undefined, { polling: 50, timeout: 3000 }).catch(() => {}); await after(`wheel ${y > 0 ? 'down' : 'up'}`, 0); },
+    turn: async (width, height) => { await a.page.setViewportSize({ width, height }); await a.page.evaluate(() => window.__still.frames()); await after(`the screen is ${width} x ${height}`, 400); },
+    seen: async () => { await a.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await after('the page is in view again', 400); },
+    two: async (s, t) => { const at = await Promise.all([s, t].map(r.place)), points = at.map(([x, y], id) => ({ x, y, id })); await a.cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points.slice(0, 1) }); await a.cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points }); await a.page.evaluate(() => window.__still.frames()); await after(`two fingers on ${s} and ${t}`, 400);
+      await a.cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await a.page.evaluate(() => window.__still.frames()); await after('let go', 400); },
+    // the browser itself measures a long press, on real time
+    press: async (s, ms) => { await a.down(s); await new Promise(done => { setTimeout(done, ms); }); await a.up(); await after(`press ${s} for ${ms / 1000} s and let go`, 400); },
+    button: async (s, button) => { await a.move(s); await a.page.mouse.down({ button }); await a.page.mouse.up({ button }); await a.page.evaluate(() => window.__still.frames()); await after(`${button} button on ${s}`, 400); },
+    words: async (s, w) => { const seen = await a.page.evaluate(([q, o]) => { const i = document.querySelector(q), list = []; for (let v = 0; v <= 100; v++) { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); const x = document.querySelector(o).textContent; if (!list.length || !list.at(-1).endsWith(` ${x}`)) list.push(`${v} ${x}`); } return list; }, [s, w]); await a.log(); await after(`${s} from 0 to 100: ${seen.join(', ')}`, 0); },
+    place: s => a.page.evaluate(q => { const x = document.querySelector(q).getBoundingClientRect(); return [x.x + x.width / 2, x.y + x.height / 2]; }, s),
+    reload: async () => { await a.reload(); await after('reload', 0); }, tree: async () => { out.push(...(await a.page.locator('body').ariaSnapshot()).split('\n').map(l => `    ${l}`)); } };
+  try { await go(r); return out.join('\n'); } catch (e) { throw new Error(`case "${name}": ${e.message}`); } finally { await a.close(); }
+}
+/** The behaviour of the app as text. only: the cases whose name begins with one of these. */
+export async function behaviour(b, url, workers, names, only) {
+  const list = CASES.filter(c => !only || only.some(n => c.name.startsWith(n)));
+  return (await pool(list, workers, c => play(b, url, c, names))).join('\n\n') + '\n';
+}
