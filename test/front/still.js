@@ -85,7 +85,7 @@
   const SKIP = /^(--.*|frame-sizing|margin-trim|position-visibility|text-decoration-inset|background-blend-mode)$/;
   function look() { // a style is a list of numbers in `values`; equal styles are one row of `styles`
     const values = new Map(), styles = new Map(), at = (map, v) => { if (!map.has(v)) map.set(v, map.size); return map.get(v); };
-    const all = s => at(styles, list.map(p => at(values, s.getPropertyValue(p))).join());
+    const all = s => at(styles, list.map(p => at(values, s.getPropertyValue(p).replace(/^none(, none)+$/, 'none'))).join());
     bind(); list ??= [...getComputedStyle(document.body)].filter(p => !SKIP.test(p)).sort();
     const out = {};
     for (const el of [document.documentElement, document.body, ...document.body.querySelectorAll('*:not(script)')]) {

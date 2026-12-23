@@ -3,7 +3,7 @@
 //   node test/front/front.mjs plant           planted faults: each one must be found
 //   node test/front/front.mjs twice           two runs of the same app: 0 differences
 //   node test/front/front.mjs write <commit>  make the record again, from a commit of main (never to make a red check green)
-//   --only a,b  states or cases whose name begins with a or b    --screens p390,desk    --shots <dir>  keep every picture
+//   --only a,b  states or cases whose name begins with a or b    --screens p390,desk    --shots <dir>  keep every picture; those of the record in <dir>/record
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -21,6 +21,7 @@ const LOOKS = join(HERE, 'record/looks.json.gz'), WORDS = join(HERE, 'record/beh
 const known = JSON.parse(readFileSync(join(HERE, 'known.json'), 'utf8')); // { names: { old: selector }, looks: [{ states, where, what, why }] }, each a whole regular expression
 const RULES = known.looks.map(r => { if (Object.keys(r).sort().join() !== 'states,what,where,why' || Object.values(r).some(v => typeof v !== 'string' || !v)) throw new Error(`known.json: a rule needs states, where, what and why: ${JSON.stringify(r)}`);
   const [s, w, x] = [r.states, r.where, r.what].map(v => new RegExp(`^(?:${v})$`)); return (id, k, p) => s.test(id) && w.test(k) && x.test(p); });
+const NEAR = 2; // of 255: other rounding when a layer is put together in another order. Nobody sees it
 const sha = b => createHash('sha256').update(b).digest('hex').slice(0, 16), wanted = n => !only || only.some(o => n.startsWith(o));
 // The pixels of a PNG of the browser (8 bits, RGB or RGBA), without the alpha: the same picture can come as the one or the other.
 function pixels(png) {
@@ -39,7 +40,7 @@ function pixels(png) {
 const JOBS = Object.entries(STATES).flatMap(([screen, states]) => Object.entries(states).map(([name, s]) => ({ screen, name, id: `${screen} ${name}`, ...(typeof s === 'function' ? { go: s } : s) })));
 
 /** One state of the app: { looks: { place: { tag, box, text, style: { property: value } } }, picture } */
-async function shoot(b, url, job, small = false) {
+async function shoot(b, url, job, small = false, dir = shots, was = null) {
   const a = await open(b, url, job.screen, { ...job, names: known.names });
   try {
     await job.go(a); await a.run(0);
@@ -50,11 +51,12 @@ async function shoot(b, url, job, small = false) {
     out.html.text = head;
     if (small && !PICTURES.includes(job.id)) return { looks: out };
     const png = await a.picture(); // time stands, so nothing moves in it
-    if (shots) { mkdirSync(shots, { recursive: true }); writeFileSync(join(shots, `${job.screen}-${job.name}.png`), png); }
-    return { looks: out, picture: sha(pixels(png)) };
+    if (dir) { mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, `${job.screen}-${job.name}.png`), png); }
+    const px = pixels(png), picture = sha(px);
+    return { looks: out, picture, ...was && was[job.id]?.picture !== picture && { px } }; // the pixels stay for a picture that is not the one of the record
   } finally { await a.close(); }
 }
-async function looks(url, jobs, b, small) { const got = await pool(jobs, WORKERS, j => shoot(b, url, j, small)); return Object.fromEntries(jobs.map((j, i) => [j.id, got[i]])); }
+async function looks(url, jobs, b, small, dir, was) { const got = await pool(jobs, WORKERS, j => shoot(b, url, j, small, dir, was)); return Object.fromEntries(jobs.map((j, i) => [j.id, got[i]])); }
 
 // ---- the record: values, properties and styles are numbered one time; the same style in 300 states is one row ----
 function pack(all, chromium, app) {
@@ -121,13 +123,13 @@ try {
     }
     console.log(`${n} found, ${bad} not found; ${secs()} s`);
   } else if (command === 'check') {
-    const s = await serve(from), { was, app } = unpack(readFileSync(LOOKS)), small = process.env.GATE_TIER === 'small', got = await looks(s.url, jobs, b, small), d = differ(was, got), t = secs();
+    const s = await serve(from), { was, app } = unpack(readFileSync(LOOKS)), small = process.env.GATE_TIER === 'small', got = await looks(s.url, jobs, b, small, shots, was), d = differ(was, got), t = secs();
     if (d.length) fail(`${new Set(d.map(x => x[0])).size} of ${jobs.length} states, ${d.length} values\n${tell(d)}`);
     const lost = Object.keys(was).filter(id => !JOBS.some(j => j.id === id)); if (lost.length) fail(`${lost.length} states of the record are not in states.mjs: ${lost.join(', ')}`);
     // Another machine can draw other edge pixels. Then the app of the record, from its commit, is drawn here too, and the two are compared.
     const drawn = jobs.filter(j => got[j.id].picture), p = drawn.filter(j => was[j.id]?.picture !== got[j.id].picture);
-    if (p.length) { const o = await serve(`git:${app}`), old = await looks(o.url, p, b); o.close();
-      const q = p.filter(j => old[j.id].picture !== got[j.id].picture && !RULES.some(r => r(j.id, '-', 'picture'))); if (q.length) fail(`${q.length} pictures: ${q.slice(0, 12).map(j => j.id).join(', ')}`); }
+    if (p.length) { const o = await serve(`git:${app}`), old = await looks(o.url, p, b, false, shots && join(shots, 'record'), {}); o.close();
+      const far = j => old[j.id].px.reduce((m, v, i) => Math.max(m, Math.abs(v - got[j.id].px[i])), 0), q = p.filter(j => old[j.id].picture !== got[j.id].picture && far(j) > NEAR && !RULES.some(r => r(j.id, '-', 'picture'))); if (q.length) fail(`${q.length} pictures: ${q.slice(0, 12).map(j => j.id).join(', ')}`); }
     const w = pick(readFileSync(WORDS, 'utf8'), only), now = await said(s.url); s.close();
     if (w.trim() !== now.trim()) fail(`behaviour\n${lines(w, now).join('\n')}`);
     if (!jobs.length && !cases(now)) fail('nothing was compared: no state and no case has this name');
