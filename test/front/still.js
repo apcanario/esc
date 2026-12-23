@@ -50,15 +50,15 @@
   function name(el) {
     if (by.has(el)) return by.get(el);
     if (el === document.documentElement || el === document.body) return el.localName;
-    if (el.id) return '#' + el.id;
-    return el.parentElement ? `${name(el.parentElement)}/${[...el.parentElement.children].indexOf(el)}` : el.localName;
+    const own = el.id ? '#' + el.id : el.parentElement ? `${name(el.parentElement)}/${[...el.parentElement.children].indexOf(el)}` : el.localName;
+    return own in over ? `new ${own}` : own; // the old name went to another element
   }
 
   // ---- motion: each transition and animation stands at the time that run() gives it ----
   const seen = new Map();
   const words = a => { const e = a.effect, x = e.getTiming(), where = name(e.target) + (e.pseudoElement ?? '');
     const what = a.transitionProperty ?? a.animationName ?? e.getKeyframes().map(({ computedOffset, offset, composite, easing, ...k }) =>
-      `${computedOffset}:${Object.entries(k).map(([p, v]) => `${p} ${v}`).join(',')}${easing === 'linear' ? '' : ` ${easing}`}`).join(' > ');
+      `${computedOffset}:${Object.entries(k).sort().map(([p, v]) => `${p} ${v}`).join(',')}${easing === 'linear' ? '' : ` ${easing}`}`).join(' > ');
     return `${where} ${what} ${x.duration}ms${x.delay ? ` after ${x.delay}ms` : ''} ${x.easing}`; };
   function adopt() { for (const a of document.getAnimations()) if (!seen.has(a)) { a.pause(); a.currentTime = 0; seen.set(a, 0); say('motion', words(a)); } }
   function move(ms) { for (const [a, at] of [...seen]) { const end = a.effect ? a.effect.getComputedTiming().endTime : 0;
@@ -81,11 +81,12 @@
 
   // ---- what a page looks like: every computed value of every element, its box, its words ----
   const PSEUDO = ['::before', '::after', '::backdrop', '::marker', '::details-content', '::-webkit-scrollbar'];
-  let list;
+  let list; // a custom property shows in what it makes; the others are written in other words by another version of Chromium, and the app sets none
+  const SKIP = /^(--.*|frame-sizing|margin-trim|position-visibility|text-decoration-inset|background-blend-mode)$/;
   function look() { // a style is a list of numbers in `values`; equal styles are one row of `styles`
     const values = new Map(), styles = new Map(), at = (map, v) => { if (!map.has(v)) map.set(v, map.size); return map.get(v); };
     const all = s => at(styles, list.map(p => at(values, s.getPropertyValue(p))).join());
-    bind(); list ??= [...getComputedStyle(document.body)].filter(p => !p.startsWith('--')).sort(); // a custom property shows in what it makes
+    bind(); list ??= [...getComputedStyle(document.body)].filter(p => !SKIP.test(p)).sort();
     const out = {};
     for (const el of [document.documentElement, document.body, ...document.body.querySelectorAll('*:not(script)')]) {
       const s = getComputedStyle(el), r = el.getBoundingClientRect(), key = name(el);
@@ -123,9 +124,11 @@
     out.down = [...document.querySelectorAll('button, summary, .field')].filter(x => { const s = getComputedStyle(x).scale; return s !== '1' && s !== 'none' && s !== ''; }).map(name).join() || '-';
     out.focus = a && a !== b ? `${name(a)}${a.matches(':focus-visible') ? ' (ring)' : ''}` : 'nothing';
     out.behind = $('#sheet').checkVisibility({ visibilityProperty: true }) && a && a !== b && !$('#sheet').contains(a) ? 'focus is behind the open sheet' : 'no';
-    out.theme = $('meta[name=theme-color]').content; out.scrolled = $('#sheet').scrollTop > 0 ? 'yes' : 'no';
+    out.theme = $('meta[name=theme-color]').content; out.scrolled = String(Math.round($('#sheet').scrollTop));
+    const says = (s, n) => $(s)?.getAttribute(n) ?? '-'; // what the tree of names does not print
+    for (const [k, s, n] of [['sheet hidden', '#sheet', 'aria-hidden'], ['page hidden', 'main', 'aria-hidden'], ['settings expanded', '#menu', 'aria-expanded'], ['More expanded', '#more', 'aria-expanded'], ['See pressed', '#eye', 'aria-pressed'], ['word live', '#gword', 'aria-live']]) out[`told: ${k}`] = says(s, n);
     return out;
   }
-  window.__still = { frames: () => new Promise(done => frame(() => frame(done))), run, look, state, name: el => (bind(), name(el)), log: () => log.splice(0) };
+  window.__still = { skip: SKIP.source, frames: () => new Promise(done => frame(() => frame(done))), run, look, state, name: el => (bind(), name(el)), log: () => log.splice(0) };
   addEventListener('error', e => say('error', e.message)); addEventListener('unhandledrejection', e => say('error', String(e.reason)));
 })();

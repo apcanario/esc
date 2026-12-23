@@ -52,15 +52,26 @@ export const EVERY = {
   'low-sheet-closing': low(async a => { await sheet(a); await a.tap('#done'); await a.run(160); }), 'low-more-opening': low(async a => { await sheet(a); await a.tap('#more'); await a.run(160); }),
   'low-slider-held': low(async a => { await sheet(a); await a.down('#bg', [0.7, 0.5]); await a.run(400); }), 'low-pressed': low(a => held(a, '#go')), 'low-chip-pressed': low(async a => { await sheet(a); await held(a, '#sScene button:nth-child(3)'); }),
   'low-mode-sliding': low(async a => { await a.tap('#mode [data-mode=breathe]'); await a.run(140); }), 'low-breathe': low(a => card(a, 'panic')),
-  // where the focus mark shows: one of each kind
-  ...Object.fromEntries(Object.entries({ menu: '#menu', ding: '#ding', mood: '#moods button:nth-child(2)', 'mood-on': '#moods button:nth-child(1)', mode: '#mode [data-mode=play]', go: '#go' }).map(([k, s]) => [`focus-${k}`, focus(s)])),
-  ...Object.fromEntries(Object.entries({ done: '#done', sound: '#amb button:nth-child(2)', slider: '#bg', next: '#next', colour: '#sColour button:nth-child(2)', 'colour-on': '#sColour button:nth-child(1)', more: '#more', chip: '#sEnd button:nth-child(2)' }).map(([k, s]) => [`focus-${k}`, inSheet(s)])),
+  'focus-menu': focus('#menu'), 'focus-go': focus('#go'), 'focus-chip': inSheet('#sEnd button:nth-child(2)'), 'focus-slider': inSheet('#bg'),
 };
+// each control: pressed, under a pointer, with the focus mark. The way to it, and where it is
+const none = async () => {}, breathe = a => mode(a, 'breathe'), runs = a => card(a, 'panic'), done = async a => { await runs(a); await a.run(5 * 60000 + 2000); await a.run(400); };
+const CONTROLS = { menu: [none, '#menu'], eye: [none, '#eye'], ding: [none, '#ding'], field: [none, '#pan [data-n="3"]'], mood: [none, '#moods button:nth-child(2)'], 'mood-on': [none, '#moods button:nth-child(1)'], mode: [none, '#mode [data-mode=play]'], go: [none, '#go'],
+  card: [breathe, '#needs button:nth-child(2)'], ring: [runs, '#gring'], again: [done, '#again'], done: [sheet, '#done'], sound: [sheet, '#amb button:nth-child(2)'], bg: [sheet, '#bg'], next: [sheet, '#next'], rate: [sheet, '#rate'],
+  colour: [sheet, '#sColour button:nth-child(2)'], 'colour-on': [sheet, '#sColour button:nth-child(1)'], scene: [sheet, '#sScene button:nth-child(3)'], more: [sheet, '#more'], pad: [more, '#sPad button:nth-child(2)'], end: [more, '#sEnd button:nth-child(2)'], hide: [more, '#sHide button:nth-child(2)'] };
+const every = (kind, act) => Object.fromEntries(Object.entries(CONTROLS).map(([k, [way, where]]) => [`${kind}-${k}`, async a => { await way(a); await act(a, where); await a.run(400); }]));
+const FOCUS = every('focus', async (a, w) => { await a.key('Shift'); await a.page.focus(w); }), PRESSED = every('press', (a, w) => a.down(w)), HOVER = every('hover', (a, w) => a.move(w));
+// what a person can ask of the system
+const WISHES = { 'more-contrast': { media: { contrast: 'more' }, go: sheet }, 'forced-colours': { media: { forcedColors: 'active' }, go: sheet }, 'forced-colours-home': { media: { forcedColors: 'active' }, go: none },
+  'see-low': { saved: { motion: 'low' }, go: EVERY.see } };
 // a palette changes no size: one phone is enough. The sheet shows the chips, the sliders and its own ground in it.
 export const COLOURS = Object.fromEntries(PALETTES.flatMap(c => [[`palette-${c}`, { saved: { colour: c }, go: async () => {} }], [`palette-${c}-sheet`, { saved: { colour: c }, go: more }]]));
-// a pointer that can hover: the app draws nothing for it today
-export const DESK = { ...Object.fromEntries(['home', 'playing', 'breathe', 'sheet-opening', 'sheet', 'more', 'chip-chosen', 'slider-held', 'pressed-go', 'focus-menu', 'focus-chip', 'focus-slider'].map(k => [k, EVERY[k]])),
-  'hover-mood': async a => { await a.move('#moods button:nth-child(3)'); await a.run(400); }, 'hover-mode': async a => { await a.move('#mode [data-mode=play]'); await a.run(400); }, 'hover-go': async a => { await a.move('#go'); await a.run(400); },
-  'hover-chip': async a => { await sheet(a); await a.move('#sScene button:nth-child(3)'); await a.run(400); }, 'hover-more': async a => { await sheet(a); await a.move('#more'); await a.run(400); },
-  'hover-slider': async a => { await sheet(a); await a.move('#bg', [0.7, 0.5]); await a.run(400); }, 'hover-done': async a => { await sheet(a); await a.move('#done'); await a.run(400); } };
-export const STATES = { p360: EVERY, p390: { ...EVERY, ...COLOURS }, p412: EVERY, tablet: EVERY, desk: DESK };
+// the smallest phone, and a phone on its side: what a short page does to each view
+const some = names => Object.fromEntries(names.map(k => [k, EVERY[k]]));
+const SMALL = some(['home', 'playing', 'mode-slide', 'breathe', 'breathe-runs', 'breathe-done', 'sheet-opening', 'sheet', 'more-end', 'slider-held', 'focus-chip']);
+const DESK = { ...some(['home', 'playing', 'breathe', 'sheet-opening', 'sheet', 'more', 'chip-chosen', 'slider-held', 'pressed-go']), ...HOVER };
+export const STATES = { p360: EVERY, p390: { ...EVERY, ...COLOURS, ...FOCUS, ...PRESSED, ...WISHES }, p412: EVERY, tablet: EVERY, desk: DESK, p320: SMALL, land: SMALL };
+// The gate (GATE_TIER=small) takes a picture of these alone: what the values do not hold (the canvas, a font file, a drawing, what lies over what).
+// Without the tier each state has its picture.
+export const PICTURES = ['home', 'playing', 'mode-slide', 'breathe-runs', 'breathe', 'see', 'see-low', 'see-controls', 'sheet-opening', 'sheet', 'more-end', 'more-opening', 'slider-held', 'chip-chosen', 'colour-fading', 'pressed-go', 'focus-chip', 'low-sheet']
+  .map(n => `p390 ${n}`).concat('p360 more', 'p412 sheet', 'tablet home', 'tablet sheet', 'desk sheet', 'land breathe', 'p390 palette-sunset-sheet', 'p390 palette-night');

@@ -23,4 +23,14 @@ export const PLANTS = [
   { name: 'a slider does not store its value', files: main('C.bg = v; save(C);', 'C.bg = v;'), feel: ['slider: a tap'] },
   { name: 'a sound does not change until play', files: main('applyAmb(1.5);', ''), feel: ['chips: sounds while'] },
   { name: 'the light over a chosen chip is gone', files: main('if (on && !was && ready) sweep(x);', ''), feel: ['chips: scene'] },
+  // found by a fresh reader who tried to break the proof, and not seen before the repair
+  { name: 'leaving Breathe does not end the card', files: main('if (moved) stopNeed();', ''), feel: ['breathe: a card, then another'] },
+  { name: 'chips vibrate again after each opening', files: main("buzz('open'); $('#done')", "buzz('open'); sheet.addEventListener('click', () => { if (sheet.n++) buzz('tap'); }); sheet.n ??= -2; $('#done')"), feel: ['sheet: opened three'] },
+  { name: 'the sheet forgets its place', files: main("buzz('open'); $('#done')", "buzz('open'); sheet.scrollTop = 0; $('#done')"), feel: ['sheet: the place'] },
+  { name: 'fast taps on the mode bar are lost', files: main("const k = key(e, 'mode'); if (!k) return;", "const k = key(e, 'mode'); if (!k || Date.now() - (S.at ?? 0) < 350) return; S.at = Date.now();"), feel: ['fast:'] },
+  { name: 'a phone on its side has no way out of the sheet', files: add('@media (max-height:500px){#done{display:none}}'), see: ['land sheet'] },
+  { name: 'the focus mark of the ring is gone', files: add('#gring:focus-visible{outline:0}'), see: ['p390 focus-ring'] },
+  { name: 'a pressed sound chip sinks too far', files: add('#amb button.down{scale:.7}'), see: ['p390 press-sound'] },
+  { name: 'the page of the site starts from the root of the host', files: { 'index.html': t => t.replace('src="engine', 'src="/engine') }, feel: ['mode:'], breaks: true },
+  { name: 'an error at the start', files: main('  render(); ready = true;', "  render(); ready = true; setTimeout(() => { console.error('x'); }, 5);"), feel: ['mode:'] },
 ];
