@@ -16,7 +16,7 @@ next = "docs/NEXT.md"
 
 [budget]
 full_minutes = 0                 # empty: no source; there is no full run
-code_lines = 2732                # docs/lean-report.md, 2026-12-22: 2354 lines plus 5 %; plus 260 of tools/tokens.mjs, a copy (step G4)
+code_lines = 3361                # docs/lean-report.md, 2026-12-22: 2354 lines plus 5 %; plus 260 of tools/tokens.mjs, a copy (step G4); plus 629 of test/front/ (step G11)
 
 # What drift/ of the toolkit may not call a difference.
 [on_purpose]
