@@ -2,6 +2,7 @@
 // (the three partials that a handpan tone field is tuned to). A strike is: a dull thump of the hand, a short metallic
 // twang 10 ms later, then the tuned tones with a long tail.
 // Scales: ding (low centre note) + 8 tone fields, as MIDI numbers. Sources: docs/scales.md.
+import { hz } from '../engines/pitch.js';
 export const SCALES = {
   'D Kurd':      { ding: 50, notes: [57, 58, 60, 62, 64, 65, 67, 69], kind: 'natural minor' },
   'D Celtic':    { ding: 50, notes: [57, 60, 62, 64, 65, 67, 69, 72], kind: 'minor, six notes' },
@@ -10,7 +11,6 @@ export const SCALES = {
   'D Akebono':   { ding: 50, notes: [57, 58, 62, 64, 65, 69, 70, 74], kind: 'Japanese, five notes' },
   'F Low Pygmy': { ding: 53, notes: [55, 56, 60, 63, 65, 67, 68, 72], kind: 'five notes' },
 };
-export const hz = m => 440 * 2 ** ((m - 69) / 12);
 export const NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 
 const noiseCache = new WeakMap();

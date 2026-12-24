@@ -14,6 +14,7 @@ Model: in the commit trailer. A worker session of the restructure run. No row of
 - **`lib/` again**, with `take.py`, at `f3472af`: `core.js`, `sheet.js`, `slider.js` are newer; the look, the cases and the runs are equal.
 - **The loose type check** is a part of `npm test` (`test/types.test.mjs`, `tsconfig.check.json`, new package for development: `typescript` 7.1.2, not shipped, because the check needs it). 24 errors in the app, all repaired with no change of behaviour, none silenced; the 25th was in `lib/` and went with the new copy.
 - **`engines/`**, new: small modules that rdr can take too. `random` is a copy from the toolkit with its lock (`f3472af`); the melody has the same numbers. `test/engines.test.mjs` holds each file to the lock or to its source, runs the interface tests, and follows each file that the page loads from `index.html` to the list of `tools/build.mjs` (the site and the APK).
+- `pitch` out of `engine/pan.js`: `hz(midi)`.
 
 ## 2026-12-23 · the record brought up to date (restructure row CL, no app change)
 
