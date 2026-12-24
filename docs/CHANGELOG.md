@@ -33,6 +33,7 @@ Model: in the commit trailer. A worker session of the restructure run, by the co
 - **`hidden-controls.js` is not taken.** The file of the toolkit does not have the two repairs of ESC-4; with it, the touch that ends See would press what is under it again. esc keeps its own, with its source in `docs/plans/esc-2/lib/`, by the conductor's word. So `take.py --check lib` has one line, "hidden-controls.js: not in the lock", until row 18 of the backlog.
 - **The pan has `data-room="none"`**: the library places it in its whole box, and the line of `style.css` that did it is gone. All pictures and boxes are equal; one computed value is another one, `container-type` of `#pan`, and stands in `test/front/known.json`.
 - **The proof has a fourth part, the strokes** (`test/front/strokes.mjs`): real time, a busy page, seven strokes, each one eight times with a tap after it. The touches carry their own time, 12 ms apart, so that a slow machine sees the same stroke; without that the old code lost 0 to 3 of 8, by chance. Four planted faults, all found.
+- Known: the case "sheet: the wheel of a mouse" can be red by chance on a loaded machine. It was red one time here with other browsers beside it, and the app of `main` misses it too (3 of 126). The test is not changed; row 19 of the backlog.
 - Ruling: the strokes run last and alone in `npm run front`, for time is real there. Cost if wrong: 40 s.
 
 ## 2026-12-24 · three answers of Pedro: the fade, the phone call, the name of the play button (restructure row ESC-4)

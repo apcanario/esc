@@ -177,6 +177,10 @@ Energy is D Hijaz played denser and brighter. Pedro has not judged it.
 
 Section: Carried
 
+### 19-the-case-of-the-mouse-wheel-is-red-by-chance-on · The case of the mouse wheel is red by chance on a loaded machine (S)
+
+Found in row ESC-5. The case 'sheet: the wheel of a mouse' in test/front/cases.mjs waits at most 3 s of real time for the first scroll. With 32 pages at once the app of main (66823ad) missed it 3 times of 126, the app of ESC-5 0 times of 134; one full run of ESC-5 was red with other browsers beside it. It is the test and not the app. The test was not changed in that row.
+
 ## Done
 
 ### 17-choose-the-answers-of-row-esc-4-four-small-quest · Choose the answers of row ESC-4: four small questions (S · closed 2026-12-24)
