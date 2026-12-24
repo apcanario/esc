@@ -61,7 +61,7 @@ DRAWTIME = '''async () => {
     let t = 100; const notes = Array.from({ length: 24 }, (_, i) => ({ n: i % 9 - 1, t: t - 9.6 + i * 0.4, v: 0.8 }));
     const v = new Visual(cv, () => ({ t, size: 0.5 + 0.5 * Math.sin(t), c, notes, speed: 1, drift: true, scene: id }));
     for (let i = 0; i < 20; i++) { t += 1 / 30; v.draw(); }      // warm up
-    v.stats = { frames: 0, ms: 0, times: [] };
+    Object.assign(v.stats, { frames: 0, ms: 0, times: [] });
     for (let i = 0; i < 150; i++) { t += 1 / 30; v.draw(); }
     out[id] = +(v.stats.ms / v.stats.frames).toFixed(2);
   }

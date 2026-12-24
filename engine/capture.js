@@ -21,7 +21,7 @@ export function start({ S, vis, look, mood, render, ahead }) {
   globalThis.__capture = { duration: DURATION, seek(t) {
     const m = mood(), k = [m.id, m.breath, S.rate].join(); if (k !== key) { key = k; notes = score(m, S.rate, ahead); }
     if (!S.hush) { S.playing = S.see = S.hush = true; render(); vis.run(true, false); } // See; the loop draws nothing more by itself
-    vis.look = () => look(t, notes(t)); vis.to = ''; vis.col = null; // the colours at once, no cross-fade
+    vis.look = () => look(t, notes(t)); vis.cut(); // the colours at once, no cross-fade
     vis.draw();
   } };
 }
