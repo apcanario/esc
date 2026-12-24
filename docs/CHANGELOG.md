@@ -21,6 +21,13 @@ Model: in the commit trailer. A worker session of the restructure run. No row of
 - `clock` out of `engine/main.js`: `clock(ctx, { ahead, every }, tick)` gives windows of audio time; esc puts the steps of the breath's cycle into them. New against the plan: `fill()`, the next window at once, for the first notes after a touch; and `start(at)` while it runs moves the next window, for a new breath pattern. **A repair:** two presses of play before the browser has woken the sound started two timers, and one of them never stopped; there is one now.
 - `stage` out of `engine/visual.js`: `stage(canvas, { draw, scale?, fps?, box? })` gives `{ start, stop, poke, size }`. The scenes, the fade of the colours and the change of the window stay in esc.
 - **The second app, as a proof** (`docs/plans/esc-1/rdr.mjs`): it puts the six into a throwaway clone of rdr (`a0b1fd7`), and rdr's own proof runs on it: 249 screens and all but one of 96 cases are equal, each sum of audio calls too. The one: the screen lock is asked for again when the page comes back, which rdr does not do today.
+- **Cost**, processor six times slower, old beside new in turns: a tick 0.46 ms and 0.44 ms, a frame 5.44 ms and 5.49 ms (mean; `docs/archive/2026-12-24-esc-1/`).
+- **The map** of esc's own parts for the next session: `docs/plans/esc-1/map.md`.
+- **For Pedro's yes**, because a worker does not change the gate: in `.agent/gate.toml`, `"engines/**", "lib/**"` in `force`, and `typecheck = "npx --no-install tsc -p tsconfig.check.json"` under `[unit]`. Without them the checks still run: a file in no list starts all of them, and `npm test` has the type check.
+- Ruling: `npm test` is red without `npm ci`, but for the deploy of the site, which installs no package; there the type check says that it is left out, because the check `gate` ran it before the merge. Cost if wrong: a type error on `main` that no test names.
+- Ruling: the vibration engine has no `level` (only esc has levels) and has a `gap` (rdr and 4rk4d3 have one). Cost if wrong: one argument that can be left out.
+- Ruling: the stage has no fixed width in whole pixels and no `toLogical`, which only 4rk4d3 needs. Cost if wrong: one option more when 4rk4d3 comes; esc and rdr do not change.
+- Ruling: `tools/lib.mjs` stays, though `take.py` does its work now: a worker does not delete it. Cost if wrong: 16 lines.
 
 ## 2026-12-23 · the record brought up to date (restructure row CL, no app change)
 

@@ -1,0 +1,13 @@
+DIFFERENT behaviour
+  ## pad: one finger with music, the saw on
+  was     vibrates 15 before the sound
+  was     play: Stop -> Play
+  was     sounds: true -> false
+  was     wake off
+  was     audio 27 calls, 226d0d4c25
+  was     draws 2 pictures, 434 calls, d320acb5
+  now     audio 321 calls, 78289fa164
+  now     draws 25 pictures, 5425 calls, 494ff81d
+  ## page: hidden and seen again while it plays
+  the same lines in another order
+DIFFERENT: 249 states (64 s), 249 pictures as in the record, 96 cases of behaviour; 102 s; Chromium 159.0.8154.112

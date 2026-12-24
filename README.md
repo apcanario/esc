@@ -26,11 +26,12 @@ Run: serve the folder (`python3 -m http.server`) and open `index.html`. Test: `n
 | `engine/moods.js` | The melody moods: one scale each, the mood's formula (chords, contour, gestures), tone, scene |
 | `engine/theme.js` | Colour (SPEC §11.5): nine palettes of three or four colours, each with its own two base colours; follow mood or one palette. Pure, tested in node |
 | `engine/store.js` | Settings in one `localStorage` key, inside try/catch. Tested in node |
-| `engine/main.js` | Wiring: scheduler, pad, screen |
-| `engine/visual.js` | The canvas loop (SPEC §7): half resolution, 30 frames a second at most, bokeh then the scene; a failing scene is dropped, the sound goes on |
+| `engine/main.js` | Wiring: the steps of the breath's cycle, pad, screen |
+| `engine/visual.js` | The scenes on the canvas (SPEC §7): half resolution, 30 frames a second at most, bokeh then the scene; a failing scene is dropped, the sound goes on |
 | `engine/capture.js` | The capture hook, loaded only with `?capture=1`: `window.__capture = { duration, seek(t) }` for `media/motion.py` of `apcanario/toolkit`. The time is the caller's and the melody comes from a fixed seed. The melody part is tested in node |
 | `engine/scenes/` | One file for each scene (Tide, Rings, Light, Wind, Ink, Drift), the bokeh, shared colour maths. Pure functions of the frame, tested in node |
-| `engine/haptic.js` | Vibration patterns (SPEC §8), one call inside try/catch. Tested in node |
+| `engine/haptic.js` | Vibration patterns (SPEC §8) and the three levels. Tested in node |
+| `engines/` | Small modules with no look and no data of esc, which other apps use too: `clock` (windows of audio time), `sound-start`, `stage` (the canvas and its frames), `haptics`, `pitch`, `wake-lock` (and its file for the APK), `random`. Never edited here: `random` is a copy from `apcanario/toolkit` (`engines/lock.json`), the others are copies of `docs/plans/esc-1/engines/` until the toolkit has them |
 | `design/tokens.json`, `tokens.css` | The design values, and the CSS built from them (`npm run tokens`). `design/tokens-report.md` maps the names to the shared kit |
 | `lib/` | A copy of the behaviour library of `apcanario/toolkit` (`ui/lib/`), byte for byte: what a row of one choice, the settings sheet and a slider do with a tap, the keys, the focus and a screen reader. It has no look. `lib/lock.json` names its commit; `python3 <toolkit>/ui/take.py --into lib` takes it again |
 | `style.css` | The look of the page: the ground, the pan, the breath guide, See |

@@ -1,0 +1,5 @@
+node docs/archive/2026-12-24-esc-1/cost.mjs, 2026-12-24. Processor six times slower, 390 x 844 at 3 pixels, mood Mystic (scene Ink), six turns of each version. old = 67dcc9d.
+old tick n 291 mean 0.46 median 0.00 p95 2.90 ms
+old frame n 583 mean 5.44 median 5.00 p95 9.10 ms
+now tick n 297 mean 0.44 median 0.00 p95 3.40 ms
+now frame n 587 mean 5.49 median 5.20 p95 9.00 ms

@@ -136,6 +136,7 @@ engine/theme.js    palettes
 engine/store.js    settings
 engine/haptic.js   vibration patterns
 engine/main.js     wiring only
+engines/           clock, sound start, stage, haptics, pitch, wake lock, random: shared with other apps, no look (copies)
 lib/               behaviour of choices, sheet and sliders (a copy, from apcanario/toolkit)
 front/parts.css    the look of the parts; style.css has the look of the page
 ```
