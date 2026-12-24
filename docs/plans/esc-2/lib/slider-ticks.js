@@ -4,7 +4,7 @@
 // How it is comes from esc (github.com/apcanario/esc at 070c8f4, engine/main.js, bind()): one short vibration for each tenth that is crossed, a glow while it is held.
 //   import './slider.js'; import './slider-ticks.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { if ('tick' in e.detail) vibrate(5); });
-import { define, named, partOf, send, set } from './core.js';
+import { define, named, partOf, send, set, within } from './core.js';
 
 const last = new WeakMap(), held = new Set(); // range -> the step that its value was in; the sliders with a finger on them
 // the step of the value now: 0 to data-ticks. Only the highest value is in the last one
@@ -19,6 +19,8 @@ const read = e => { const range = rangeOf(e), part = range && partOf(e, 'slider'
 const letGo = () => { for (const part of held) part.removeAttribute('data-held'); held.clear(); };
 
 define('slider-ticks', {
+  // the first time that a slider is seen: where its value stands. Later syncs change nothing here: the one of slider.js runs in each input event, before the listener below
+  opens(el) { for (const part of within(el, '[data-part="slider"][data-ticks]')) { const range = named(part, 'input'); if (range && !last.has(range)) last.set(range, stepOf(part, range)); } },
   on: {
     pointerdown(e) { if (read(e)) { const part = partOf(e, 'slider'); held.add(part); set(part, 'data-held', ''); } },
     // any finger that leaves: a range can lose its own with no event when the browser takes the touch for a scroll
