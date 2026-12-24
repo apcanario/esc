@@ -38,6 +38,17 @@ export const PLANTS = [
   { name: 'a pressed sound chip sinks too far', files: add('#amb button.down{scale:.7}'), see: ['p390 press-sound'] },
   { name: 'the page of the site starts from the root of the host', files: { 'index.html': t => t.replace('src="engine', 'src="/engine') }, feel: ['mode:'], breaks: true },
   { name: 'an error at the start', files: main(' ready = true;', " ready = true; setTimeout(() => { console.error('x'); }, 5);"), feel: ['mode:'] },
+  // the parts that came out of esc (lib/, made in docs/plans/esc-2/lib/)
+  { name: 'the controls go after six seconds and not after five', files: { 'lib/hidden-controls.js': t => t.replace('seconds * 1000', 'seconds * 1200') }, feel: ['see: the eye'] },
+  { name: 'a tap on the pan sends the controls away', files: { 'lib/hidden-controls.js': t => t.replace(', [data-keep]', '') }, feel: ['see: a tap on the sheet'] },
+  { name: 'a slider says a tenth one value late', files: { 'lib/slider-ticks.js': t => t.replace('(range.value - min) * n', '(range.value - min - 1) * n') }, feel: ['slider: a drag from'] },
+  { name: 'a held slider is not told', files: { 'lib/slider-ticks.js': t => t.replace("set(part, 'data-held', '')", '0') }, see: ['p390 slider-held'] },
+  { name: 'the breath ring is one step too large', files: { 'lib/instruments/breath-ring.js': t => t.replace('- 1).toFixed(4)', '- 0.9998).toFixed(4)') }, see: ['p390 breathe-runs'] },
+  { name: 'the first phase of a card vibrates', files: { 'lib/instruments/breath-ring.js': t => t.replace('if (m.key !== null) send(', 'send(') }, feel: ['breathe: a card, its phases'] },
+  { name: 'a finger hits a band at each move in it', files: { 'lib/instruments/bands.js': t => t.replace('if (field === finger.over) return;', '').replace('if (field && field !== finger.last)', 'if (field)') }, feel: ['pan: Slide'] },
+  { name: 'the lowest band is as high as the others', files: { 'lib/instruments/bands.css': t => t.replace('flex: 1.5', 'flex: 1') }, see: ['p390 mode-slide'] },
+  { name: 'the colours of a scene jump', files: { 'lib/instruments/scenes.js': t => t.replace('t0 = col ? now : -1e9', 't0 = -1e9') }, hear: ['run: seed 1'] },
+  { name: 'a scene is drawn under the bokeh', files: { 'lib/instruments/scenes.js': t => t.replace('g.clearRect(0, 0, w, h);', 'g.clearRect(0, 0, w, h); g.save(); drawings[f.name](g, f); g.restore();') }, hear: ['run: See with'] },
   // the long runs (run.mjs): time, pitch, seed, vibration, frames
   { name: 'each note 1 ms late', files: main('cycleT + step * dur;', 'cycleT + step * dur + 0.001;'), hear: ['run: seed 1'] },
   { name: 'the notes are asked for 0.59 s ahead and not 0.6', files: main('AHEAD = 0.6', 'AHEAD = 0.59'), hear: ['run: seed 2'] },

@@ -26,6 +26,8 @@ Model: in the commit trailer. A worker session of the restructure run. No row of
 
 - **`button` of the library**, with the lock (`take.py button choice sheet slider --into lib`, toolkit `10a9068`; the other files did not change): the eye is one, and the library turns its `aria-pressed` and says `partchange`. **The play button stays out as a part of its own:** its two states are `aria-pressed` of this same `button`, and esc cannot write that without a new word for a screen reader ("pressed"); it is marked `data-part="button"` and waits for Pedro's yes.
 
+- **Eleven more planted faults** (`test/front/plants.mjs`), all found: in each of the five parts, in the script and in the layout. Three of my first plants were not found, because they aimed at a case that does not go that way; the plants were wrong, not the proof.
+
 ## 2026-12-24 · seven engines come out of esc (restructure row ESC-1)
 
 Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. The app looks, sounds and feels as before.
