@@ -14,8 +14,8 @@ const sources = Object.fromEntries(folders.flatMap(n => [`${n}.js`, `${n}-native
 test('each file of engines/ is the one of the lock, or the one that was made here', () => {
   for (const [f, sha] of Object.entries(lock.files)) assert.equal(createHash('sha256').update(read(`engines/${f}`)).digest('hex'), sha, `engines/${f} was changed by hand: change it in ${lock.repo}`);
   for (const f of readdirSync(join(root, 'engines')).filter(f => f !== 'lock.json' && !lock.files[f])) { assert.ok(sources[f], `engines/${f}: no lock and no source`); assert.equal(read(`engines/${f}`), read(sources[f]), `engines/${f} is not ${sources[f]}`); } });
-test('the interface tests of the engines that were made here', { skip: !folders.length && 'all are in the toolkit' }, () => {
-  const { NODE_TEST_CONTEXT, ...env } = process.env, got = spawnSync(process.execPath, ['--test', ...folders.map(n => `${HERE}/${n}/${n}.test.mjs`)], { cwd: root, encoding: 'utf8', env }); assert.equal(got.status, 0, got.stdout + got.stderr); });
+test('the interface tests of the engines that were made here, and how rdr would use them', { skip: !folders.length && 'all are in the toolkit' }, () => {
+  const { NODE_TEST_CONTEXT, ...env } = process.env, got = spawnSync(process.execPath, ['--test', ...folders.map(n => `${HERE}/${n}/${n}.test.mjs`), 'docs/plans/esc-1/rdr.test.mjs'], { cwd: root, encoding: 'utf8', env }); assert.equal(got.status, 0, got.stdout + got.stderr); });
 
 // What the page loads, file by file, from index.html on: scripts, styles, the files that these import, also a file that comes later (import()).
 const links = (f, text) => f.endsWith('.css') ? [...text.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/url\(\s*['"]?([^'")]+)/g)].map(m => m[1])

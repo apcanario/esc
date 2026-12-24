@@ -27,6 +27,7 @@ export class Visual {
   // look(): the frame's inputs from the app, { t, size, c: the palette's three or four hex colours, notes, speed, drift, scene }
   constructor(canvas, look) {
     this.stage = stage(canvas, { draw: (g, t) => this.draw(t), scale: 0.5, fps: FPS, box: () => [innerWidth, innerHeight] }); // the window, not the canvas: the two differ while the bar of a browser moves
+    if (!this.stage) throw new Error('no canvas');
     this.g = canvas.getContext('2d'); this.look = look; this.shown = false; this.failed = new Set();
     this.col = null; this.from = null; this.to = ''; this.t0 = 0;
     this.stats = { frames: 0, ms: 0, times: [] }; // script time of each drawn frame, for the changelog's measure

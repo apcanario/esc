@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { SCENES, FALLBACK, sceneFor, NOTES, FPS } from '../engine/visual.js';
+import { SCENES, FALLBACK, sceneFor, NOTES, FPS, Visual } from '../engine/visual.js';
 import * as bokeh from '../engine/scenes/bokeh.js';
 import * as tide from '../engine/scenes/tide.js';
 import * as rings from '../engine/scenes/rings.js';
@@ -24,6 +24,7 @@ const draw = (mod, f) => { const r = Math.random; Math.random = () => { throw ne
   try { const x = fake(); mod.draw(x.g, f); return x.log; } finally { Math.random = r; } };
 
 test('limits: 30 frames a second, 24 notes', () => { assert.equal(FPS, 30); assert.equal(NOTES, 24); });
+test('no canvas to draw on: Visual throws at once, so the page goes on without it', () => assert.throws(() => new Visual({ getContext: () => null }, () => ({})), /no canvas/));
 test('each mood names its scene of SPEC §7', () =>
   assert.deepEqual(Object.values(MOODS).map(m => m.scene), ['tide', 'rings', 'light', 'wind', 'ink', 'drift']));
 test('scene setting: follow mood or one of the six scenes; an unknown id falls back to Tide', () => {
