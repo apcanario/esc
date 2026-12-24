@@ -1,5 +1,5 @@
-// Vibration patterns, SPEC §8. All calls go through buzz(), inside try/catch: where navigator.vibrate does not
-// exist (iPhone, desktop), nothing happens. Only the user's touch and the breath guide vibrate, never the engine's notes.
+// Vibration patterns, SPEC §8. All calls go through buzz(): where the phone cannot vibrate (iPhone, desktop), nothing happens. Only the user's touch and the breath guide vibrate, never the engine's notes.
+import { buzz as vibrate } from '../engines/haptics.js';
 export const PATTERNS = {
   tap: 10,              // chip or button tap
   on: 12, off: 8,       // toggle on / off
@@ -28,5 +28,5 @@ export function pattern(kind, level = 'full', v = 1) {
 let level = 'full'; // set from the Haptics setting (engine/store.js) at start and on each change
 export const setLevel = l => { if (LEVELS.includes(l)) level = l; };
 export function buzz(kind, v) {
-  try { const p = pattern(kind, level, v); if (p) globalThis.navigator?.vibrate?.(p); } catch { /* no vibration */ }
+  const p = pattern(kind, level, v); if (p) vibrate(p);
 }
