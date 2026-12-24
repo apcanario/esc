@@ -10,6 +10,7 @@ import { Visual, sceneFor, NOTES } from './visual.js';
 import '../lib/choice.js';
 import '../lib/sheet.js';
 import '../lib/slider.js';
+import '../lib/slider-ticks.js';
 import { mount, set, sync } from '../lib/core.js';
 import { clock } from '../engines/clock.js';
 import { openSound } from '../engines/sound-start.js';
@@ -260,6 +261,7 @@ function buildSheet(chip, key) {
     catch { box.hidden = true; }
   });
   sheet.addEventListener('partchange', e => {
+    if ('tick' in e.detail) return buzz('step'); // a slider came into another tenth (lib/slider-ticks.js)
     const k = key(e, 'k'); if (!k) return;
     const v = CHOICES[k].find(x => String(x) === key(e, 'v')); C[k] = v; save(C);
     if (k === 'haptics') setLevel(v); // the tap below already feels the new level
@@ -343,15 +345,13 @@ function init() {
   $('#mode').addEventListener('partchange', e => { S.mode = key(e, 'mode');
     stopNeed(); // Breathe always opens on the four cards; leaving it ends a card
     render(); buzz('state'); });
-  // slider: the library writes its place, --at (lib/slider.js); the thumb grows and the fill glows while held; one short vibration for each 10 % crossed
-  const bind = (box, input, on) => { let tenth = Math.floor(input.value / 10);
-    input.addEventListener('input', e => { const v = +e.target.value; on(v); render();
-      if (Math.floor(v / 10) !== tenth) { tenth = Math.floor(v / 10); buzz('step'); } });
-    input.addEventListener('pointerdown', () => box.classList.add('held')); };
-  bind($('#slider'), $('#rate'), v => { S.rate = v / 100; });
+  // slider: the library writes its place, --at (lib/slider.js), says each tenth that is crossed, and that a finger holds it (lib/slider-ticks.js:
+  // data-ticks, data-held). The thumb grows and the fill glows while held (front/parts.css); the vibration of a tenth is in the listener of the sheet
+  const bind = (input, on) => input.addEventListener('input', () => { on(+input.value); render(); });
+  bind($('#rate'), v => { S.rate = v / 100; });
   // Background (SPEC §14): one level for all ambient layers; saved
   $('#bg').value = C.bg;
-  bind($('#bgSlider'), $('#bg'), v => { C.bg = v; save(C); amb?.level(v); });
+  bind($('#bg'), v => { C.bg = v; save(C); amb?.level(v); });
   $('#next').addEventListener('click', () => { stream?.skip(); buzz('tap'); });
   $('#go').addEventListener('click', () => { const was = S.playing; was ? pause() : play(true); buzz(was ? 'pause' : 'play'); ring($('#go')); });
   // See (SPEC §7): the eye turns it on and off. While the controls are hidden, a tap anywhere brings them back; in See,
@@ -367,16 +367,16 @@ function init() {
   // press and release: the pressed control sinks; it springs back on release (front/parts.css)
   const held = new Map();
   addEventListener('pointerdown', e => { const b = over(e).closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
-  for (const ev of /** @type {const} */ (['pointerup', 'pointercancel'])) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); $$('.slider.held').forEach(x => x.classList.remove('held')); }, true);
+  for (const ev of /** @type {const} */ (['pointerup', 'pointercancel'])) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); }, true);
   try { vis = new Visual($('#scene'), look); } catch { /* no canvas: the sound goes on */ }
   addEventListener('pageshow', () => sync($('#sheet'))); // Back: the browser puts old values into the sliders after this script
   render(); mount(); ready = true;
   console.log('release: page ready'); // the first screen is drawn (scripts/release/smoke.sh reads it)
   void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade
 }
-// A page from a cache that is older than this file has not the classes of front/parts.css: ask for it again, one time. When the
-// server's own cache still gives the old one, ask with an address that no cache knows, one time too.
-const old = !$('dialog.sheet') && location.search !== '?new';
+// A page from a cache that is older than this file has not the parts that this file listens to (data-ticks is of lib/slider-ticks.js): ask for
+// it again, one time. When the server's own cache still gives the old one, ask with an address that no cache knows, one time too.
+const old = !$('[data-ticks]') && location.search !== '?new';
 if (old) /** @type {PerformanceNavigationTiming} */ (performance.getEntriesByType('navigation')[0])?.type === 'reload' ? location.replace('?new') : location.reload();
 else { init(); if (location.search === '?new') history.replaceState(null, '', location.pathname); }
 if (new URLSearchParams(location.search).get('capture') === '1') import('./capture.js').then(m => m.start({ S, vis, look, mood, render, ahead: AHEAD })); // a recording tool

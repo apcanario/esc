@@ -10,7 +10,7 @@
 .row b{font-weight:var(--control-weight)}
 .next{margin-left:12px;font-size:var(--text-s);padding:6px 12px;border-radius:var(--radius-pill)}
 
-/* slider: lib/slider.js writes --at, 0 to 1 */
+/* slider: lib/slider.js writes --at, 0 to 1; lib/slider-ticks.js writes data-held while a finger is on it */
 .slider{position:relative;margin-top:10px}
 input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:var(--slider-track-size);border-radius:var(--slider-track-radius);outline:0;
   background:linear-gradient(90deg,var(--slider-fill) calc(var(--at)*100%),var(--slider-track) calc(var(--at)*100%));
@@ -22,9 +22,9 @@ input[type=range]::-moz-range-thumb{width:var(--slider-thumb-size);height:var(--
 /* held: the thumb grows to 1.15 and the fill glows (a glow layer fades in; no animated shadow) */
 .slider .glow{position:absolute;left:0;top:0;height:var(--slider-track-size);width:calc(var(--at)*100%);border-radius:var(--slider-track-radius);pointer-events:none;opacity:0;
   box-shadow:0 0 14px 3px rgba(170,255,232,.75),0 0 4px rgba(255,255,255,.9);transition:opacity var(--time-release) ease}
-.slider.held .glow{opacity:1;transition-duration:var(--time-press)}
-.slider.held input::-webkit-slider-thumb{transform:scale(1.15);transition-duration:var(--time-press);transition-timing-function:ease-out}
-.slider.held input::-moz-range-thumb{transform:scale(1.15);transition-duration:var(--time-press);transition-timing-function:ease-out}
+.slider[data-held] .glow{opacity:1;transition-duration:var(--time-press)}
+.slider[data-held] input::-webkit-slider-thumb{transform:scale(1.15);transition-duration:var(--time-press);transition-timing-function:ease-out}
+.slider[data-held] input::-moz-range-thumb{transform:scale(1.15);transition-duration:var(--time-press);transition-timing-function:ease-out}
 
 /* choice: a row of chips, or the mode bar with one thumb */
 .chips{display:flex;gap:var(--gap);position:relative}
@@ -73,8 +73,8 @@ button.down{scale:var(--press-scale);transition:scale var(--time-press) ease-out
 .ring{position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(210,255,240,.85);opacity:0;pointer-events:none}
 /* prefers-reduced-motion: no springs, no sweeps; fades only */
 @media (prefers-reduced-motion:reduce){
-  button.down,.slider.held input::-webkit-slider-thumb{scale:1;transform:none}
-  .slider.held input::-moz-range-thumb{transform:none}
+  button.down,.slider[data-held] input::-webkit-slider-thumb{scale:1;transform:none}
+  .slider[data-held] input::-moz-range-thumb{transform:none}
   .seg .thumb,.go .tri,.go .bars{transition:opacity var(--time-morph) ease}
   .playing .go .tri,.go .bars{transform:none}
 }

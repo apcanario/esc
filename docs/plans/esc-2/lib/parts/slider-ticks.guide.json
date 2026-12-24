@@ -1,0 +1,23 @@
+{
+  "part": "slider-ticks",
+  "is": "A slider that tells the app each time its value crosses into another of some equal steps, so that the app can answer with a click or a vibration.",
+  "use_when": [
+    { "say": "a person drags over a long range and should feel how far the value went, without a look at it", "seen": "esc engine/main.js: bind(), at 070c8f4" },
+    { "say": "the look shows that a finger is on the slider", "seen": "esc front/parts.css: .slider.held, at 070c8f4" }
+  ],
+  "not_when": [
+    { "say": "the value has few steps and each is a choice with a name", "instead": "choice", "why": "a range with five stops is five radios with worse names" },
+    { "say": "each step of the native range must be felt", "instead": "slider", "why": "the native input event comes for each step already: the app listens to it" },
+    { "say": "the value is turned or dragged up and down in a small place", "instead": "dial", "why": "the dial sends the value with each move, and `by` and `fine`" }
+  ],
+  "app_gives": ["what a tick is: a vibration, a click, a mark. The library makes none", "data-ticks: how many steps", "all that slider asks for: a name, the limits, the words"],
+  "words": ["none of its own: the words are those of the slider"],
+  "examples": [
+    { "name": "a level with ten ticks", "good": true, "markup": "slider-ticks.html", "why": "a long range, ten marks that a thumb can feel" },
+    { "name": "a tick for each of a hundred values", "good": false, "markup": "slider-ticks.bad-hundred.html", "why": "a hundred vibrations in one drag is a buzz and no mark: listen to the native input, or take fewer steps" }
+  ],
+  "access": ["a value that a key gives ticks as one that a finger gives", "a screen reader that moves the value with no key: the tick counts from the last value that was seen", "a tick is never the only sign: the words of the slider say the value"],
+  "limits": ["esc alone has it: the entry rule of a standard part asks for two apps", "a slider that stands on its end is not tested", "held is cleared when any finger leaves, not this one alone: with two sliders under two fingers both lose it"],
+  "related": ["slider", "dial"],
+  "status": { "state": "trial", "since": "esc restructure row ESC-2, 2026-12-24: not in the toolkit yet", "reviewed": null }
+}

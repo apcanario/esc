@@ -9,7 +9,7 @@ export const PLANTS = [
   { name: 'the vibration comes before the note', files: main('touch(n, v); buzz(n === -1', 'buzz(n === -1'.replace('buzz', "buzz('note', v); touch(n, v); 0 && buzz")), feel: ['pan: a tap'] },
   { name: 'the sheet opens in 330 ms and not in 320', files: token('--time-state: 0.32s', '--time-state: 0.33s'), feel: ['sheet: the button'] },
   { name: 'the same, seen half way', files: token('--time-state: 0.32s', '--time-state: 0.33s'), see: ['p390 sheet-opening'] },
-  { name: 'the thumb of a held slider grows to 1.16 and not to 1.15', files: css('.slider.held input::-webkit-slider-thumb{transform:scale(1.15)', '.slider.held input::-webkit-slider-thumb{transform:scale(1.16)'), see: ['p390 slider-held'] },
+  { name: 'the thumb of a held slider grows to 1.16 and not to 1.15', files: css('.slider[data-held] input::-webkit-slider-thumb{transform:scale(1.15)', '.slider[data-held] input::-webkit-slider-thumb{transform:scale(1.16)'), see: ['p390 slider-held'] },
   { name: 'the pressed button sinks to .97', files: token('--press-scale: 0.96', '--press-scale: 0.97'), see: ['p390 pressed-go'] },
   { name: 'the focus mark of a chip is gone', files: add('.chips button:focus-visible{outline:0}'), see: ['p390 focus-chip'] },
   { name: 'a hover rule for a mouse', files: add('@media (hover:hover){.chips button:hover{border-color:#fff}}'), see: ['desk hover-mood'] },
