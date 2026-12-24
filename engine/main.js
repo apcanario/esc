@@ -15,6 +15,7 @@ import '../lib/slider-ticks.js';
 import { stay } from '../lib/hidden-controls.js';
 import { follow, phase } from '../lib/instruments/breath-ring.js';
 import { play as light, wear } from '../lib/instruments/bands.js';
+import { play as strike1, wear as dress } from '../lib/instruments/handpan.js';
 import { mount, set, sync } from '../lib/core.js';
 import { clock } from '../engines/clock.js';
 import { openSound } from '../engines/sound-start.js';
@@ -121,28 +122,26 @@ async function touch(n, v = 0.8) { // a note from the pad
 }
 
 // ---------- screen ----------
-const fields = [];
 function buildPan() {
   const pan = $('#pan');
-  for (let i = 0; i < 8; i++) { // low notes at the bottom, left and right in turn, as on the instrument
-    const a = (Math.floor(i / 2) + 0.5) * 45 * (i % 2 ? 1 : -1) * Math.PI / 180;
-    const b = document.createElement('button'); b.className = 'field sink'; b.dataset.n = String(i);
-    b.style.left = 50 + 35 * Math.sin(a) + '%'; b.style.top = 50 + 35 * Math.cos(a) + '%';
-    pan.append(b); fields[i] = b;
-  }
+  // The pan is the handpan of the library (lib/instruments/handpan.js, and its layout handpan.css): low notes at the bottom, left and right in
+  // turn, as on the instrument. It hears fingers that come down and that slide, keys, and the click of a screen reader, and says each hit.
+  for (let i = 0; i < 8; i++) { const b = document.createElement('button'); b.className = 'field sink'; b.dataset.el = 'field'; b.value = b.dataset.n = String(i); pan.append(b); }
   // The slide view is a part of the library (lib/instruments/bands.js): nine fields, the high notes at the top. It hears the fingers and says
   // each hit; esc makes the sound, and shows the hit at the time of the sound (data-controlled in index.html, and light() in flash()).
   const slide = $('#slide');
   for (let i = 7; i >= -1; i--) { const d = document.createElement('div'); d.className = 'band'; d.dataset.el = 'field'; d.dataset.value = String(i); slide.append(d); }
   // the user's own touch: sound first, then the vibration (engine notes never vibrate)
   const feel = (n, v) => { touch(n, v); buzz(n === -1 ? 'ding' : 'note', v); };
-  pan.addEventListener('pointerdown', e => { const n = e.target.closest('[data-n]')?.dataset.n; if (n !== undefined) { e.preventDefault(); feel(+n, 0.8); } });
+  // esc shows a hit at the time of its sound (flash()), so the part does not show it itself: preventDefault
+  pan.addEventListener('partchange', (/** @type {CustomEvent} */ e) => { e.preventDefault(); feel(+e.detail.value, e.detail.strength); });
+  dress(pan, { hit: lit });
   slide.addEventListener('partchange', (/** @type {CustomEvent} */ e) => feel(+e.detail.value, e.detail.strength));
   wear(slide, { hit: lit });
 }
 // A note lights its tone field and its band: the light (style.css, .hit) starts again, and one line ring leaves it.
 function lit(el) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); pulse(el); }
-function flash(n) { if (n === -2) return; lit(n === -1 ? $('#ding') : fields[n]); light($('#slide'), n); }
+function flash(n) { if (n === -2) return; strike1($('#pan'), n); light($('#slide'), n); }
 // ---------- motion (SPEC §8): one-shot effects, transform and opacity only; reduced motion keeps the fades ----------
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 function fx(el, frames, ms, easing = 'ease-out') { try { el?.animate(frames, { duration: ms, easing }); } catch { /* no motion */ } }

@@ -8,6 +8,10 @@
     "choice.js": "399dc22518bd14886fa4dc13fd74e593851123b2e70e87166b3b9578141c60b2",
     "sheet.js": "521f10aa6f73062ba3c4cbc4e14c038f9e75bd3ccb35f453fe5095939bbdaf0c",
     "slider.js": "d1ea2285d28e374a6f75a9c819950eb3745eeaa8d4f3e99e5bae74ead5ea4abb",
-    "lib.css": "6cf5839598c34532f8bf54be0851ece543c8e15e9e1c8d021a90792f3af6c9dc"
+    "lib.css": "6cf5839598c34532f8bf54be0851ece543c8e15e9e1c8d021a90792f3af6c9dc",
+    "instruments/handpan.js": "d4d608e0397c41e5fd95b4d607dcd3ff170711f6b35c21823030ea6486ecadc4",
+    "instruments/handpan.css": "267f686103394a2e5c8f13353156fa915b7f51284eaf3e3f6a29bbf455d541cd",
+    "instruments/frames.js": "3249957cc083b741955c335e8d4e5fe9dce8a77cb17721d580cd160dccbf48b3",
+    "instruments/instruments.css": "d560bd79743b3d09e8704e6fd2bb9f0a072dabeba55c0e0365391dad75a0f5e0"
   }
 }
