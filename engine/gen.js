@@ -5,11 +5,8 @@
 // a melody that answers it off the beat (melodyCell), and the two hands together (ding with a tone, two tones, rolls).
 // opts.breath names the breath pattern (engine/breath.js). Loudness follows its "size"; in a hold only a ding at its start sounds.
 import { size, cycle, marks, curve, DEFAULT } from './breath.js';
-export function rng(seed) {
-  let a = seed >>> 0;
-  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
+import { rng as row } from '../engines/random.js';
+export const rng = seed => row(seed).next; // the melody takes its numbers from a function
 // Loudness follows the breath clock: x = place in the cycle, 0..1.
 const shape = id => { const c = cycle(id); return x => size(id, x * c); };
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

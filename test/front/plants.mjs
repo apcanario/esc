@@ -43,7 +43,7 @@ export const PLANTS = [
   { name: 'the notes are asked for 0.59 s ahead and not 0.6', files: main('AHEAD = 0.6', 'AHEAD = 0.59'), hear: ['run: seed 2'] },
   { name: 'the clock looks each 61 ms and not 60', files: main('setInterval(tick, 60)', 'setInterval(tick, 61)'), hear: ['run: a tab'] },
   { name: 'A is 440.1 Hz', files: { 'engine/pan.js': t => t.replace('440 * 2', '440.1 * 2') }, hear: ['run: the pan: each'] },
-  { name: 'one constant of the random numbers', files: { 'engine/gen.js': t => t.replace('0x6D2B79F5', '0x6D2B79F7') }, hear: ['run: seed 3'] },
+  { name: 'one constant of the random numbers', files: { 'engines/random.js': t => t.replace('0x6D2B79F5', '0x6D2B79F7') }, hear: ['run: seed 3'] },
   { name: 'the next seed', files: main('new Stream(Date.now(),', 'new Stream(Date.now() + 1,'), hear: ['run: seed 1'] },
   { name: 'a frame more in two seconds', files: { 'engine/visual.js': t => t.replace('1000 / FPS - 2', '1000 / FPS - 18') }, hear: ['run: See with'] },
   { name: 'a canvas of one more pixel', files: { 'engine/visual.js': t => t.replace('Math.round(w * k)', '1 + Math.round(w * k)') }, hear: ['run: See with'] },
