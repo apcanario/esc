@@ -84,9 +84,10 @@ export const PLANTS = [
   { name: 'the cards do not scroll on a very low screen', files: { 'style.css': t => t.replace('@container (max-height:106px)', '@container (max-height:1px)') }, feel: ['breathe: the four cards'] },
   { name: 'an old value that comes after the script stays in a slider', files: main('() => { own(); sync(', '() => { sync('), feel: ['slider: the browser'] },
   // a tap after a quick stroke (strokes.mjs)
-  { name: 'a stroke on the pan takes the next tap', files: { 'lib/core.js': t => t.replace('if (goes && e.cancelable', 'if (0 && e.cancelable') }, tap: ['stroke: from a tone field', 'stroke: from the ding'] },
-  { name: 'the pan speaks for its fields alone and not for its shell', files: main("noThrow(pan, '#pan');", ''), tap: ['stroke: from the shell'] },
-  { name: 'nobody speaks for the slide view, which the app draws', files: main("noThrow(slide, '#slide');", ''), tap: ['stroke: over the bands', 'stroke: from the edge'] },
+  { name: 'a stroke on the pan takes the next tap', files: { 'lib/core.js': t => t.replace('if (goes && e.cancelable', 'if (0 && e.cancelable'), ...main('draws(pan);', '') }, tap: ['stroke: from a tone field', 'stroke: from the ding'] },
+  { name: 'the pan speaks for its fields alone and not for its shell', files: main('draws(pan);', ''), tap: ['stroke: from the shell'] },
+  { name: 'nobody speaks for the slide view, which the app draws', files: main('draws(slide);', ''), tap: ['stroke: over the bands', 'stroke: from the edge'] },
+  { name: 'a finger that comes back to where it began takes the next tap', files: main('from.set(t.identifier, null)', '0'), tap: ['stroke: back'] },
   // the long runs (run.mjs): time, pitch, seed, vibration, frames
   { name: 'each note 1 ms late', files: main('cycleT + step * dur;', 'cycleT + step * dur + 0.001;'), hear: ['run: seed 1'] },
   { name: 'the notes are asked for 0.59 s ahead and not 0.6', files: main('AHEAD = 0.6', 'AHEAD = 0.59'), hear: ['run: seed 2'] },

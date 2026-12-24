@@ -1,5 +1,5 @@
 // A tap after a quick stroke. Chromium takes a finger that leaves the glass while it still moves for a throw, also with touch-action: none, and the next tap, on any
-// button, then only ends the throw: the finger was on the button and there is no click. noThrow() of lib/core.js stops it. still.js cannot show it: it is the browser's
+// button, then only ends the throw: the finger was on the button and there is no click. draws() of engine/main.js stops it. still.js cannot show it: it is the browser's
 // own time. So here time is real, the page is busy as on a slow phone, and each place of esc where a finger draws is stroked, with a tap on a mood right after it.
 // The two sliders are not here: the toolkit found the same fault on a native range, and a page can do nothing there (docs/CHANGELOG.md, ESC-5).
 import { pool, SCREENS } from './app.mjs';
@@ -11,6 +11,9 @@ export const STROKES = [ // from: a selector and the place in it; way: where the
   { name: 'stroke: from the ding', go: play, from: ['#ding', 0.5, 0.5], way: [[-50, -20], [-100, -40]] },
   { name: 'stroke: from the shell of the pan', go: play, from: ['#pan', 0.5, 0.3], way: [[60, 10], [110, 30]] },
   { name: 'stroke: over the bands', go: slide, from: ['#slide [data-value="3"]', 0.5, 0.5], way: [[0, -60], [10, -140]] },
+  // a rub: the finger comes back, ends 2 or 3 px past the place where it came down, and still moves
+  { name: 'stroke: back, on the pan', go: play, from: ['#ding', 0.5, 0.5], way: [[40, 0], [20, 0], [4, 0], [-3, 0]] },
+  { name: 'stroke: back, on the bands', go: slide, from: ['#slide [data-value="3"]', 0.5, 0.5], way: [[0, -60], [0, 2]] },
   { name: 'stroke: from the edge of the slide view', go: slide, from: ['#slide', 0.5, 0.004], way: [[0, 60], [10, 140]] },
 ];
 
