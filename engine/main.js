@@ -7,6 +7,7 @@ import { load, save, CHOICES } from './store.js';
 import * as B from './breath.js';
 import { PALETTES, colours, slots } from './theme.js';
 import { Visual, sceneFor, NOTES } from './visual.js';
+import '../lib/button.js';
 import '../lib/choice.js';
 import '../lib/sheet.js';
 import '../lib/slider.js';
@@ -346,7 +347,7 @@ function init() {
   $('#go').addEventListener('click', () => { const was = S.playing; was ? pause() : play(true); buzz(was ? 'pause' : 'play'); ring($('#go')); });
   // See (SPEC §7): the eye turns it on and off. While the controls are hidden, a tap anywhere brings them back; in See,
   // a tap on a spot with no control hides them again. Every touch in See restarts the auto-hide.
-  $('#eye').addEventListener('click', () => see(!S.see));
+  $('#eye').addEventListener('partchange', (/** @type {CustomEvent} */ e) => see(e.detail.on)); // a button of the library with two states (lib/button.js): aria-pressed
   // (lib/hidden-controls.js; data-keep in index.html marks the pan, the slide view, the sheet and its scrim.) With the sheet open the controls stay.
   document.body.addEventListener('partchange', (/** @type {CustomEvent} */ e) => { if (e.target !== document.body) return;
     if (e.detail.by === 'time' && document.body.classList.contains('sheet')) return e.preventDefault();

@@ -24,6 +24,8 @@ Model: in the commit trailer. A worker session of the restructure run. No row of
 
 - **`scenes`** (`lib/instruments/`): one canvas that shows one of many drawings. `scenes(canvas, { stage, read, drawings, under, fade, failed })` asks the app in each frame, fades each colour from the old to the new, draws what lies under each scene and then the scene, and drops one that throws; it gives back `{ run, draw, cut, stats, failed }`. The engine `stage` is an argument: a part imports no engine. In esc `engine/visual.js` keeps the list of the six scenes, `sceneFor` and a `Visual` of twelve lines that says what `look()` gives; `run`, the fade and `draw` are in the part. `engine/capture.js` calls `cut()` for colours with no fade; `tools/look.py` empties the counters and does not replace them. The frames of the long runs are equal: how many, when, and the sum of each call to the canvas.
 
+- **`button` of the library**, with the lock (`take.py button choice sheet slider --into lib`, toolkit `10a9068`; the other files did not change): the eye is one, and the library turns its `aria-pressed` and says `partchange`. **The play button stays out as a part of its own:** its two states are `aria-pressed` of this same `button`, and esc cannot write that without a new word for a screen reader ("pressed"); it is marked `data-part="button"` and waits for Pedro's yes.
+
 ## 2026-12-24 · seven engines come out of esc (restructure row ESC-1)
 
 Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. The app looks, sounds and feels as before.
