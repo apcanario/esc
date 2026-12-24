@@ -33,7 +33,7 @@ Plain JavaScript modules and the Web Audio API. Canvas 2D for the visuals. No fr
 - `python3 tools/look.py` serves the repo, loads the page in headless Chrome, presses play, saves a phone screenshot to `/tmp/esc-look.jpg`, prints script errors, the output peak of each mood and the mean draw time of each scene (fails over 12 ms, SPEC §11.6). Needs Python Playwright and Chrome.
 
 ## Rules
-- `lib/` is a copy (`lib/lock.json`). Never edit it here: change it in `apcanario/toolkit`, then `python3 <toolkit>/ui/take.py --into lib`. A part of it takes `data-part` and `data-el`; the state is in ARIA, and the app listens to `partchange`.
+- `lib/` is a copy (`lib/lock.json`). Never edit it here: change it in `apcanario/toolkit`, then `python3 <toolkit>/ui/take.py --into lib`. A part of it takes `data-part` and `data-el`; the state is in ARIA, and the app listens to `partchange`. A file of `lib/` that the lock does not name was made here, until the toolkit has it: change `docs/plans/esc-2/lib/<the same path>` (the part with its contract, bare markup and guide), copy it, and run `node docs/plans/esc-2/check.mjs`. `test/lib.test.mjs` finds a copy that differs.
 - `engines/` holds copies too, with no look and no word of esc, all from `apcanario/toolkit` (`engines/lock.json`). Change one there, then `python3 <toolkit>/ui/take.py --into engines`. `test/taken.mjs`, a copy of the toolkit's `gate/adopt/taken.mjs`, finds a file that was edited here.
 - A new file that the page loads must be under a name in the list of `tools/build.mjs`.
 - `front/parts.css` is the look of the parts, `style.css` that of the page. No rule in `front/` names an id. A new class of a part goes in `front/markup/` too (`test/look.test.mjs`).

@@ -129,15 +129,17 @@ engine/gen.js      melody (pure, tested)
 engine/pan.js      handpan voice, scales, bus
 engine/ambient.js  ambient layers
 engine/moods.js    melody moods, scene name
-engine/visual.js   canvas loop
+engine/visual.js   the six scenes, and what a frame of them gets; the canvas loop is lib/instruments/scenes.js
 engine/scenes/     one file for each scene
 engine/capture.js  the capture hook, loaded only with ?capture=1
 engine/theme.js    palettes
 engine/store.js    settings
 engine/haptic.js   vibration patterns
-engine/main.js     wiring only
+engine/main.js     wiring only: the steps of the breath's cycle, the sound, what each part says
 engines/           clock, sound start, stage, haptics, pitch, wake lock, random: shared with other apps, no look (copies)
-lib/               behaviour of choices, sheet and sliders (a copy, from apcanario/toolkit)
+lib/               behaviour with no look (copies): choices, the sheet, sliders and the eye, from apcanario/toolkit with its lock;
+                   the tenths of a slider, the hidden controls of See, the breath ring and the halo, the slide view (bands), the canvas
+                   of the scenes: made here in the form of that library (docs/plans/esc-2/lib/), until the toolkit has them
 front/parts.css    the look of the parts; style.css has the look of the page
 ```
 
