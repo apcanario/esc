@@ -11,6 +11,7 @@ import '../lib/choice.js';
 import '../lib/sheet.js';
 import '../lib/slider.js';
 import '../lib/slider-ticks.js';
+import { stay } from '../lib/hidden-controls.js';
 import { mount, set, sync } from '../lib/core.js';
 import { clock } from '../engines/clock.js';
 import { openSound } from '../engines/sound-start.js';
@@ -26,7 +27,7 @@ const S = { breath: B.DEFAULT, mood: 'calm', mode: 'listen', layout: 'circle', r
   need: null, done: false, held: 0, see: false, hush: false }; // see: See is on; hush: in See, the controls are hidden
 let sound, ctx, bus, panGain, amb, stream, beat, step = 0, cycleT = 0, events = [], ready = false, shownMood, cur; // cur: the mood of the running cycle
 let origin = 0, sess0 = 0, sleepFade = false; // where the current pattern's cycles start; where the Breathe session started; Sleep's fade begun
-let notes = [], vis, lastT = 0, hideT = 0; // the scenes' recent notes (at most 24), the canvas loop, the frame time, the See auto-hide
+let notes = [], vis, lastT = 0; // the scenes' recent notes (at most 24), the canvas loop, the frame time
 let play0 = 0, stopAt = 0, fading = false; // End setting: where play started, where the sound stops (0 = never), fade begun
 const FADE = 20; // seconds of the End fade (SPEC §5)
 const AHEAD = 0.6, EVERY = 0.06; // seconds of notes scheduled ahead of the clock, so a late timer does not reach the sound (SPEC §14); the clock looks each 60 ms
@@ -221,12 +222,9 @@ function look(t = now(), played = notes) {
   return { t, size, c: colours(C.colour, S.mood).c, notes: played, speed: slow() ? 0.5 : 1, drift: !slow(), scene: sceneFor(C.scene, MOODS[S.mood].scene) };
 }
 // See: the eye hides the controls and starts the scene; a tap brings them back and stops it (the last frame fades out,
-// style.css); with auto-hide the controls fade again 5 s after the last touch and the scene runs again.
-function arm() {
-  clearTimeout(hideT);
-  if (S.see && !S.hush && C.autohide) hideT = setTimeout(() => { if (S.see && !document.body.classList.contains('sheet')) { S.hush = true; render(); } else arm(); }, 5000);
-}
-function see(on) { S.see = on; S.hush = on; clearTimeout(hideT); render(); buzz(on ? 'on' : 'off'); }
+// style.css); with auto-hide the controls fade again 5 s after the last touch and the scene runs again. The body is a part of
+// the library (lib/hidden-controls.js): it hears the touches and counts the seconds, render() writes what it reads.
+function see(on) { S.see = on; S.hush = on; render(); buzz(on ? 'on' : 'off'); }
 // ---------- Settings sheet (SPEC §11.2), opened from the settings button. Every saved setting is saved at once. ----------
 // Order: sounds · pace of change · colour · scene, then "More" unfolds: pad, haptics, stop after, play starts, motion,
 // auto-hide in See. The sounds, the pace and the pad stay in S (not saved), as on the home screen before.
@@ -275,7 +273,7 @@ function buildSheet(chip, key) {
   // index.html leaves the back button of Android alone (it leaves the app, as before); with it Escape is the app's to hear.
   const told = open => { document.body.classList.toggle('sheet', open); sheet.setAttribute('aria-hidden', !open); $('#menu').setAttribute('aria-expanded', open); $('#menu').classList.toggle('on', open); buzz(open ? 'open' : 'close'); };
   $('#menu').addEventListener('click', () => { told(true); const y = sheet.scrollTop; addEventListener('click', () => { sheet.scrollTop = y; }, { once: true }); });
-  const shut = () => { if (!document.body.classList.contains('sheet')) return; cut = moving; told(false); void sheet.offsetWidth; arm(); }; // offsetWidth: the motion begins before the dialog leaves the top layer, or the sheet waits 2 frames
+  const shut = () => { if (!document.body.classList.contains('sheet')) return; cut = moving; told(false); void sheet.offsetWidth; stay(document.body); }; // offsetWidth: the motion begins before the dialog leaves the top layer, or the sheet waits 2 frames
   sheet.addEventListener('click', e => { if (e.target.closest('#done')) shut(); });
   sheet.addEventListener('cancel', shut); // a tap on the scrim
   sheet.addEventListener('close', () => { shut(); if (cut) toMore(); }); // the browser stops a scroll in a dialog that closes: it goes on
@@ -295,6 +293,7 @@ function render() {
   const m = mood(), b = document.body;
   b.dataset.mood = S.mood; b.dataset.mode = S.mode; b.dataset.layout = S.layout; b.classList.toggle('playing', S.playing);
   b.classList.toggle('see', S.see); b.classList.toggle('hush', S.see && S.hush); $('#eye').classList.toggle('on', S.see);
+  b.toggleAttribute('data-armed', S.see); b.toggleAttribute('data-hidden', S.see && S.hush); C.autohide ? set(b, 'data-after', 5) : b.removeAttribute('data-after'); // for lib/hidden-controls.js
   $('#eye').setAttribute('aria-pressed', String(S.see));
   vis?.run(S.see && S.hush, S.playing); // SPEC §11.4: the scene runs only in See with the controls hidden; paused, one still frame
   // Colour (SPEC §11.5): the mood's palette, or one palette; Sleep's card: Night. Four slots --c1 to --c4 take c[i % c.length];
@@ -357,12 +356,10 @@ function init() {
   // See (SPEC §7): the eye turns it on and off. While the controls are hidden, a tap anywhere brings them back; in See,
   // a tap on a spot with no control hides them again. Every touch in See restarts the auto-hide.
   $('#eye').addEventListener('click', () => see(!S.see));
-  addEventListener('pointerdown', e => {
-    if (!S.see) return;
-    if (S.hush) { S.hush = false; e.preventDefault(); render(); }
-    else if (!over(e).closest?.('button,input,#pan,#slide,#sheet,#scrim')) { S.hush = true; render(); }
-    arm();
-  }, true);
+  // (lib/hidden-controls.js; data-keep in index.html marks the pan, the slide view, the sheet and its scrim.) With the sheet open the controls stay.
+  document.body.addEventListener('partchange', (/** @type {CustomEvent} */ e) => { if (e.target !== document.body) return;
+    if (e.detail.by === 'time' && document.body.classList.contains('sheet')) return e.preventDefault();
+    S.hush = e.detail.hidden; render(); });
   buildSheet(chip, key);
   // press and release: the pressed control sinks; it springs back on release (front/parts.css)
   const held = new Map();

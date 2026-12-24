@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="front/parts.css">
 </head>
-<body class="boot">
+<body class="boot" data-part="hidden-controls">
 <canvas id="scene" aria-hidden="true"></canvas>
 <main>
   <header><span class="wm">esc</span><button id="menu" class="raise round" data-opens="sheet" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h11M19 5.5h2M3 12h3M10 12h11M3 18.5h9M17 18.5h4"/><circle cx="16.5" cy="5.5" r="2.2"/><circle cx="8" cy="12" r="2.2"/><circle cx="14.5" cy="18.5" r="2.2"/></svg></button><button id="eye" class="raise round" aria-label="See" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.6-4.4 6-6.6 10-6.6s7.4 2.2 10 6.6c-2.6 4.4-6 6.6-10 6.6S4.6 16.4 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></button></header>
@@ -19,8 +19,8 @@
   <p id="sub"></p>
   <section id="stage">
     <div id="halo"></div>
-    <div id="pan" class="raise"><button id="ding" class="raise" data-n="-1"><span>D</span></button></div>
-    <div id="slide" class="raise"></div>
+    <div id="pan" class="raise" data-keep><button id="ding" class="raise" data-n="-1"><span>D</span></button></div>
+    <div id="slide" class="raise" data-keep></div>
     <nav id="needs" aria-label="What do you need?"></nav>
     <div id="guide"><button id="gring" class="gring" aria-label="Stop"></button><b id="gword" aria-live="polite"></b><span id="gleft"></span><button id="again" class="raise again">again</button></div>
   </section>
@@ -30,8 +30,8 @@
     <button id="go" class="raise go" aria-label="Play or pause"><i class="tri"></i><i class="bars"></i><i class="ring"></i></button>
   </footer>
 </main>
-<div id="scrim" class="scrim" aria-hidden="true"></div>
-<dialog id="sheet" class="raise sheet" data-part="sheet" closedby="none" aria-labelledby="sheetTitle" aria-hidden="true">
+<div id="scrim" class="scrim" data-keep aria-hidden="true"></div>
+<dialog id="sheet" class="raise sheet" data-part="sheet" data-keep closedby="none" aria-labelledby="sheetTitle" aria-hidden="true">
   <div class="row"><b id="sheetTitle" data-el="heading">Settings</b><button id="done" class="raise done" data-el="close">done</button></div>
   <h3>sounds, any mix</h3><div id="amb" class="chips" data-part="choice" data-many aria-label="Ambient sounds"></div>
   <div class="row pace"><h3>background · <span id="bgWord"></span></h3></div>
