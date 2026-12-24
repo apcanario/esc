@@ -122,6 +122,9 @@ This section is a standing rule: every control that any row adds follows it.
 - When a tap moved something, a second tap at that place within 0.35 s does not go to another control. The same control hears each tap.
 - In See, the touch that brings the controls back does nothing else, and nothing goes away under a finger that is down.
 - A note of the hand sounds in full, also while the music fades out after a pause. The first note of a page sounds when the finger lifts: a browser gives no audio before that.
+- Each pause has its whole fade, also after a fast pause and play (Pedro, 24 Dec 2026).
+- When the system took the audio while the music plays (a phone call), the first tap on play brings the music back, and the next one pauses (Pedro, 24 Dec 2026).
+- For a screen reader the play button says what a tap does: "Play" or "Pause" (Pedro, 24 Dec 2026).
 
 ### Play layout
 In the Play state the "Pattern change" card slides out and gives its space to the stage. The pan grows to fill the free space (limit: the screen width less the side padding), so the tone fields are larger targets. On return to Listen the card slides back.

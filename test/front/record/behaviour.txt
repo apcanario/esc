@@ -1086,6 +1086,99 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
     audio 76 calls, 5c0fbaa4ed
 - wait 2 s
 
+## play: pause, play, and pause again within 1.5 s: the last fade ends
+- tap #go
+    vibrates 20 after the sound
+    sound: off -> plays
+    focus: nothing -> #go
+    the audio wakes
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 177 calls, 7902f2b446
+- wait 2 s
+    notes light up 12 places
+    audio 296 calls, e9a5adea8d
+- tap #go
+    vibrates [10,40,10] after the sound
+    sound: plays -> off
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease
+    notes light up 4 places
+    wake off
+    audio 9 calls, 894adff825
+- tap #go
+    vibrates 20 after the sound
+    sound: off -> plays
+    the audio wakes
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 101 calls, 652adfdeca
+- tap #go
+    vibrates [10,40,10] after the sound
+    sound: plays -> off
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease
+    wake off
+    audio 9 calls, abbec4d600
+- wait 0.4 s
+- wait 0.9 s
+- wait 0.2 s
+    the audio sleeps
+    audio 1 calls, f516e6c264
+
+## play: a phone call takes the audio, the first tap brings the music back
+begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, colour Mood, scene Mood, pad Tap, haptics Full, end Off, start Sound, motion Normal, hide On, 5 s, mode Listen, sound off, need -, see false/false, title Slow water, sub D Kurd · natural minor, word , left , background 70 present, pace 30 unhurried, fill 70% 30%, held -, down -, focus nothing, behind no, theme #0b3558, scrolled 0, told: sheet hidden true, told: page hidden -, told: settings expanded false, told: More expanded false, told: See pressed false, told: word live polite
+- tap #go
+    vibrates 20 after the sound
+    sound: off -> plays
+    focus: nothing -> #go
+    the audio wakes
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 177 calls, df2f1caec7
+- wait 2 s
+    notes light up 12 places
+    audio 296 calls, e9a5adea8d
+- a phone call takes the audio
+    notes light up 4 places
+- wait 3 s
+    moves #halo opacity 6000ms ease · #halo transform 5999.715916033451ms ease-in-out
+- tap #go
+    vibrates 20 after the sound
+    the audio wakes
+    moves #go scale 120ms ease-out · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease
+    audio 73 calls, 31311e402c
+- wait 2 s
+    notes light up 16 places
+    audio 376 calls, 20ea71e203
+- tap #go
+    vibrates [10,40,10] after the sound
+    sound: plays -> off
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease
+    notes light up 4 places
+    wake off
+    audio 9 calls, 5f4d91f54e
+
+## play: what its button is called
+    names Play
+- tap #go
+    vibrates 20 after the sound
+    sound: off -> plays
+    focus: nothing -> #go
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 177 calls, 7902f2b446
+    names Pause
+- tap #go
+    vibrates [10,40,10] after the sound
+    sound: plays -> off
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease
+    wake off
+    audio 9 calls, f5fb409b1e
+    names Play
+
 ## play: the page comes back into view
 - tap #go
     vibrates 20 after the sound
@@ -1936,7 +2029,7 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
         - radio "Listen"
         - radio "Play" [checked]
         - radio "Breathe"
-      - button "Play or pause"
+      - button "Play"
 
 ## sheet: the other buttons of a mouse (desk, mouse)
 - tap #menu
@@ -4164,7 +4257,7 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
         - radio "Listen" [checked]
         - radio "Play"
         - radio "Breathe"
-      - button "Play or pause"
+      - button "Play"
 
 ## names: the tone fields in each mood
 - tap #moods button:nth-child(1)
@@ -4262,7 +4355,7 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
         - radio "Listen" [checked]
         - radio "Play"
         - radio "Breathe"
-      - button "Play or pause"
+      - button "Play"
     - dialog "Settings":
       - text: Settings
       - button "done"
@@ -4371,7 +4464,7 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
         - radio "Listen"
         - radio "Play"
         - radio "Breathe" [checked]
-      - button "Play or pause"
+      - button "Play"
 - tap #needs [data-need=panic]
     vibrates 10 before the sound
     sound: off -> plays
@@ -4401,4 +4494,4 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
         - radio "Listen"
         - radio "Play"
         - radio "Breathe" [checked]
-      - button "Play or pause"
+      - button "Pause"
