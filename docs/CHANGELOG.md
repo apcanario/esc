@@ -16,6 +16,20 @@
 - The small buttons are easier to hit. They look the same.
 - A screen reader says the note of each tone field.
 - After a reload, the pace slider shows the pace that plays.
+- Pause fades to its end, also when it comes right after another pause.
+- After a phone call, one tap on play brings the music back.
+- A screen reader says "Play" or "Pause" on the play button, for what a tap does.
+
+## 2026-12-24 · three answers of Pedro: the fade, the phone call, the name of the play button (restructure row ESC-4)
+
+Model: in the commit trailer. The same worker session, after pull request #20 was merged (`e259f78`). It ends rows 16 and 17 of the backlog. Pedro answered through the conductor, 24 December.
+
+- **Row 17, question 1, Pedro: a.** Pause, play and pause again within 1.5 s: the timer of the first pause put the audio to sleep in the middle of the second fade. Each pause clears that timer now and has its whole fade.
+- **Row 17, question 3, Pedro: a.** When the system took the audio while the music plays, the first tap on play paused and only the second played. Now the first tap brings the music back, and the next one pauses. Checked on real audio with a call that is simulated (`docs/archive/2026-12-24-esc-4/call.mjs`).
+- **Row 16, Pedro: a.** The play button is called "Play" or "Pause" for a screen reader, for what a tap does. It was "Play or pause". Nothing on the screen changes. `aria-pressed` is not used: a name that changes and a state that changes would say it two times.
+- **Row 17, questions 2 and 4: left as they are**, by the conductor's decision and not by Pedro's: two of the four cards on a low phone on its side need a scroll; a very fast tap can hit a setting that comes by.
+- **The proof:** three new cases, each red in the app of before, and three planted faults. The 14 long runs are equal. In the record of the behaviour only the name of the button changes in the old cases; the record of the looks is not written again.
+- Known: while a call has the audio, the button still shows the two bars and is called "Pause".
 
 ## 2026-12-24 · taps that were lost, a note that was cut (restructure row ESC-4)
 

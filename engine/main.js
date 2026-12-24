@@ -32,7 +32,7 @@ const S = { breath: B.DEFAULT, mood: 'calm', mode: 'listen', layout: 'circle', r
 let sound, ctx, bus, panGain, amb, stream, beat, step = 0, cycleT = 0, events = [], ready = false, shownMood, cur; // cur: the mood of the running cycle
 let origin = 0, sess0 = 0, sleepFade = false; // where the current pattern's cycles start; where the Breathe session started; Sleep's fade begun
 let notes = [], vis, lastT = 0; // the scenes' recent notes (at most 24), the canvas loop, the frame time
-let rest = 0; // after a pause: 1 the music fades out, 2 the audio sleeps; 0 when something played since
+let rest = 0, nap = 0; // after a pause: 1 the music fades out, 2 the audio sleeps; 0 when something played since. nap: the timer of that sleep
 let play0 = 0, stopAt = 0, fading = false; // End setting: where play started, where the sound stops (0 = never), fade begun
 const FADE = 20; // seconds of the End fade (SPEC §5)
 const AHEAD = 0.6, EVERY = 0.06; // seconds of notes scheduled ahead of the clock, so a late timer does not reach the sound (SPEC §14); the clock looks each 60 ms
@@ -116,7 +116,8 @@ async function play(routine = false) {
 function pause() {
   if (running()) S.held = Math.max(0, ctx.currentTime - sess0);
   S.playing = false; beat.stop(); amb.set([], 0.6); stopAt = 0; fading = false; master(0, 0.25);
-  rest = 1; setTimeout(() => { if (!S.playing && rest) { rest = 2; sound.sleep(); } }, 1500); awake(false, SCREEN); render();
+  rest = 1; clearTimeout(nap); nap = setTimeout(() => { if (!S.playing && rest) { rest = 2; sound.sleep(); } }, 1500); // each pause has its whole fade
+  awake(false, SCREEN); render();
 }
 // A note of the hand while the music fades out after a pause: it gets a bus of its own, so it sounds in full and rings to its end, and the music
 // goes on fading on the old one. The layers come to the new bus with the next play.
@@ -304,7 +305,7 @@ function render() {
   b.dataset.mood = S.mood; b.dataset.mode = S.mode; b.dataset.layout = S.layout; b.classList.toggle('playing', S.playing);
   b.classList.toggle('see', S.see); b.classList.toggle('hush', S.see && S.hush); $('#eye').classList.toggle('on', S.see);
   b.toggleAttribute('data-armed', S.see); b.toggleAttribute('data-hidden', S.see && S.hush); C.autohide ? set(b, 'data-after', 5) : b.removeAttribute('data-after'); // for lib/hidden-controls.js
-  $('#eye').setAttribute('aria-pressed', String(S.see));
+  $('#eye').setAttribute('aria-pressed', String(S.see)); set($('#go'), 'aria-label', S.playing ? 'Pause' : 'Play');
   vis?.run(S.see && S.hush, S.playing); // SPEC §11.4: the scene runs only in See with the controls hidden; paused, one still frame
   // Colour (SPEC §11.5): the mood's palette, or one palette; Sleep's card: Night. Four slots --c1 to --c4 take c[i % c.length];
   // --b1, --b2 are the palette's own base. The colours cross-fade (style.css).
@@ -377,7 +378,8 @@ function init() {
   // Background (SPEC §14): one level for all ambient layers; saved
   bind($('#bg'), v => { C.bg = v; save(C); amb?.level(v); });
   $('#next').addEventListener('click', () => { stream?.skip(); buzz('tap'); });
-  $('#go').addEventListener('click', () => { const was = S.playing; was ? pause() : play(true); buzz(was ? 'pause' : 'play'); ring($('#go')); });
+  // while the music plays the system can take the audio (a phone call): then the tap brings it back, and the one after it pauses
+  $('#go').addEventListener('click', () => { const was = S.playing && ctx.state === 'running'; was ? pause() : S.playing ? sound.wake() : play(true); buzz(was ? 'pause' : 'play'); ring($('#go')); });
   // See (SPEC §7): the eye turns it on and off. While the controls are hidden, a tap anywhere brings them back; in See,
   // a tap on a spot with no control hides them again. Every touch in See restarts the auto-hide.
   $('#eye').addEventListener('partchange', (/** @type {CustomEvent} */ e) => see(e.detail.on)); // a button of the library with two states (lib/button.js): aria-pressed

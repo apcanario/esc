@@ -16,6 +16,9 @@ const back = when => `document.addEventListener('${when}', () => { for (const [s
 const locked = `{ const Real = window.AudioContext, waits = []; let free = false; for (const k of ['pointerup', 'touchend']) addEventListener(k, () => { free = true; }, true);
   window.AudioContext = class extends Real { constructor(...a) { super(...a); if (!free) this.state = 'suspended'; }
     async resume() { if (!free) return new Promise(done => { waits.push(done); }); await super.resume(); waits.splice(0).forEach(done => done()); } }; }`;
+// a phone call: the system takes the audio, its clock stands, and only a wake that the app asks for brings it back
+const taken = `{ const Real = window.AudioContext; window.AudioContext = class extends Real { constructor(...a) { super(...a); window.__take = () => { this.state = 'suspended'; window.__still.call(true); }; }
+    async resume() { window.__still.call(false); await super.resume(); } }; }`;
 
 export const CASES = [
   // ---- the home screen ----
@@ -51,6 +54,9 @@ export const CASES = [
   { name: 'play: a note on the pan half a second after pause', sleep: true, go: async r => { await r.tap('#go'); await r.tap('#go', undefined, 500); await r.tap('#pan [data-n="3"]'); await r.wait(2000); } },
   { name: 'play: notes on the pan 0.1 s and 1.4 s after pause, then play', sleep: true, go: async r => { await r.tap('#go'); await r.wait(2000); await r.tap('#go', undefined, 100); await r.tap('#pan [data-n="3"]', undefined, 1300); await r.tap('#pan [data-n="5"]'); await r.wait(2000); await r.tap('#go'); await r.wait(1000); await r.tap('#go'); await r.wait(2000); } },
   { name: 'play: a note on the pan three seconds after pause', sleep: true, go: async r => { await r.tap('#go'); await r.tap('#go'); await r.wait(3000); await r.tap('#pan [data-n="3"]'); await r.wait(2000); } },
+  { name: 'play: pause, play, and pause again within 1.5 s: the last fade ends', sleep: true, go: async r => { await r.tap('#go'); await r.wait(2000); await r.tap('#go', undefined, 500); await r.tap('#go', undefined, 700); await r.tap('#go', undefined, 100); await r.wait(400); await r.wait(900); await r.wait(200); } },
+  { name: 'play: a phone call takes the audio, the first tap brings the music back', script: taken, sleep: true, go: async r => { await r.tap('#go'); await r.wait(2000); await r.taken(); await r.wait(3000); await r.tap('#go'); await r.wait(2000); await r.tap('#go'); } },
+  { name: 'play: what its button is called', go: async r => { await r.names('#go'); await r.tap('#go'); await r.names('#go'); await r.tap('#go'); await r.names('#go'); } },
   { name: 'play: the page comes back into view', go: async r => { await r.tap('#go'); await r.seen(); } },
   { name: 'pan: a finger slides from field to field, and from the shell into a field', go: async r => { await r.tap('#mode [data-mode=play]'); await r.drag('#pan [data-n="2"]', [[0.5, 0.5], [0.9, 0.5]]); await r.drag('#ding', [[0.5, 0.5]], true); await r.drag('#pan', [[0.5, 0.3]], true); await r.drag('#ding', [[0.5, 0.5]], true); await r.drag('#pan [data-n="5"]', [[0.5, 0.5]], true); await r.up(); await r.drag('#pan', [[0.5, 0.3]]); await r.drag('#pan [data-n="7"]', [[0.5, 0.5]], true); await r.up(); } },
   { name: 'pan: the keys', screen: 'desk', go: async r => { await r.focus('#ding'); for (const k of ['Enter', 'ArrowRight', 'Space', 'ArrowUp', 'Home', 'End', 'ArrowLeft', 'Tab']) await r.key(k); } },
@@ -189,6 +195,7 @@ async function play(b, url, { name, fault, go, ...how }, names) {
     scroll: async y => { await a.page.evaluate(v => { document.querySelector('#sheet').scrollTop = v; }, y); await after(`the sheet at ${y}`, 0); },
     wheel: async (s, y) => { await a.move(s); await a.page.mouse.wheel(0, y); await a.page.waitForFunction(() => document.querySelector('#sheet').scrollTop > 0, undefined, { polling: 50, timeout: 3000 }).catch(() => {}); await after(`wheel ${y > 0 ? 'down' : 'up'}`, 0); },
     turn: async (width, height) => { await a.page.setViewportSize({ width, height }); await a.page.evaluate(() => window.__still.frames()); await after(`the screen is ${width} x ${height}`, 400); },
+    taken: async () => { await a.page.evaluate(() => window.__take()); await after('a phone call takes the audio', 400); },
     seen: async () => { await a.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await after('the page is in view again', 400); },
     two: async (s, t) => { const at = await Promise.all([s, t].map(r.place)), points = at.map(([x, y], id) => ({ x, y, id })); await a.cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points.slice(0, 1) }); await a.cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points }); await a.page.evaluate(() => window.__still.frames()); await after(`two fingers on ${s} and ${t}`, 400);
       await a.cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await a.page.evaluate(() => window.__still.frames()); await after('let go', 400); },

@@ -147,37 +147,6 @@ Paste: the names ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_AL
 You see: the four names in the list of repository secrets
 Minutes: 10
 
-### 16-say-yes-or-no-a-screen-reader-hears-that-the-mus · Say yes or no: a screen reader hears that the music plays (S · needs Pedro)
-
-The play button has two states and says neither to a screen reader. The button of the library says them with aria-pressed. That is a new word for a screen reader, so it waits. The diff is two lines: docs/CHANGELOG.md, 2026-12-24, row ESC-2.
-
-#### For Pedro
-Device: phone
-App: a chat on apcanario/esc
-Button: None. It is a yes or a no.
-Paste: esc play button says pressed to a screen reader: <yes/no> (send it in a chat on apcanario/esc)
-You see: Nothing changes on the screen. With TalkBack on, the play button says "pressed" while the music plays.
-Minutes: 1
-
-### 17-choose-the-answers-of-row-esc-4-four-small-quest · Choose the answers of row ESC-4: four small questions (S · needs Pedro)
-
-What a person hears, sees or feels in another way is Pedro's to choose. Found in the row ESC-4 (docs/CHANGELOG.md, 2026-12-24).
-
-1. Pause, play and pause again within 1.5 s: the last pause cuts the sound with no fade. (a, recommended) each pause fades to its end. (b) leave it.
-2. A phone on its side in a browser with its bar (about 330 px high): two of the four Breathe cards are seen, the others come with a scroll. (a, recommended) leave it: turned upright, all four are there. (b) the title moves up beside "esc", and all four are seen.
-3. A phone call takes the sound while the music plays: after it, play needs two taps. (a, recommended) the first tap brings the music back. (b) the music comes back by itself. (c) leave it.
-4. A tap in the first 0.3 s after the settings button can hit a setting that comes by. (a, recommended) leave it: it needs a very fast finger. (b) the settings take no tap for 0.25 s.
-
-Question 16 has its own row. A third answer there, and the recommended one: the button says "Play" and then "Pause", and not "Play or pause".
-
-#### For Pedro
-Device: phone
-App: a chat on apcanario/esc
-Button: None. It is one letter for each question.
-Paste: esc, answers of row ESC-4: 1 <a/b>, 2 <a/b>, 3 <a/b/c>, 4 <a/b>
-You see: The four questions above this line, each with its recommended answer.
-Minutes: 3
-
 ## Inbox
 
 ### 09-d-akebono-is-not-fully-verified-docs-scales-md · D Akebono is not fully verified (docs/scales.md)
@@ -205,6 +174,41 @@ Energy is D Hijaz played denser and brighter. Pedro has not judged it.
 Section: Carried
 
 ## Done
+
+### 17-choose-the-answers-of-row-esc-4-four-small-quest · Choose the answers of row ESC-4: four small questions (S · closed 2026-12-24)
+
+What a person hears, sees or feels in another way is Pedro's to choose. Found in the row ESC-4 (docs/CHANGELOG.md, 2026-12-24).
+
+1. Pause, play and pause again within 1.5 s: the last pause cuts the sound with no fade. (a, recommended) each pause fades to its end. (b) leave it.
+2. A phone on its side in a browser with its bar (about 330 px high): two of the four Breathe cards are seen, the others come with a scroll. (a, recommended) leave it: turned upright, all four are there. (b) the title moves up beside "esc", and all four are seen.
+3. A phone call takes the sound while the music plays: after it, play needs two taps. (a, recommended) the first tap brings the music back. (b) the music comes back by itself. (c) leave it.
+4. A tap in the first 0.3 s after the settings button can hit a setting that comes by. (a, recommended) leave it: it needs a very fast finger. (b) the settings take no tap for 0.25 s.
+
+**Answers, 24 December, through the conductor:** 1 a, Pedro. 3 a, Pedro. 2 a and 4 a (leave), the conductor's decision. Built in docs/CHANGELOG.md, 2026-12-24.
+
+Question 16 has its own row. A third answer there, and the recommended one: the button says "Play" and then "Pause", and not "Play or pause".
+
+#### For Pedro
+Device: phone
+App: a chat on apcanario/esc
+Button: None. It is one letter for each question.
+Paste: esc, answers of row ESC-4: 1 <a/b>, 2 <a/b>, 3 <a/b/c>, 4 <a/b>
+You see: The four questions above this line, each with its recommended answer.
+Minutes: 3
+
+### 16-say-yes-or-no-a-screen-reader-hears-that-the-mus · Say yes or no: a screen reader hears that the music plays (S · closed 2026-12-24)
+
+The play button has two states and says neither to a screen reader. The button of the library says them with aria-pressed. That is a new word for a screen reader, so it waits. The diff is two lines: docs/CHANGELOG.md, 2026-12-24, row ESC-2.
+
+**Answer of Pedro, 24 December, through the conductor:** neither yes nor no, a third way: the button is called "Play" or "Pause", for what a tap does. Built in docs/CHANGELOG.md, 2026-12-24.
+
+#### For Pedro
+Device: phone
+App: a chat on apcanario/esc
+Button: None. It is a yes or a no.
+Paste: esc play button says pressed to a screen reader: <yes/no> (send it in a chat on apcanario/esc)
+You see: Nothing changes on the screen. With TalkBack on, the play button says "pressed" while the music plays.
+Minutes: 1
 
 ### 15-say-yes-or-no-to-the-pan-of-the-library · Say yes or no to the pan of the library (S · closed 2026-12-24)
 
