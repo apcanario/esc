@@ -13,4 +13,4 @@ modes = ["light"]
 parts = ["switch", "tabs", "row", "pager", "field", "toast"]
 
 [not_shown]
-traits = ["11 haptic patterns", "the canvas scenes of See", "the nine palettes", "the round pan: it is no part yet", "the breath ring, the halo, the slide view and the canvas are parts now (lib/instruments/), and have no drawing for the board yet"]
+traits = ["11 haptic patterns", "the canvas scenes of See", "the nine palettes", "the breath ring, the halo, the slide view and the canvas are parts now (lib/instruments/), and have no drawing for the board yet"]

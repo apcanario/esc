@@ -127,15 +127,17 @@
 ## pan: a tap on a field, on the ding, between them
 - tap #pan [data-n="3"]
     vibrates 16 after the sound
-    moves #pan/4 scale 120ms ease-out
+    focus: nothing -> #pan/4
     notes light up 4 places
     audio 112 calls, 3646e73f63
 - tap #ding
     vibrates 22 after the sound
-    moves #ding scale 120ms ease-out · #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
+    focus: #pan/4 -> #ding
+    moves #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
     notes light up 4 places
     audio 80 calls, 7c8ccf8c95
 - tap #pan at 0.5,0.3
+    focus: #ding -> nothing
 
 ## pan: Slide, a finger over the bands
 - tap #menu
@@ -370,7 +372,13 @@
 - key Tab
     focus: #eye (ring) -> #ding (ring)
 - key Enter
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 120 calls, 476f45fdaa
 - key Space
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 80 calls, cf31d13626
 
 ## see: a key brings the controls back, Enter on the eye leaves See (desk, mouse)
 - focus #eye
@@ -604,7 +612,7 @@ TODAY: FAULT: the pause goes on under the note: 1.5 s after the pause the sound 
     audio 9 calls, f5fb409b1e
 - tap #pan [data-n="3"]
     vibrates 16 after the sound
-    moves #pan/4 scale 120ms ease-out
+    focus: #go -> #pan/4
     notes light up 4 places
     audio 72 calls, 25e2757b59
 - wait 2 s
@@ -622,16 +630,65 @@ TODAY: FAULT: the pause goes on under the note: 1.5 s after the pause the sound 
 - the page is in view again
     wake on
 
+## pan: a finger slides from field to field, and from the shell into a field
+- tap #mode [data-mode=play]
+    vibrates 15
+    mode: Listen -> Play
+    focus: nothing -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out
+- press #pan [data-n="2"] at 0.5,0.5
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 112 calls, b1746bd13f
+- move to #pan [data-n="2"] at 0.9,0.5
+- move to #ding at 0.5,0.5
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 80 calls, 3a457bc2b8
+- move to #pan at 0.5,0.3
+- move to #ding at 0.5,0.5
+- move to #pan [data-n="5"] at 0.5,0.5
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, b0ceaace13
+- let go
+- press #pan at 0.5,0.3
+- move to #pan [data-n="7"] at 0.5,0.5
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, 502c364285
+- let go
+
+## pan: the keys (desk, mouse)
+- focus #ding
+    focus: nothing -> #ding (ring)
+- key Enter
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 120 calls, 711322444b
+- key ArrowRight
+    focus: #ding (ring) -> #pan/1 (ring)
+- key Space
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, 547d88a2e0
+- key ArrowUp
+    focus: #pan/1 (ring) -> #pan/2 (ring)
+- key Home
+    focus: #pan/2 (ring) -> #ding (ring)
+- key End
+    focus: #ding (ring) -> #pan/8 (ring)
+- key ArrowLeft
+    focus: #pan/8 (ring) -> #pan/7 (ring)
+- key Tab
+    focus: #pan/7 (ring) -> #moods/0 (ring)
+
 ## pan: two fingers
 - two fingers on #pan [data-n="2"] and #pan [data-n="5"]
     vibrates 2 times: 16
-    down: - -> #pan/3,#pan/6
-    moves #pan/3 scale 120ms ease-out · #pan/6 scale 120ms ease-out
     notes light up 8 places
     audio 184 calls, c81c75744c
 - let go
-    down: #pan/3,#pan/6 -> -
-    moves #pan/3 scale 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #pan/6 scale 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2)
 
 ## fast: two taps in 0.1 s on moods, modes and chips
 - tap #moods button:nth-child(2)
@@ -1219,15 +1276,16 @@ TODAY: FAULT: for 0.32 s after a close the scrim still lies over the page: a tap
       - button "See"
       - heading "Low tide" [level=1]
       - paragraph: D Celtic · minor, six notes
-      - button "D"
-      - button
-      - button
-      - button
-      - button
-      - button
-      - button
-      - button
-      - button
+      - group:
+        - button "D"
+        - button
+        - button
+        - button
+        - button
+        - button
+        - button
+        - button
+        - button
       - radiogroup "Melody mood":
         - radio "Calm"
         - radio "Relax" [checked]
@@ -1883,23 +1941,7 @@ TODAY: FAULT: for 0.32 s after a close the scrim still lies over the page: a tap
 - key Tab
     focus: #eye (ring) -> #ding (ring)
 - key Tab
-    focus: #ding (ring) -> #pan/1 (ring)
-- key Tab
-    focus: #pan/1 (ring) -> #pan/2 (ring)
-- key Tab
-    focus: #pan/2 (ring) -> #pan/3 (ring)
-- key Tab
-    focus: #pan/3 (ring) -> #pan/4 (ring)
-- key Tab
-    focus: #pan/4 (ring) -> #pan/5 (ring)
-- key Tab
-    focus: #pan/5 (ring) -> #pan/6 (ring)
-- key Tab
-    focus: #pan/6 (ring) -> #pan/7 (ring)
-- key Tab
-    focus: #pan/7 (ring) -> #pan/8 (ring)
-- key Tab
-    focus: #pan/8 (ring) -> #moods/0 (ring)
+    focus: #ding (ring) -> #moods/0 (ring)
 - key Tab
     focus: #moods/0 (ring) -> #mode/1 (ring)
 - key Tab
@@ -1913,11 +1955,27 @@ TODAY: FAULT: for 0.32 s after a close the scrim still lies over the page: a tap
 - key Tab
     focus: #eye (ring) -> #ding (ring)
 - key Tab
-    focus: #ding (ring) -> #pan/1 (ring)
+    focus: #ding (ring) -> #moods/0 (ring)
 - key Tab
-    focus: #pan/1 (ring) -> #pan/2 (ring)
+    focus: #moods/0 (ring) -> #mode/1 (ring)
 - key Tab
-    focus: #pan/2 (ring) -> #pan/3 (ring)
+    focus: #mode/1 (ring) -> #go (ring)
+- key Tab
+    focus: #go (ring) -> nothing
+- key Tab
+    focus: nothing -> #menu (ring)
+- key Tab
+    focus: #menu (ring) -> #eye (ring)
+- key Tab
+    focus: #eye (ring) -> #ding (ring)
+- key Tab
+    focus: #ding (ring) -> #moods/0 (ring)
+- key Tab
+    focus: #moods/0 (ring) -> #mode/1 (ring)
+- key Tab
+    focus: #mode/1 (ring) -> #go (ring)
+- key Tab
+    focus: #go (ring) -> nothing
 
 ## keys: Tab over the sheet, More open (desk, mouse)
 - tap #menu
@@ -2203,11 +2261,16 @@ TODAY: FAULT: for 0.32 s after a close the scrim still lies over the page: a tap
     moves #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
 
 ## keys: Enter on a tone field (desk, mouse)
-TODAY: FAULT: a tone field and the ding take the focus, but a key makes no sound
 - focus #ding
     focus: nothing -> #ding (ring)
 - key Enter
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 120 calls, 711322444b
 - key Space
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 80 calls, f954e7e790
 
 ## more: a tap opens it, a tap closes it
 - tap #menu
@@ -2677,18 +2740,19 @@ TODAY: FAULT: a tap on More in the 0.2 s in which it closes does not open it: it
     moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out
 - tap #ding
     vibrates 11 after the sound
-    moves #ding scale 120ms ease-out · #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
+    focus: #mode/2 -> #ding
+    moves #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
     notes light up 4 places
     audio 80 calls, e72e295aa7
 - tap #pan [data-n="2"]
     vibrates 8 after the sound
-    moves #pan/3 scale 120ms ease-out
+    focus: #ding -> #pan/3
     notes light up 4 places
     audio 73 calls, 2b8d740374
 - tap #mode [data-mode=listen]
     vibrates 8
     mode: Play -> Listen
-    focus: #mode/2 -> #mode/1
+    focus: #pan/3 -> #mode/1
     moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/1 scale 120ms ease-out · #mode/2 opacity 280ms ease
 - tap #menu
     vibrates 6
@@ -2753,16 +2817,17 @@ TODAY: FAULT: a tap on More in the 0.2 s in which it closes does not open it: it
     focus: #go -> #mode/2
     moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out
 - tap #ding
-    moves #ding scale 120ms ease-out · #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
+    focus: #mode/2 -> #ding
+    moves #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
     notes light up 4 places
     audio 80 calls, 7898d18dc1
 - tap #pan [data-n="2"]
-    moves #pan/3 scale 120ms ease-out
+    focus: #ding -> #pan/3
     notes light up 4 places
     audio 73 calls, e762ece60c
 - tap #mode [data-mode=listen]
     mode: Play -> Listen
-    focus: #mode/2 -> #mode/1
+    focus: #pan/3 -> #mode/1
     moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/1 scale 120ms ease-out · #mode/2 opacity 280ms ease
 
 ## later: play starts Breathe
@@ -3048,15 +3113,16 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
       - button "See"
       - heading "Slow water" [level=1]
       - paragraph: D Kurd · natural minor
-      - button "D"
-      - button
-      - button
-      - button
-      - button
-      - button
-      - button
-      - button
-      - button
+      - group:
+        - button "D"
+        - button
+        - button
+        - button
+        - button
+        - button
+        - button
+        - button
+        - button
       - radiogroup "Melody mood":
         - radio "Calm" [checked]
         - radio "Relax"
@@ -3093,15 +3159,16 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
       - button "See"
       - heading "Slow water" [level=1]
       - paragraph: D Kurd · natural minor
-      - button "D"
-      - button
-      - button
-      - button
-      - button
-      - button
-      - button
-      - button
-      - button
+      - group:
+        - button "D"
+        - button
+        - button
+        - button
+        - button
+        - button
+        - button
+        - button
+        - button
       - radiogroup "Melody mood":
         - radio "Calm" [checked]
         - radio "Relax"

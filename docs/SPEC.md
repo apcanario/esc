@@ -17,7 +17,7 @@ Design rule: in a bad moment the user cannot choose. One tap starts the relief. 
 - Handpan voice by modal synthesis, tuned to one measured real note. Six scales, one for each melody mood: Calm D Kurd, Relax D Celtic, Happy D SaBye, Energy D Hijaz, Mystic D Akebono, Sleep F Low Pygmy.
 - Generative melody: one motif for each breath cycle; it repeats, mutates, and a phrase clock replaces it. One rate slider and a "next" button.
 - Six ambient layers in any mix: rain, leaves, birds, river, waves (recordings), brown (synthesised).
-- Pad: tap circle and slide bands. Listen = melody plays and the pad plays on top. Play = melody stops.
+- Pad: tap circle and slide bands. Listen = melody plays and the pad plays on top. Play = melody stops. On the circle a finger that slides into the next field plays it, a little softer, and keys play (Pedro, 24 Dec 2026: the handpan of the shared library).
 - Long listening with the screen on. No background audio service.
 
 ## 3. The breath clock (`engine/breath.js`, pure)

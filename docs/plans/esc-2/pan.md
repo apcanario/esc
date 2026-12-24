@@ -1,5 +1,7 @@
 # The pan of esc on the handpan of the library: for Pedro's yes or no
 
+**Pedro said yes on 24 December 2026.** The change is in `main` with row ESC-3, and the record was written again from its commit. What follows is the note as it was written before the yes.
+
 2026-12-24, restructure row ESC-2. This branch (`restructure/ESC-2-pan`) is `restructure/ESC-2` and one commit more. It has no pull request. Nothing of it is on the live page.
 
 The round pan runs on `lib/instruments/handpan.js` of `apcanario/toolkit` (with the lock, toolkit `10a9068`), and its fields stand where `handpan.css` puts them. The sound, the vibration, the light of a note and its ring are esc's, as before.

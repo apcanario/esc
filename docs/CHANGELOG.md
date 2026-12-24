@@ -5,15 +5,23 @@
 - A screen reader says which mood, mode and setting is chosen.
 - With a keyboard, the focus stays in the open settings.
 - With a keyboard, a key brings the controls back in See, and the focus is on the eye again. Before, no key did.
+- On the pan, a finger that slides from one tone field into the next plays it.
+- With a keyboard, the pan plays: the arrows choose a note, Enter and Space play it.
 - A screen reader says the word of each slider ("present", "unhurried"), not a bare number.
 
-## 2026-12-24 · the pan on the handpan of the library (a branch that waits for Pedro, no pull request)
+## 2026-12-24 · the pan on the handpan of the library, the gate, the guides, the case folder (restructure row ESC-3)
 
-Model: in the commit trailer. The last commit of `restructure/ESC-2-pan`. It changes what a finger does, so nothing of it is merged without Pedro's yes (row 15 of the backlog).
+Model: in the commit trailer. A worker session of the restructure run, by the conductor's order after pull request #18 was merged. No row of its own; it ends row 15 of the backlog. One commit for each point.
 
-- The round pan is `data-part="handpan"`: `lib/instruments/handpan.js`, `handpan.css`, `frames.js` and `instruments.css` come with the lock (toolkit `10a9068`). esc makes the sound and the vibration in the listener of `partchange`, and shows a hit at the time of its sound, as before.
-- What a hand feels, in six points, and the proof: `docs/plans/esc-2/pan.md`. The 14 long runs are equal (4,078 notes). `npm run front` is red here, and that is meant: 10 of 91 cases and 168 of 388 pictures differ, all on the pan; its whole answer is `docs/plans/esc-2/pan/front.txt`. The record is not written again before the yes.
-- Not verified: a phone; the cost of a note with the part (each ring of a note makes the library look at the pan again).
+- **The pan: Pedro said yes** (through the conductor, 24 December). The round pan is `data-part="handpan"`: `lib/instruments/handpan.js`, `handpan.css`, `frames.js` and `instruments.css` come with the lock (toolkit `10a9068`; the newest toolkit, `dfc03b6`, has the same bytes). esc makes the sound and the vibration in the listener of `partchange`, and shows a hit at the time of its sound.
+- **Equal:** a tap, the notes, the strength .8, the light and the ring of a note, the vibration and that it comes after the sound, two fingers, the slide view. The 14 long runs with 4,078 notes are equal to the record of before the pan.
+- **New, for a hand:** a finger that slides from one field into the next plays the next one, at .75, and not one field two times in a row; a finger that comes down on the shell and slides into a field plays it. A tone field does not sink under the finger (the library lets no field change its size).
+- **New, for a keyboard and a screen reader:** Tab stops one time at the pan; the arrows go to the next note, Home and End to the lowest and the highest; Enter and Space play. A click with no touch plays. The pan is a group. This repairs a fault that the proof named ("keys: Enter on a tone field"). The eight tone fields still have no name.
+- **New, for a mouse and a pen:** only the first button plays; a pen plays as hard as it presses.
+- Each field stands up to half a pixel elsewhere: the layout of the part gives it a place and the browser rounds that, where esc moved it with a transform.
+- **The proof.** Before the yes, `npm run front` against the record of `main` was red in exactly this: 10 of 91 cases and 168 of 388 pictures, all on the pan (`docs/plans/esc-2/pan/front.txt`; what a hand feels: `docs/plans/esc-2/pan.md`). After the yes the record of the looks and of the behaviour is written again from the commit of the pan (`a05fed8`), which is the rule for a difference that is meant and too wide for `known.json`; the record of the long runs is not written again, and is equal. Two new cases: a slide from field to field and from the shell, and the keys. 93 cases, 388 states, 54 of 54 planted faults. Cost, processor six times slower, in See while notes play: a frame 4.29 ms before and 4.31 ms with the part, a tick 0.30 ms and 0.30 ms.
+- `style.css` gives the layout of the library its own `--pan`, `--x` and `--y`, so that the pan fills its stage as before (the layout keeps room for a tile of the toolkit's board). A page from a cache that is older than the part keeps the old places of its fields.
+- Not verified: a phone; a screen reader.
 
 ## 2026-12-24 · esc on the shared library (restructure row ESC-2)
 

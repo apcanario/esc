@@ -147,18 +147,6 @@ Paste: the names ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_AL
 You see: the four names in the list of repository secrets
 Minutes: 10
 
-### 15-say-yes-or-no-to-the-pan-of-the-library · Say yes or no to the pan of the library (S · needs Pedro)
-
-The handpan of the library plays in another way than the pan of esc. The branch restructure/ESC-2-pan has it as its last commit, with no pull request. What a hand feels, and the proof: docs/plans/esc-2/pan.md on that branch. Also in it: a field stands up to half a pixel elsewhere.
-
-#### For Pedro
-Device: phone
-App: Chrome, then a chat on apcanario/esc
-Button: Open https://github.com/apcanario/esc/blob/restructure/ESC-2-pan/docs/plans/esc-2/pan.md and read the list "What a hand feels". The branch has no page of its own: the live page has the pan of today.
-Paste: esc pan of the library: <yes/no>. Not wanted: <which point of the list, or nothing> (send it in a chat on apcanario/esc)
-You see: A list of six points, each with what the pan does today and what it does on the branch.
-Minutes: 5
-
 ### 16-say-yes-or-no-a-screen-reader-hears-that-the-mus · Say yes or no: a screen reader hears that the music plays (S · needs Pedro)
 
 The play button has two states and says neither to a screen reader. The button of the library says them with aria-pressed. That is a new word for a screen reader, so it waits. The diff is two lines: docs/CHANGELOG.md, 2026-12-24, row ESC-2.
@@ -199,4 +187,18 @@ Section: Carried
 
 ### 14-faults-of-today-that-the-library-does-not-repair · Faults of today that the library does not repair
 
-Found by the proof of step G11 (test/front/record/behaviour.txt, the blocks with TODAY: FAULT). A tap on the settings button is lost for 0.32 s after the sheet closes. A tap on More while it closes does not open it. No key leaves See (repaired on 24 December, row ESC-2 of the restructure run: a key brings the controls back). The tone fields have no name and a key makes no sound on them. A note within 1.5 s after pause is cut. On a phone on its side the four Breathe cards lie on each other. Chips, done and next are under 44 px high. A browser that puts back an old value of the pace slider after a reload shows a thumb that the pace does not follow (simulated; Firefox may do it).
+Found by the proof of step G11 (test/front/record/behaviour.txt, the blocks with TODAY: FAULT). A tap on the settings button is lost for 0.32 s after the sheet closes. A tap on More while it closes does not open it. No key leaves See (repaired on 24 December, row ESC-2 of the restructure run: a key brings the controls back). The tone fields have no name (a key plays them since 24 December, row ESC-3). A note within 1.5 s after pause is cut. On a phone on its side the four Breathe cards lie on each other. Chips, done and next are under 44 px high. A browser that puts back an old value of the pace slider after a reload shows a thumb that the pace does not follow (simulated; Firefox may do it).
+
+## Done
+
+### 15-say-yes-or-no-to-the-pan-of-the-library · Say yes or no to the pan of the library (S · closed 2026-12-24)
+
+The handpan of the library plays in another way than the pan of esc. The branch restructure/ESC-2-pan has it as its last commit, with no pull request. What a hand feels, and the proof: docs/plans/esc-2/pan.md on that branch. Also in it: a field stands up to half a pixel elsewhere.
+
+#### For Pedro
+Device: phone
+App: Chrome, then a chat on apcanario/esc
+Button: Open https://github.com/apcanario/esc/blob/restructure/ESC-2-pan/docs/plans/esc-2/pan.md and read the list "What a hand feels". The branch has no page of its own: the live page has the pan of today.
+Paste: esc pan of the library: <yes/no>. Not wanted: <which point of the list, or nothing> (send it in a chat on apcanario/esc)
+You see: A list of six points, each with what the pan does today and what it does on the branch.
+Minutes: 5
