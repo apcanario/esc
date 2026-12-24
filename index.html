@@ -18,7 +18,7 @@
 <body class="boot" data-part="hidden-controls">
 <canvas id="scene" data-part="scenes" aria-hidden="true"></canvas>
 <main>
-  <header><span class="wm">esc</span><button id="menu" class="raise round" data-opens="sheet" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h11M19 5.5h2M3 12h3M10 12h11M3 18.5h9M17 18.5h4"/><circle cx="16.5" cy="5.5" r="2.2"/><circle cx="8" cy="12" r="2.2"/><circle cx="14.5" cy="18.5" r="2.2"/></svg></button><button id="eye" class="raise round" data-part="button" aria-label="See" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.6-4.4 6-6.6 10-6.6s7.4 2.2 10 6.6c-2.6 4.4-6 6.6-10 6.6S4.6 16.4 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></button></header>
+  <header><span class="wm">esc</span><button id="menu" class="raise round" data-opens="sheet" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h11M19 5.5h2M3 12h3M10 12h11M3 18.5h9M17 18.5h4"/><circle cx="16.5" cy="5.5" r="2.2"/><circle cx="8" cy="12" r="2.2"/><circle cx="14.5" cy="18.5" r="2.2"/></svg><i class="reach"></i></button><button id="eye" class="raise round" data-part="button" aria-label="See" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.6-4.4 6-6.6 10-6.6s7.4 2.2 10 6.6c-2.6 4.4-6 6.6-10 6.6S4.6 16.4 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg><i class="reach"></i></button></header>
   <h1 id="title"></h1>
   <p id="sub"></p>
   <section id="stage">
@@ -26,21 +26,21 @@
     <div id="pan" class="raise" data-part="handpan" data-keep><button id="ding" class="raise" data-el="field" data-centre value="-1" data-n="-1"><span>D</span></button></div>
     <div id="slide" class="raise" data-part="bands" data-controlled data-keep></div>
     <nav id="needs" aria-label="What do you need?"></nav>
-    <div id="guide" data-part="breath-ring"><button id="gring" class="gring" data-el="ring" aria-label="Stop"></button><b id="gword" data-el="word" aria-live="polite"></b><span id="gleft" data-el="text"></span><button id="again" class="raise again">again</button></div>
+    <div id="guide" data-part="breath-ring"><button id="gring" class="gring" data-el="ring" aria-label="Stop"></button><b id="gword" data-el="word" aria-live="polite"></b><span id="gleft" data-el="text"></span><button id="again" class="raise again">again<i class="reach"></i></button></div>
   </section>
   <div id="moods" class="chips" data-part="choice" aria-label="Melody mood"></div>
   <footer>
-    <div id="mode" class="seg sink" data-part="choice" aria-label="Mode"><i class="thumb"></i><button data-el="item" data-mode="listen">Listen</button><button data-el="item" data-mode="play">Play</button><button data-el="item" data-mode="breathe">Breathe</button></div>
+    <div id="mode" class="seg sink" data-part="choice" aria-label="Mode"><i class="thumb"></i><button data-el="item" data-mode="listen">Listen<i class="reach"></i></button><button data-el="item" data-mode="play">Play<i class="reach"></i></button><button data-el="item" data-mode="breathe">Breathe<i class="reach"></i></button></div>
     <button id="go" class="raise go" data-part="button" aria-label="Play or pause"><i class="tri"></i><i class="bars"></i><i class="ring"></i></button>
   </footer>
 </main>
-<div id="scrim" class="scrim" data-keep aria-hidden="true"></div>
+<div id="scrim" class="scrim" data-keep aria-hidden="true"><i></i></div>
 <dialog id="sheet" class="raise sheet" data-part="sheet" data-keep closedby="none" aria-labelledby="sheetTitle" aria-hidden="true">
-  <div class="row"><b id="sheetTitle" data-el="heading">Settings</b><button id="done" class="raise done" data-el="close">done</button></div>
+  <div class="row"><b id="sheetTitle" data-el="heading">Settings</b><button id="done" class="raise done" data-el="close">done<i class="reach"></i></button></div>
   <h3>sounds, any mix</h3><div id="amb" class="chips" data-part="choice" data-many aria-label="Ambient sounds"></div>
   <div class="row pace"><h3>background · <span id="bgWord"></span></h3></div>
   <div id="bgSlider" class="slider" data-part="slider" data-ticks="10" style="--at:.7"><input id="bg" data-el="input" type="range" min="0" max="100" value="70" aria-label="Background level"><i class="glow"></i></div>
-  <div class="row pace"><h3>pace of change · <span id="rateWord"></span></h3><button id="next" class="raise next" aria-label="Next pattern">next</button></div>
+  <div class="row pace"><h3>pace of change · <span id="rateWord"></span></h3><button id="next" class="raise next" aria-label="Next pattern">next<i class="reach"></i></button></div>
   <div id="slider" class="slider" data-part="slider" data-ticks="10" style="--at:.3"><input id="rate" data-el="input" type="range" min="0" max="100" value="30" aria-label="Pace of change"><i class="glow"></i></div>
   <h3>colour</h3><div id="sColour" class="chips swatches" data-part="choice" aria-label="Colour"></div>
   <h3>scene</h3><div id="sScene" class="chips scenes" data-part="choice" aria-label="Scene"></div>

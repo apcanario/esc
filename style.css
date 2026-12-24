@@ -94,6 +94,15 @@ main{position:relative;z-index:1}
    320 ms; reduced motion: fades only. */
 #needs{position:absolute;inset:0;display:flex;flex-direction:column;gap:clamp(6px,1.4cqh,12px);
   opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity var(--time-state) ease,transform var(--time-state) ease,visibility 0s var(--time-state)}
+/* A stage too low for four cards one under the other (a phone on its side): two by two, over the width of the screen. Where they still do not fit, they scroll */
+@container (max-height:250px){
+  #needs{display:grid;grid-auto-rows:minmax(max-content,1fr);overflow-y:auto}
+  #needs .need{max-height:none;padding:1px 14px 1px 17px;column-gap:6px}
+  @media (min-width:560px){
+    #needs{--wide:min(100vw - 2*max(22px,env(safe-area-inset-left),env(safe-area-inset-right)),840px);grid-template-columns:1fr 1fr;left:50%;right:auto;width:var(--wide);margin-left:calc(var(--wide)/-2);overflow-y:visible}
+  }
+}
+@container (max-height:106px){@media (min-width:560px){#needs{overflow-y:auto}}}
 /* the places and the sizes of the ring, the word and the line: lib/instruments/breath-ring.css, the layout of the part. Here: where the part is, and its look */
 #guide{position:absolute;inset:0;--breath-ring-gap:var(--gap);
   opacity:0;visibility:hidden;transition:opacity var(--time-state) ease,visibility 0s var(--time-state)}

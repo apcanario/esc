@@ -32,6 +32,7 @@ const S = { breath: B.DEFAULT, mood: 'calm', mode: 'listen', layout: 'circle', r
 let sound, ctx, bus, panGain, amb, stream, beat, step = 0, cycleT = 0, events = [], ready = false, shownMood, cur; // cur: the mood of the running cycle
 let origin = 0, sess0 = 0, sleepFade = false; // where the current pattern's cycles start; where the Breathe session started; Sleep's fade begun
 let notes = [], vis, lastT = 0; // the scenes' recent notes (at most 24), the canvas loop, the frame time
+let rest = 0; // after a pause: 1 the music fades out, 2 the audio sleeps; 0 when something played since
 let play0 = 0, stopAt = 0, fading = false; // End setting: where play started, where the sound stops (0 = never), fade begun
 const FADE = 20; // seconds of the End fade (SPEC §5)
 const AHEAD = 0.6, EVERY = 0.06; // seconds of notes scheduled ahead of the clock, so a late timer does not reach the sound (SPEC §14); the clock looks each 60 ms
@@ -103,6 +104,7 @@ function restart() { step = 0; cycleT = origin = ctx.currentTime + 0.15; beat.st
 // routine: the play button applies the Start setting (SPEC §5): sound, or sound + Breathe. See arrives with row V1.
 async function play(routine = false) {
   if (!ctx) boot(); if (!await sound.wake()) return;
+  rest = 0; amb.to(bus.master);
   S.playing = true; step = 0; cycleT = origin = sess0 = ctx.currentTime + 0.15; master(0.9, 0.05);
   if (running()) { sess0 -= S.held; sleepFade = false; } // a paused card goes on where it stopped; Sleep's fade starts again from now
   play0 = ctx.currentTime; fading = false; plan();
@@ -114,10 +116,18 @@ async function play(routine = false) {
 function pause() {
   if (running()) S.held = Math.max(0, ctx.currentTime - sess0);
   S.playing = false; beat.stop(); amb.set([], 0.6); stopAt = 0; fading = false; master(0, 0.25);
-  setTimeout(() => !S.playing && sound.sleep(), 1500); awake(false, SCREEN); render();
+  rest = 1; setTimeout(() => { if (!S.playing && rest) { rest = 2; sound.sleep(); } }, 1500); awake(false, SCREEN); render();
+}
+// A note of the hand while the music fades out after a pause: it gets a bus of its own, so it sounds in full and rings to its end, and the music
+// goes on fading on the old one. The layers come to the new bus with the next play.
+function ownBus() {
+  const old = bus, m = mood(); bus = makeBus(ctx, ctx.destination, old.room); bus.tone.frequency.value = m.tone; bus.wet.gain.value = m.formula.wet ?? 0.42;
+  panGain = ctx.createGain(); panGain.gain.value = m.pan; panGain.connect(bus.input);
+  rest = 0; setTimeout(() => old.master.disconnect(), 2000);
 }
 async function touch(n, v = 0.8) { // a note from the pad
-  if (!ctx) boot(); if (ctx.state !== 'running') { if (!await sound.wake()) return; master(0.9, 0.05); }
+  if (!ctx) boot(); if (rest === 1) ownBus();
+  if (ctx.state !== 'running' || rest) { if (!await sound.wake()) return; rest = 0; master(0.9, 0.05); } // rest: the audio is on its way to sleep
   hit(n, ctx.currentTime + 0.005, v);
 }
 
@@ -141,6 +151,8 @@ function buildPan() {
 }
 // A note lights its tone field and its band: the light (style.css, .hit) starts again, and one line ring leaves it.
 function lit(el) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); pulse(el); }
+// what a screen reader calls a tone field: "A 3", "B flat 3"
+const spoken = midi => `${NAMES[midi % 12].replace('♯', ' sharp').replace('♭', ' flat')} ${Math.floor(midi / 12) - 1}`;
 function flash(n) { if (n === -2) return; strike1($('#pan'), n); light($('#slide'), n); }
 // ---------- motion (SPEC §8): one-shot effects, transform and opacity only; reduced motion keeps the fades ----------
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -237,15 +249,18 @@ function buildSheet(chip, key) {
   $('#sPad').addEventListener('partchange', e => { S.layout = key(e, 'pad'); render(); buzz('tap'); });
   // "More" unfolds below its row: the rows slide down and fade in, 320 ms; folding fades them out. No size is animated.
   const more = $('#more'), box = $('#moreBox');
+  let fold = null; // the box folds: this motion ends it
   let moving = false, cut = false; // the scroll to More runs; the close of the sheet stopped it
   const toMore = () => { const top = Math.min(more.offsetTop - 12, sheet.scrollHeight - sheet.clientHeight); moving = 'onscrollend' in sheet && Math.abs(top - sheet.scrollTop) > 1;
     sheet.scrollTo({ top, behavior: still.matches ? 'auto' : 'smooth' }); };
   sheet.addEventListener('scrollend', () => { moving = false; });
   more.addEventListener('click', () => {
-    const open = box.hidden; more.setAttribute('aria-expanded', String(open)); more.classList.toggle('on', open); buzz(open ? 'on' : 'off');
+    const open = more.getAttribute('aria-expanded') !== 'true'; more.setAttribute('aria-expanded', String(open)); more.classList.toggle('on', open); buzz(open ? 'on' : 'off');
     const frames = still.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }];
-    if (open) { box.hidden = false; fx(box, frames, 320); toMore(); return; }
-    try { box.animate([...frames].reverse(), { duration: 200, easing: 'ease-in' }).finished.then(() => { if (more.getAttribute('aria-expanded') === 'false') box.hidden = true; }, () => { box.hidden = true; }); }
+    if (open) { // opened again while it folds: it unfolds from where it is
+      if (fold) { const { opacity, transform } = getComputedStyle(box); frames[0] = still.matches ? { opacity: +opacity } : { opacity: +opacity, transform }; const was = fold; fold = null; was.cancel(); }
+      box.hidden = false; fx(box, frames, 320); toMore(); return; }
+    try { const own = fold = box.animate([...frames].reverse(), { duration: 200, easing: 'ease-in' }), end = () => { if (fold === own) { fold = null; box.hidden = true; } }; own.finished.then(end, end); }
     catch { box.hidden = true; }
   });
   sheet.addEventListener('partchange', e => {
@@ -264,7 +279,9 @@ function buildSheet(chip, key) {
   const told = open => { document.body.classList.toggle('sheet', open); sheet.setAttribute('aria-hidden', !open); $('#menu').setAttribute('aria-expanded', open); $('#menu').classList.toggle('on', open); buzz(open ? 'open' : 'close'); };
   $('#menu').addEventListener('click', () => { told(true); const y = sheet.scrollTop; addEventListener('click', () => { sheet.scrollTop = y; }, { once: true }); });
   const shut = () => { if (!document.body.classList.contains('sheet')) return; cut = moving; told(false); void sheet.offsetWidth; stay(document.body); }; // offsetWidth: the motion begins before the dialog leaves the top layer, or the sheet waits 2 frames
-  sheet.addEventListener('click', e => { if (e.target.closest('#done')) shut(); });
+  // the page takes touches again as soon as the sheet leaves, but the place of done does not: a second tap there would hit what is under it
+  sheet.addEventListener('click', e => { if (!e.target.closest('#done')) return; const r = $('#done').getBoundingClientRect(), s = $('#scrim i').style;
+    for (const k of ['left', 'top', 'width', 'height']) s[k] = r[k] + 'px'; shut(); });
   sheet.addEventListener('cancel', shut); // a tap on the scrim
   sheet.addEventListener('close', () => { shut(); if (cut) toMore(); }); // the browser stops a scroll in a dialog that closes: it goes on
   addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.open) { shut(); sheet.close(); } });
@@ -296,7 +313,7 @@ function render() {
   b.dataset.need = S.need ? (S.done ? 'done' : 'run') : '';
   if (ready && shownMood !== head) fx($('#title'), still.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 300);
   shownMood = head; say('#sub', `${m.scale} · ${scale().kind}`);
-  say('#ding span', NAMES[scale().ding % 12]);
+  say('#ding span', NAMES[scale().ding % 12]); $$('#pan .field').forEach((x, i) => set(x, 'aria-label', spoken(scale().notes[i])));
   word('rate', rateWord(S.rate)); word('bg', bgWord(C.bg));
   if (!S.playing) phase($('#halo'), null);
   const mark = (x, on, state = 'aria-checked') => { x.classList.toggle('on', on); set(x, state, on); }; // set: only when it is another value
@@ -313,7 +330,7 @@ function render() {
 function init() {
   const moods = $('#moods');
   const chip = (row, key, val, text) => { const b = document.createElement('button'); b.className = 'raise'; b.dataset.el = 'item'; b.dataset[key] = val; b.textContent = text;
-    b.insertAdjacentHTML('beforeend', '<i class="sweep"><i></i></i>'); row.append(b); };
+    b.insertAdjacentHTML('beforeend', '<i class="sweep"><i></i></i><i class="reach"></i>'); row.append(b); };
   for (const [k, m] of Object.entries(MOODS)) chip(moods, 'mood', k, m.name);
   const ambRow = $('#amb');
   for (const n of LAYERS) chip(ambRow, 'amb', n, n[0].toUpperCase() + n.slice(1));
@@ -340,7 +357,6 @@ function init() {
   const bind = (input, on) => input.addEventListener('input', () => { on(+input.value); render(); });
   bind($('#rate'), v => { S.rate = v / 100; });
   // Background (SPEC §14): one level for all ambient layers; saved
-  $('#bg').value = C.bg;
   bind($('#bg'), v => { C.bg = v; save(C); amb?.level(v); });
   $('#next').addEventListener('click', () => { stream?.skip(); buzz('tap'); });
   $('#go').addEventListener('click', () => { const was = S.playing; was ? pause() : play(true); buzz(was ? 'pause' : 'play'); ring($('#go')); });
@@ -357,7 +373,9 @@ function init() {
   addEventListener('pointerdown', e => { const b = over(e).closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
   for (const ev of /** @type {const} */ (['pointerup', 'pointercancel'])) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); }, true);
   try { vis = new Visual($('#scene'), look); } catch { /* no canvas: the sound goes on */ }
-  addEventListener('pageshow', () => sync($('#sheet'))); // Back: the browser puts old values into the sliders after this script
+  // The browser can put the values of before a reload into the sliders, before this script or after it (Back): the app's own values are the right ones
+  const own = () => { $('#bg').value = C.bg; $('#rate').value = Math.round(S.rate * 100); };
+  own(); addEventListener('pageshow', () => { own(); sync($('#sheet')); });
   render(); mount(); ready = true;
   console.log('release: page ready'); // the first screen is drawn (scripts/release/smoke.sh reads it)
   void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade
