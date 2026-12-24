@@ -8,6 +8,40 @@
 - On the pan, a finger that slides from one tone field into the next plays it.
 - With a keyboard, the pan plays: the arrows choose a note, Enter and Space play it.
 - A screen reader says the word of each slider ("present", "unhurried"), not a bare number.
+- A tap right after the settings close is heard: on the settings button, on play, on the pan.
+- More opens again when it is tapped while it closes.
+- A note on the pan right after pause sounds in full and rings to its end.
+- In See, the tap that brings the controls back does nothing else. It no longer stops the music or a breathing card.
+- On a phone on its side, the four Breathe cards stand side by side and no longer lie on each other.
+- The small buttons are easier to hit. They look the same.
+- A screen reader says the note of each tone field.
+- After a reload, the pace slider shows the pace that plays.
+
+## 2026-12-24 · taps that were lost, a note that was cut (restructure row ESC-4)
+
+Model: in the commit trailer. A worker session of the restructure run, by the conductor's order. Row 14 of the backlog.
+
+- **A tap while the settings leave** (0.32 s). Before: the settings button, and all else on the page, did not hear it. Worse, and not in row 14: the leaving sheet still heard it, so a tap on play turned the sound Brown on. Now the scrim takes no touch, and the sheet takes none from the moment it closes: the tap is for what the person sees.
+- **More, tapped while it closes:** before, a second "close" vibration and it stayed closed. Now it opens, from where it is.
+- **The tone fields have names** for a screen reader: "A 3", "B flat 3", "F sharp 4". They follow the mood. The ding keeps its "D". Nothing on the screen changes.
+- **A note after a pause.** Before: a note on the pan up to 1.5 s after pause went down with the music, and was cut when the audio slept. Now it has a bus of its own and rings to its end; the music goes on fading on the old bus. Measured on real audio in Chromium (`docs/archive/2026-12-24-esc-4/hear.mjs`, three times), a note 0.5 s after pause: peak level 0.016 to 0.018 before and 0.074 to 0.088 now; 2.4 s later 0 before, and it still rings now. A note at 3 s was right before and is now.
+- **Breathe on a phone on its side:** before, the four cards lay on each other. Now they stand two by two over the width of the screen (844 x 390). On a lower screen (915 x 332, a browser with its bar) they scroll. A portrait phone has the cards as before.
+- **Targets of 44 px:** chips (35 and 41 px), done (31), next (29), and with the same rule the mode bar (38), the settings button and the eye (40) and "again" (43). An element that is not drawn (`.reach`) is the target; no control is drawn larger. In the two rows of scenes a target ends at the middle of the gap and grows to the other side.
+- **The pace after a reload:** a browser that puts an old value back (Firefox does it; here it is simulated, before the script and after it) showed a thumb at 80 while the pace was 30. The app writes its own values now, for Background too.
+- **See: the touch that brings the controls back presses nothing.** Not in row 14; it was in the reader's report of ESC-2 as a fault that stays. Before, that touch stopped the music when play was under it, and stopped a running card of Breathe when it was on the ring. SPEC §7 says that a tap brings them back, and no more. The repair is in the part (`docs/plans/esc-2/lib/hidden-controls.js`, its contract and its check).
+- **A long session of a fresh agent** by touch emulation, on real time and real audio, old beside new (`docs/archive/2026-12-24-esc-4/reader.md`). It found these faults, and all are repaired:
+  - The first touch of a page on the pan made no sound, and the second touch played both notes. A browser lets the audio begin when a finger lifts, and nobody asked it then. The note sounds at the lift now. Of notes that waited long, those of the last 0.25 s sound (a chord, a roll), and not all in one heap.
+  - A tap on the pan in the 0.32 s after Breathe started a card that was fading out. A view that fades out takes no touch now (the cards, the ring, the slide view).
+  - A slide that began on the shell between two fields died: the browser took the finger. `#pan` has `touch-action:none` now.
+  - In See, the pan went away under a finger that slid for more than 5 s. The seconds begin when the finger leaves now.
+  - The slide view was not there for 0.32 s after Play: it heard nothing, and then stood there at once. It fades in now, as SPEC §8 asks ("Circle and Slide cross-fade"). This is the one motion of this row that an eye can see.
+  - A double tap on a card started it and stopped it; one on More changed a chip or moved Background from 90 to 50; one on `done` or on the scrim acted on what is under it, which the first repair of this row had made. One rule for all: when a tap moved something, a second tap at that place (20 px) within 0.35 s does not go to another control. The same control hears each tap.
+- **The proof.** 34 new cases (127 now) and 29 more planted faults: 83 of 83 are found. The app of before (`3494495`) is red in 39 cases, and each of them is a repair of this row. The 14 long runs with 4,078 notes are equal, without an exception, and their record is not written again: no run has a note of the hand after a pause. The record of the looks and of the behaviour is written again from `23d8d51`, after its whole difference was read on all 388 states: `pointer-events` and `touch-action`; the new `.reach`, which is not drawn, and the scroll height that it gives to its button; the end of a delay in the slide view; the four cards on the phone on its side, the one picture that is another one. 30 pictures in the middle of a motion differ in 2 to 15 colour values by at most 8 of 255; nobody sees that.
+- `front.mjs` has `--what looks,cases,runs`, so that one part can run alone.
+- Not taken from the board: 09 (the pages of the makers with an Akebono layout are not reachable from here; a search found no second source with its notes), 10 and 11 (they need other recordings), 12 (Pedro's ears), 01 to 08, 13 and 16 (they wait for Pedro).
+- Ruling: a bus of its own for the note, and not the old bus with its level up again. Up again brings the end of the music back, just after a person pressed pause. Cost if wrong: one more bus for 2 s.
+- Left as it is, and known: the first note after a pause is softer in its first 0.1 s (about 5 dB), as the first note of a page always was, because a new limiter opens in 0.3 s (measured). A tap in the first 0.3 s after the settings button can hit a setting that comes by. A finger that scrolls the settings and begins on a slider moves the slider. When the system takes the audio while music plays, play needs two taps. Pause, play and pause again within 1.5 s cuts the second fade; a repair changes what is heard, so it is a question for Pedro.
+- Ruling: the sheet lets a touch through as soon as it closes, and not when its motion ends. Cost if wrong: a fast second tap beside `done` acts on the page.
 
 ## 2026-12-24 · the pan on the handpan of the library, the gate, the guides, the case folder (restructure row ESC-3)
 

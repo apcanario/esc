@@ -159,6 +159,25 @@ Paste: esc play button says pressed to a screen reader: <yes/no> (send it in a c
 You see: Nothing changes on the screen. With TalkBack on, the play button says "pressed" while the music plays.
 Minutes: 1
 
+### 17-choose-the-answers-of-row-esc-4-four-small-quest · Choose the answers of row ESC-4: four small questions (S · needs Pedro)
+
+What a person hears, sees or feels in another way is Pedro's to choose. Found in the row ESC-4 (docs/CHANGELOG.md, 2026-12-24).
+
+1. Pause, play and pause again within 1.5 s: the last pause cuts the sound with no fade. (a, recommended) each pause fades to its end. (b) leave it.
+2. A phone on its side in a browser with its bar (about 330 px high): two of the four Breathe cards are seen, the others come with a scroll. (a, recommended) leave it: turned upright, all four are there. (b) the title moves up beside "esc", and all four are seen.
+3. A phone call takes the sound while the music plays: after it, play needs two taps. (a, recommended) the first tap brings the music back. (b) the music comes back by itself. (c) leave it.
+4. A tap in the first 0.3 s after the settings button can hit a setting that comes by. (a, recommended) leave it: it needs a very fast finger. (b) the settings take no tap for 0.25 s.
+
+Question 16 has its own row. A third answer there, and the recommended one: the button says "Play" and then "Pause", and not "Play or pause".
+
+#### For Pedro
+Device: phone
+App: a chat on apcanario/esc
+Button: None. It is one letter for each question.
+Paste: esc, answers of row ESC-4: 1 <a/b>, 2 <a/b>, 3 <a/b/c>, 4 <a/b>
+You see: The four questions above this line, each with its recommended answer.
+Minutes: 3
+
 ## Inbox
 
 ### 09-d-akebono-is-not-fully-verified-docs-scales-md · D Akebono is not fully verified (docs/scales.md)
@@ -185,10 +204,6 @@ Energy is D Hijaz played denser and brighter. Pedro has not judged it.
 
 Section: Carried
 
-### 14-faults-of-today-that-the-library-does-not-repair · Faults of today that the library does not repair
-
-Found by the proof of step G11 (test/front/record/behaviour.txt, the blocks with TODAY: FAULT). A tap on the settings button is lost for 0.32 s after the sheet closes. A tap on More while it closes does not open it. No key leaves See (repaired on 24 December, row ESC-2 of the restructure run: a key brings the controls back). The tone fields have no name (a key plays them since 24 December, row ESC-3). A note within 1.5 s after pause is cut. On a phone on its side the four Breathe cards lie on each other. Chips, done and next are under 44 px high. A browser that puts back an old value of the pace slider after a reload shows a thumb that the pace does not follow (simulated; Firefox may do it).
-
 ## Done
 
 ### 15-say-yes-or-no-to-the-pan-of-the-library · Say yes or no to the pan of the library (S · closed 2026-12-24)
@@ -202,3 +217,7 @@ Button: Open https://github.com/apcanario/esc/blob/restructure/ESC-2-pan/docs/pl
 Paste: esc pan of the library: <yes/no>. Not wanted: <which point of the list, or nothing> (send it in a chat on apcanario/esc)
 You see: A list of six points, each with what the pan does today and what it does on the branch.
 Minutes: 5
+
+### 14-faults-of-today-that-the-library-does-not-repair · Faults of today that the library does not repair (M · closed 2026-12-24)
+
+Found by the proof of step G11 (test/front/record/behaviour.txt, the blocks with TODAY: FAULT). A tap on the settings button is lost for 0.32 s after the sheet closes. A tap on More while it closes does not open it. No key leaves See (repaired on 24 December, row ESC-2 of the restructure run: a key brings the controls back). The tone fields have no name (a key plays them since 24 December, row ESC-3). A note within 1.5 s after pause is cut. On a phone on its side the four Breathe cards lie on each other. Chips, done and next are under 44 px high. A browser that puts back an old value of the pace slider after a reload shows a thumb that the pace does not follow (simulated; Firefox may do it).

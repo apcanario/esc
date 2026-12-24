@@ -116,6 +116,13 @@ This section is a standing rule: every control that any row adds follows it.
 - `prefers-reduced-motion` and the low motion setting: no springs, no sweeps, no bokeh drift; fades only.
 - An animation never delays a sound.
 
+### Taps and notes that arrive (row ESC-4, 24 Dec 2026)
+- A target is 44 px high or more; the control is drawn as before (`.reach` in `front/parts.css`).
+- A view that leaves takes no touch from the moment it leaves. The tap is for what the person sees next.
+- When a tap moved something, a second tap at that place within 0.35 s does not go to another control. The same control hears each tap.
+- In See, the touch that brings the controls back does nothing else, and nothing goes away under a finger that is down.
+- A note of the hand sounds in full, also while the music fades out after a pause. The first note of a page sounds when the finger lifts: a browser gives no audio before that.
+
 ### Play layout
 In the Play state the "Pattern change" card slides out and gives its space to the stage. The pan grows to fill the free space (limit: the screen width less the side padding), so the tone fields are larger targets. On return to Listen the card slides back.
 
@@ -170,6 +177,7 @@ Breathe shows one question, "What do you need?", and four cards. One tap on a ca
 - While it runs: the ring, the word, the card's name and the time left. A tap on the ring stops it and returns to the cards.
 - At the end: the ring rests and shows one button, "again". It restarts the same card. The sound continues, except Sleep.
 - Sleep: the colours cross-fade to Night at the start; in the last 60 s the sound fades out, then stops.
+- On a stage too low for four cards one under the other (a phone on its side) they stand two by two over the width of the screen; lower still, they scroll.
 - `box` and `478` stay in `engine/breath.js` and its tests. No control reaches them.
 - Lengths: Balban et al. 2023 (5 minutes a day of cyclic sighing); Bentley et al. 2023 (sessions under 5 minutes were tied to no effect; longer than 5 minutes added nothing). The 10 minutes of Sleep is a design choice with no study behind it. No card makes a health claim.
 - Settings keys `breath`, `len`, `vibrate`, `words` leave `engine/store.js`; saved values of them are ignored. The guide's vibration follows the Haptics setting. The words are always shown.

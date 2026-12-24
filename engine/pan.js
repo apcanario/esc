@@ -46,15 +46,16 @@ function impulse(ctx, sec) {
 
 // Signal path: voices -> tone (lowpass) -> dry + reverb -> limiter -> master. The ambient layers enter at master, after
 // the limiter (SPEC §14): through it they drove it and it pumped the pan and the layers together.
-export function makeBus(ctx, dest = ctx.destination) {
+// room: the echo of another bus of the same context; making one takes time.
+export function makeBus(ctx, dest = ctx.destination, room = impulse(ctx, 3.4)) {
   const input = ctx.createGain(), tone = ctx.createBiquadFilter(), dry = ctx.createGain(), wet = ctx.createGain();
   const conv = ctx.createConvolver(), comp = ctx.createDynamicsCompressor(), master = ctx.createGain();
   tone.type = 'lowpass'; tone.frequency.value = 7000; tone.Q.value = 0.3;
-  conv.buffer = impulse(ctx, 3.4); dry.gain.value = 0.8; wet.gain.value = 0.42; master.gain.value = 0.9;
+  conv.buffer = room; dry.gain.value = 0.8; wet.gain.value = 0.42; master.gain.value = 0.9;
   comp.threshold.value = -16; comp.knee.value = 14; comp.ratio.value = 8; comp.attack.value = 0.003; comp.release.value = 0.3;
   input.connect(tone); tone.connect(dry); tone.connect(conv); conv.connect(wet);
   dry.connect(comp); wet.connect(comp); comp.connect(master); master.connect(dest);
-  return { input, tone, wet, master, pre: comp };
+  return { input, tone, wet, master, pre: comp, room };
 }
 
 // Live notes of a context, oldest first. Over MAX_VOICES the oldest fades in 30 ms and stops, so a phone never carries

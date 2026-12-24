@@ -44,7 +44,7 @@ h1 i{opacity:var(--muted-opacity)}
 
 #stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;container-type:size}
 #pan,#halo{width:min(100cqw,100cqh);aspect-ratio:1;border-radius:50%;position:absolute}
-#pan{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(3,40,55,.14));
+#pan{touch-action:none;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(3,40,55,.14));
   box-shadow:-10px -10px 26px rgba(190,255,245,.16),16px 22px 44px rgba(3,30,45,.6),inset 0 2px 1px rgba(255,255,255,.6),inset 0 -18px 30px rgba(3,40,55,.2)}
 #halo{border:var(--border) solid rgba(255,255,255,.5);opacity:0;transform:scale(.96);pointer-events:none}
 #halo.in,#halo[data-phase=in]{opacity:.55;transform:scale(1.07);transition:transform 4s ease-in-out,opacity 4s}
@@ -60,13 +60,13 @@ h1 i{opacity:var(--muted-opacity)}
 @keyframes hit{0%{background:rgba(225,255,246,.95);box-shadow:0 0 36px 10px rgba(180,255,235,.6)}100%{}}
 .hit{animation:hit 1.4s ease-out}
 /* the slide view: its fields and their sizes are the layout of the part (lib/instruments/bands.css). Here: where it is, and its look */
-#slide{position:absolute;inset:0;border-radius:34px;--bands-gap:var(--gap)}
+#slide{pointer-events:none;position:absolute;inset:0;border-radius:34px;--bands-gap:var(--gap)}
 .band{border-radius:14px;background:rgba(3,35,50,.26);box-shadow:inset 3px 4px 8px rgba(3,30,45,.4),inset -2px -2px 6px rgba(200,255,245,.14)}
 .band:last-child{background:rgba(3,35,50,.4)}
 /* Circle and Slide cross-fade (SPEC §8 "state or layout change", 320 ms); the hidden one cannot be touched */
 #pan,#slide{transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s}
 #slide,body[data-mode=play][data-layout=slide] #pan{opacity:0;scale:.96;visibility:hidden;transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s var(--time-state)}
-body[data-mode=play][data-layout=slide] #slide{opacity:1;scale:1;visibility:visible}
+body[data-mode=play][data-layout=slide] #slide{pointer-events:auto;opacity:1;scale:1;visibility:visible;transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s}
 body[data-mode=play][data-layout=slide] #halo{visibility:hidden}
 /* SPEC §11.1: the Pattern change card has moved into the settings sheet, so the stage has the space in all three states;
    in Play the pan grows to the stage (limit: the stage width = screen less side padding). */
@@ -92,8 +92,18 @@ main{position:relative;z-index:1}
    each frame, transform only), the word of the phase in its centre and the card's name with the time left under it; the
    title fades. A tap on the ring stops it. At the end the ring rests and "again" shows. State changes slide and fade,
    320 ms; reduced motion: fades only. */
-#needs{position:absolute;inset:0;display:flex;flex-direction:column;gap:clamp(6px,1.4cqh,12px);
+/* a view that fades out takes no touch: it is for the one that comes */
+#needs{pointer-events:none;position:absolute;inset:0;display:flex;flex-direction:column;gap:clamp(6px,1.4cqh,12px);
   opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity var(--time-state) ease,transform var(--time-state) ease,visibility 0s var(--time-state)}
+/* A stage too low for four cards one under the other (a phone on its side): two by two, over the width of the screen. Where they still do not fit, they scroll */
+@container (max-height:250px){
+  #needs{display:grid;grid-auto-rows:minmax(max-content,1fr);overflow-y:auto}
+  #needs .need{max-height:none;padding:1px 14px 1px 17px;column-gap:6px}
+  @media (min-width:560px){
+    #needs{grid-template-columns:1fr 1fr;left:50%;right:auto;width:min(100vw - 2*max(22px,env(safe-area-inset-left),env(safe-area-inset-right)),840px);translate:-50%;overflow-y:visible}
+  }
+}
+@container (max-height:106px){@media (min-width:560px){#needs{overflow-y:auto}}}
 /* the places and the sizes of the ring, the word and the line: lib/instruments/breath-ring.css, the layout of the part. Here: where the part is, and its look */
 #guide{position:absolute;inset:0;--breath-ring-gap:var(--gap);
   opacity:0;visibility:hidden;transition:opacity var(--time-state) ease,visibility 0s var(--time-state)}
@@ -104,11 +114,12 @@ main{position:relative;z-index:1}
 #gleft{font-size:var(--text-l);font-weight:var(--control-weight);opacity:.85;font-variant-numeric:tabular-nums}
 body[data-mode=breathe] #pan{opacity:0;scale:.96;visibility:hidden;transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s var(--time-state)}
 body[data-mode=breathe] #halo{visibility:hidden}
-body[data-mode=breathe][data-need=""] #needs{opacity:1;visibility:visible;transform:none;transition:opacity var(--time-state) ease,transform var(--time-state) ease,visibility 0s}
+body[data-mode=breathe][data-need=""] #needs{pointer-events:auto;opacity:1;visibility:visible;transform:none;transition:opacity var(--time-state) ease,transform var(--time-state) ease,visibility 0s}
 body[data-mode=breathe]:not([data-need=""]) #guide{opacity:1;visibility:visible;transition:opacity var(--time-state) ease,visibility 0s}
 body[data-mode=breathe]:not([data-need=""]) h1{opacity:0;visibility:hidden;transition:opacity var(--time-state) ease,visibility 0s var(--time-state)}
 body[data-need=done] #again{display:block}
 #guide .gring{scale:1;transition:scale var(--motion-release)}
+body[data-need=""] #guide .gring{pointer-events:none}
 #guide .gring.down{scale:var(--press-scale);transition:scale var(--time-press) ease-out}
 @media (prefers-reduced-motion:reduce){
   #needs{transform:none}

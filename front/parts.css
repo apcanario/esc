@@ -79,6 +79,11 @@ button.down{scale:var(--press-scale);transition:scale var(--time-press) ease-out
   .playing .go .tri,.go .bars{transform:none}
 }
 
+/* The target of a low button: 44 px high at least, and not drawn. In a grid of two rows each target grows away from the other row, up to the middle of the gap */
+.reach{position:absolute;left:0;right:0;top:50%;height:max(100%,44px);transform:translateY(-50%)}
+.scenes .reach{top:auto;bottom:calc(var(--gap)/-2 - var(--border));height:45px;transform:none} /* 45: the rows stand between two pixels */
+.scenes button:nth-child(n+5) .reach{top:calc(var(--gap)/-2 - var(--border));bottom:auto}
+
 /* card: the four of Breathe (SPEC §11.3) */
 .need{flex:1 1 0;min-height:0;max-height:132px;border-radius:var(--card-radius);padding:0 18px 0 20px;text-align:left;
   display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:var(--gap-wide);align-content:center}
@@ -93,7 +98,8 @@ button.down{scale:var(--press-scale);transition:scale var(--time-press) ease-out
 /* Settings sheet (SPEC §11.2): opened from the settings button. It slides up from the bottom (transform, 320 ms) over a scrim that
    fades in; glass and relief like the cards, on a darker base of the palette's colours and its own base so the page under it does not show
    through (no backdrop blur). Reduced motion: fades only. */
-.scrim{position:fixed;inset:0;z-index:2;background:var(--scrim);opacity:0;visibility:hidden;transition:opacity var(--time-state) ease,visibility 0s var(--time-state)}
+/* The scrim takes no touch: while the sheet is open the browser gives none to what is under it, and while it leaves they are for the page. */
+.scrim{position:fixed;inset:0;z-index:2;pointer-events:none;background:var(--scrim);opacity:0;visibility:hidden;transition:opacity var(--time-state) ease,visibility 0s var(--time-state)}
 dialog.sheet{--c1:inherit;--c2:inherit;--c3:inherit;--c4:inherit;--b1:inherit;--b2:inherit}
 dialog.sheet{position:fixed;z-index:3;left:0;right:0;bottom:0;max-width:var(--page-width);max-height:var(--sheet-height);margin:0 auto;overflow-y:auto;overscroll-behavior:contain;
   border-radius:var(--sheet-radius);padding:16px 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:var(--gap);
@@ -102,6 +108,7 @@ dialog.sheet{position:fixed;z-index:3;left:0;right:0;bottom:0;max-width:var(--pa
 /* what the browser gives a dialog and esc does not want. `.scrim` is the scrim, so that it can fade out */
 dialog.sheet{width:auto;height:auto;top:auto;color:inherit;user-select:none;outline-style:none}
 dialog.sheet::backdrop{background:none}
+dialog.sheet:not([open]){pointer-events:none}
 body.sheet .scrim{opacity:1;visibility:visible;transition:opacity var(--time-state) ease,visibility 0s}
 body.sheet dialog.sheet{transform:none;visibility:visible;transition:transform var(--motion-sheet),visibility 0s}
 dialog.sheet>.row{font-size:var(--text-l);margin-bottom:2px}

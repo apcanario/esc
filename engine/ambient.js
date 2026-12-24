@@ -13,9 +13,10 @@ export const bgGain = v => (Math.max(0, Math.min(100, v)) / 100) ** 2;
 export class Ambient {
   constructor(ctx, out) {
     this.ctx = ctx; this.buffers = {}; this.live = {}; this.timers = []; this.swell = [];
-    this.out = ctx.createGain(); this.out.gain.value = bgGain(70); this.out.connect(out);
+    this.out = ctx.createGain(); this.out.gain.value = bgGain(70); this.to(out);
     this.gain = {}; for (const n of LAYERS) { const g = ctx.createGain(); g.gain.value = 0; g.connect(this.out); this.gain[n] = g; }
   }
+  to(dest) { if (dest === this.dest) return; if (this.dest) this.out.disconnect(); this.out.connect(this.dest = dest); }
   level(v, sec = 0.15) { this.out.gain.setTargetAtTime(bgGain(v), this.ctx.currentTime, Math.max(0.001, sec / 3)); }
   // audio/files.json lists the recordings that exist, for example {"rain":"rain.ogg","river":"river.ogg"}.
   async load(base = 'audio/') {
