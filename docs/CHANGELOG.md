@@ -19,6 +19,22 @@
 - Pause fades to its end, also when it comes right after another pause.
 - After a phone call, one tap on play brings the music back.
 - A screen reader says "Play" or "Pause" on the play button, for what a tap does.
+- After a quick stroke on the pan or on the slide view, the next tap is heard. Before, it could do nothing.
+
+## 2026-12-24 · the parts come from the toolkit with the lock, and a quick stroke takes no tap away (restructure row ESC-5)
+
+Model: in the commit trailer. A worker session of the restructure run, by the conductor's order.
+
+- **The lost tap.** Chromium takes a finger that leaves the glass while it still moves for a throw, also where nothing scrolls. The next tap, on any button, then only ends the throw and gives no click. In esc, a quick stroke and then a tap on a mood: the tap did nothing in 8 of 8, from a tone field, from the ding, from the shell of the pan, over the bands and from the edge of the slide view. Now 0 of 8 for each: a place where a finger draws takes the moves of the finger for itself.
+- **esc does it itself for both places** (`draws()` in `engine/main.js`), because `noThrow()` of the library does less than esc needs, in three ways. It measures how far the finger is from its start now: a finger that goes out and comes back is let go, and the next tap was lost in 8 of 8. The handpan says it for its fields, and in esc a stroke can begin on the shell too. The bands say it in `sync`, and `core.js` does not call that for a part with `data-controlled`, which the slide view is: with the library alone it lost 8 of 8 as before. All three are told to the conductor for the toolkit; row 18 of the backlog takes `draws()` out again.
+- **A fresh agent played the app** with quick strokes and taps, old beside new (`docs/archive/2026-12-24-esc-5/reader.md`). It found the finger that comes back, which the author's strokes did not have. Its other strokes lost nothing in the new app: 0 of 60 on the pan (old: 30 of 60) and 0 of 30 on the slide view (old: 15 of 30). Notes, vibrations and scrolling are the same. Its report is of the version before `draws()`; the strokes that come back were run again on the last version, 0 of 42 lost, and 36 of 42 in the old app.
+- **The two sliders** are native ranges. The toolkit found the same fault there, and a page can do nothing about it. In esc it was not seen, not in the old app either: 0 lost taps of 48 (`docs/archive/2026-12-24-esc-5/measure.mjs`) and 0 of 76 by the fresh agent. No code goes round it.
+- **`lib/` is of the toolkit at `81103dd`, with the lock:** button, choice, sheet, slider, handpan, bands, breath-ring, scenes. `slider-ticks.js` is gone: the tenths are `data-ticks` of `slider.js`. Each part has its contract and its guide beside it now, and `lib/` has its licence.
+- **`hidden-controls.js` is not taken.** The file of the toolkit does not have the two repairs of ESC-4; with it, the touch that ends See would press what is under it again. esc keeps its own, with its source in `docs/plans/esc-2/lib/`, by the conductor's word. So `take.py --check lib` has one line, "hidden-controls.js: not in the lock", until row 18 of the backlog.
+- **The pan has `data-room="none"`**: the library places it in its whole box, and the line of `style.css` that did it is gone. All pictures and boxes are equal; one computed value is another one, `container-type` of `#pan`, and stands in `test/front/known.json`.
+- **The proof has a fourth part, the strokes** (`test/front/strokes.mjs`): real time, a busy page, seven strokes, each one eight times with a tap after it. The touches carry their own time, 12 ms apart, so that a slow machine sees the same stroke; without that the old code lost 0 to 3 of 8, by chance. Four planted faults, all found.
+- Known: the case "sheet: the wheel of a mouse" can be red by chance on a loaded machine. It was red one time here with other browsers beside it, and the app of `main` misses it too (3 of 126). The test is not changed; row 19 of the backlog.
+- Ruling: the strokes run last and alone in `npm run front`, for time is real there. Cost if wrong: 40 s.
 
 ## 2026-12-24 · three answers of Pedro: the fade, the phone call, the name of the play button (restructure row ESC-4)
 
