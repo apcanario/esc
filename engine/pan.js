@@ -76,13 +76,13 @@ export function strike(ctx, out, midi, t, vel = 0.7, { ding = false, bright = 1,
   // Partial levels and decays follow a measured real note (audio/pan/c-sharp-3.mp3): strong fifth-above
   // and double octave, which also carry the note on a phone speaker; a short low body tone on the ding.
   // Tail: the two body tones drop fast at first (to 0.38 in 0.3 s) and then ring out slowly, as struck steel does.
-  const parts = [
+  const parts = /** @type {[number, number, number, boolean?][]} */ ([
     [1, 1, ding ? 9 : 6.5, true],
     [1.0025, 0.28, ding ? 7.5 : 5.2, true],        // slow beat = shimmer
     [2, (ding ? 0.5 : 0.42) * bright * (0.6 + 0.4 * v), ding ? 5 : 3.6],
     [3, 0.42 * bright * (0.5 + 0.5 * v) * high, 3.0],
     [4, 0.2 * bright * v * high, 3.6],
-  ];
+  ]);
   if (ding) parts.push([0.55, 0.3, 0.7]);
   let end = 0; const oscs = [];
   for (const [ratio, amp, raw, body] of parts) {

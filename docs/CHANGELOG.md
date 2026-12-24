@@ -11,6 +11,8 @@
 Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. The app looks, sounds and feels as before.
 
 - **The proof first** (`test/front/run.mjs`, a part of `npm run front`): 14 long runs with 4,078 notes, each with its time, pitch, level, side and a sum of its audio calls; the vibrations, the screen lock, and the frames of the canvas (how many, when, size, still or live, a sum of what is drawn). Six moods, six scenes, three seeds, the four cards, the pan, a tab in the background, a phone call, on and off fast. The record is of `67dcc9d`, two times equal. Nine planted faults, all found. 20 s more.
+- **`lib/` again**, with `take.py`, at `f3472af`: `core.js`, `sheet.js`, `slider.js` are newer; the look, the cases and the runs are equal.
+- **The loose type check** is a part of `npm test` (`test/types.test.mjs`, `tsconfig.check.json`, new package for development: `typescript` 7.1.2, not shipped, because the check needs it). 24 errors in the app, all repaired with no change of behaviour, none silenced; the 25th was in `lib/` and went with the new copy.
 
 ## 2026-12-23 · the record brought up to date (restructure row CL, no app change)
 

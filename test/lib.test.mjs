@@ -1,4 +1,4 @@
-// lib/ is a copy of the toolkit's behaviour library. It is changed there and taken again (tools/lib.mjs), never edited here.
+// lib/ is a copy of the toolkit's behaviour library. It is changed there and taken again (python3 <toolkit>/ui/take.py --into lib), never edited here.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';

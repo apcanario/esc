@@ -12,7 +12,8 @@ import '../lib/sheet.js';
 import '../lib/slider.js';
 import { mount, set } from '../lib/core.js';
 
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s), $$ = s => /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll(s));
+const over = e => /** @type {Element} */ (e.target);
 // C: the saved settings (SPEC §5, engine/store.js). S: the state now. breath: the pattern the clock runs (Settle, or the
 // running card's). need: the Breathe card chosen (SPEC §11.3), null = the four cards show; done: its time is over and
 // "again" shows; held: seconds of the session already run when play was paused.
@@ -119,17 +120,17 @@ function buildPan() {
   const pan = $('#pan');
   for (let i = 0; i < 8; i++) { // low notes at the bottom, left and right in turn, as on the instrument
     const a = (Math.floor(i / 2) + 0.5) * 45 * (i % 2 ? 1 : -1) * Math.PI / 180;
-    const b = document.createElement('button'); b.className = 'field sink'; b.dataset.n = i;
+    const b = document.createElement('button'); b.className = 'field sink'; b.dataset.n = String(i);
     b.style.left = 50 + 35 * Math.sin(a) + '%'; b.style.top = 50 + 35 * Math.cos(a) + '%';
     pan.append(b); fields[i] = b;
   }
   const slide = $('#slide');
-  for (let i = 7; i >= -1; i--) { const d = document.createElement('div'); d.className = 'band'; d.dataset.n = i; slide.append(d); }
+  for (let i = 7; i >= -1; i--) { const d = document.createElement('div'); d.className = 'band'; d.dataset.n = String(i); slide.append(d); }
   // the user's own touch: sound first, then the vibration (engine notes never vibrate)
   const feel = (n, v) => { touch(n, v); buzz(n === -1 ? 'ding' : 'note', v); };
   pan.addEventListener('pointerdown', e => { const n = e.target.closest('[data-n]')?.dataset.n; if (n !== undefined) { e.preventDefault(); feel(+n, 0.8); } });
   const last = new Map();
-  const at = e => { const el = document.elementFromPoint(e.clientX, e.clientY), n = el?.dataset?.n;
+  const at = e => { const el = /** @type {HTMLElement} */ (document.elementFromPoint(e.clientX, e.clientY)), n = el?.dataset?.n;
     if (el?.classList.contains('band') && last.get(e.pointerId) !== n) { last.set(e.pointerId, n); feel(+n, 0.75); } };
   slide.addEventListener('pointerdown', e => { e.preventDefault(); at(e); });
   slide.addEventListener('pointermove', e => { if (last.has(e.pointerId)) at(e); });
@@ -308,12 +309,12 @@ function render() {
   if (!S.playing) $('#halo').className = '';
   const mark = (x, on, state = 'aria-checked') => { x.classList.toggle('on', on); set(x, state, on); }; // set: only when it is another value
   const select = (x, on, state) => { const was = x.classList.contains('on'); mark(x, on, state); if (on && !was && ready) sweep(x); };
-  document.querySelectorAll('#moods button').forEach(x => select(x, x.dataset.mood === S.mood));
-  document.querySelectorAll('#amb button').forEach(x => select(x, S.amb.has(x.dataset.amb), 'aria-pressed'));
-  document.querySelectorAll('#sheet button[data-k]').forEach(x => select(x, String(C[x.dataset.k]) === x.dataset.v));
-  document.querySelectorAll('#sPad button').forEach(x => select(x, x.dataset.pad === S.layout));
+  $$('#moods button').forEach(x => select(x, x.dataset.mood === S.mood));
+  $$('#amb button').forEach(x => select(x, S.amb.has(x.dataset.amb), 'aria-pressed'));
+  $$('#sheet button[data-k]').forEach(x => select(x, String(C[x.dataset.k]) === x.dataset.v));
+  $$('#sPad button').forEach(x => select(x, x.dataset.pad === S.layout));
   if (!raf) guide();
-  const modes = [...document.querySelectorAll('#mode button')];
+  const modes = [...$$('#mode button')];
   modes.forEach(x => mark(x, x.dataset.mode === S.mode));
   $('#mode').style.setProperty('--n', modes.length); $('#mode').style.setProperty('--i', modes.findIndex(x => x.dataset.mode === S.mode));
 }
@@ -327,7 +328,7 @@ function init() {
   // The rows of chips and the mode bar are choices of the library (lib/choice.js): partchange comes before the change, and
   // render() draws the new one. A tap on the one that is chosen changes nothing, so it sends none; it still vibrates.
   const key = (e, k) => e.detail.item.dataset[k];
-  addEventListener('click', e => { if (e.target.closest?.('[role=radio][aria-checked=true]')) buzz('tap'); }, true);
+  addEventListener('click', e => { if (over(e).closest?.('[role=radio][aria-checked=true]')) buzz('tap'); }, true);
   ambRow.addEventListener('partchange', e => { const n = key(e, 'amb'); S.amb.has(n) ? S.amb.delete(n) : S.amb.add(n); applyAmb(1.5); render(); buzz(S.amb.has(n) ? 'on' : 'off'); });
   buildPan();
   // Breathe by need (SPEC §11.3): four cards; one tap starts one. No pattern names, no length choice.
@@ -358,14 +359,14 @@ function init() {
   addEventListener('pointerdown', e => {
     if (!S.see) return;
     if (S.hush) { S.hush = false; e.preventDefault(); render(); }
-    else if (!e.target.closest?.('button,input,#pan,#slide,#sheet,#scrim')) { S.hush = true; render(); }
+    else if (!over(e).closest?.('button,input,#pan,#slide,#sheet,#scrim')) { S.hush = true; render(); }
     arm();
   }, true);
   buildSheet(chip, key);
   // press and release: the pressed control sinks; it springs back on release (front/parts.css)
   const held = new Map();
-  addEventListener('pointerdown', e => { const b = e.target.closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
-  for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); document.querySelectorAll('.slider.held').forEach(x => x.classList.remove('held')); }, true);
+  addEventListener('pointerdown', e => { const b = over(e).closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
+  for (const ev of /** @type {const} */ (['pointerup', 'pointercancel'])) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); $$('.slider.held').forEach(x => x.classList.remove('held')); }, true);
   document.addEventListener('visibilitychange', async () => { if (S.playing && document.visibilityState === 'visible') try { wake = await navigator.wakeLock?.request('screen'); } catch {} });
   try { vis = new Visual($('#scene'), look); } catch { /* no canvas: the sound goes on */ }
   render(); mount(); ready = true;
@@ -375,6 +376,6 @@ function init() {
 // A page from a cache that is older than this file has not the classes of front/parts.css: ask for it again, one time. When the
 // server's own cache still gives the old one, ask with an address that no cache knows, one time too.
 const old = !$('dialog.sheet') && location.search !== '?new';
-if (old) performance.getEntriesByType('navigation')[0]?.type === 'reload' ? location.replace('?new') : location.reload();
+if (old) /** @type {PerformanceNavigationTiming} */ (performance.getEntriesByType('navigation')[0])?.type === 'reload' ? location.replace('?new') : location.reload();
 else { init(); if (location.search === '?new') history.replaceState(null, '', location.pathname); }
 if (new URLSearchParams(location.search).get('capture') === '1') import('./capture.js').then(m => m.start({ S, vis, look, mood, render, ahead: AHEAD })); // a recording tool

@@ -32,7 +32,7 @@ Run: serve the folder (`python3 -m http.server`) and open `index.html`. Test: `n
 | `engine/scenes/` | One file for each scene (Tide, Rings, Light, Wind, Ink, Drift), the bokeh, shared colour maths. Pure functions of the frame, tested in node |
 | `engine/haptic.js` | Vibration patterns (SPEC §8), one call inside try/catch. Tested in node |
 | `design/tokens.json`, `tokens.css` | The design values, and the CSS built from them (`npm run tokens`). `design/tokens-report.md` maps the names to the shared kit |
-| `lib/` | A copy of the behaviour library of `apcanario/toolkit` (`ui/lib/`), byte for byte: what a row of one choice, the settings sheet and a slider do with a tap, the keys, the focus and a screen reader. It has no look. `lib/lock.json` names its commit; `node tools/lib.mjs <clone>` takes it again |
+| `lib/` | A copy of the behaviour library of `apcanario/toolkit` (`ui/lib/`), byte for byte: what a row of one choice, the settings sheet and a slider do with a tap, the keys, the focus and a screen reader. It has no look. `lib/lock.json` names its commit; `python3 <toolkit>/ui/take.py --into lib` takes it again |
 | `style.css` | The look of the page: the ground, the pan, the breath guide, See |
 | `front/` | The look of the parts: `parts.css` (lagoon glass + soft relief; press, slide and sweep motion); the markup of each part, for the board of the toolkit |
 | `tools/tokens.mjs` | Copy of `tokens/check.mjs` of `apcanario/toolkit`: writes `tokens.css`, and fails `npm test` when it is not what the token file gives |

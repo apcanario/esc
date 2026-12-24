@@ -1,0 +1,16 @@
+// The loose type check (apcanario/toolkit, gate/README.md). test/types.test.mjs runs it in npm test; by hand: npx tsc -p tsconfig.check.json
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "strict": false,
+    "noEmit": true,
+    "target": "es2024",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "types": []
+  },
+  // the copies in lib/ and engines/ are named too: a script in an HTML file that imports them is not seen. Tests and tools need the types of Node and stay out
+  "include": ["engine/**/*.js", "engines/**/*.js", "lib/**/*.js"]
+}
