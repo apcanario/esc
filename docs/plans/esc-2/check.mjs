@@ -29,8 +29,8 @@ async function page(markup, script, { touch = false, css = '' } = {}) {
 }
 const done = [], test = async (name, work) => { await work(); done.push(name); console.log(`ok   ${name}`); };
 
-await test('slider-ticks: a key that crosses a tenth says one tick; a value of the app says none; held while a mouse is down', async () => {
-  const a = await page(bare('parts/slider-ticks.html'), "import '/lib/slider.js'; import '/lib/slider-ticks.js';");
+await test('slider with data-ticks: a key that crosses a tenth says one tick; a value of the app says none; held while a mouse is down', async () => {
+  const a = await page(bare('parts/slider-ticks.html'), "import '/lib/slider.js';");
   await a.p.focus('#level'); for (let i = 0; i < 9; i++) await a.p.keyboard.press('ArrowRight'); assert.deepEqual(await a.got(), []); // 70 to 79
   await a.p.keyboard.press('ArrowRight'); assert.deepEqual(await a.got(), [{ tick: 8, from: 7, value: '80', on: 'slider', field: undefined }]);
   await a.p.evaluate(async () => { const i = document.querySelector('#level'); i.value = 12; const { sync } = await import('/lib/core.js'); sync(i.parentElement); }); assert.deepEqual(await a.got(), []);
@@ -141,8 +141,7 @@ await test('each example of each guide mounts with ./lib/ beside it, has its par
         if (path === 'page.html') return r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><meta charset="utf-8"><title>x</title>\n${bare(`${folder}/${example.markup}`)}</html>` });
         try { return r.fulfill({ contentType: TYPES[extname(path)] ?? 'text/plain', body: readFileSync(join(ROOT, path)) }); } catch { bad.push(`${path} is not there`); return r.fulfill({ status: 404 }); } });
       await p.goto('http://copy.test/page.html', { waitUntil: 'load' }); await p.waitForTimeout(150);
-      // slider-ticks is more for slider, on the same element: it has no data-part of its own
-      const seen = await p.evaluate(([part, names]) => ({ part: !!document.querySelector(`[data-part="${part}"]`), missing: names.filter(n => !document.querySelector(`[data-el="${n}"]`)), mounted: (globalThis[Symbol.for('toolkit.lib.roots')]?.size ?? 0) > 0 }), [guide.part === 'slider-ticks' ? 'slider' : guide.part, names]);
+      const seen = await p.evaluate(([part, names]) => ({ part: !!document.querySelector(`[data-part="${part}"]`), missing: names.filter(n => !document.querySelector(`[data-el="${n}"]`)), mounted: (globalThis[Symbol.for('toolkit.lib.roots')]?.size ?? 0) > 0 }), [guide.part, names]);
       assert.deepEqual([bad, seen], [[], { part: true, missing: [], mounted: true }], `${file}: ${example.markup}`); await context.close(); } } });
 
 console.log(`${done.length} checks of the parts passed; Chromium ${b.version()}`); await b.close(); server.close();

@@ -10,7 +10,7 @@
 .row b{font-weight:var(--control-weight)}
 .next{margin-left:12px;font-size:var(--text-s);padding:6px 12px;border-radius:var(--radius-pill)}
 
-/* slider: lib/slider.js writes --at, 0 to 1; lib/slider-ticks.js writes data-held while a finger is on it */
+/* slider: lib/slider.js writes --at, 0 to 1, and data-held while a finger is on it */
 .slider{position:relative;margin-top:10px}
 input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:var(--slider-track-size);border-radius:var(--slider-track-radius);outline:0;
   background:linear-gradient(90deg,var(--slider-fill) calc(var(--at)*100%),var(--slider-track) calc(var(--at)*100%));

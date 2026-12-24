@@ -19,6 +19,19 @@
 - Pause fades to its end, also when it comes right after another pause.
 - After a phone call, one tap on play brings the music back.
 - A screen reader says "Play" or "Pause" on the play button, for what a tap does.
+- After a quick stroke on the pan or on the slide view, the next tap is heard. Before, it could do nothing.
+
+## 2026-12-24 · the parts come from the toolkit with the lock, and a quick stroke takes no tap away (restructure row ESC-5)
+
+Model: in the commit trailer. A worker session of the restructure run, by the conductor's order.
+
+- **The lost tap.** Chromium takes a finger that leaves the glass while it still moves for a throw, also where nothing scrolls. The next tap, on any button, then only ends the throw and gives no click. In esc, a quick stroke and then a tap on a mood: the tap did nothing in 8 of 8, from a tone field, from the ding, from the shell of the pan, over the bands and from the edge of the slide view. Now 0 of 8 for each. The repair is `noThrow()` of `lib/core.js`.
+- **esc says it itself for both places** (`engine/main.js`, `buildPan()`), because the library says it for less than esc needs. The pan of the library covers its fields; in esc a stroke can begin on the shell too. The bands of the library say it in `sync`, and `core.js` does not call that for a part with `data-controlled`, which the slide view is: with the library alone the slide view lost 8 of 8 as before. Both are told to the conductor for the toolkit.
+- **The two sliders** are native ranges. The toolkit found the same fault there, and a page can do nothing about it. In esc it was not seen: 0 lost taps of 48 after strokes on them, on two screens (`docs/archive/2026-12-24-esc-5/measure.mjs`). No code goes round it.
+- **`lib/` is of the toolkit at `81103dd`, with the lock:** button, choice, sheet, slider, handpan, bands, breath-ring, scenes. `slider-ticks.js` is gone: the tenths are `data-ticks` of `slider.js`. Each part has its contract and its guide beside it now, and `lib/` has its licence.
+- **`hidden-controls.js` is not taken.** The file of the toolkit does not have the two repairs of ESC-4; with it, the touch that ends See would press what is under it again. esc keeps its own, with its source in `docs/plans/esc-2/lib/`, by the conductor's word. So `take.py --check lib` has one line, "hidden-controls.js: not in the lock", until row 18 of the backlog.
+- **The proof has a fourth part, the strokes** (`test/front/strokes.mjs`): real time, a busy page, five places, eight strokes with a tap after each. The touches carry their own time, 12 ms apart, so that a slow machine sees the same stroke; without that the old code lost 0 to 3 of 8 and once none. Three planted faults, all found.
+- Ruling: the strokes run last and alone in `npm run front`, for time is real there. Cost if wrong: 25 s.
 
 ## 2026-12-24 · three answers of Pedro: the fade, the phone call, the name of the play button (restructure row ESC-4)
 

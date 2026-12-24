@@ -11,12 +11,11 @@ import '../lib/button.js';
 import '../lib/choice.js';
 import '../lib/sheet.js';
 import '../lib/slider.js';
-import '../lib/slider-ticks.js';
 import { stay } from '../lib/hidden-controls.js';
 import { follow, phase } from '../lib/instruments/breath-ring.js';
 import { play as light, wear } from '../lib/instruments/bands.js';
 import { play as strike1, wear as dress } from '../lib/instruments/handpan.js';
-import { mount, set, sync } from '../lib/core.js';
+import { mount, noThrow, set, sync } from '../lib/core.js';
 import { clock } from '../engines/clock.js';
 import { openSound } from '../engines/sound-start.js';
 import { awake } from '../engines/wake-lock-native.js';
@@ -146,6 +145,9 @@ function buildPan() {
   // The slide view is a part of the library (lib/instruments/bands.js): nine fields, the high notes at the top. It hears the fingers and says
   // each hit; esc makes the sound, and shows the hit at the time of the sound (data-controlled in index.html, and light() in flash()).
   const slide = $('#slide');
+  // A quick stroke takes the next tap away if the app does not say that the finger draws here (lib/core.js). The parts say it for less than esc needs: the pan for
+  // its fields alone, and a stroke can begin on its shell too; the bands not at all when the app draws them (data-controlled). The first call counts, so before mount()
+  noThrow(pan, '#pan'); noThrow(slide, '#slide');
   for (let i = 7; i >= -1; i--) { const d = document.createElement('div'); d.className = 'band'; d.dataset.el = 'field'; d.dataset.value = String(i); slide.append(d); }
   // the user's own touch: sound first, then the vibration (engine notes never vibrate)
   const feel = (n, v) => { touch(n, v); buzz(n === -1 ? 'ding' : 'note', v); };
@@ -270,7 +272,7 @@ function buildSheet(chip, key) {
     catch { box.hidden = true; }
   });
   sheet.addEventListener('partchange', e => {
-    if ('tick' in e.detail) return buzz('step'); // a slider came into another tenth (lib/slider-ticks.js)
+    if ('tick' in e.detail) return buzz('step'); // a slider came into another tenth (lib/slider.js)
     const k = key(e, 'k'); if (!k) return;
     const v = CHOICES[k].find(x => String(x) === key(e, 'v')); C[k] = v; save(C);
     if (k === 'haptics') setLevel(v); // the tap below already feels the new level
@@ -371,7 +373,7 @@ function init() {
   $('#mode').addEventListener('partchange', e => { S.mode = key(e, 'mode');
     stopNeed(); // Breathe always opens on the four cards; leaving it ends a card
     render(); buzz('state'); });
-  // slider: the library writes its place, --at (lib/slider.js), says each tenth that is crossed, and that a finger holds it (lib/slider-ticks.js:
+  // slider: the library writes its place, --at (lib/slider.js), says each tenth that is crossed, and that a finger holds it (
   // data-ticks, data-held). The thumb grows and the fill glows while held (front/parts.css); the vibration of a tenth is in the listener of the sheet
   const bind = (input, on) => input.addEventListener('input', () => { on(+input.value); render(); });
   bind($('#rate'), v => { S.rate = v / 100; });
@@ -402,7 +404,7 @@ function init() {
   console.log('release: page ready'); // the first screen is drawn (scripts/release/smoke.sh reads it)
   void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade
 }
-// A page from a cache that is older than this file has not the parts that this file listens to (data-ticks is of lib/slider-ticks.js): ask for
+// A page from a cache that is older than this file has not the parts that this file listens to (data-ticks is of lib/slider.js): ask for
 // it again, one time. When the server's own cache still gives the old one, ask with an address that no cache knows, one time too.
 const old = !$('[data-ticks]') && location.search !== '?new';
 if (old) /** @type {PerformanceNavigationTiming} */ (performance.getEntriesByType('navigation')[0])?.type === 'reload' ? location.replace('?new') : location.reload();

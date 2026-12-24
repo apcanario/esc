@@ -1,5 +1,5 @@
 // Planted faults: a change of the app that a person could see or feel. `npm run front -- plant` puts each one in the app that
-// the test serves (never on the disk) and looks if the record finds it. see: states to look at; feel: cases of behaviour.
+// the test serves (never on the disk) and looks if the record finds it. see: states to look at; feel: cases of behaviour; hear: long runs; tap: strokes.
 const css = (from, to) => ({ 'front/parts.css': t => t.replace(from, to) }), add = rule => ({ 'style.css': t => `${t}\n${rule}\n` });
 const token = (from, to) => ({ 'tokens.css': t => t.replace(from, to) }), main = (from, to) => ({ 'engine/main.js': t => t.replace(from, to) });
 export const PLANTS = [
@@ -42,8 +42,8 @@ export const PLANTS = [
   { name: 'a key does not bring the hidden controls back', files: { 'lib/hidden-controls.js': t => t.replace("hidden(part) && ask(part, false, 'key')", 'false') }, feel: ['see: a keyboard'] },
   { name: 'the controls go after six seconds and not after five', files: { 'lib/hidden-controls.js': t => t.replace('seconds * 1000', 'seconds * 1200') }, feel: ['see: the eye'] },
   { name: 'a tap on the pan sends the controls away', files: { 'lib/hidden-controls.js': t => t.replace(', [data-keep]', '') }, feel: ['see: a tap on the sheet'] },
-  { name: 'a slider says a tenth one value late', files: { 'lib/slider-ticks.js': t => t.replace('(range.value - min) * n', '(range.value - min - 1) * n') }, feel: ['slider: a drag from'] },
-  { name: 'a held slider is not told', files: { 'lib/slider-ticks.js': t => t.replace("set(part, 'data-held', '')", '0') }, see: ['p390 slider-held'] },
+  { name: 'a slider says a tenth one value late', files: { 'lib/slider.js': t => t.replace('(range.value - min) * n', '(range.value - min - 1) * n') }, feel: ['slider: a drag from'] },
+  { name: 'a held slider is not told', files: { 'lib/slider.js': t => t.replace("set(part, 'data-held', '')", '0') }, see: ['p390 slider-held'] },
   { name: 'the breath ring is one step too large', files: { 'lib/instruments/breath-ring.js': t => t.replace('- 1).toFixed(4)', '- 0.9998).toFixed(4)') }, see: ['p390 breathe-runs'] },
   { name: 'the first phase of a card vibrates', files: { 'lib/instruments/breath-ring.js': t => t.replace('if (m.key !== null) send(', 'send(') }, feel: ['breathe: a card, its phases'] },
   { name: 'a finger hits a band at each move in it', files: { 'lib/instruments/bands.js': t => t.replace('if (field === finger.over) return;', '').replace('if (field && field !== finger.last)', 'if (field)') }, feel: ['pan: Slide'] },
@@ -83,6 +83,10 @@ export const PLANTS = [
   { name: 'the cards lie on each other on a phone on its side', files: { 'style.css': t => t.replace('@container (max-height:250px)', '@container (max-height:25px)') }, feel: ['breathe: the four cards'] },
   { name: 'the cards do not scroll on a very low screen', files: { 'style.css': t => t.replace('@container (max-height:106px)', '@container (max-height:1px)') }, feel: ['breathe: the four cards'] },
   { name: 'an old value that comes after the script stays in a slider', files: main('() => { own(); sync(', '() => { sync('), feel: ['slider: the browser'] },
+  // a tap after a quick stroke (strokes.mjs)
+  { name: 'a stroke on the pan takes the next tap', files: { 'lib/core.js': t => t.replace('if (goes && e.cancelable', 'if (0 && e.cancelable') }, tap: ['stroke: from a tone field', 'stroke: from the ding'] },
+  { name: 'the pan speaks for its fields alone and not for its shell', files: main("noThrow(pan, '#pan');", ''), tap: ['stroke: from the shell'] },
+  { name: 'nobody speaks for the slide view, which the app draws', files: main("noThrow(slide, '#slide');", ''), tap: ['stroke: over the bands', 'stroke: from the edge'] },
   // the long runs (run.mjs): time, pitch, seed, vibration, frames
   { name: 'each note 1 ms late', files: main('cycleT + step * dur;', 'cycleT + step * dur + 0.001;'), hear: ['run: seed 1'] },
   { name: 'the notes are asked for 0.59 s ahead and not 0.6', files: main('AHEAD = 0.6', 'AHEAD = 0.59'), hear: ['run: seed 2'] },
