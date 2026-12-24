@@ -53,7 +53,7 @@ await test('hidden-controls: a touch on a free place hides, a touch brings back,
   await a.p.evaluate(s => document.querySelector(s).removeAttribute('data-armed'), part); await a.p.touchscreen.tap(free.x, free.y); await a.p.waitForTimeout(400); assert.equal(await hidden(), false, 'not armed: nothing'); await a.close(); });
 
 await test('breath-ring: --at in steps, a word and an event for each new phase but the first, rest, a clock that throws, the halo', async () => {
-  const a = await page(`<div style="height:400px;container-type:size;position:relative">${bare('instruments/breath-ring.html')}</div>${bare('instruments/breath-ring.halo.html')}`,
+  const a = await page(`<div style="height:400px;container-type:size;position:relative">${bare('instruments/breath-ring.html')}</div>${bare('instruments/halo.html')}`,
     "import { follow, phase } from '/lib/instruments/breath-ring.js'; window.follow = follow; window.phase = phase;", { css: '<link rel="stylesheet" href="/lib/instruments/breath-ring.css">' });
   const read = () => a.p.evaluate(() => { const p = document.querySelector('[data-part=breath-ring]'), r = p.querySelector('[data-el=ring]'); return { at: r.style.getPropertyValue('--at'), word: p.querySelector('[data-el=word]').textContent, text: p.querySelector('[data-el=text]').textContent, wide: Math.round(r.getBoundingClientRect().width) }; });
   await a.p.evaluate(() => { window.now = { text: 'rest' }; window.asked = 0; follow(document.querySelector('[data-part=breath-ring]'), () => { asked++; if (now === 'throw') throw new Error('x'); return now; }); });
@@ -120,5 +120,21 @@ await test('scenes: what lies under, a drawing that throws is dropped and told o
   assert.deepEqual(await a.p.evaluate(() => [window.told, [...show.failed]]), [['bad: no'], ['bad']]);
   await a.p.evaluate(() => { window.name = 'a'; window.colours = [[10, 20, 30]]; show.cut(); show.run(true, false); }); await wait(80); assert.equal((await log()).at(-1), 'a 300x200 7 10,20,30', 'cut: at once');
   await a.p.evaluate(() => show.run(false)); await wait(40); await log(); await wait(80); assert.deepEqual(await log(), []); assert.ok(await a.p.evaluate(() => show.stats.frames > 5)); await a.close(); });
+
+// Rule 5 of the toolkit's guides (ui/tests/lib-guides.spec.ts there): each example is a page that mounts, with lib/ beside it, and has each element that its contract does not call optional
+import { readdirSync } from 'node:fs';
+await test('each example of each guide mounts with ./lib/ beside it, has its part and its elements, and throws nothing', async () => {
+  for (const folder of ['parts', 'instruments']) for (const file of readdirSync(join(HERE, folder)).filter(f => f.endsWith('.guide.json'))) {
+    const guide = JSON.parse(bare(`${folder}/${file}`)), contract = JSON.parse(bare(`${folder}/${guide.part}.json`)), names = Object.entries(contract.elements).filter(([, says]) => !/\boptional\b/.test(says)).flatMap(([k]) => k.split(', '));
+    assert.equal(guide.examples[0].good, true, file);
+    for (const example of guide.examples) {
+      const context = await b.newContext(), p = await context.newPage(), bad = []; p.on('pageerror', e => bad.push(e.message));
+      await p.route('http://copy.test/**', r => { const path = new URL(r.request().url()).pathname.slice(1);
+        if (path === 'page.html') return r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><meta charset="utf-8"><title>x</title>\n${bare(`${folder}/${example.markup}`)}</html>` });
+        try { return r.fulfill({ contentType: TYPES[extname(path)] ?? 'text/plain', body: readFileSync(join(ROOT, path)) }); } catch { bad.push(`${path} is not there`); return r.fulfill({ status: 404 }); } });
+      await p.goto('http://copy.test/page.html', { waitUntil: 'load' }); await p.waitForTimeout(150);
+      // slider-ticks is more for slider, on the same element: it has no data-part of its own
+      const seen = await p.evaluate(([part, names]) => ({ part: !!document.querySelector(`[data-part="${part}"]`), missing: names.filter(n => !document.querySelector(`[data-el="${n}"]`)), mounted: (globalThis[Symbol.for('toolkit.lib.roots')]?.size ?? 0) > 0 }), [guide.part === 'slider-ticks' ? 'slider' : guide.part, names]);
+      assert.deepEqual([bad, seen], [[], { part: true, missing: [], mounted: true }], `${file}: ${example.markup}`); await context.close(); } } });
 
 console.log(`${done.length} checks of the parts passed; Chromium ${b.version()}`); await b.close(); server.close();

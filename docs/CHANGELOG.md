@@ -25,6 +25,9 @@ Model: in the commit trailer. A worker session of the restructure run, by the co
 
 - **`.agent/gate.toml`, allowed by Pedro** (through the conductor): `"engines/**"`, `"lib/**"`, `"docs/plans/esc-2/lib/**"` and `"tsconfig.check.json"` in `force`, and `typecheck = "npx --no-install tsc -p tsconfig.check.json"` under `[unit]`. Nothing else in that file. The check `guard` is red for it until the conductor sets its label.
 
+- **The guides in the final form** of the toolkit (`ui/guide.schema.json`, `ui/guide.md`, `ui/guide-check.mjs` at `dfc03b6`). Each of the five guides has examples that are whole pages now (`<part>.<name>.html`: the styles, the markup, a script that mounts it from `./lib/`): eleven files, the first of each a good one; the example of the bands makes a tone, that of the ring runs a breath, that of the scenes draws two pictures. `status.since` is the commit of esc in which the part came; the conductor writes the toolkit's. The bare markup of the halo is `halo.html`. `guide-check.mjs` on a scratch copy of the toolkit's `ui/lib/` with these files in it: 7 guides, 0 faults. `docs/plans/esc-2/check.mjs` mounts each example as the toolkit's rule 5 does: its part, each element that its contract does not call optional, no error.
+- **One part does not fit the form:** `slider-ticks` is more for `slider`, on the same element, so it has no `data-part` of its own, and rule 5 asks for one. It is right as 20 lines in `slider.js` of the toolkit (`data-ticks`, `data-held`), with its lines in the guide of the slider. The conductor decides.
+
 ## 2026-12-24 · esc on the shared library (restructure row ESC-2)
 
 Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. One commit for each point, so that one can be taken back alone.

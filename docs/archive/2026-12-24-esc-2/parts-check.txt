@@ -5,4 +5,5 @@ ok   bands: a tap is one hit, a slide one for each field, two fingers each on th
 ok   bands: keys, the click of a screen reader, a mouse that leaves, a part that the app draws
 ok   bands with fields that are no buttons, as in esc: a long hold that ends in the gap is one hit, and a click with no touch is none
 ok   scenes: what lies under, a drawing that throws is dropped and told one time, the colours fade, cut(), not shown: no frame
-7 checks of the parts passed; Chromium 159.0.8154.112
+ok   each example of each guide mounts with ./lib/ beside it, has its part and its elements, and throws nothing
+8 checks of the parts passed; Chromium 159.0.8154.112
