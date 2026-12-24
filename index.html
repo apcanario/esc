@@ -7,6 +7,7 @@
 <title>esc</title>
 <meta name="claude:search" content="esc is a generative handpan soundscape for relaxation. Press play to hear slow handpan melodies with ambient layers such as waves, rain, forest and brown noise, pick a mood and tap the pan to play notes. A soft gradient in the chosen palette (lagoon blue and green, sunset, reef, aurora and others) with glass controls. Similar to an ambient music or calm sound app. A calm generative visual scene (waves with glints, rings on water, a sun with rays over glittering water, streaks of wind, five self-drawing ink lines or aurora curtains under stars) fills the screen when the eye button hides the controls. Sounds, pace and the other settings sit behind the sliders button.">
 <link rel="stylesheet" href="lib/lib.css">
+<link rel="stylesheet" href="lib/instruments/breath-ring.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="front/parts.css">
@@ -18,11 +19,11 @@
   <h1 id="title"></h1>
   <p id="sub"></p>
   <section id="stage">
-    <div id="halo"></div>
+    <div id="halo" data-part="breath-ring" data-form="halo"></div>
     <div id="pan" class="raise" data-keep><button id="ding" class="raise" data-n="-1"><span>D</span></button></div>
     <div id="slide" class="raise" data-keep></div>
     <nav id="needs" aria-label="What do you need?"></nav>
-    <div id="guide"><button id="gring" class="gring" aria-label="Stop"></button><b id="gword" aria-live="polite"></b><span id="gleft"></span><button id="again" class="raise again">again</button></div>
+    <div id="guide" data-part="breath-ring"><button id="gring" class="gring" data-el="ring" aria-label="Stop"></button><b id="gword" data-el="word" aria-live="polite"></b><span id="gleft" data-el="text"></span><button id="again" class="raise again">again</button></div>
   </section>
   <div id="moods" class="chips" data-part="choice" aria-label="Melody mood"></div>
   <footer>

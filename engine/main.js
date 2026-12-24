@@ -12,6 +12,7 @@ import '../lib/sheet.js';
 import '../lib/slider.js';
 import '../lib/slider-ticks.js';
 import { stay } from '../lib/hidden-controls.js';
+import { follow, phase } from '../lib/instruments/breath-ring.js';
 import { mount, set, sync } from '../lib/core.js';
 import { clock } from '../engines/clock.js';
 import { openSound } from '../engines/sound-start.js';
@@ -165,47 +166,38 @@ function breathe(t0) { // one cycle of the breath clock from t0: the ambient swe
   const halo = $('#halo');
   for (const [t] of B.curve(S.breath).slice(0, -1)) {
     const { kind } = B.at(S.breath, t); if (kind === 'hold') continue;
-    setTimeout(() => { if (S.playing) halo.className = kind; }, Math.max(0, (t0 + t - ctx.currentTime) * 1000));
+    setTimeout(() => { if (S.playing) phase(halo, kind); }, Math.max(0, (t0 + t - ctx.currentTime) * 1000)); // the small form of the breath ring (lib/instruments/breath-ring.js)
   }
 }
 // ---------- Breathe by need (SPEC §11.3): the guide reads the one breath clock; it keeps no timer of its own ----------
-// The frame loop only draws: the ring, the word, the card's name and the time left, and the vibration at each phase
-// change (it follows the Haptics setting; the words always show). The session end is checked in tick(), so it does not
-// wait for a frame; a guide that fails stops nothing else.
-let raf = 0, lastKey = null;
+// The ring is a part of the library (lib/instruments/breath-ring.js). Its frames only draw: the ring, the word, the card's name
+// and the time left; at each new phase it says so, and the app vibrates (the vibration follows the Haptics setting; the
+// words always show). The session end is checked in tick(), so it does not wait for a frame; a guide that fails stops nothing else.
+let runs = 0; // each new run of the ring has its own number: the first phase of a run does not vibrate
 const left = sec => { const s = Math.max(0, Math.ceil(sec)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-function guide() {
-  raf = 0;
-  try {
-    const ring = $('#gring'), word = $('#gword'), time = $('#gleft'), n = S.need && B.NEEDS[S.need];
-    if (!running() || !S.playing || !ctx) { // at rest: the ring rests; paused, the time left holds; at the end, the card's name
-      lastKey = null; ring.style.transform = 'scale(.5)'; word.textContent = '';
-      time.textContent = !n ? '' : S.done ? n.name : `${n.name} · ${left(n.min * 60 - S.held)} left`;
-      return;
-    }
-    const t = Math.max(0, ctx.currentTime - origin), a = B.at(S.breath, t), key = Math.floor(t / B.cycle(S.breath)) + ':' + a.index;
-    ring.style.transform = `scale(${(0.5 + 0.5 * a.size).toFixed(4)})`;
-    if (key !== lastKey) { if (lastKey !== null) buzz('phase'); lastKey = key; word.textContent = a.word; }
-    const txt = `${n.name} · ${left(sessEnd() - ctx.currentTime)} left`; if (time.textContent !== txt) time.textContent = txt;
-  } catch { return; }
-  raf = requestAnimationFrame(guide);
+function breath() { // where the breath is now, for the ring
+  const n = S.need && B.NEEDS[S.need];
+  // at rest: the ring rests; paused, the time left holds; at the end, the card's name
+  if (!running() || !S.playing || !ctx) return { text: !n ? '' : S.done ? n.name : `${n.name} · ${left(n.min * 60 - S.held)} left` };
+  const t = Math.max(0, ctx.currentTime - origin), a = B.at(S.breath, t);
+  return { at: a.size, key: Math.floor(t / B.cycle(S.breath)) + ':' + a.index, word: a.word, text: `${n.name} · ${left(sessEnd() - ctx.currentTime)} left`, run: runs };
 }
 // One tap on a card starts it (and the sound, if it is off); "again" restarts the same card. Sleep turns to Night (render).
 async function startNeed(id) {
-  S.need = id; S.done = false; S.held = 0; sleepFade = false; lastKey = null;
+  S.need = id; S.done = false; S.held = 0; sleepFade = false; runs++;
   if (!S.playing) { S.breath = B.NEEDS[id].pattern; await play(); return; }
   S.breath = B.NEEDS[id].pattern; applyMood(1); master(0.9, 0.5);
   sess0 = ctx.currentTime + 0.15; restart(); render(); // sess0 first: restart() runs tick(), which checks the session end
 }
 // A tap on the ring, or leaving Breathe: back to the cards; the music goes back to Settle and any Sleep fade is undone.
 function stopNeed() {
-  const was = S.need; S.need = null; S.done = false; S.held = 0; lastKey = null;
+  const was = S.need; S.need = null; S.done = false; S.held = 0; runs++;
   if (sleepFade && S.playing) master(0.9, 0.5); sleepFade = false;
   if (was) setPattern(B.DEFAULT);
 }
 function setPattern(id) { // the breath pattern now: the melody and the guide restart their cycles from it
   const moved = id !== S.breath; S.breath = id;
-  if (moved && ctx) { applyMood(1); if (S.playing) { restart(); lastKey = null; } }
+  if (moved && ctx) { applyMood(1); if (S.playing) { restart(); runs++; } }
 }
 // ---------- Visuals (SPEC §7): the canvas reads the one audio clock and the one breath clock; it keeps no timer ----------
 const slow = () => still.matches || C.motion === 'low'; // halves the speeds, stops the bokeh drift
@@ -280,7 +272,7 @@ function buildSheet(chip, key) {
   addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.open) { shut(); sheet.close(); } });
 }
 function endSession() { // the ring rests and shows "again"; the sound continues on Settle, except Sleep, which stops
-  S.done = true; S.held = 0; lastKey = null;
+  S.done = true; S.held = 0; runs++;
   if (S.need === 'sleep') { sleepFade = false; pause(); } else setPattern(B.DEFAULT);
   render();
 }
@@ -308,14 +300,14 @@ function render() {
   shownMood = head; say('#sub', `${m.scale} · ${scale().kind}`);
   say('#ding span', NAMES[scale().ding % 12]);
   word('rate', rateWord(S.rate)); word('bg', bgWord(C.bg));
-  if (!S.playing) $('#halo').className = '';
+  if (!S.playing) phase($('#halo'), null);
   const mark = (x, on, state = 'aria-checked') => { x.classList.toggle('on', on); set(x, state, on); }; // set: only when it is another value
   const select = (x, on, state) => { const was = x.classList.contains('on'); mark(x, on, state); if (on && !was && ready) sweep(x); };
   $$('#moods button').forEach(x => select(x, x.dataset.mood === S.mood));
   $$('#amb button').forEach(x => select(x, S.amb.has(x.dataset.amb), 'aria-pressed'));
   $$('#sheet button[data-k]').forEach(x => select(x, String(C[x.dataset.k]) === x.dataset.v));
   $$('#sPad button').forEach(x => select(x, x.dataset.pad === S.layout));
-  if (!raf) guide();
+  follow($('#guide'), breath); // a ring at rest looks now; one that runs goes on
   const modes = [...$$('#mode button')];
   modes.forEach(x => mark(x, x.dataset.mode === S.mode));
   $('#mode').style.setProperty('--n', modes.length); $('#mode').style.setProperty('--i', modes.findIndex(x => x.dataset.mode === S.mode));
@@ -339,6 +331,7 @@ function init() {
     b.innerHTML = `<b>${n.name}</b><span>${n.line}</span><em>${n.min} min</em>`; needs.append(b); }
   needs.addEventListener('click', e => { const id = e.target.closest('button')?.dataset.need; if (!id) return; buzz('tap'); startNeed(id); });
   $('#gring').addEventListener('click', () => { if (!S.need) return; buzz('tap'); stopNeed(); render(); });
+  $('#guide').addEventListener('partchange', () => buzz('phase')); // a new phase of the breath
   $('#again').addEventListener('click', () => { if (!S.need) return; buzz('tap'); startNeed(S.need); });
   moods.addEventListener('partchange', e => { S.mood = key(e, 'mood'); if (ctx) applyMood(); render(); buzz('tap'); });
   $('#mode').addEventListener('partchange', e => { S.mode = key(e, 'mode');
