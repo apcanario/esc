@@ -125,12 +125,12 @@ function ownBus() {
   panGain = ctx.createGain(); panGain.gain.value = m.pan; panGain.connect(bus.input);
   rest = 0; setTimeout(() => old.master.disconnect(), 2000);
 }
-let asked = 0, waiting = 0; // the notes that asked for the audio to wake, and how many still wait for it
+let asked = 0, waiting = 0; // the time of the last note that asked for the audio to wake, and how many notes wait for it
 async function touch(n, v = 0.8) { // a note from the pad
   if (!ctx) boot(); if (rest === 1) ownBus();
   if (ctx.state !== 'running' || rest) { // rest: the audio is on its way to sleep
-    const mine = ++asked, t = performance.now(); waiting++; const woke = await sound.wake(); waiting--;
-    if (!woke || (mine !== asked && performance.now() - t > 100)) return; // of the notes that waited long, the last one sounds, and not all in one heap
+    const t = asked = performance.now(); waiting++; const woke = await sound.wake(); waiting--;
+    if (!woke || asked - t > 250) return; // of a long wait only the last notes sound (a chord, a roll), and not all in one heap
     rest = 0; master(0.9, 0.05);
   }
   hit(n, ctx.currentTime + 0.005, v);
@@ -335,12 +335,14 @@ function render() {
 let tapped = null, before = null; // the last click of a finger; the one that moved something
 const moved = () => { before = tapped; };
 function guard() {
-  const on = e => over(e).closest?.('button'); let dead = false;
-  addEventListener('pointerdown', e => { const b = before;
-    dead = !!b && performance.now() - b.t < 350 && Math.hypot(e.clientX - b.x, e.clientY - b.y) < 30 && on(e) !== b.on;
-    if (dead) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
-  addEventListener('click', e => { if (dead && e.detail) { dead = false; e.preventDefault(); e.stopImmediatePropagation(); return; }
-    tapped = e.detail ? { t: performance.now(), x: e.clientX, y: e.clientY, on: on(e) } : null; }, true); // detail 0: a key or a screen reader
+  const on = e => over(e).closest?.('button'), listen = (el, ev, hear) => el.addEventListener(ev, hear, true);
+  let second = null; // what `before` was on, while the finger that is down makes a second tap
+  // not for the control that is there now. Asked again when the finger lifts: the place can change under it
+  const stop = e => { if (!second || on(e) === second.on) return false; e.preventDefault(); e.stopImmediatePropagation(); return true; };
+  listen(window, 'pointerdown', e => { const b = before; second = b && performance.now() - b.t < 350 && Math.hypot(e.clientX - b.x, e.clientY - b.y) < 20 ? b : null; stop(e); });
+  listen(window, 'mousedown', stop);
+  $$('#sheet input').forEach(x => listen(x, 'touchstart', stop)); // a slider moves by the touch itself
+  listen(window, 'click', e => { if (e.detail && stop(e)) return; tapped = e.detail ? { t: performance.now(), x: e.clientX, y: e.clientY, on: on(e) } : null; }); // detail 0: a key or a screen reader
 }
 function init() {
   guard();

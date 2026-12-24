@@ -26,6 +26,8 @@ export const CASES = [
   { name: 'pan: a tap on a field, on the ding, between them', go: async r => { await r.tap('#pan [data-n="3"]'); await r.tap('#ding'); await r.tap('#pan', [0.5, 0.3]); } },
   { name: 'pan: the first touch of a page, the audio waits for the finger to lift', script: locked, sleep: true, go: async r => { await r.tap('#pan [data-n="3"]'); await r.tap('#pan [data-n="4"]'); } },
   { name: 'pan: the first touch of a page is a slide over three fields', script: locked, sleep: true, go: async r => { await r.drag('#pan [data-n="2"]', [[0.5, 0.5]]); await r.wait(300); for (const n of [4, 6]) { await r.drag(`#pan [data-n="${n}"]`, [[0.5, 0.5]], true); await r.wait(200); } await r.up(); } },
+  { name: 'pan: the first touch of a page is two fingers', script: locked, sleep: true, go: r => r.two('#pan [data-n="2"]', '#pan [data-n="5"]') },
+  { name: 'pan: Slide, tapped right after Play', go: async r => { await openMore(r); await r.tap(nth('#sPad', 2)); await r.tap('#done'); await r.tap('#mode [data-mode=play]', undefined, 60); await r.tap('#slide [data-value="3"]'); } },
   { name: 'pan: tapped right after Breathe, a card fades over it', go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.tap('#mode [data-mode=play]', undefined, 100); await r.tap('#pan [data-n="3"]'); } },
   { name: 'pan: tapped right after a card, the ring fades over it', go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.tap('#needs [data-need=calm]'); await r.tap('#mode [data-mode=listen]', undefined, 100); await r.tap('#ding'); } },
   { name: 'pan: tapped right after the slide view, which fades over it', go: async r => { await openMore(r); await r.tap(nth('#sPad', 2)); await r.tap('#done'); await r.tap('#mode [data-mode=play]'); await r.tap('#mode [data-mode=listen]', undefined, 100); await r.tap('#pan [data-n="3"]'); } },
@@ -105,6 +107,8 @@ export const CASES = [
   { name: 'more: a tap opens it, a tap closes it', go: async r => { await openSheet(r); await r.tap('#more'); await r.tap('#more'); } },
   { name: 'more: opened again while it closes', go: async r => { await openMore(r); await r.tap('#more', undefined, 100); await r.tap('#more'); } },
   { name: 'more: a double tap, a chip comes under the finger', go: async r => { await openMore(r); await r.tap('#more'); await r.scroll(0); const at = await r.place('#more'); await r.at(at, 260); await r.at(at); } },
+  { name: 'more: a double tap when it is open, a slider comes under the finger', screen: 'p390', saved: { bg: 90 }, go: async r => { for (const [gap, hold] of [[260, 0], [140, 100]]) { await openMore(r); await r.scroll(326); const at = await r.place('#more'); await r.at(at, gap); await r.down(at, hold); await r.up(); await r.tap('#done'); await r.tap('#menu'); await r.tap('#done'); } } },
+  { name: 'sheet: done, then at once the eye, on its side', screen: 'land', go: async r => { await openSheet(r); await r.tap('#done', undefined, 150); await r.tap('#eye'); } },
   { name: 'more: opened again while it closes, then closed', go: async r => { await openMore(r); await r.tap('#more', undefined, 100); await r.tap('#more', undefined, 100); await r.tap('#more'); await r.wait(1000); } },
   // ---- the size of a target, and what lies on what ----
   { name: 'targets: the home screen', go: r => r.targets(['#menu', '#eye', '#moods button', '#mode button', '#go']) },

@@ -66,7 +66,7 @@ h1 i{opacity:var(--muted-opacity)}
 /* Circle and Slide cross-fade (SPEC §8 "state or layout change", 320 ms); the hidden one cannot be touched */
 #pan,#slide{transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s}
 #slide,body[data-mode=play][data-layout=slide] #pan{opacity:0;scale:.96;visibility:hidden;transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s var(--time-state)}
-body[data-mode=play][data-layout=slide] #slide{pointer-events:auto;opacity:1;scale:1;visibility:visible}
+body[data-mode=play][data-layout=slide] #slide{pointer-events:auto;opacity:1;scale:1;visibility:visible;transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s}
 body[data-mode=play][data-layout=slide] #halo{visibility:hidden}
 /* SPEC §11.1: the Pattern change card has moved into the settings sheet, so the stage has the space in all three states;
    in Play the pan grows to the stage (limit: the stage width = screen less side padding). */

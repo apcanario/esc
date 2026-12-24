@@ -1,15 +1,16 @@
 ---
 id: 14-faults-of-today-that-the-library-does-not-repair
 type: code
-size:
-state: inbox
+size: M
+state: done
 blocked_by: []
 touches:
 needs_pedro:
 place:
 model:
-done_when:
+done_when: each fault named here has a case in test/front/cases.mjs that was red before, and a planted fault
 claim:
+closed: 2026-12-24
 ---
 
 # Faults of today that the library does not repair
