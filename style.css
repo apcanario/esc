@@ -51,7 +51,6 @@ h1 i{opacity:var(--muted-opacity)}
 #halo.out,#halo[data-phase=out]{opacity:.12;transform:scale(.96);transition:transform 6s ease-in-out,opacity 6s}
 /* the places and the sizes of the fields: lib/instruments/handpan.css, the layout of the part. That layout keeps room round the pan for a tile of the
    toolkit's board; in esc the pan fills its stage, as before: its width, and its middle */
-#pan>*{--pan:calc(min(100cqw,100cqh) - 2 * var(--border));--x:calc(min(100cqw,100cqh) / 2 - var(--border));--y:calc(min(100cqw,100cqh) / 2 - var(--border))} /* inside the line of the shell, as the shares of its width were */
 /* a page from a cache that is older than the part has fields with no data-el: their old places, for the minutes after a deploy */
 .field:not([data-el]){position:absolute;width:19%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);touch-action:none}
 #ding:not([data-el]){position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);touch-action:none}
