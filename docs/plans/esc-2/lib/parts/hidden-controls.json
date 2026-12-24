@@ -8,6 +8,6 @@
   "calls": { "stay(part)": "the seconds begin again now: when something of the app ends that held the controls" },
   "sets": ["data-hidden", "the focus, after a key brought the controls back"],
   "controlled": "data-controlled: the app writes data-hidden in its listener; the library still counts the seconds and reads the attribute",
-  "front_draws": ["the controls as they go and come: a fade, with no move for a person who wants less motion", "while they are away the controls take no touch (pointer-events), so that the touch which brings them back hits none of them", "what stays: the thing that the person looks at"],
+  "front_draws": ["the controls as they go and come: a fade, with no move for a person who wants less motion", "while they are away the controls take no touch (pointer-events). The part stops the click of the touch that brings them back, so that touch presses none of them", "what stays: the thing that the person looks at"],
   "library_never": ["hides an element itself: it writes one attribute", "decides when it is on: the app writes data-armed", "sends the controls away under a finger that is on a control"]
 }

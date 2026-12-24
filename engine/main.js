@@ -337,7 +337,7 @@ function init() {
   // The rows of chips and the mode bar are choices of the library (lib/choice.js): partchange comes before the change, and
   // render() draws the new one. A tap on the one that is chosen changes nothing, so it sends none; it still vibrates.
   const key = (e, k) => e.detail.item.dataset[k];
-  addEventListener('click', e => { if (over(e).closest?.('[role=radio][aria-checked=true]')) buzz('tap'); }, true);
+  document.documentElement.addEventListener('click', e => { if (over(e).closest?.('[role=radio][aria-checked=true]')) buzz('tap'); }, true); // below the document: lib/hidden-controls.js stops a click there
   ambRow.addEventListener('partchange', e => { const n = key(e, 'amb'); S.amb.has(n) ? S.amb.delete(n) : S.amb.add(n); applyAmb(1.5); render(); buzz(S.amb.has(n) ? 'on' : 'off'); });
   buildPan();
   // Breathe by need (SPEC §11.3): four cards; one tap starts one. No pattern names, no length choice.

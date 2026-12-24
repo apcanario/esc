@@ -99,7 +99,7 @@ main{position:relative;z-index:1}
   #needs{display:grid;grid-auto-rows:minmax(max-content,1fr);overflow-y:auto}
   #needs .need{max-height:none;padding:1px 14px 1px 17px;column-gap:6px}
   @media (min-width:560px){
-    #needs{--wide:min(100vw - 2*max(22px,env(safe-area-inset-left),env(safe-area-inset-right)),840px);grid-template-columns:1fr 1fr;left:50%;right:auto;width:var(--wide);margin-left:calc(var(--wide)/-2);overflow-y:visible}
+    #needs{grid-template-columns:1fr 1fr;left:50%;right:auto;width:min(100vw - 2*max(22px,env(safe-area-inset-left),env(safe-area-inset-right)),840px);translate:-50%;overflow-y:visible}
   }
 }
 @container (max-height:106px){@media (min-width:560px){#needs{overflow-y:auto}}}
