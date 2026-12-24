@@ -4,6 +4,9 @@
    The repeated values are tokens: design/tokens.json, built into tokens.css (npm run tokens). index.html links that file; the
    import is for a page from the browser's cache that is older than the link. */
 @import url(tokens.css);
+/* the layouts of two parts, which index.html links too: a page from a cache that is older than those links gets them here */
+@import url(lib/instruments/breath-ring.css);
+@import url(lib/instruments/bands.css);
 @font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
 @font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
 @font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
@@ -44,8 +47,8 @@ h1 i{opacity:var(--muted-opacity)}
 #pan{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(3,40,55,.14));
   box-shadow:-10px -10px 26px rgba(190,255,245,.16),16px 22px 44px rgba(3,30,45,.6),inset 0 2px 1px rgba(255,255,255,.6),inset 0 -18px 30px rgba(3,40,55,.2)}
 #halo{border:var(--border) solid rgba(255,255,255,.5);opacity:0;transform:scale(.96);pointer-events:none}
-#halo[data-phase=in]{opacity:.55;transform:scale(1.07);transition:transform 4s ease-in-out,opacity 4s}
-#halo[data-phase=out]{opacity:.12;transform:scale(.96);transition:transform 6s ease-in-out,opacity 6s}
+#halo.in,#halo[data-phase=in]{opacity:.55;transform:scale(1.07);transition:transform 4s ease-in-out,opacity 4s}
+#halo.out,#halo[data-phase=out]{opacity:.12;transform:scale(.96);transition:transform 6s ease-in-out,opacity 6s}
 .field{position:absolute;width:19%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);touch-action:none}
 #ding{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);touch-action:none;
   font-family:var(--font-display);font-style:italic;font-size:24px;

@@ -96,6 +96,16 @@ await test('bands: keys, the click of a screen reader, a mouse that leaves, a pa
   const c = await page(strip('data-controlled'), "import '/lib/instruments/bands.js';", { touch: true, css }), m = await c.mid('[data-el=field]:nth-child(2)'); await c.p.touchscreen.tap(m.x, m.y);
   assert.equal((await c.got()).length, 1); assert.equal(await c.p.getAttribute('[data-el=field]:nth-child(2)', 'data-hit'), null); assert.equal(await c.p.getAttribute('[data-part=bands]', 'role'), null); assert.equal(await c.p.locator('[tabindex]').count(), 0); await c.close(); });
 
+await test('bands with fields that are no buttons, as in esc: a long hold that ends in the gap is one hit, and a click with no touch is none', async () => {
+  const a = await page(strip('data-controlled').replaceAll('<button', '<div').replaceAll('</button>', '</div>').replaceAll(' type="button" value=', ' data-value='), "import '/lib/instruments/bands.js';", { touch: true, css });
+  const r = await a.p.locator('[data-el=field]:nth-child(3)').boundingBox(), edge = { x: r.x + r.width / 2, y: r.y + r.height - 2 };
+  await a.touches('touchStart', [edge]); await a.touches('touchMove', [{ x: edge.x, y: edge.y + 5 }]); await a.p.waitForTimeout(900); await a.touches('touchEnd', []); await a.p.waitForTimeout(100);
+  assert.equal((await a.got()).length, 1, 'found by the fresh reader: the click after the lift played the field again');
+  await a.p.evaluate(() => document.querySelector('[data-el=field]:nth-child(5)').click()); assert.deepEqual(await a.got(), []); await a.close();
+  const m = await page(strip(), "import '/lib/instruments/bands.js';", { css }), f = async i => m.mid(`[data-el=field]:nth-child(${i})`), [p2] = await Promise.all([2].map(f));
+  await m.p.mouse.move(p2.x, p2.y); await m.p.mouse.down(); await m.p.mouse.move(350, p2.y, { steps: 3 }); await m.p.mouse.move(p2.x, p2.y, { steps: 3 }); await m.p.waitForTimeout(800); await m.p.mouse.up(); await m.p.waitForTimeout(50);
+  assert.equal((await m.got()).length, 1, 'a mouse that went out and came back to the same button, and let go late'); await m.close(); });
+
 await test('scenes: what lies under, a drawing that throws is dropped and told one time, the colours fade, cut(), not shown: no frame', async () => {
   const a = await page(`<div style="width:300px;height:200px">${bare('instruments/scenes.html').replace('<canvas', '<canvas style="width:100%;height:100%"')}</div>`, `import { scenes } from '/lib/instruments/scenes.js'; import { stage } from '/engines/stage.js';
     window.log = []; window.name = 'a'; window.colours = [[0, 0, 0]]; window.told = [];

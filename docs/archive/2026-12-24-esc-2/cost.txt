@@ -1,0 +1,9 @@
+node docs/archive/2026-12-24-esc-2/cost.mjs, 2026-12-24. Processor six times slower, 390 x 844 at 3 pixels, six turns of each version in turns. old = 070c8f4 (main). The script time of a clock tick and of an animation frame. see: mood Mystic (scene Ink) in See, the frames over 0.3 ms. breathe: the card Calm down, each frame.
+see old tick n 336 mean 0.344 median 0.00 p95 2.80 ms
+see old frame n 619 mean 4.848 median 4.60 p95 7.80 ms
+see now tick n 347 mean 0.334 median 0.00 p95 1.90 ms
+see now frame n 629 mean 4.659 median 4.60 p95 7.40 ms
+breathe old tick n 362 mean 0.357 median 0.00 p95 2.70 ms
+breathe old frame n 1297 mean 0.155 median 0.10 p95 0.70 ms
+breathe now tick n 364 mean 0.343 median 0.00 p95 2.40 ms
+breathe now frame n 1303 mean 0.173 median 0.10 p95 0.80 ms
