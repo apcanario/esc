@@ -11,6 +11,7 @@ import '../lib/choice.js';
 import '../lib/sheet.js';
 import '../lib/slider.js';
 import { mount, set } from '../lib/core.js';
+import { awake } from '../engines/wake-lock-native.js';
 
 const $ = s => document.querySelector(s), $$ = s => /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll(s));
 const over = e => /** @type {Element} */ (e.target);
@@ -20,7 +21,7 @@ const over = e => /** @type {Element} */ (e.target);
 const C = load(); setLevel(C.haptics);
 const S = { breath: B.DEFAULT, mood: 'calm', mode: 'listen', layout: 'circle', rate: 0.3, playing: false, amb: new Set(['waves', 'rain']),
   need: null, done: false, held: 0, see: false, hush: false }; // see: See is on; hush: in See, the controls are hidden
-let ctx, bus, panGain, amb, stream, timer, step = 0, cycleT = 0, events = [], wake, ready = false, shownMood, cur; // cur: the mood of the running cycle
+let ctx, bus, panGain, amb, stream, timer, step = 0, cycleT = 0, events = [], ready = false, shownMood, cur; // cur: the mood of the running cycle
 let origin = 0, sess0 = 0, sleepFade = false; // where the current pattern's cycles start; where the Breathe session started; Sleep's fade begun
 let notes = [], vis, lastT = 0, hideT = 0; // the scenes' recent notes (at most 24), the canvas loop, the frame time, the See auto-hide
 let play0 = 0, stopAt = 0, fading = false; // End setting: where play started, where the sound stops (0 = never), fade begun
@@ -87,9 +88,7 @@ function plan() {
 }
 // Screen on while playing. The browser's wake lock; in the APK, whose WebView has none, the app's own EscScreen
 // plugin (android/.../ScreenPlugin.java). Where neither exists, the screen may dim; nothing breaks.
-function keepOn(on) {
-  try { globalThis.Capacitor?.nativePromise?.('EscScreen', 'keepOn', { on })?.catch?.(() => {}); } catch { /* not the APK */ }
-}
+const SCREEN = { name: 'EscScreen', method: 'keepOn' };
 // Start the clock's cycles again from now (a new pattern, or a new Breathe session): the guide begins with the first phase.
 function restart() { step = 0; cycleT = origin = ctx.currentTime + 0.15; tick(); }
 // routine: the play button applies the Start setting (SPEC §5): sound, or sound + Breathe. See arrives with row V1.
@@ -101,13 +100,12 @@ async function play(routine = false) {
   if (routine && C.start !== 'sound') S.mode = 'breathe';
   if (routine && C.start === 'see') { S.see = true; S.hush = true; }
   applyMood(2); timer = setInterval(tick, 60); tick();
-  keepOn(true); try { wake = await navigator.wakeLock?.request('screen'); } catch { /* screen may dim */ }
-  render();
+  awake(true, SCREEN); render();
 }
 function pause() {
   if (running()) S.held = Math.max(0, ctx.currentTime - sess0);
   S.playing = false; clearInterval(timer); amb.set([], 0.6); stopAt = 0; fading = false; master(0, 0.25);
-  setTimeout(() => !S.playing && ctx.suspend(), 1500); wake?.release?.(); keepOn(false); render();
+  setTimeout(() => !S.playing && ctx.suspend(), 1500); awake(false, SCREEN); render();
 }
 async function touch(n, v = 0.8) { // a note from the pad
   if (!ctx) await boot(); if (ctx.state !== 'running') { await ctx.resume(); master(0.9, 0.05); }
@@ -367,7 +365,6 @@ function init() {
   const held = new Map();
   addEventListener('pointerdown', e => { const b = over(e).closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
   for (const ev of /** @type {const} */ (['pointerup', 'pointercancel'])) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); $$('.slider.held').forEach(x => x.classList.remove('held')); }, true);
-  document.addEventListener('visibilitychange', async () => { if (S.playing && document.visibilityState === 'visible') try { wake = await navigator.wakeLock?.request('screen'); } catch {} });
   try { vis = new Visual($('#scene'), look); } catch { /* no canvas: the sound goes on */ }
   render(); mount(); ready = true;
   console.log('release: page ready'); // the first screen is drawn (scripts/release/smoke.sh reads it)

@@ -16,6 +16,7 @@ Model: in the commit trailer. A worker session of the restructure run. No row of
 - **`engines/`**, new: small modules that rdr can take too. `random` is a copy from the toolkit with its lock (`f3472af`); the melody has the same numbers. `test/engines.test.mjs` holds each file to the lock or to its source, runs the interface tests, and follows each file that the page loads from `index.html` to the list of `tools/build.mjs` (the site and the APK).
 - `pitch` out of `engine/pan.js`: `hz(midi)`.
 - `haptics` out of `engine/haptic.js`: `buzz(pattern, gap?)`. The patterns and the three levels stay in esc: no other app has levels.
+- `wake-lock` out of `engine/main.js`: `awake(on, plugin?)`, and a native file that calls the app's own plugin (`EscScreen`). It hears the page come back into view itself. **Two differences, both repairs:** a pause before the browser has given the lock now gives it back (before, the screen stayed on), and the page shows "playing" without a wait for the lock (some ms).
 
 ## 2026-12-23 · the record brought up to date (restructure row CL, no app change)
 

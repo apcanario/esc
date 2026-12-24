@@ -7,8 +7,8 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
-// The WebView has no screen wake lock. engine/main.js calls keepOn({ on: true }) on play and ({ on: false }) on
-// pause, through Capacitor.nativePromise('EscScreen', 'keepOn', ...): the screen stays on while esc plays and may
+// The WebView has no screen wake lock. engine/main.js names this plugin on play and on
+// pause, and engines/wake-lock-native.js calls keepOn({ on }) with Capacitor.nativePromise: the screen stays on while esc plays and may
 // sleep when it does not. Part of the app, not a dependency.
 @CapacitorPlugin(name = "EscScreen")
 public class ScreenPlugin extends Plugin {

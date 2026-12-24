@@ -47,5 +47,5 @@ export const PLANTS = [
   { name: 'the next seed', files: main('new Stream(Date.now(),', 'new Stream(Date.now() + 1,'), hear: ['run: seed 1'] },
   { name: 'a frame more in two seconds', files: { 'engine/visual.js': t => t.replace('1000 / FPS - 2', '1000 / FPS - 18') }, hear: ['run: See with'] },
   { name: 'a canvas of one more pixel', files: { 'engine/visual.js': t => t.replace('Math.round(w * k)', '1 + Math.round(w * k)') }, hear: ['run: See with'] },
-  { name: 'the screen may sleep when the page comes back', files: main("document.addEventListener('visibilitychange'", "document.addEventListener('none'"), hear: ['run: a tab'] },
+  { name: 'the screen may sleep when the page comes back', files: { 'engines/wake-lock.js': t => t.replace("'visibilitychange'", "'none'") }, hear: ['run: a tab'] },
 ];
