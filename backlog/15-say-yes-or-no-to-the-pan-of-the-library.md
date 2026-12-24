@@ -2,7 +2,7 @@
 id: 15-say-yes-or-no-to-the-pan-of-the-library
 type: code
 size: S
-state: waiting
+state: done
 blocked_by: []
 touches:
 needs_pedro: Play the pan of the branch restructure/ESC-2-pan. Yes or no: a finger that slides plays the next field, keys play, a field does not sink?
@@ -10,6 +10,7 @@ place: phone
 model:
 done_when: Pedro said yes (the branch is merged and the record is written again) or no (the branch is deleted)
 claim:
+closed: 2026-12-24
 ---
 
 # Say yes or no to the pan of the library
