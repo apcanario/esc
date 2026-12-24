@@ -13,6 +13,7 @@ import '../lib/slider.js';
 import '../lib/slider-ticks.js';
 import { stay } from '../lib/hidden-controls.js';
 import { follow, phase } from '../lib/instruments/breath-ring.js';
+import { play as light, wear } from '../lib/instruments/bands.js';
 import { mount, set, sync } from '../lib/core.js';
 import { clock } from '../engines/clock.js';
 import { openSound } from '../engines/sound-start.js';
@@ -128,22 +129,19 @@ function buildPan() {
     b.style.left = 50 + 35 * Math.sin(a) + '%'; b.style.top = 50 + 35 * Math.cos(a) + '%';
     pan.append(b); fields[i] = b;
   }
+  // The slide view is a part of the library (lib/instruments/bands.js): nine fields, the high notes at the top. It hears the fingers and says
+  // each hit; esc makes the sound, and shows the hit at the time of the sound (data-controlled in index.html, and light() in flash()).
   const slide = $('#slide');
-  for (let i = 7; i >= -1; i--) { const d = document.createElement('div'); d.className = 'band'; d.dataset.n = String(i); slide.append(d); }
+  for (let i = 7; i >= -1; i--) { const d = document.createElement('div'); d.className = 'band'; d.dataset.el = 'field'; d.dataset.value = String(i); slide.append(d); }
   // the user's own touch: sound first, then the vibration (engine notes never vibrate)
   const feel = (n, v) => { touch(n, v); buzz(n === -1 ? 'ding' : 'note', v); };
   pan.addEventListener('pointerdown', e => { const n = e.target.closest('[data-n]')?.dataset.n; if (n !== undefined) { e.preventDefault(); feel(+n, 0.8); } });
-  const last = new Map();
-  const at = e => { const el = /** @type {HTMLElement} */ (document.elementFromPoint(e.clientX, e.clientY)), n = el?.dataset?.n;
-    if (el?.classList.contains('band') && last.get(e.pointerId) !== n) { last.set(e.pointerId, n); feel(+n, 0.75); } };
-  slide.addEventListener('pointerdown', e => { e.preventDefault(); at(e); });
-  slide.addEventListener('pointermove', e => { if (last.has(e.pointerId)) at(e); });
-  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) slide.addEventListener(ev, e => last.delete(e.pointerId));
+  slide.addEventListener('partchange', (/** @type {CustomEvent} */ e) => feel(+e.detail.value, e.detail.strength));
+  wear(slide, { hit: lit });
 }
-function flash(n) {
-  const els = n === -2 ? [] : [n === -1 ? $('#ding') : fields[n], document.querySelector(`.band[data-n="${n}"]`)];
-  for (const el of els) { if (!el) continue; el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); pulse(el); }
-}
+// A note lights its tone field and its band: the light (style.css, .hit) starts again, and one line ring leaves it.
+function lit(el) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); pulse(el); }
+function flash(n) { if (n === -2) return; lit(n === -1 ? $('#ding') : fields[n]); light($('#slide'), n); }
 // ---------- motion (SPEC §8): one-shot effects, transform and opacity only; reduced motion keeps the fades ----------
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 function fx(el, frames, ms, easing = 'ease-out') { try { el?.animate(frames, { duration: ms, easing }); } catch { /* no motion */ } }

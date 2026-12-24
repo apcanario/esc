@@ -52,9 +52,10 @@ h1 i{opacity:var(--muted-opacity)}
   background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.6),rgba(255,255,255,.12) 70%)}
 @keyframes hit{0%{background:rgba(225,255,246,.95);box-shadow:0 0 36px 10px rgba(180,255,235,.6)}100%{}}
 .hit{animation:hit 1.4s ease-out}
-#slide{display:flex;position:absolute;inset:0;border-radius:34px;padding:10px;flex-direction:column;gap:var(--gap);touch-action:none}
-.band{flex:1;border-radius:14px;background:rgba(3,35,50,.26);box-shadow:inset 3px 4px 8px rgba(3,30,45,.4),inset -2px -2px 6px rgba(200,255,245,.14)}
-.band:last-child{flex:1.5;background:rgba(3,35,50,.4)}
+/* the slide view: its fields and their sizes are the layout of the part (lib/instruments/bands.css). Here: where it is, and its look */
+#slide{position:absolute;inset:0;border-radius:34px;--bands-gap:var(--gap)}
+.band{border-radius:14px;background:rgba(3,35,50,.26);box-shadow:inset 3px 4px 8px rgba(3,30,45,.4),inset -2px -2px 6px rgba(200,255,245,.14)}
+.band:last-child{background:rgba(3,35,50,.4)}
 /* Circle and Slide cross-fade (SPEC §8 "state or layout change", 320 ms); the hidden one cannot be touched */
 #pan,#slide{transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s}
 #slide,body[data-mode=play][data-layout=slide] #pan{opacity:0;scale:.96;visibility:hidden;transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s var(--time-state)}
@@ -67,7 +68,6 @@ footer{display:flex;align-items:center;gap:var(--gap-wide);margin-bottom:4px}
 .field.down{scale:var(--press-scale);transition:scale var(--time-press) ease-out,opacity var(--time-slide) ease}
 /* the note pulse (SPEC §11.4): each note's own line ring, 1.5 px white, from the tone field's size outwards (main.js) */
 .pulse{position:absolute;inset:-1px;border-radius:50%;border:1.5px solid var(--fg);opacity:0;pointer-events:none}
-.band{position:relative}
 .band .pulse{border-radius:inherit}
 
 /* The canvas (SPEC §7, engine/visual.js): behind the glass, the bokeh and the scene. Half the screen's pixels, scaled up. */
