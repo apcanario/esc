@@ -7,7 +7,8 @@
   const frame = window.requestAnimationFrame.bind(window); // the real one: an input arrives with a frame
   let t = 0, ids = 0, seed = 1;
   const epoch = Date.UTC(2026, 0, 1), queue = new Map(), log = [], Real = Date;
-  const say = (kind, what) => log.push([kind, what]);
+  let lost = 0, held = null; // the audio clock: how long it stood in all, and since when it stands now (a phone call)
+  const say = (kind, what) => log.push(window.__stamp ? [kind, what, t] : [kind, what]);
   const add = (fn, at, every, args) => { queue.set(++ids, { fn, at, every, args }); return ids; };
   const wait = ms => Math.max(1, Number(ms) || 0);
   window.setTimeout = (fn, ms, ...args) => add(fn, t + wait(ms), 0, args);
@@ -37,7 +38,7 @@
     start: (...a) => say('audio', `${id}.start(${a.map(num)})`), stop: (...a) => say('audio', `${id}.stop(${a.map(num)})`) };
     for (const p of params) n[p] = new Param(`${id}.${p}`); return n; };
   class Fake { constructor() { this.state = 'running'; this.sampleRate = 800; this.destination = { id: 'speaker' }; }
-    get currentTime() { return t / 1000; }
+    get currentTime() { return ((held ?? t) - lost) / 1000; }
     async resume() { this.state = 'running'; say('audio', 'resume'); } async suspend() { this.state = 'suspended'; say('audio', 'suspend'); }
     createBuffer(ch, n, rate) { const d = Array.from({ length: ch }, () => new Float32Array(n)); return { duration: n / rate, getChannelData: i => d[i] }; } }
   for (const [k, p] of Object.entries({ Gain: ['gain'], BiquadFilter: ['frequency', 'Q'], Convolver: [], DynamicsCompressor: ['threshold', 'knee', 'ratio', 'attack', 'release'],
@@ -129,6 +130,8 @@
     for (const [k, s, n] of [['sheet hidden', '#sheet', 'aria-hidden'], ['page hidden', 'main', 'aria-hidden'], ['settings expanded', '#menu', 'aria-expanded'], ['More expanded', '#more', 'aria-expanded'], ['See pressed', '#eye', 'aria-pressed'], ['word live', '#gword', 'aria-live']]) out[`told: ${k}`] = says(s, n);
     return out;
   }
-  window.__still = { skip: SKIP.source, frames: () => new Promise(done => frame(() => frame(done))), run, look, state, name: el => (bind(), name(el)), log: () => log.splice(0) };
+  // late: the timers of a tab in the background stand, the sound goes on. call: the phone rings, the audio clock stands and the timers go on.
+  const late = ms => { t += ms; }, call = on => { if (on) held = t; else if (held !== null) { lost += t - held; held = null; } };
+  window.__still = { late, call, say, skip: SKIP.source, frames: () => new Promise(done => frame(() => frame(done))), run, look, state, name: el => (bind(), name(el)), log: () => log.splice(0) };
   addEventListener('error', e => say('error', e.message)); addEventListener('unhandledrejection', e => say('error', String(e.reason)));
 })();

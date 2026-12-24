@@ -6,6 +6,12 @@
 - With a keyboard, the focus stays in the open settings.
 - A screen reader says the word of each slider ("present", "unhurried"), not a bare number.
 
+## 2026-12-24 · seven engines come out of esc (restructure row ESC-1)
+
+Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. The app looks, sounds and feels as before.
+
+- **The proof first** (`test/front/run.mjs`, a part of `npm run front`): 14 long runs with 4,078 notes, each with its time, pitch, level, side and a sum of its audio calls; the vibrations, the screen lock, and the frames of the canvas (how many, when, size, still or live, a sum of what is drawn). Six moods, six scenes, three seeds, the four cards, the pan, a tab in the background, a phone call, on and off fast. The record is of `67dcc9d`, two times equal. Nine planted faults, all found. 20 s more.
+
 ## 2026-12-23 · the record brought up to date (restructure row CL, no app change)
 
 Model: in the commit trailer. A worker session of the restructure run, no agents. No row: the run's direct instruction. No file that the app ships was changed, and a merge of this starts no deploy.
