@@ -17,6 +17,7 @@ Model: in the commit trailer. A worker session of the restructure run. No row of
 - `pitch` out of `engine/pan.js`: `hz(midi)`.
 - `haptics` out of `engine/haptic.js`: `buzz(pattern, gap?)`. The patterns and the three levels stay in esc: no other app has levels.
 - `wake-lock` out of `engine/main.js`: `awake(on, plugin?)`, and a native file that calls the app's own plugin (`EscScreen`). It hears the page come back into view itself. **Two differences, both repairs:** a pause before the browser has given the lock now gives it back (before, the screen stayed on), and the page shows "playing" without a wait for the lock (some ms).
+- `sound-start` out of `engine/main.js`: `openSound(hint)` gives `{ ctx, wake, sleep }`. The chain of the sound stays in `engine/pan.js`. When the browser refuses to wake the sound, a press of play still does nothing, but without an error in the console. A browser that has only the old name of Safari gets the sound too.
 
 ## 2026-12-23 · the record brought up to date (restructure row CL, no app change)
 
