@@ -1,0 +1,116 @@
+
+> esc@0.29.0 front
+> node test/front/front.mjs
+
+DIFFERENT 388 of 388 states, 44913 values
+  #ding box: 132.906 323.406 94.188 94.188 0 93 -> 132.891 323.391 94.188 94.188 0 93   (60 states: p360 home, p360 playing, p360 play-turning, ...)
+  #ding aspect-ratio: 1 / 1 -> auto   (388 states: p360 home, p360 playing, p360 play-turning, ...)
+  #ding bottom: 62.8125px -> 109.922px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #ding inset-block-end: 62.8125px -> 109.922px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #ding inset-block-start: 157px -> 109.9px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #ding inset-inline-end: 62.8125px -> 109.922px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #ding inset-inline-start: 157px -> 109.9px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #ding left: 157px -> 109.9px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #ding right: 62.8125px -> 109.922px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #ding scale: 1 -> none   (387 states: p360 home, p360 playing, p360 play-turning, ...)
+  #ding top: 157px -> 109.9px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #ding transform: matrix(1, 0, 0, 1, -47.0938, -47.0938) -> none   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #ding z-index: auto -> 1   (388 states: p360 home, p360 playing, p360 play-turning, ...)
+  #ding/0 box: 173.563 355 12.875 31 0 0 -> 173.547 354.984 12.875 31 0 0   (61 states: p360 home, p360 playing, p360 play-turning, ...)
+  #pan/1 aspect-ratio: 1 / 1 -> auto   (388 states: p360 home, p360 playing, p360 play-turning, ...)
+  #pan/1 bottom: -4.1875px -> 25.6406px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #pan/1 inset-block-end: -4.1875px -> 25.6406px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #pan/1 inset-block-start: 258.531px -> 228.704px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #pan/1 inset-inline-end: 139.406px -> 169.234px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #pan/1 inset-inline-start: 114.938px -> 85.1131px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #pan/1 left: 114.938px -> 85.1131px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #pan/1 right: 139.406px -> 169.234px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #pan/1 scale: 1 -> none   (388 states: p360 home, p360 playing, p360 play-turning, ...)
+  #pan/1 top: 258.531px -> 228.704px   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  #pan/1 transform: matrix(1, 0, 0, 1, -29.8281, -29.8281) -> none   (67 states: p360 home, p360 playing, p360 play-turning, ...)
+  and 748 more
+DIFFERENT 168 pictures: p360 home, p360 playing, p360 play-turning, p360 paused, p360 mode-play, p360 mode-sliding, p360 mood-chosen, p360 mood-after, p360 pressed-mood, p360 pressed-mood-on, p360 pressed-mode, p360 pressed-go
+DIFFERENT behaviour
+  10 cases: pan: a tap on a field, on the ding, between them | see: a keyboard gets out (desk, mouse) | play: a note on the pan half a second after pause | pan: two fingers | sheet: opened three times, then each kind of control | keys: Tab over the home screen (desk, mouse) | keys: Enter on a tone field (desk, mouse) | later: haptics light, then off, on each kind of control | names: the home screen | names: the sheet
+  ## pan: a tap on a field, on the ding, between them
+  was     moves #pan/4 scale 120ms ease-out
+  was     moves #ding scale 120ms ease-out · #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
+  now     focus: nothing -> #pan/4
+  now     focus: #pan/4 -> #ding
+  now     moves #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
+  now     focus: #ding -> nothing
+  ## see: a keyboard gets out (desk, mouse)
+  now     vibrates 22 after the sound
+  now     notes light up 4 places
+  now     audio 120 calls, 476f45fdaa
+  now     vibrates 22 after the sound
+  now     notes light up 4 places
+  now     audio 80 calls, cf31d13626
+  ## play: a note on the pan half a second after pause
+  was     moves #pan/4 scale 120ms ease-out
+  now     focus: #go -> #pan/4
+  ## pan: two fingers
+  was     down: - -> #pan/3,#pan/6
+  was     moves #pan/3 scale 120ms ease-out · #pan/6 scale 120ms ease-out
+  was     down: #pan/3,#pan/6 -> -
+  was     moves #pan/3 scale 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #pan/6 scale 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2)
+  ## sheet: opened three times, then each kind of control
+  was       - button "D"
+  was       - button
+  was       - button
+  was       - button
+  was       - button
+  was       - button
+  was       - button
+  was       - button
+  was       - button
+  now       - group:
+  now         - button "D"
+  now         - button
+  now         - button
+  now         - button
+  now         - button
+  now         - button
+  now         - button
+  now         - button
+  now         - button
+  ## keys: Tab over the home screen (desk, mouse)
+  was     focus: #ding (ring) -> #pan/1 (ring)
+  was     focus: #pan/1 (ring) -> #pan/2 (ring)
+  was     focus: #pan/2 (ring) -> #pan/3 (ring)
+  was     focus: #pan/3 (ring) -> #pan/4 (ring)
+  was     focus: #pan/4 (ring) -> #pan/5 (ring)
+  was     focus: #pan/5 (ring) -> #pan/6 (ring)
+  was     focus: #pan/6 (ring) -> #pan/7 (ring)
+  was     focus: #pan/7 (ring) -> #pan/8 (ring)
+  was     focus: #pan/8 (ring) -> #moods/0 (ring)
+  was     focus: #ding (ring) -> #pan/1 (ring)
+  was     focus: #pan/1 (ring) -> #pan/2 (ring)
+  was     focus: #pan/2 (ring) -> #pan/3 (ring)
+  now     focus: #ding (ring) -> #moods/0 (ring)
+  now     focus: #ding (ring) -> #moods/0 (ring)
+  now     focus: #ding (ring) -> #moods/0 (ring)
+  ## keys: Enter on a tone field (desk, mouse)
+  now     vibrates 22 after the sound
+  now     notes light up 4 places
+  now     audio 120 calls, 711322444b
+  now     vibrates 22 after the sound
+  now     notes light up 4 places
+  now     audio 80 calls, f954e7e790
+  ## later: haptics light, then off, on each kind of control
+  was     moves #ding scale 120ms ease-out · #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
+  was     moves #pan/3 scale 120ms ease-out
+  was     focus: #mode/2 -> #mode/1
+  was     moves #ding scale 120ms ease-out · #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
+  was     moves #pan/3 scale 120ms ease-out
+  was     focus: #mode/2 -> #mode/1
+  now     focus: #mode/2 -> #ding
+  now     moves #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
+  now     focus: #ding -> #pan/3
+  now     focus: #pan/3 -> #mode/1
+  now     focus: #mode/2 -> #ding
+  now     moves #ding::after opacity 120ms ease · #ding::before opacity 120ms ease
+  now     focus: #ding -> #pan/3
+  now     focus: #pan/3 -> #mode/1
+  and 40 lines more
+DIFFERENT: 388 states (154 s), 388 pictures, 182 of them drawn again from c4c8ef7, 91 cases of behaviour, 14 long runs with 4078 notes; 265 s; Chromium 159.0.8154.112

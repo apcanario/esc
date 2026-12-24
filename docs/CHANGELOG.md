@@ -7,6 +7,14 @@
 - With a keyboard, a key brings the controls back in See, and the focus is on the eye again. Before, no key did.
 - A screen reader says the word of each slider ("present", "unhurried"), not a bare number.
 
+## 2026-12-24 · the pan on the handpan of the library (a branch that waits for Pedro, no pull request)
+
+Model: in the commit trailer. The last commit of `restructure/ESC-2-pan`. It changes what a finger does, so nothing of it is merged without Pedro's yes (row 15 of the backlog).
+
+- The round pan is `data-part="handpan"`: `lib/instruments/handpan.js`, `handpan.css`, `frames.js` and `instruments.css` come with the lock (toolkit `10a9068`). esc makes the sound and the vibration in the listener of `partchange`, and shows a hit at the time of its sound, as before.
+- What a hand feels, in six points, and the proof: `docs/plans/esc-2/pan.md`. The 14 long runs are equal (4,078 notes). `npm run front` is red here, and that is meant: 10 of 91 cases and 168 of 388 pictures differ, all on the pan; its whole answer is `docs/plans/esc-2/pan/front.txt`. The record is not written again before the yes.
+- Not verified: a phone; the cost of a note with the part (each ring of a note makes the library look at the pan again).
+
 ## 2026-12-24 · esc on the shared library (restructure row ESC-2)
 
 Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. One commit for each point, so that one can be taken back alone.

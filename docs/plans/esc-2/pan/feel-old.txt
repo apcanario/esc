@@ -1,0 +1,32 @@
+## p390
+- mode Play: vibrations ["15"], oscillators started 0, lit 0, focus button
+- a finger comes down on field 2: vibrations ["16"], oscillators started 7, lit 2, focus button
+- it moves in field 2: vibrations [], oscillators started 0, lit 0, focus button
+- it moves to the shell: vibrations [], oscillators started 0, lit 0, focus button
+- it comes into the ding: vibrations [], oscillators started 0, lit 0, focus button
+- out to the shell and back into the ding: vibrations [], oscillators started 0, lit 0, focus button
+- it comes into field 5: vibrations [], oscillators started 0, lit 0, focus button
+- it leaves: vibrations [], oscillators started 0, lit 0, focus button
+- a finger comes down on the shell: vibrations [], oscillators started 0, lit 0, focus button
+- and slides into field 7: vibrations [], oscillators started 0, lit 0, focus button
+- it leaves: vibrations [], oscillators started 0, lit 0, focus button
+## desk
+- mode Play: vibrations ["15"], oscillators started 0, lit 0, focus button
+- a finger comes down on field 2: vibrations ["16"], oscillators started 7, lit 2, focus button
+- it moves in field 2: vibrations [], oscillators started 0, lit 0, focus button
+- it moves to the shell: vibrations [], oscillators started 0, lit 0, focus button
+- it comes into the ding: vibrations [], oscillators started 0, lit 0, focus button
+- out to the shell and back into the ding: vibrations [], oscillators started 0, lit 0, focus button
+- it comes into field 5: vibrations [], oscillators started 0, lit 0, focus button
+- it leaves: vibrations [], oscillators started 0, lit 0, focus button
+- a finger comes down on the shell: vibrations [], oscillators started 0, lit 0, focus body
+- and slides into field 7: vibrations [], oscillators started 0, lit 0, focus body
+- it leaves: vibrations [], oscillators started 0, lit 0, focus body
+- key Enter: vibrations [], oscillators started 0, lit 0, focus ding
+- key Space: vibrations [], oscillators started 0, lit 0, focus ding
+- key ArrowRight: vibrations [], oscillators started 0, lit 0, focus ding
+- key Enter: vibrations [], oscillators started 0, lit 0, focus ding
+- key ArrowUp: vibrations [], oscillators started 0, lit 0, focus ding
+- key Home: vibrations [], oscillators started 0, lit 0, focus ding
+- key End: vibrations [], oscillators started 0, lit 0, focus ding
+- key Tab: vibrations [], oscillators started 0, lit 0, focus 0
