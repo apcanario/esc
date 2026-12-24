@@ -45,6 +45,9 @@ await test('hidden-controls: a touch on a free place hides, a touch brings back,
   await a.p.waitForTimeout(400); assert.equal(await hidden(), true); assert.deepEqual((await a.got()).map(g => g.by), ['time']);
   const free = { x: btn.x + 150, y: btn.y }; await a.p.touchscreen.tap(free.x, free.y); assert.equal(await hidden(), false); await a.p.touchscreen.tap(free.x, free.y); assert.equal(await hidden(), true);
   assert.deepEqual(await a.got(), [{ hidden: false, by: 'touch', on: 'hidden-controls', field: undefined }, { hidden: true, by: 'touch', on: 'hidden-controls', field: undefined }]);
+  // nothing goes away under a finger that is down; the seconds begin when it leaves
+  await a.p.touchscreen.tap(free.x, free.y); await a.touches('touchStart', [btn]); await a.p.waitForTimeout(700); assert.equal(await hidden(), false, 'a finger is down');
+  await a.touches('touchEnd', []); await a.p.waitForTimeout(150); assert.equal(await hidden(), false); await a.p.waitForTimeout(300); assert.equal(await hidden(), true); await a.got();
   // the touch that brings them back presses nothing, the next one does; a click of a script after it is heard
   await a.p.evaluate(s => { window.pressed = 0; document.querySelector(`${s} button`).addEventListener('click', () => { window.pressed++; }); }, part);
   await a.p.touchscreen.tap(btn.x, btn.y); assert.equal(await hidden(), false); assert.equal(await a.p.evaluate(() => pressed), 0, 'the touch that brings them back presses nothing');

@@ -125,9 +125,14 @@ function ownBus() {
   panGain = ctx.createGain(); panGain.gain.value = m.pan; panGain.connect(bus.input);
   rest = 0; setTimeout(() => old.master.disconnect(), 2000);
 }
+let asked = 0, waiting = 0; // the notes that asked for the audio to wake, and how many still wait for it
 async function touch(n, v = 0.8) { // a note from the pad
   if (!ctx) boot(); if (rest === 1) ownBus();
-  if (ctx.state !== 'running' || rest) { if (!await sound.wake()) return; rest = 0; master(0.9, 0.05); } // rest: the audio is on its way to sleep
+  if (ctx.state !== 'running' || rest) { // rest: the audio is on its way to sleep
+    const mine = ++asked, t = performance.now(); waiting++; const woke = await sound.wake(); waiting--;
+    if (!woke || (mine !== asked && performance.now() - t > 100)) return; // of the notes that waited long, the last one sounds, and not all in one heap
+    rest = 0; master(0.9, 0.05);
+  }
   hit(n, ctx.currentTime + 0.005, v);
 }
 
@@ -254,7 +259,7 @@ function buildSheet(chip, key) {
   const toMore = () => { const top = Math.min(more.offsetTop - 12, sheet.scrollHeight - sheet.clientHeight); moving = 'onscrollend' in sheet && Math.abs(top - sheet.scrollTop) > 1;
     sheet.scrollTo({ top, behavior: still.matches ? 'auto' : 'smooth' }); };
   sheet.addEventListener('scrollend', () => { moving = false; });
-  more.addEventListener('click', () => {
+  more.addEventListener('click', () => { moved();
     const open = more.getAttribute('aria-expanded') !== 'true'; more.setAttribute('aria-expanded', String(open)); more.classList.toggle('on', open); buzz(open ? 'on' : 'off');
     const frames = still.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }];
     if (open) { // opened again while it folds: it unfolds from where it is
@@ -276,12 +281,10 @@ function buildSheet(chip, key) {
   // event. The listener is on the sheet itself: iOS gives no click to a place that only the document listens for. The browser
   // goes to the top of a dialog that it opens: the last listener of the same tap puts the place back. closedby="none" in
   // index.html leaves the back button of Android alone (it leaves the app, as before); with it Escape is the app's to hear.
-  const told = open => { document.body.classList.toggle('sheet', open); sheet.setAttribute('aria-hidden', !open); $('#menu').setAttribute('aria-expanded', open); $('#menu').classList.toggle('on', open); buzz(open ? 'open' : 'close'); };
+  const told = open => { moved(); document.body.classList.toggle('sheet', open); sheet.setAttribute('aria-hidden', !open); $('#menu').setAttribute('aria-expanded', open); $('#menu').classList.toggle('on', open); buzz(open ? 'open' : 'close'); };
   $('#menu').addEventListener('click', () => { told(true); const y = sheet.scrollTop; addEventListener('click', () => { sheet.scrollTop = y; }, { once: true }); });
   const shut = () => { if (!document.body.classList.contains('sheet')) return; cut = moving; told(false); void sheet.offsetWidth; stay(document.body); }; // offsetWidth: the motion begins before the dialog leaves the top layer, or the sheet waits 2 frames
-  // the page takes touches again as soon as the sheet leaves, but the place of done does not: a second tap there would hit what is under it
-  sheet.addEventListener('click', e => { if (!e.target.closest('#done')) return; const r = $('#done').getBoundingClientRect(), s = $('#scrim i').style;
-    for (const k of ['left', 'top', 'width', 'height']) s[k] = r[k] + 'px'; shut(); });
+  sheet.addEventListener('click', e => { if (e.target.closest('#done')) shut(); });
   sheet.addEventListener('cancel', shut); // a tap on the scrim
   sheet.addEventListener('close', () => { shut(); if (cut) toMore(); }); // the browser stops a scroll in a dialog that closes: it goes on
   addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.open) { shut(); sheet.close(); } });
@@ -327,7 +330,20 @@ function render() {
   modes.forEach(x => mark(x, x.dataset.mode === S.mode));
   $('#mode').style.setProperty('--n', modes.length); $('#mode').style.setProperty('--i', modes.findIndex(x => x.dataset.mode === S.mode));
 }
+// A double tap. When a tap moved something (the sheet, More, a card), another control can stand under the finger: a second tap at that place within
+// 0.35 s is not for it. The same control hears each tap.
+let tapped = null, before = null; // the last click of a finger; the one that moved something
+const moved = () => { before = tapped; };
+function guard() {
+  const on = e => over(e).closest?.('button'); let dead = false;
+  addEventListener('pointerdown', e => { const b = before;
+    dead = !!b && performance.now() - b.t < 350 && Math.hypot(e.clientX - b.x, e.clientY - b.y) < 30 && on(e) !== b.on;
+    if (dead) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  addEventListener('click', e => { if (dead && e.detail) { dead = false; e.preventDefault(); e.stopImmediatePropagation(); return; }
+    tapped = e.detail ? { t: performance.now(), x: e.clientX, y: e.clientY, on: on(e) } : null; }, true); // detail 0: a key or a screen reader
+}
 function init() {
+  guard();
   const moods = $('#moods');
   const chip = (row, key, val, text) => { const b = document.createElement('button'); b.className = 'raise'; b.dataset.el = 'item'; b.dataset[key] = val; b.textContent = text;
     b.insertAdjacentHTML('beforeend', '<i class="sweep"><i></i></i><i class="reach"></i>'); row.append(b); };
@@ -344,10 +360,10 @@ function init() {
   const needs = $('#needs');
   for (const id of B.NEED_ORDER) { const n = B.NEEDS[id], b = document.createElement('button'); b.className = 'need raise'; b.dataset.need = id;
     b.innerHTML = `<b>${n.name}</b><span>${n.line}</span><em>${n.min} min</em>`; needs.append(b); }
-  needs.addEventListener('click', e => { const id = e.target.closest('button')?.dataset.need; if (!id) return; buzz('tap'); startNeed(id); });
-  $('#gring').addEventListener('click', () => { if (!S.need) return; buzz('tap'); stopNeed(); render(); });
+  needs.addEventListener('click', e => { const id = e.target.closest('button')?.dataset.need; if (!id) return; moved(); buzz('tap'); startNeed(id); });
+  $('#gring').addEventListener('click', () => { if (!S.need) return; moved(); buzz('tap'); stopNeed(); render(); });
   $('#guide').addEventListener('partchange', () => buzz('phase')); // a new phase of the breath
-  $('#again').addEventListener('click', () => { if (!S.need) return; buzz('tap'); startNeed(S.need); });
+  $('#again').addEventListener('click', () => { if (!S.need) return; moved(); buzz('tap'); startNeed(S.need); });
   moods.addEventListener('partchange', e => { S.mood = key(e, 'mood'); if (ctx) applyMood(); render(); buzz('tap'); });
   $('#mode').addEventListener('partchange', e => { S.mode = key(e, 'mode');
     stopNeed(); // Breathe always opens on the four cards; leaving it ends a card
@@ -372,6 +388,8 @@ function init() {
   const held = new Map();
   addEventListener('pointerdown', e => { const b = over(e).closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
   for (const ev of /** @type {const} */ (['pointerup', 'pointercancel'])) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); }, true);
+  // a browser lets the audio begin when a finger lifts, not when it comes down: the note of the first touch waits for that
+  for (const ev of ['pointerup', 'touchend']) addEventListener(ev, () => { if (waiting) sound.wake(); }, true);
   try { vis = new Visual($('#scene'), look); } catch { /* no canvas: the sound goes on */ }
   // The browser can put the values of before a reload into the sliders, before this script or after it (Back): the app's own values are the right ones
   const own = () => { $('#bg').value = C.bg; $('#rate').value = Math.round(S.rate * 100); };

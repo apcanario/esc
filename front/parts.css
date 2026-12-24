@@ -109,8 +109,6 @@ dialog.sheet{position:fixed;z-index:3;left:0;right:0;bottom:0;max-width:var(--pa
 dialog.sheet{width:auto;height:auto;top:auto;color:inherit;user-select:none;outline-style:none}
 dialog.sheet::backdrop{background:none}
 dialog.sheet:not([open]){pointer-events:none}
-/* where `done` was: a second tap there, while the sheet leaves, is for nothing */
-.scrim i{position:absolute;pointer-events:auto}
 body.sheet .scrim{opacity:1;visibility:visible;transition:opacity var(--time-state) ease,visibility 0s}
 body.sheet dialog.sheet{transform:none;visibility:visible;transition:transform var(--motion-sheet),visibility 0s}
 dialog.sheet>.row{font-size:var(--text-l);margin-bottom:2px}
