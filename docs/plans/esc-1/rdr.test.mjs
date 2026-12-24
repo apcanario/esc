@@ -1,11 +1,11 @@
 // How rdr would use each of the six engines, small, with rdr's own numbers (apcanario/rdr at a0b1fd7). The whole app: rdr.mjs. Run by npm test.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { clock } from './engines/clock/clock.js';
-import { openSound } from './engines/sound-start/sound-start.js';
-import { stage } from './engines/stage/stage.js';
-import { buzz as vibrate } from './engines/haptics/haptics.js';
-import { hz } from './engines/pitch/pitch.js';
-import { awake } from './engines/wake-lock/wake-lock.js';
+import { clock } from '../../../engines/clock.js';
+import { openSound } from '../../../engines/sound-start.js';
+import { stage } from '../../../engines/stage.js';
+import { buzz as vibrate } from '../../../engines/haptics.js';
+import { hz } from '../../../engines/pitch.js';
+import { awake } from '../../../engines/wake-lock.js';
 
 const give = (t, parts) => { for (const [k, value] of Object.entries(parts)) { const had = Object.getOwnPropertyDescriptor(globalThis, k); Object.defineProperty(globalThis, k, { value, configurable: true, writable: true });
   t.after(() => { if (had) Object.defineProperty(globalThis, k, had); else delete globalThis[k]; }); } };

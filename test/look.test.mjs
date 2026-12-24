@@ -13,5 +13,5 @@ test('the page loads the parts after its own style', () => { const p = read('ind
 test('each class of the markup is in the app and in the look', () => { for (const f of files) for (const c of words(bare(read('front/markup/' + f)))) {
   assert.ok(app.has(c), `${f}: .${c} is not in the app`); assert.match(parts, new RegExp(`\\.${c}(?![\\w-])`), `${f}: .${c} has no rule`); } });
 test('each class with a rule is in the markup, or is a state that the app sets', () => { const all = new Set(files.flatMap(f => [...words(bare(read('front/markup/' + f)))]));
-  const states = ['on', 'down', 'held', 'playing'], used = new Set(heads.flatMap(s => [...s.matchAll(/\.([a-z][\w-]*)/g)].map(m => m[1])));
+  const states = ['on', 'down', 'playing'], used = new Set(heads.flatMap(s => [...s.matchAll(/\.([a-z][\w-]*)/g)].map(m => m[1])));
   assert.deepEqual([...used].filter(c => !all.has(c) && !states.includes(c)), ['scenes']); }); // said in a note of choice.html

@@ -4,6 +4,9 @@
    The repeated values are tokens: design/tokens.json, built into tokens.css (npm run tokens). index.html links that file; the
    import is for a page from the browser's cache that is older than the link. */
 @import url(tokens.css);
+/* the layouts of two parts, which index.html links too: a page from a cache that is older than those links gets them here */
+@import url(lib/instruments/breath-ring.css);
+@import url(lib/instruments/bands.css);
 @font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
 @font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
 @font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
@@ -44,17 +47,18 @@ h1 i{opacity:var(--muted-opacity)}
 #pan{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(3,40,55,.14));
   box-shadow:-10px -10px 26px rgba(190,255,245,.16),16px 22px 44px rgba(3,30,45,.6),inset 0 2px 1px rgba(255,255,255,.6),inset 0 -18px 30px rgba(3,40,55,.2)}
 #halo{border:var(--border) solid rgba(255,255,255,.5);opacity:0;transform:scale(.96);pointer-events:none}
-#halo.in{opacity:.55;transform:scale(1.07);transition:transform 4s ease-in-out,opacity 4s}
-#halo.out{opacity:.12;transform:scale(.96);transition:transform 6s ease-in-out,opacity 6s}
+#halo.in,#halo[data-phase=in]{opacity:.55;transform:scale(1.07);transition:transform 4s ease-in-out,opacity 4s}
+#halo.out,#halo[data-phase=out]{opacity:.12;transform:scale(.96);transition:transform 6s ease-in-out,opacity 6s}
 .field{position:absolute;width:19%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);touch-action:none}
 #ding{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);touch-action:none;
   font-family:var(--font-display);font-style:italic;font-size:24px;
   background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.6),rgba(255,255,255,.12) 70%)}
 @keyframes hit{0%{background:rgba(225,255,246,.95);box-shadow:0 0 36px 10px rgba(180,255,235,.6)}100%{}}
 .hit{animation:hit 1.4s ease-out}
-#slide{display:flex;position:absolute;inset:0;border-radius:34px;padding:10px;flex-direction:column;gap:var(--gap);touch-action:none}
-.band{flex:1;border-radius:14px;background:rgba(3,35,50,.26);box-shadow:inset 3px 4px 8px rgba(3,30,45,.4),inset -2px -2px 6px rgba(200,255,245,.14)}
-.band:last-child{flex:1.5;background:rgba(3,35,50,.4)}
+/* the slide view: its fields and their sizes are the layout of the part (lib/instruments/bands.css). Here: where it is, and its look */
+#slide{position:absolute;inset:0;border-radius:34px;--bands-gap:var(--gap)}
+.band{border-radius:14px;background:rgba(3,35,50,.26);box-shadow:inset 3px 4px 8px rgba(3,30,45,.4),inset -2px -2px 6px rgba(200,255,245,.14)}
+.band:last-child{background:rgba(3,35,50,.4)}
 /* Circle and Slide cross-fade (SPEC §8 "state or layout change", 320 ms); the hidden one cannot be touched */
 #pan,#slide{transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s}
 #slide,body[data-mode=play][data-layout=slide] #pan{opacity:0;scale:.96;visibility:hidden;transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s var(--time-state)}
@@ -67,7 +71,6 @@ footer{display:flex;align-items:center;gap:var(--gap-wide);margin-bottom:4px}
 .field.down{scale:var(--press-scale);transition:scale var(--time-press) ease-out,opacity var(--time-slide) ease}
 /* the note pulse (SPEC §11.4): each note's own line ring, 1.5 px white, from the tone field's size outwards (main.js) */
 .pulse{position:absolute;inset:-1px;border-radius:50%;border:1.5px solid var(--fg);opacity:0;pointer-events:none}
-.band{position:relative}
 .band .pulse{border-radius:inherit}
 
 /* The canvas (SPEC §7, engine/visual.js): behind the glass, the bokeh and the scene. Half the screen's pixels, scaled up. */
@@ -90,15 +93,14 @@ main{position:relative;z-index:1}
    320 ms; reduced motion: fades only. */
 #needs{position:absolute;inset:0;display:flex;flex-direction:column;gap:clamp(6px,1.4cqh,12px);
   opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity var(--time-state) ease,transform var(--time-state) ease,visibility 0s var(--time-state)}
-#guide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--gap);pointer-events:none;
+/* the places and the sizes of the ring, the word and the line: lib/instruments/breath-ring.css, the layout of the part. Here: where the part is, and its look */
+#guide{position:absolute;inset:0;--breath-ring-gap:var(--gap);
   opacity:0;visibility:hidden;transition:opacity var(--time-state) ease,visibility 0s var(--time-state)}
-#guide .gring{position:absolute;left:50%;top:50%;width:min(100cqw,100cqh);aspect-ratio:1;margin:calc(min(100cqw,100cqh) / -2) 0 0 calc(min(100cqw,100cqh) / -2);
-  border-radius:50%;border:2px solid rgba(220,255,245,.8);transform:scale(.5);will-change:transform;pointer-events:auto;touch-action:manipulation;
+#guide .gring{border:2px solid rgba(220,255,245,.8);
   background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.26),rgba(255,255,255,.07) 58%,rgba(3,40,55,.14));
   box-shadow:-8px -8px 22px rgba(190,255,245,.14),12px 18px 36px rgba(3,30,45,.5),inset 0 2px 1px rgba(255,255,255,.5)}
-#gword{position:relative;pointer-events:none;font-family:var(--font-display);font-style:italic;font-weight:var(--display-weight);font-size:clamp(30px,5vh,44px);line-height:1.05;text-align:center}
-#gword:empty{display:none}
-#gleft{position:relative;pointer-events:none;font-size:var(--text-l);font-weight:var(--control-weight);opacity:.85;font-variant-numeric:tabular-nums}
+#gword{font-family:var(--font-display);font-style:italic;font-weight:var(--display-weight);font-size:clamp(30px,5vh,44px);line-height:1.05;text-align:center}
+#gleft{font-size:var(--text-l);font-weight:var(--control-weight);opacity:.85;font-variant-numeric:tabular-nums}
 body[data-mode=breathe] #pan{opacity:0;scale:.96;visibility:hidden;transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s var(--time-state)}
 body[data-mode=breathe] #halo{visibility:hidden}
 body[data-mode=breathe][data-need=""] #needs{opacity:1;visibility:visible;transform:none;transition:opacity var(--time-state) ease,transform var(--time-state) ease,visibility 0s}
