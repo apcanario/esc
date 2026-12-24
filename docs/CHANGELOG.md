@@ -6,6 +6,13 @@
 - With a keyboard, the focus stays in the open settings.
 - A screen reader says the word of each slider ("present", "unhurried"), not a bare number.
 
+## 2026-12-24 · esc on the shared library (restructure row ESC-2)
+
+Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. One commit for each point, so that one can be taken back alone.
+
+- **Base:** `npm test` 100 of 100 and `npm run front` equal on `main` (`070c8f4`) before any change: 388 states, 90 cases, 14 long runs with 4,078 notes.
+- **The six engines have the lock.** `take.py --engines clock sound-start stage haptics pitch wake-lock --into engines` at toolkit `10a9068`: each file is byte for byte the one that esc had, and `engines/lock.json` names all eight files. The source of the six (`docs/plans/esc-1/engines/`) is in `docs/archive/2026-12-24-esc-1-engines/` now: the toolkit has the modules and their interface tests. `test/taken.mjs`, a copy of the toolkit's `gate/adopt/taken.mjs`, holds `engines/` to the lock in `npm test`; the test that compared copy and source is gone. The proof with rdr's numbers (`docs/plans/esc-1/rdr.test.mjs`) stays and reads `engines/`.
+
 ## 2026-12-24 · seven engines come out of esc (restructure row ESC-1)
 
 Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. The app looks, sounds and feels as before.

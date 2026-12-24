@@ -1,21 +1,16 @@
-// engines/: small modules that other apps use too. What the lock names is a copy from apcanario/toolkit. The others were made here (docs/plans/esc-1/engines/) and
-// wait for the toolkit: each is the same file, byte for byte, until take.py brings it with the lock.
+// engines/: small modules that other apps use too, each a copy from apcanario/toolkit. test/taken.mjs holds each file to engines/lock.json (npm test runs it).
+// Their interface tests are in the toolkit (engines/<name>/). Here: how a second app would use them, and that the build takes each file that the page loads.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('..', import.meta.url)), read = f => readFileSync(join(root, f), 'utf8'), HERE = 'docs/plans/esc-1/engines';
-const lock = existsSync(join(root, 'engines/lock.json')) ? JSON.parse(read('engines/lock.json')) : { files: {} }, folders = !existsSync(join(root, HERE)) ? [] : readdirSync(join(root, HERE), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
-const sources = Object.fromEntries(folders.flatMap(n => [`${n}.js`, `${n}-native.js`].filter(f => existsSync(join(root, HERE, n, f))).map(f => [f, `${HERE}/${n}/${f}`])));
-
-test('each file of engines/ is the one of the lock, or the one that was made here', () => {
-  for (const [f, sha] of Object.entries(lock.files)) assert.equal(createHash('sha256').update(read(`engines/${f}`)).digest('hex'), sha, `engines/${f} was changed by hand: change it in ${lock.repo}`);
-  for (const f of readdirSync(join(root, 'engines')).filter(f => f !== 'lock.json' && !lock.files[f])) { assert.ok(sources[f], `engines/${f}: no lock and no source`); assert.equal(read(`engines/${f}`), read(sources[f]), `engines/${f} is not ${sources[f]}`); } });
-test('the interface tests of the engines that were made here, and how rdr would use them', { skip: !folders.length && 'all are in the toolkit' }, () => {
-  const { NODE_TEST_CONTEXT, ...env } = process.env, got = spawnSync(process.execPath, ['--test', ...folders.map(n => `${HERE}/${n}/${n}.test.mjs`), 'docs/plans/esc-1/rdr.test.mjs'], { cwd: root, encoding: 'utf8', env }); assert.equal(got.status, 0, got.stdout + got.stderr); });
+const root = fileURLToPath(new URL('..', import.meta.url)), read = f => readFileSync(join(root, f), 'utf8');
+test('the lock test finds a file that was edited, and one that the lock does not name', () => { const run = dir => spawnSync(process.execPath, ['test/taken.mjs', dir], { cwd: root, encoding: 'utf8' });
+  assert.equal(run('engines').status, 0, run('engines').stdout); assert.match(run('test').stdout, /no lock\.json/); assert.equal(run('test').status, 1); });
+test('how rdr would use the six engines that came out of esc', () => {
+  const { NODE_TEST_CONTEXT, ...env } = process.env, got = spawnSync(process.execPath, ['--test', 'docs/plans/esc-1/rdr.test.mjs'], { cwd: root, encoding: 'utf8', env }); assert.equal(got.status, 0, got.stdout + got.stderr); });
 
 // What the page loads, file by file, from index.html on: scripts, styles, the files that these import, also a file that comes later (import()).
 const links = (f, text) => f.endsWith('.css') ? [...text.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/url\(\s*['"]?([^'")]+)/g)].map(m => m[1])

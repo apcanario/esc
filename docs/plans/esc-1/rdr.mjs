@@ -4,11 +4,11 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const clone = process.argv[2], from = fileURLToPath(new URL('engines/', import.meta.url));
+const clone = process.argv[2], from = fileURLToPath(new URL('../../../engines/', import.meta.url)); // the copies of the lock (they were made in a folder beside this file: docs/archive/2026-12-24-esc-1-engines/)
 if (!clone) throw new Error('node docs/plans/esc-1/rdr.mjs <a throwaway clone of apcanario/rdr>');
 const NAMES = ['clock', 'sound-start', 'stage', 'haptics', 'pitch', 'wake-lock'];
 mkdirSync(`${clone}/engines`, { recursive: true });
-for (const n of NAMES) cpSync(`${from}${n}/${n}.js`, `${clone}/engines/${n}.js`);
+for (const n of NAMES) cpSync(`${from}${n}.js`, `${clone}/engines/${n}.js`);
 const edit = (file, ...pairs) => { let text = readFileSync(`${clone}/${file}`, 'utf8');
   for (const [was, now] of pairs) { if (text.split(was).length !== 2) throw new Error(`${file}: not there one time: ${was}`); text = text.replace(was, () => now); } writeFileSync(`${clone}/${file}`, text); };
 

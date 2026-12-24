@@ -34,7 +34,7 @@ Plain JavaScript modules and the Web Audio API. Canvas 2D for the visuals. No fr
 
 ## Rules
 - `lib/` is a copy (`lib/lock.json`). Never edit it here: change it in `apcanario/toolkit`, then `python3 <toolkit>/ui/take.py --into lib`. A part of it takes `data-part` and `data-el`; the state is in ARIA, and the app listens to `partchange`.
-- `engines/` holds copies too, with no look and no word of esc. A file that `engines/lock.json` names: change it in `apcanario/toolkit`, then `python3 <toolkit>/ui/take.py --into engines`. The others, until the toolkit has them: change `docs/plans/esc-1/engines/<name>/`, copy it, and look with `node <toolkit>/engines/check.mjs docs/plans/esc-1/engines`. `test/engines.test.mjs` finds a copy that differs.
+- `engines/` holds copies too, with no look and no word of esc, all from `apcanario/toolkit` (`engines/lock.json`). Change one there, then `python3 <toolkit>/ui/take.py --into engines`. `test/taken.mjs`, a copy of the toolkit's `gate/adopt/taken.mjs`, finds a file that was edited here.
 - A new file that the page loads must be under a name in the list of `tools/build.mjs`.
 - `front/parts.css` is the look of the parts, `style.css` that of the page. No rule in `front/` names an id. A new class of a part goes in `front/markup/` too (`test/look.test.mjs`).
 - Lean is the point. rdr's rule applies: a new number in an existing formula goes in; a new formula is a new module, or it waits.
