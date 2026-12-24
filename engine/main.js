@@ -10,21 +10,25 @@ import { Visual, sceneFor, NOTES } from './visual.js';
 import '../lib/choice.js';
 import '../lib/sheet.js';
 import '../lib/slider.js';
-import { mount, set } from '../lib/core.js';
+import { mount, set, sync } from '../lib/core.js';
+import { clock } from '../engines/clock.js';
+import { openSound } from '../engines/sound-start.js';
+import { awake } from '../engines/wake-lock-native.js';
 
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s), $$ = s => /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll(s));
+const over = e => /** @type {Element} */ (e.target);
 // C: the saved settings (SPEC §5, engine/store.js). S: the state now. breath: the pattern the clock runs (Settle, or the
 // running card's). need: the Breathe card chosen (SPEC §11.3), null = the four cards show; done: its time is over and
 // "again" shows; held: seconds of the session already run when play was paused.
 const C = load(); setLevel(C.haptics);
 const S = { breath: B.DEFAULT, mood: 'calm', mode: 'listen', layout: 'circle', rate: 0.3, playing: false, amb: new Set(['waves', 'rain']),
   need: null, done: false, held: 0, see: false, hush: false }; // see: See is on; hush: in See, the controls are hidden
-let ctx, bus, panGain, amb, stream, timer, step = 0, cycleT = 0, events = [], wake, ready = false, shownMood, cur; // cur: the mood of the running cycle
+let sound, ctx, bus, panGain, amb, stream, beat, step = 0, cycleT = 0, events = [], ready = false, shownMood, cur; // cur: the mood of the running cycle
 let origin = 0, sess0 = 0, sleepFade = false; // where the current pattern's cycles start; where the Breathe session started; Sleep's fade begun
 let notes = [], vis, lastT = 0, hideT = 0; // the scenes' recent notes (at most 24), the canvas loop, the frame time, the See auto-hide
 let play0 = 0, stopAt = 0, fading = false; // End setting: where play started, where the sound stops (0 = never), fade begun
 const FADE = 20; // seconds of the End fade (SPEC §5)
-const AHEAD = 0.6; // seconds of notes scheduled ahead of the clock, so a late timer does not reach the sound (SPEC §14)
+const AHEAD = 0.6, EVERY = 0.06; // seconds of notes scheduled ahead of the clock, so a late timer does not reach the sound (SPEC §14); the clock looks each 60 ms
 const running = () => S.mode === 'breathe' && S.need && !S.done; // a Breathe card is running
 const sessEnd = () => sess0 + B.NEEDS[S.need].min * 60;
 // The mood as the melody engine reads it: its formula's fields beside its own, the steps of this breath pattern, the scale's notes.
@@ -34,10 +38,10 @@ const mood = () => { const m = MOODS[S.mood]; return { ...m, ...m.formula, id: S
 const midiOf = n => (n === -1 ? scale().ding : scale().notes[n]);
 
 // ---------- audio ----------
-async function boot() {
-  ctx = new AudioContext({ latencyHint: 'playback' }); bus = makeBus(ctx);
+function boot() {
+  sound = openSound('playback'); ctx = sound.ctx; bus = makeBus(ctx);
   panGain = ctx.createGain(); panGain.connect(bus.input);
-  amb = new Ambient(ctx, bus.master); amb.level(C.bg, 0); stream = new Stream(Date.now(), mood());
+  amb = new Ambient(ctx, bus.master); amb.level(C.bg, 0); stream = new Stream(Date.now(), mood()); beat = clock(ctx, { ahead: AHEAD, every: EVERY }, tick);
   amb.load().then(found => { document.body.dataset.files = found.join(' '); applyAmb(0.5); });
 }
 function applyMood(sec = 3) {
@@ -54,12 +58,13 @@ function hit(n, t, v, decay = 1) {
   setTimeout(() => flash(n), Math.max(0, (t - ctx.currentTime) * 1000));
   notes.push({ n, t, v }); if (notes.length > NOTES) notes.shift();
 }
-function tick() {
+// The next window of the clock (engines/clock.js): the steps of the breath's cycle that fall before `to`.
+function tick(from, to) {
   const cyc = B.cycle(S.breath);
   for (;;) {
     // The mood is read once for each cycle: a new speed from the slider starts at the next cycle line, never inside a bar.
     if (step === 0 || !cur) { cur = mood(); stream.set(cur); }
-    const dur = cyc / cur.steps, t = cycleT + step * dur; if (t >= ctx.currentTime + AHEAD) break;
+    const dur = cyc / cur.steps, t = cycleT + step * dur; if (t >= to) break;
     if (step === 0) { events = S.mode !== 'play' ? stream.nextCycle(S.rate) : []; breathe(cycleT); }
     // Fast steps ring shorter, so 16th notes stay clear and the 16 voices are not used up (SPEC §15).
     const tight = Math.max(0.6, Math.min(1.15, Math.sqrt(dur / 0.21))) * (cur.formula.decayScale ?? 1);
@@ -86,30 +91,27 @@ function plan() {
 }
 // Screen on while playing. The browser's wake lock; in the APK, whose WebView has none, the app's own EscScreen
 // plugin (android/.../ScreenPlugin.java). Where neither exists, the screen may dim; nothing breaks.
-function keepOn(on) {
-  try { globalThis.Capacitor?.nativePromise?.('EscScreen', 'keepOn', { on })?.catch?.(() => {}); } catch { /* not the APK */ }
-}
+const SCREEN = { name: 'EscScreen', method: 'keepOn' };
 // Start the clock's cycles again from now (a new pattern, or a new Breathe session): the guide begins with the first phase.
-function restart() { step = 0; cycleT = origin = ctx.currentTime + 0.15; tick(); }
+function restart() { step = 0; cycleT = origin = ctx.currentTime + 0.15; beat.start(cycleT); beat.fill(); }
 // routine: the play button applies the Start setting (SPEC §5): sound, or sound + Breathe. See arrives with row V1.
 async function play(routine = false) {
-  if (!ctx) await boot(); await ctx.resume();
+  if (!ctx) boot(); if (!await sound.wake()) return;
   S.playing = true; step = 0; cycleT = origin = sess0 = ctx.currentTime + 0.15; master(0.9, 0.05);
   if (running()) { sess0 -= S.held; sleepFade = false; } // a paused card goes on where it stopped; Sleep's fade starts again from now
   play0 = ctx.currentTime; fading = false; plan();
   if (routine && C.start !== 'sound') S.mode = 'breathe';
   if (routine && C.start === 'see') { S.see = true; S.hush = true; }
-  applyMood(2); timer = setInterval(tick, 60); tick();
-  keepOn(true); try { wake = await navigator.wakeLock?.request('screen'); } catch { /* screen may dim */ }
-  render();
+  applyMood(2); beat.start(cycleT); beat.fill();
+  awake(true, SCREEN); render();
 }
 function pause() {
   if (running()) S.held = Math.max(0, ctx.currentTime - sess0);
-  S.playing = false; clearInterval(timer); amb.set([], 0.6); stopAt = 0; fading = false; master(0, 0.25);
-  setTimeout(() => !S.playing && ctx.suspend(), 1500); wake?.release?.(); keepOn(false); render();
+  S.playing = false; beat.stop(); amb.set([], 0.6); stopAt = 0; fading = false; master(0, 0.25);
+  setTimeout(() => !S.playing && sound.sleep(), 1500); awake(false, SCREEN); render();
 }
 async function touch(n, v = 0.8) { // a note from the pad
-  if (!ctx) await boot(); if (ctx.state !== 'running') { await ctx.resume(); master(0.9, 0.05); }
+  if (!ctx) boot(); if (ctx.state !== 'running') { if (!await sound.wake()) return; master(0.9, 0.05); }
   hit(n, ctx.currentTime + 0.005, v);
 }
 
@@ -119,17 +121,17 @@ function buildPan() {
   const pan = $('#pan');
   for (let i = 0; i < 8; i++) { // low notes at the bottom, left and right in turn, as on the instrument
     const a = (Math.floor(i / 2) + 0.5) * 45 * (i % 2 ? 1 : -1) * Math.PI / 180;
-    const b = document.createElement('button'); b.className = 'field sink'; b.dataset.n = i;
+    const b = document.createElement('button'); b.className = 'field sink'; b.dataset.n = String(i);
     b.style.left = 50 + 35 * Math.sin(a) + '%'; b.style.top = 50 + 35 * Math.cos(a) + '%';
     pan.append(b); fields[i] = b;
   }
   const slide = $('#slide');
-  for (let i = 7; i >= -1; i--) { const d = document.createElement('div'); d.className = 'band'; d.dataset.n = i; slide.append(d); }
+  for (let i = 7; i >= -1; i--) { const d = document.createElement('div'); d.className = 'band'; d.dataset.n = String(i); slide.append(d); }
   // the user's own touch: sound first, then the vibration (engine notes never vibrate)
   const feel = (n, v) => { touch(n, v); buzz(n === -1 ? 'ding' : 'note', v); };
   pan.addEventListener('pointerdown', e => { const n = e.target.closest('[data-n]')?.dataset.n; if (n !== undefined) { e.preventDefault(); feel(+n, 0.8); } });
   const last = new Map();
-  const at = e => { const el = document.elementFromPoint(e.clientX, e.clientY), n = el?.dataset?.n;
+  const at = e => { const el = /** @type {HTMLElement} */ (document.elementFromPoint(e.clientX, e.clientY)), n = el?.dataset?.n;
     if (el?.classList.contains('band') && last.get(e.pointerId) !== n) { last.set(e.pointerId, n); feel(+n, 0.75); } };
   slide.addEventListener('pointerdown', e => { e.preventDefault(); at(e); });
   slide.addEventListener('pointermove', e => { if (last.has(e.pointerId)) at(e); });
@@ -169,20 +171,20 @@ function breathe(t0) { // one cycle of the breath clock from t0: the ambient swe
 // change (it follows the Haptics setting; the words always show). The session end is checked in tick(), so it does not
 // wait for a frame; a guide that fails stops nothing else.
 let raf = 0, lastKey = null;
-const clock = sec => { const s = Math.max(0, Math.ceil(sec)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const left = sec => { const s = Math.max(0, Math.ceil(sec)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function guide() {
   raf = 0;
   try {
-    const ring = $('#gring'), word = $('#gword'), left = $('#gleft'), n = S.need && B.NEEDS[S.need];
+    const ring = $('#gring'), word = $('#gword'), time = $('#gleft'), n = S.need && B.NEEDS[S.need];
     if (!running() || !S.playing || !ctx) { // at rest: the ring rests; paused, the time left holds; at the end, the card's name
       lastKey = null; ring.style.transform = 'scale(.5)'; word.textContent = '';
-      left.textContent = !n ? '' : S.done ? n.name : `${n.name} · ${clock(n.min * 60 - S.held)} left`;
+      time.textContent = !n ? '' : S.done ? n.name : `${n.name} · ${left(n.min * 60 - S.held)} left`;
       return;
     }
     const t = Math.max(0, ctx.currentTime - origin), a = B.at(S.breath, t), key = Math.floor(t / B.cycle(S.breath)) + ':' + a.index;
     ring.style.transform = `scale(${(0.5 + 0.5 * a.size).toFixed(4)})`;
     if (key !== lastKey) { if (lastKey !== null) buzz('phase'); lastKey = key; word.textContent = a.word; }
-    const txt = `${n.name} · ${clock(sessEnd() - ctx.currentTime)} left`; if (left.textContent !== txt) left.textContent = txt;
+    const txt = `${n.name} · ${left(sessEnd() - ctx.currentTime)} left`; if (time.textContent !== txt) time.textContent = txt;
   } catch { return; }
   raf = requestAnimationFrame(guide);
 }
@@ -308,12 +310,12 @@ function render() {
   if (!S.playing) $('#halo').className = '';
   const mark = (x, on, state = 'aria-checked') => { x.classList.toggle('on', on); set(x, state, on); }; // set: only when it is another value
   const select = (x, on, state) => { const was = x.classList.contains('on'); mark(x, on, state); if (on && !was && ready) sweep(x); };
-  document.querySelectorAll('#moods button').forEach(x => select(x, x.dataset.mood === S.mood));
-  document.querySelectorAll('#amb button').forEach(x => select(x, S.amb.has(x.dataset.amb), 'aria-pressed'));
-  document.querySelectorAll('#sheet button[data-k]').forEach(x => select(x, String(C[x.dataset.k]) === x.dataset.v));
-  document.querySelectorAll('#sPad button').forEach(x => select(x, x.dataset.pad === S.layout));
+  $$('#moods button').forEach(x => select(x, x.dataset.mood === S.mood));
+  $$('#amb button').forEach(x => select(x, S.amb.has(x.dataset.amb), 'aria-pressed'));
+  $$('#sheet button[data-k]').forEach(x => select(x, String(C[x.dataset.k]) === x.dataset.v));
+  $$('#sPad button').forEach(x => select(x, x.dataset.pad === S.layout));
   if (!raf) guide();
-  const modes = [...document.querySelectorAll('#mode button')];
+  const modes = [...$$('#mode button')];
   modes.forEach(x => mark(x, x.dataset.mode === S.mode));
   $('#mode').style.setProperty('--n', modes.length); $('#mode').style.setProperty('--i', modes.findIndex(x => x.dataset.mode === S.mode));
 }
@@ -327,7 +329,7 @@ function init() {
   // The rows of chips and the mode bar are choices of the library (lib/choice.js): partchange comes before the change, and
   // render() draws the new one. A tap on the one that is chosen changes nothing, so it sends none; it still vibrates.
   const key = (e, k) => e.detail.item.dataset[k];
-  addEventListener('click', e => { if (e.target.closest?.('[role=radio][aria-checked=true]')) buzz('tap'); }, true);
+  addEventListener('click', e => { if (over(e).closest?.('[role=radio][aria-checked=true]')) buzz('tap'); }, true);
   ambRow.addEventListener('partchange', e => { const n = key(e, 'amb'); S.amb.has(n) ? S.amb.delete(n) : S.amb.add(n); applyAmb(1.5); render(); buzz(S.amb.has(n) ? 'on' : 'off'); });
   buildPan();
   // Breathe by need (SPEC §11.3): four cards; one tap starts one. No pattern names, no length choice.
@@ -358,16 +360,16 @@ function init() {
   addEventListener('pointerdown', e => {
     if (!S.see) return;
     if (S.hush) { S.hush = false; e.preventDefault(); render(); }
-    else if (!e.target.closest?.('button,input,#pan,#slide,#sheet,#scrim')) { S.hush = true; render(); }
+    else if (!over(e).closest?.('button,input,#pan,#slide,#sheet,#scrim')) { S.hush = true; render(); }
     arm();
   }, true);
   buildSheet(chip, key);
   // press and release: the pressed control sinks; it springs back on release (front/parts.css)
   const held = new Map();
-  addEventListener('pointerdown', e => { const b = e.target.closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
-  for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); document.querySelectorAll('.slider.held').forEach(x => x.classList.remove('held')); }, true);
-  document.addEventListener('visibilitychange', async () => { if (S.playing && document.visibilityState === 'visible') try { wake = await navigator.wakeLock?.request('screen'); } catch {} });
+  addEventListener('pointerdown', e => { const b = over(e).closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
+  for (const ev of /** @type {const} */ (['pointerup', 'pointercancel'])) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); $$('.slider.held').forEach(x => x.classList.remove('held')); }, true);
   try { vis = new Visual($('#scene'), look); } catch { /* no canvas: the sound goes on */ }
+  addEventListener('pageshow', () => sync($('#sheet'))); // Back: the browser puts old values into the sliders after this script
   render(); mount(); ready = true;
   console.log('release: page ready'); // the first screen is drawn (scripts/release/smoke.sh reads it)
   void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade
@@ -375,6 +377,6 @@ function init() {
 // A page from a cache that is older than this file has not the classes of front/parts.css: ask for it again, one time. When the
 // server's own cache still gives the old one, ask with an address that no cache knows, one time too.
 const old = !$('dialog.sheet') && location.search !== '?new';
-if (old) performance.getEntriesByType('navigation')[0]?.type === 'reload' ? location.replace('?new') : location.reload();
+if (old) /** @type {PerformanceNavigationTiming} */ (performance.getEntriesByType('navigation')[0])?.type === 'reload' ? location.replace('?new') : location.reload();
 else { init(); if (location.search === '?new') history.replaceState(null, '', location.pathname); }
 if (new URLSearchParams(location.search).get('capture') === '1') import('./capture.js').then(m => m.start({ S, vis, look, mood, render, ahead: AHEAD })); // a recording tool

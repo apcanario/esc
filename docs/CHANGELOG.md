@@ -6,6 +6,31 @@
 - With a keyboard, the focus stays in the open settings.
 - A screen reader says the word of each slider ("present", "unhurried"), not a bare number.
 
+## 2026-12-24 · seven engines come out of esc (restructure row ESC-1)
+
+Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. The app looks, sounds and feels as before.
+
+- **The proof first** (`test/front/run.mjs`, a part of `npm run front`): 14 long runs with 4,078 notes, each with its time, pitch, level, side and a sum of its audio calls; the vibrations, the screen lock, and the frames of the canvas (how many, when, size, still or live, a sum of what is drawn). Six moods, six scenes, three seeds, the four cards, the pan, a tab in the background, a phone call, on and off fast. The record is of `67dcc9d`, two times equal. Nine planted faults, all found. 20 s more.
+- **`lib/` again**, with `take.py`, at `f3472af`: `core.js`, `sheet.js`, `slider.js` are newer; the look, the cases and the runs are equal.
+- **The loose type check** is a part of `npm test` (`test/types.test.mjs`, `tsconfig.check.json`, new package for development: `typescript` 7.1.2, not shipped, because the check needs it). 24 errors in the app, all repaired with no change of behaviour, none silenced; the 25th was in `lib/` and went with the new copy.
+- **`engines/`**, new: small modules that rdr can take too. `random` is a copy from the toolkit with its lock (`f3472af`); the melody has the same numbers. `test/engines.test.mjs` holds each file to the lock or to its source, runs the interface tests, and follows each file that the page loads from `index.html` to the list of `tools/build.mjs` (the site and the APK).
+- `pitch` out of `engine/pan.js`: `hz(midi)`.
+- `haptics` out of `engine/haptic.js`: `buzz(pattern, gap?)`. The patterns and the three levels stay in esc: no other app has levels.
+- `wake-lock` out of `engine/main.js`: `awake(on, plugin?)`, and a native file that calls the app's own plugin (`EscScreen`). It hears the page come back into view itself. **Two differences, both repairs:** a pause before the browser has given the lock now gives it back (before, the screen stayed on), and the page shows "playing" without a wait for the lock (some ms).
+- `sound-start` out of `engine/main.js`: `openSound(hint)` gives `{ ctx, wake, sleep }`. The chain of the sound stays in `engine/pan.js`. When the browser refuses to wake the sound, a press of play still does nothing, but without an error in the console. A browser that has only the old name of Safari gets the sound too.
+- `clock` out of `engine/main.js`: `clock(ctx, { ahead, every }, tick)` gives windows of audio time; esc puts the steps of the breath's cycle into them. New against the plan: `fill()`, the next window at once, for the first notes after a touch; and `start(at)` while it runs moves the next window, for a new breath pattern. **A repair:** two presses of play before the browser has woken the sound started two timers, and one of them never stopped; there is one now.
+- `stage` out of `engine/visual.js`: `stage(canvas, { draw, scale?, fps?, box? })` gives `{ start, stop, poke, size }`. The scenes, the fade of the colours and the change of the window stay in esc.
+- **The second app, as a proof** (`docs/plans/esc-1/rdr.mjs`): it puts the six into a throwaway clone of rdr (`a0b1fd7`), and rdr's own proof runs on it: 249 screens and all but one of 96 cases are equal, each sum of audio calls too. The one: the screen lock is asked for again when the page comes back, which rdr does not do today.
+- **Cost**, processor six times slower, old beside new in turns: a tick 0.46 ms and 0.44 ms, a frame 5.44 ms and 5.49 ms (mean; `docs/archive/2026-12-24-esc-1/`).
+- **A fresh agent** that had not built it tried to break it, old beside new: late timers, a call, fast presses, a slow or refused start of the sound, no vibration, no screen lock, low motion, turns of the phone, old pages with new files. Notes, vibrations and frames equal. It found two things, both repaired: after the browser's Back the fill of a slider stayed away from its thumb (the newer `lib/` looks at fewer parts; esc now asks for it on `pageshow`), and the native screen lock could keep the browser's lock when the plugin refused. Two contracts say more now: a stage needs a size from CSS, and an app does not wait for a lock.
+- Found, not changed: after Back the thumb of the pace shows the old value and the pace itself is the standard one. It is so in the live version too.
+- **The map** of esc's own parts for the next session: `docs/plans/esc-1/map.md`.
+- **For Pedro's yes**, because a worker does not change the gate: in `.agent/gate.toml`, `"engines/**", "lib/**"` in `force`, and `typecheck = "npx --no-install tsc -p tsconfig.check.json"` under `[unit]`. Without them the checks still run: a file in no list starts all of them, and `npm test` has the type check.
+- Ruling: `npm test` is red without `npm ci`, but for the deploy of the site, which installs no package; there the type check says that it is left out, because the check `gate` ran it before the merge. Cost if wrong: a type error on `main` that no test names.
+- Ruling: the vibration engine has no `level` (only esc has levels) and has a `gap` (rdr and 4rk4d3 have one). Cost if wrong: one argument that can be left out.
+- Ruling: the stage has no fixed width in whole pixels and no `toLogical`, which only 4rk4d3 needs. Cost if wrong: one option more when 4rk4d3 comes; esc and rdr do not change.
+- Ruling: `tools/lib.mjs` stays, though `take.py` does its work now: a worker does not delete it. Cost if wrong: 16 lines.
+
 ## 2026-12-23 · the record brought up to date (restructure row CL, no app change)
 
 Model: in the commit trailer. A worker session of the restructure run, no agents. No row: the run's direct instruction. No file that the app ships was changed, and a merge of this starts no deploy.

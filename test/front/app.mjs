@@ -42,13 +42,13 @@ export const browser = () => chromium.launch({ args: ARGS }).catch(e => {
 });
 
 // The app on one screen, ready, at time 1 s. low: reduced motion. saved: the settings in the storage. media: other wishes of the person.
-export async function open(b, url, screen, { saved, low, media, names = {} } = {}) {
+export async function open(b, url, screen, { saved, low, media, script, names = {} } = {}) {
   const context = await b.newContext({ ...SCREENS[screen], reducedMotion: low ? 'reduce' : 'no-preference', serviceWorkers: 'block', ...media }), page = await context.newPage();
   const cdp = await context.newCDPSession(page), touch = !!SCREENS[screen].hasTouch, at = { x: 0, y: 0 };
   await cdp.send('Animation.enable'); await cdp.send('Animation.setPlaybackRate', { playbackRate: 0 });
   await page.addInitScript(`window.__names = ${JSON.stringify(names)};`);
   if (saved) await page.addInitScript(`if (!localStorage.getItem('esc')) localStorage.setItem('esc', '${JSON.stringify(saved)}');`);
-  await page.addInitScript(STILL);
+  await page.addInitScript(STILL); if (script) await page.addInitScript(script);
   // The thumb of a range is in the browser's own tree. The page cannot see its transition and still.js cannot move it, so it is moved here.
   const thumbs = new Map(), moving = new Map(), extra = [];
   cdp.on('Animation.animationStarted', ({ animation: { id, name, source: x } }) => { const where = thumbs.get(x.backendNodeId); if (!where) return;

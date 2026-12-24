@@ -1,0 +1,25 @@
+# The parts of esc that are its own: a map for the next session
+
+2026-12-24, row ESC-1. A map only: nothing here is moved. File and line are of the commit that brings this file. "Library" is `ui/lib/` of `apcanario/toolkit` at `f3472af`.
+
+| Part | Where: script | Where: markup and look | Behaviour (could go to the library) | Look, sound and data (stay in esc) | The library has |
+|---|---|---|---|---|---|
+| **Pan** | `engine/main.js:120` `buildPan`, `:132` press, `:140` `flash`, `:153` `pulse` | `index.html:22`; `style.css:43`, `:49`, `:69` | where the fields stand; a press hits at once (`pointerdown`), strength 0.8; a note of the app lights its field too | glass, the line ring (700 ms), the light (1.4 s), the note, the vibration | `instruments/handpan.js`, made from this pan. More than esc has: a slide between fields, keys, names |
+| **Slide view** | `engine/main.js:128` nine bands, `:133` to `:138` | `index.html:23`; `style.css:55`, `:70` | a finger that crosses into a band hits it, one time for each entry, strength 0.75, each finger on its own; low note at the foot, 1.5 times as high | the bands, the switch between pan and slide (`body[data-layout]`) | the slide of `handpan.js`; **not the layout of bands** |
+| **Breath ring** | `engine/main.js:175` `guide`, `:192` `startNeed`, `:199` `stopNeed`, `:282` `endSession`; the maths `engine/breath.js` | `index.html:25`; `style.css:93` to `:109` | a size from 0 to 1 and a word from a clock that the app gives; the word changes with the phase; the time left; rest, run, done; a tap stops it; a frame that fails stops nothing | the words, the four cards, 5 and 10 minutes, the vibration of a phase, the glass | nothing |
+| **Halo** (the small breath sign round the pan) | `engine/main.js:161` `breathe` | `index.html:21`; `style.css:46` to `:48` | a class `in` or `out` at the start of a phase, by a timer from the audio time | 4 s and 6 s are written in the CSS, for Settle alone | nothing |
+| **Need cards** | `engine/main.js:336`; `engine/breath.js` `NEEDS` | `index.html:24`; `front/parts.css:83`, `style.css:91` | a tap starts one | all of it | `card` is a contract with no code; enough |
+| **Scenes** | `engine/visual.js:26` `Visual`: `run`, `colours`, `draw`; `engine/scenes/*.js` (391 lines); `engine/main.js:211` `now`, `:217` `look` | `index.html:15`; `style.css:74` | shown and live; the fade between colours (2.5 s); a scene that fails is dropped; the budget of 4,000 lines and 80 gradients | each scene, the bokeh, the colours, "size" at 40 % outside Breathe | the engine `stage` has the frames and the size. `instruments/frames.js` is another loop, for the drawing of an instrument |
+| **Hidden controls** | `engine/main.js:224` `arm`, `:228` `see`, `:359` to `:365` | `index.html:17` (the eye); `style.css:77`, `:117` to `:119` | a tap brings them back and does nothing else; a tap on a free place hides them; 5 s after the last touch they go; not while the sheet is open | what hides, the fade of 0.32 s | nothing |
+| **Play button** | `engine/main.js:356`, `:147` `ring` | `index.html:30`; `front/parts.css:44`, `:73` | on and off | the triangle that becomes two bars, the ring of light | `button.js` turns `aria-pressed`; esc has no `aria-pressed` here |
+| **Swatches** | `engine/main.js:237`, `:239` | `front/parts.css:116` | none of its own | the gradients, the ring of colours for "Mood" | `choice.js`, in use |
+| **More** | `engine/main.js:250` to `:261` | `index.html`, `#more`; `front/parts.css:123` | opens at once, closes after a fold of 0.2 s, scrolls to its row | the fold | `disclosure.js` can wait for a fold now (`e.detail.until`). It could not on 23 December, and that was one of the reasons to drop it |
+| **Slider with tenths** | `engine/main.js:347` `bind` | `front/parts.css`, `.slider` | one short vibration for each tenth that is crossed; a glow while it is held | the glow, the words | `slider.js`, in use; not the tenths |
+| **Page parts** | `engine/main.js:292` `render` (title, scale line, colours), `:159` `sweep`, `:146` `fx`, `:368` press and release | `index.html:17` to `:31`; `style.css` | a press that sinks and springs back, also when the finger leaves | the title in two faces, the sweep of light (0.4 s) | the press is a rule of CSS in each look |
+
+## What the next session must know
+1. **Pan:** the handpan of the library slides between fields and answers to keys. esc does not, so taking it changes what a finger does: a decision for Pedro. It repairs a fault that `test/front/cases.mjs` names: a key on a tone field makes no sound.
+2. **Two loops of frames** exist now: `stage` (a canvas) and `frames.js` (the drawing of an instrument). They do not share code. Two is right as long as one is for a full canvas and the other sleeps with its part.
+3. **Breath ring:** the guide has its own `requestAnimationFrame` (`engine/main.js:189`). It has no canvas, so it did not become a stage.
+4. **Hidden controls:** a keyboard does not get out of See (`test/front/cases.mjs`, "see: a keyboard gets out"). A part of the library would have to repair it.
+5. **The proof is there for all of it**: `npm run front`, now with the long runs.

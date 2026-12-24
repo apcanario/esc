@@ -5,11 +5,8 @@
 // a melody that answers it off the beat (melodyCell), and the two hands together (ding with a tone, two tones, rolls).
 // opts.breath names the breath pattern (engine/breath.js). Loudness follows its "size"; in a hold only a ding at its start sounds.
 import { size, cycle, marks, curve, DEFAULT } from './breath.js';
-export function rng(seed) {
-  let a = seed >>> 0;
-  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
+import { rng as row } from '../engines/random.js';
+export const rng = seed => row(seed).next; // the melody takes its numbers from a function
 // Loudness follows the breath clock: x = place in the cycle, 0..1.
 const shape = id => { const c = cycle(id); return x => size(id, x * c); };
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -114,7 +111,7 @@ function realize(base, o, idx = 0, before = []) {
   const jit = (q, s) => (s ? Math.max(base.mark[s - 1] === 'play' ? -1 : 0, (s % 2 ? o.swing : 0) - 0.004 + 0.014 * q.j) : 0), // never early into a hold
     strumOf = q => strum * (1 + 0.2 * (q.j - 0.5));
   let prev = null, leap = 0, i = -1;
-  for (const q of [...base.bass.map(b => ({ ...b, bass: true })), ...base.slots].sort((a, b) => a.s - b.s || !!b.bass - !!a.bass)) {
+  for (const q of [...base.bass.map(b => ({ ...b, bass: true })), ...base.slots].sort((a, b) => a.s - b.s || Number(!!b.bass) - Number(!!a.bass))) {
     const s = q.s, z = loud(s / steps), off = jit(q, s);
     if (q.bass) { // the left hand
       const roots = [0, 1, 2].filter(p => free(p, s, off)), inChord = roots.filter(p => chord.has(p)), from = inChord.length ? inChord : roots;
@@ -174,7 +171,7 @@ function realize(base, o, idx = 0, before = []) {
   }
   for (const g of base.taps) ev.push({ s: g.s, n: -2, v: g.v, off: 0, decay: 0.55 });
   base.mark.forEach((m, s) => { if (m === 'ding' && !ev.some(e => e.s === s)) ev.push({ s, n: -1, v: 0.5, off: 0, decay: 1.0 }); }); // the start of a hold
-  return ev.sort((a, b) => a.s - b.s || (b.n === -1) - (a.n === -1) || a.off - b.off);
+  return ev.sort((a, b) => a.s - b.s || Number(b.n === -1) - Number(a.n === -1) || a.off - b.off);
 }
 
 // One cycle from a new base. opts.cycleIdx chooses the cycle of the phrase (0 = A).

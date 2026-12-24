@@ -2,6 +2,7 @@
 // (the three partials that a handpan tone field is tuned to). A strike is: a dull thump of the hand, a short metallic
 // twang 10 ms later, then the tuned tones with a long tail.
 // Scales: ding (low centre note) + 8 tone fields, as MIDI numbers. Sources: docs/scales.md.
+import { hz } from '../engines/pitch.js';
 export const SCALES = {
   'D Kurd':      { ding: 50, notes: [57, 58, 60, 62, 64, 65, 67, 69], kind: 'natural minor' },
   'D Celtic':    { ding: 50, notes: [57, 60, 62, 64, 65, 67, 69, 72], kind: 'minor, six notes' },
@@ -10,7 +11,6 @@ export const SCALES = {
   'D Akebono':   { ding: 50, notes: [57, 58, 62, 64, 65, 69, 70, 74], kind: 'Japanese, five notes' },
   'F Low Pygmy': { ding: 53, notes: [55, 56, 60, 63, 65, 67, 68, 72], kind: 'five notes' },
 };
-export const hz = m => 440 * 2 ** ((m - 69) / 12);
 export const NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 
 const noiseCache = new WeakMap();
@@ -76,13 +76,13 @@ export function strike(ctx, out, midi, t, vel = 0.7, { ding = false, bright = 1,
   // Partial levels and decays follow a measured real note (audio/pan/c-sharp-3.mp3): strong fifth-above
   // and double octave, which also carry the note on a phone speaker; a short low body tone on the ding.
   // Tail: the two body tones drop fast at first (to 0.38 in 0.3 s) and then ring out slowly, as struck steel does.
-  const parts = [
+  const parts = /** @type {[number, number, number, boolean?][]} */ ([
     [1, 1, ding ? 9 : 6.5, true],
     [1.0025, 0.28, ding ? 7.5 : 5.2, true],        // slow beat = shimmer
     [2, (ding ? 0.5 : 0.42) * bright * (0.6 + 0.4 * v), ding ? 5 : 3.6],
     [3, 0.42 * bright * (0.5 + 0.5 * v) * high, 3.0],
     [4, 0.2 * bright * v * high, 3.6],
-  ];
+  ]);
   if (ding) parts.push([0.55, 0.3, 0.7]);
   let end = 0; const oscs = [];
   for (const [ratio, amp, raw, body] of parts) {
