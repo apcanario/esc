@@ -12,7 +12,7 @@
       "does": "Makes one AudioContext with this latencyHint. Call it one time, in the event of a touch. Gives null where the browser has no audio.",
       "gives": {
         "ctx": "the AudioContext: the app builds its own chain on it",
-        "wake": "wake() starts or resumes the sound; a promise of true when the browser did it, false when it refused",
+        "wake": "wake() starts or resumes the sound; a promise of true when the browser did it, false when it refused; it does not end while the browser waits for a touch",
         "sleep": "sleep() stops the audio clock and the work of the phone; a promise of true when the browser did it"
       }
     }

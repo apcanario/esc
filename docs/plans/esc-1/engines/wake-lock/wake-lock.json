@@ -11,7 +11,7 @@
     "awake": {
       "params": ["on", "plugin?"],
       "does": "true: asks for the lock, and asks again each time the page comes back into view. false: gives it back. plugin is { name, method }, the Capacitor plugin of the app that takes { on }; only wake-lock-native.js uses it, and without a bridge that file does what the web file does.",
-      "gives": "a promise of true when the screen stays on; false after off, and where the phone or the browser refuses"
+      "gives": "a promise of true when the screen stays on; false after off, and where the phone or the browser refuses. While they do not answer it does not end: do not make the screen wait for it"
     }
   },
   "never": [

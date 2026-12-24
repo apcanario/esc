@@ -40,7 +40,7 @@ each(import.meta.url, ({ test, load }) => {
   });
   test('a canvas that is not shown has one pixel and a box of 0', async t => {
     const s = screen({ width: 0, height: 0 }), { stage } = await load(t, s.browser), got = stage(s.canvas, { draw() {} }).size();
-    assert.equal(got.w, 0); assert.deepEqual([s.canvas.width, s.canvas.height], [1, 1]);
+    assert.equal(got.w, 0); assert.equal(got.k, 1); assert.deepEqual([s.canvas.width, s.canvas.height], [1, 1]);
   });
   test('an error of one frame does not end the loop', async t => {
     const s = screen(), { stage } = await load(t, s.browser); let n = 0;

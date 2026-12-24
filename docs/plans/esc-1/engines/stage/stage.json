@@ -9,12 +9,12 @@
   "exports": {
     "stage": {
       "params": ["canvas", "how"],
-      "does": "Binds a canvas. how is { draw(g, t, still), scale?, fps?, box? }: draw makes one frame, scale is a share of the screen's pixels, fps the most frames in a second, box() gives [width, height] in CSS pixels when it is not that of the canvas. Nothing is drawn before start or poke. Gives null where there is no canvas to draw on.",
+      "does": "Binds a canvas. how is { draw(g, t, still), scale?, fps?, box? }: draw makes one frame, scale is a share of the screen's pixels, fps the most frames in a second, box() gives [width, height] in CSS pixels when it is not that of the canvas. With no box the canvas needs a width and a height from CSS: without them it takes its size from its own pixels and grows with each frame. Nothing is drawn before start or poke. Gives null where there is no canvas to draw on.",
       "gives": {
         "start": "start() draws frame after frame. A second start adds no second loop",
         "stop": "stop() ends it. A frame that was already asked for still comes, with still true",
         "poke": "poke() asks for one frame: after a change while it stands. A frame sooner after the last one than fps allows is left out",
-        "size": "size() fits the canvas to its box and gives { w, h, k }: the box in CSS pixels, and the pixels of the canvas for each. Call it first in draw. A new size clears the canvas"
+        "size": "size() fits the canvas to its box and gives { w, h, k }: the box in CSS pixels, and the pixels of the canvas for each. A canvas that is not shown gives w and h 0: draw nothing then. Call it first in draw. A new size clears the canvas"
       }
     }
   },

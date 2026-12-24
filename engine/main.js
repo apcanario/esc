@@ -10,7 +10,7 @@ import { Visual, sceneFor, NOTES } from './visual.js';
 import '../lib/choice.js';
 import '../lib/sheet.js';
 import '../lib/slider.js';
-import { mount, set } from '../lib/core.js';
+import { mount, set, sync } from '../lib/core.js';
 import { clock } from '../engines/clock.js';
 import { openSound } from '../engines/sound-start.js';
 import { awake } from '../engines/wake-lock-native.js';
@@ -369,6 +369,7 @@ function init() {
   addEventListener('pointerdown', e => { const b = over(e).closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
   for (const ev of /** @type {const} */ (['pointerup', 'pointercancel'])) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); $$('.slider.held').forEach(x => x.classList.remove('held')); }, true);
   try { vis = new Visual($('#scene'), look); } catch { /* no canvas: the sound goes on */ }
+  addEventListener('pageshow', () => sync($('#sheet'))); // Back: the browser puts old values into the sliders after this script
   render(); mount(); ready = true;
   console.log('release: page ready'); // the first screen is drawn (scripts/release/smoke.sh reads it)
   void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade

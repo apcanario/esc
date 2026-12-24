@@ -9,7 +9,7 @@
 /**
  * @param {HTMLCanvasElement} canvas
  * @param {{ draw: (g: CanvasRenderingContext2D, t: number, still: boolean) => void, scale?: number, fps?: number, box?: () => [number, number] }} how
- *   draw: one frame, at t ms of the page; `still` when no other comes by itself. scale: a share of the screen's pixels, 1 when it is not given. fps: at most so many frames in a second; none: each frame of the screen. box: the size in CSS pixels; none: that of the canvas on the page
+ *   draw: one frame, at t ms of the page; `still` when no other comes by itself. scale: a share of the screen's pixels, 1 when it is not given. fps: at most so many frames in a second; none: each frame of the screen. box: the size in CSS pixels; none: that of the canvas on the page, which then needs a size from CSS
  * @returns {Stage | null} null where there is no canvas to draw on
  */
 export function stage(canvas, { draw, scale = 1, fps = 0, box = () => [canvas.clientWidth, canvas.clientHeight] }) {
@@ -29,7 +29,7 @@ export function stage(canvas, { draw, scale = 1, fps = 0, box = () => [canvas.cl
     size() {
       const [w, h] = box(), k = (globalThis.devicePixelRatio || 1) * scale, W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k));
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } // a new size clears the canvas and its settings
-      return { w, h, k: W / w };
+      return { w, h, k: W / (w || 1) };
     },
   };
 }

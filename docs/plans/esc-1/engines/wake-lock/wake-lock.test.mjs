@@ -47,6 +47,12 @@ each(import.meta.url, ({ test, load, native }) => {
     assert.deepEqual(said, native ? [['AppScreen', 'keepOn', { on: true }], ['AppScreen', 'keepOn', { on: false }]] : []);
     assert.deepEqual(b.log, native ? [] : ['screen', 'off 1']);
   });
+  test('a plugin that refuses on and takes off: nothing is held after off, in each order of the answers', async t => {
+    for (const late of [false, true]) { const b = browser(), refuse = []; 
+      const { awake } = await web(t, b, { nativePromise: (n, m, { on }) => (!on ? Promise.resolve() : new Promise((_, no) => { refuse.push(() => no(new Error('no'))); })) });
+      const on = awake(true, PLUGIN); if (!late) { refuse.forEach(f => f()); await on; } await awake(false, PLUGIN); refuse.forEach(f => f()); await on; await soon();
+      assert.ok(b.locks.every(l => l.released)); assert.equal(await on, !late); }
+  });
   test('a phone app with no such plugin, or an app that names none: as in the browser', async t => {
     for (const [plugin, Capacitor] of [[PLUGIN, { nativePromise: async () => { throw new Error('no plugin'); } }], [undefined, { nativePromise: async () => {} }], [PLUGIN, {}]]) {
       const b = browser(), { awake } = await web(t, b, Capacitor);
