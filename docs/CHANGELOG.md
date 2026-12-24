@@ -23,6 +23,8 @@ Model: in the commit trailer. A worker session of the restructure run, by the co
 - `style.css` gives the layout of the library its own `--pan`, `--x` and `--y`, so that the pan fills its stage as before (the layout keeps room for a tile of the toolkit's board). A page from a cache that is older than the part keeps the old places of its fields.
 - Not verified: a phone; a screen reader.
 
+- **`.agent/gate.toml`, allowed by Pedro** (through the conductor): `"engines/**"`, `"lib/**"`, `"docs/plans/esc-2/lib/**"` and `"tsconfig.check.json"` in `force`, and `typecheck = "npx --no-install tsc -p tsconfig.check.json"` under `[unit]`. Nothing else in that file. The check `guard` is red for it until the conductor sets its label.
+
 ## 2026-12-24 · esc on the shared library (restructure row ESC-2)
 
 Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. One commit for each point, so that one can be taken back alone.
