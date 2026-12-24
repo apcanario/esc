@@ -17,7 +17,7 @@
     { "name": "controls over a place to read, away after five seconds", "good": true, "markup": "hidden-controls.html", "why": "one mode that the person chose; a touch brings all back" },
     { "name": "a form whose fields go away", "good": false, "markup": "hidden-controls.bad-form.html", "why": "a person who writes needs the fields: nothing here is looked at" }
   ],
-  "access": ["the mode is a choice of the person, never the state at the start", "while the controls are away they take no touch and no focus: the look must do that with visibility, not with opacity alone", "a person who wants less motion gets a fade and no move"],
+  "access": ["the mode is a choice of the person, never the state at the start", "a person with a keyboard gets out as one with a finger: a key brings the controls back, and the focus is where it was", "while the controls are away they take no touch and no focus: the look must do that with visibility, not with opacity alone", "a person who wants less motion gets a fade and no move"],
   "limits": ["esc alone has it: the entry rule of a standard part asks for two apps", "a finger that stays on a control for longer than the seconds: the controls go under it"],
   "related": ["disclosure", "sheet", "toast", "scenes"],
   "status": { "state": "trial", "since": "esc restructure row ESC-2, 2026-12-24: not in the toolkit yet", "reviewed": null }

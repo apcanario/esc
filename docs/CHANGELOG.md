@@ -4,6 +4,7 @@
 - With a keyboard, the arrow keys move in each row of choices, and Tab goes from row to row.
 - A screen reader says which mood, mode and setting is chosen.
 - With a keyboard, the focus stays in the open settings.
+- With a keyboard, a key brings the controls back in See, and the focus is on the eye again. Before, no key did.
 - A screen reader says the word of each slider ("present", "unhurried"), not a bare number.
 
 ## 2026-12-24 · esc on the shared library (restructure row ESC-2)
@@ -26,7 +27,8 @@ Model: in the commit trailer. A worker session of the restructure run. No row of
 
 - **`button` of the library**, with the lock (`take.py button choice sheet slider --into lib`, toolkit `10a9068`; the other files did not change): the eye is one, and the library turns its `aria-pressed` and says `partchange`. **The play button stays out as a part of its own:** its two states are `aria-pressed` of this same `button`, and esc cannot write that without a new word for a screen reader ("pressed"); it is marked `data-part="button"` and waits for Pedro's yes.
 
-- **Eleven more planted faults** (`test/front/plants.mjs`), all found: in each of the five parts, in the script and in the layout. Three of my first plants were not found, because they aimed at a case that does not go that way; the plants were wrong, not the proof.
+- **A repair: a keyboard gets out of See.** Before, Enter on the eye took the controls and the focus away, and no key brought them back (`test/front/cases.mjs`, "see: a keyboard gets out", marked as a fault). The part `hidden-controls` repairs it: a key brings the controls back, the focus goes back to the control that had it, and Enter, Space, Escape and Tab do nothing else then; a key while the controls show counts the five seconds again; a key with Control, Alt or Meta is left alone. The block of that case in `test/front/record/behaviour.txt` is the new answer of the app (made from the working tree, two times equal, that block alone), the word `fault` is gone from the case, and one new case shows the whole way: a key, the wait of five seconds, Enter on the eye. A finger feels no difference. This is the one difference of the row that a person can notice.
+- **Eleven more planted faults** (`test/front/plants.mjs`), all found, and a twelfth for the keys of See: in each of the five parts, in the script and in the layout. Three of my first plants were not found, because they aimed at a case that does not go that way; the plants were wrong, not the proof.
 
 ## 2026-12-24 · seven engines come out of esc (restructure row ESC-1)
 

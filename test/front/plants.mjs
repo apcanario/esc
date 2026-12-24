@@ -39,6 +39,7 @@ export const PLANTS = [
   { name: 'the page of the site starts from the root of the host', files: { 'index.html': t => t.replace('src="engine', 'src="/engine') }, feel: ['mode:'], breaks: true },
   { name: 'an error at the start', files: main(' ready = true;', " ready = true; setTimeout(() => { console.error('x'); }, 5);"), feel: ['mode:'] },
   // the parts that came out of esc (lib/, made in docs/plans/esc-2/lib/)
+  { name: 'a key does not bring the hidden controls back', files: { 'lib/hidden-controls.js': t => t.replace("hidden(part) && ask(part, false, 'key')", 'false') }, feel: ['see: a keyboard'] },
   { name: 'the controls go after six seconds and not after five', files: { 'lib/hidden-controls.js': t => t.replace('seconds * 1000', 'seconds * 1200') }, feel: ['see: the eye'] },
   { name: 'a tap on the pan sends the controls away', files: { 'lib/hidden-controls.js': t => t.replace(', [data-keep]', '') }, feel: ['see: a tap on the sheet'] },
   { name: 'a slider says a tenth one value late', files: { 'lib/slider-ticks.js': t => t.replace('(range.value - min) * n', '(range.value - min - 1) * n') }, feel: ['slider: a drag from'] },

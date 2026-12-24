@@ -355,7 +355,6 @@
     moves #halo visibility 0ms after 320ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #pan opacity 320ms ease · #pan visibility 0ms after 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
 
 ## see: a keyboard gets out (desk, mouse)
-TODAY: FAULT: after Enter on the eye the controls and the focus are gone: no key brings them back
 - focus #eye
     focus: nothing -> #eye (ring)
 - key Enter
@@ -365,9 +364,45 @@ TODAY: FAULT: after Enter on the eye the controls and the focus are gone: no key
     told: See pressed: false -> true
     moves #eye::after opacity 260ms ease · #eye::before opacity 260ms ease · #halo visibility 0ms after 320ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #pan opacity 320ms ease · #pan visibility 0ms after 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
 - key Escape
+    see: true/true -> true/false
+    focus: nothing -> #eye (ring)
+    moves #moods opacity 320ms ease · #pan opacity 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #title opacity 320ms ease · body/1/0 opacity 320ms ease · body/1/5 opacity 320ms ease
 - key Tab
+    focus: #eye (ring) -> #ding (ring)
 - key Enter
 - key Space
+
+## see: a key brings the controls back, Enter on the eye leaves See (desk, mouse)
+- focus #eye
+    focus: nothing -> #eye (ring)
+- key Enter
+    vibrates 12
+    see: false/false -> true/true
+    focus: #eye (ring) -> nothing
+    told: See pressed: false -> true
+    moves #eye::after opacity 260ms ease · #eye::before opacity 260ms ease · #halo visibility 0ms after 320ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #pan opacity 320ms ease · #pan visibility 0ms after 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
+- key a
+    see: true/true -> true/false
+    focus: nothing -> #eye (ring)
+    moves #moods opacity 320ms ease · #pan opacity 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #title opacity 320ms ease · body/1/0 opacity 320ms ease · body/1/5 opacity 320ms ease
+- wait 5.1 s
+    see: true/false -> true/true
+    moves #halo visibility 0ms after 320ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #pan opacity 320ms ease · #pan visibility 0ms after 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
+- key Enter
+    see: true/true -> true/false
+    moves #moods opacity 172.00000000000003ms ease · #pan opacity 172.00000000000003ms ease · #scene opacity 172.00000000000003ms ease · #sub opacity 172.00000000000003ms ease · #title opacity 172.00000000000003ms ease · body/1/0 opacity 172.00000000000003ms ease · body/1/5 opacity 172.00000000000003ms ease
+- key Enter
+    vibrates 8
+    see: true/false -> false/false
+    told: See pressed: true -> false
+    moves #eye::after opacity 260ms ease · #eye::before opacity 260ms ease
+- key Shift
+- key Enter
+    vibrates 12
+    see: false/false -> true/true
+    focus: #eye (ring) -> nothing
+    told: See pressed: false -> true
+    moves #eye::after opacity 260ms ease · #eye::before opacity 260ms ease · #halo visibility 0ms after 320ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #pan opacity 320ms ease · #pan visibility 0ms after 320ms ease · #scene opacity 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
 
 ## see: a tap on the sheet and on its scrim keeps the controls
 - tap #eye
