@@ -11,6 +11,7 @@ import '../lib/choice.js';
 import '../lib/sheet.js';
 import '../lib/slider.js';
 import { mount, set } from '../lib/core.js';
+import { clock } from '../engines/clock.js';
 import { openSound } from '../engines/sound-start.js';
 import { awake } from '../engines/wake-lock-native.js';
 
@@ -22,12 +23,12 @@ const over = e => /** @type {Element} */ (e.target);
 const C = load(); setLevel(C.haptics);
 const S = { breath: B.DEFAULT, mood: 'calm', mode: 'listen', layout: 'circle', rate: 0.3, playing: false, amb: new Set(['waves', 'rain']),
   need: null, done: false, held: 0, see: false, hush: false }; // see: See is on; hush: in See, the controls are hidden
-let sound, ctx, bus, panGain, amb, stream, timer, step = 0, cycleT = 0, events = [], ready = false, shownMood, cur; // cur: the mood of the running cycle
+let sound, ctx, bus, panGain, amb, stream, beat, step = 0, cycleT = 0, events = [], ready = false, shownMood, cur; // cur: the mood of the running cycle
 let origin = 0, sess0 = 0, sleepFade = false; // where the current pattern's cycles start; where the Breathe session started; Sleep's fade begun
 let notes = [], vis, lastT = 0, hideT = 0; // the scenes' recent notes (at most 24), the canvas loop, the frame time, the See auto-hide
 let play0 = 0, stopAt = 0, fading = false; // End setting: where play started, where the sound stops (0 = never), fade begun
 const FADE = 20; // seconds of the End fade (SPEC §5)
-const AHEAD = 0.6; // seconds of notes scheduled ahead of the clock, so a late timer does not reach the sound (SPEC §14)
+const AHEAD = 0.6, EVERY = 0.06; // seconds of notes scheduled ahead of the clock, so a late timer does not reach the sound (SPEC §14); the clock looks each 60 ms
 const running = () => S.mode === 'breathe' && S.need && !S.done; // a Breathe card is running
 const sessEnd = () => sess0 + B.NEEDS[S.need].min * 60;
 // The mood as the melody engine reads it: its formula's fields beside its own, the steps of this breath pattern, the scale's notes.
@@ -40,7 +41,7 @@ const midiOf = n => (n === -1 ? scale().ding : scale().notes[n]);
 function boot() {
   sound = openSound('playback'); ctx = sound.ctx; bus = makeBus(ctx);
   panGain = ctx.createGain(); panGain.connect(bus.input);
-  amb = new Ambient(ctx, bus.master); amb.level(C.bg, 0); stream = new Stream(Date.now(), mood());
+  amb = new Ambient(ctx, bus.master); amb.level(C.bg, 0); stream = new Stream(Date.now(), mood()); beat = clock(ctx, { ahead: AHEAD, every: EVERY }, tick);
   amb.load().then(found => { document.body.dataset.files = found.join(' '); applyAmb(0.5); });
 }
 function applyMood(sec = 3) {
@@ -57,12 +58,13 @@ function hit(n, t, v, decay = 1) {
   setTimeout(() => flash(n), Math.max(0, (t - ctx.currentTime) * 1000));
   notes.push({ n, t, v }); if (notes.length > NOTES) notes.shift();
 }
-function tick() {
+// The next window of the clock (engines/clock.js): the steps of the breath's cycle that fall before `to`.
+function tick(from, to) {
   const cyc = B.cycle(S.breath);
   for (;;) {
     // The mood is read once for each cycle: a new speed from the slider starts at the next cycle line, never inside a bar.
     if (step === 0 || !cur) { cur = mood(); stream.set(cur); }
-    const dur = cyc / cur.steps, t = cycleT + step * dur; if (t >= ctx.currentTime + AHEAD) break;
+    const dur = cyc / cur.steps, t = cycleT + step * dur; if (t >= to) break;
     if (step === 0) { events = S.mode !== 'play' ? stream.nextCycle(S.rate) : []; breathe(cycleT); }
     // Fast steps ring shorter, so 16th notes stay clear and the 16 voices are not used up (SPEC §15).
     const tight = Math.max(0.6, Math.min(1.15, Math.sqrt(dur / 0.21))) * (cur.formula.decayScale ?? 1);
@@ -91,7 +93,7 @@ function plan() {
 // plugin (android/.../ScreenPlugin.java). Where neither exists, the screen may dim; nothing breaks.
 const SCREEN = { name: 'EscScreen', method: 'keepOn' };
 // Start the clock's cycles again from now (a new pattern, or a new Breathe session): the guide begins with the first phase.
-function restart() { step = 0; cycleT = origin = ctx.currentTime + 0.15; tick(); }
+function restart() { step = 0; cycleT = origin = ctx.currentTime + 0.15; beat.start(cycleT); beat.fill(); }
 // routine: the play button applies the Start setting (SPEC §5): sound, or sound + Breathe. See arrives with row V1.
 async function play(routine = false) {
   if (!ctx) boot(); if (!await sound.wake()) return;
@@ -100,12 +102,12 @@ async function play(routine = false) {
   play0 = ctx.currentTime; fading = false; plan();
   if (routine && C.start !== 'sound') S.mode = 'breathe';
   if (routine && C.start === 'see') { S.see = true; S.hush = true; }
-  applyMood(2); timer = setInterval(tick, 60); tick();
+  applyMood(2); beat.start(cycleT); beat.fill();
   awake(true, SCREEN); render();
 }
 function pause() {
   if (running()) S.held = Math.max(0, ctx.currentTime - sess0);
-  S.playing = false; clearInterval(timer); amb.set([], 0.6); stopAt = 0; fading = false; master(0, 0.25);
+  S.playing = false; beat.stop(); amb.set([], 0.6); stopAt = 0; fading = false; master(0, 0.25);
   setTimeout(() => !S.playing && sound.sleep(), 1500); awake(false, SCREEN); render();
 }
 async function touch(n, v = 0.8) { // a note from the pad
@@ -169,20 +171,20 @@ function breathe(t0) { // one cycle of the breath clock from t0: the ambient swe
 // change (it follows the Haptics setting; the words always show). The session end is checked in tick(), so it does not
 // wait for a frame; a guide that fails stops nothing else.
 let raf = 0, lastKey = null;
-const clock = sec => { const s = Math.max(0, Math.ceil(sec)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const left = sec => { const s = Math.max(0, Math.ceil(sec)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function guide() {
   raf = 0;
   try {
-    const ring = $('#gring'), word = $('#gword'), left = $('#gleft'), n = S.need && B.NEEDS[S.need];
+    const ring = $('#gring'), word = $('#gword'), time = $('#gleft'), n = S.need && B.NEEDS[S.need];
     if (!running() || !S.playing || !ctx) { // at rest: the ring rests; paused, the time left holds; at the end, the card's name
       lastKey = null; ring.style.transform = 'scale(.5)'; word.textContent = '';
-      left.textContent = !n ? '' : S.done ? n.name : `${n.name} · ${clock(n.min * 60 - S.held)} left`;
+      time.textContent = !n ? '' : S.done ? n.name : `${n.name} · ${left(n.min * 60 - S.held)} left`;
       return;
     }
     const t = Math.max(0, ctx.currentTime - origin), a = B.at(S.breath, t), key = Math.floor(t / B.cycle(S.breath)) + ':' + a.index;
     ring.style.transform = `scale(${(0.5 + 0.5 * a.size).toFixed(4)})`;
     if (key !== lastKey) { if (lastKey !== null) buzz('phase'); lastKey = key; word.textContent = a.word; }
-    const txt = `${n.name} · ${clock(sessEnd() - ctx.currentTime)} left`; if (left.textContent !== txt) left.textContent = txt;
+    const txt = `${n.name} · ${left(sessEnd() - ctx.currentTime)} left`; if (time.textContent !== txt) time.textContent = txt;
   } catch { return; }
   raf = requestAnimationFrame(guide);
 }

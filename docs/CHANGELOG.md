@@ -18,6 +18,7 @@ Model: in the commit trailer. A worker session of the restructure run. No row of
 - `haptics` out of `engine/haptic.js`: `buzz(pattern, gap?)`. The patterns and the three levels stay in esc: no other app has levels.
 - `wake-lock` out of `engine/main.js`: `awake(on, plugin?)`, and a native file that calls the app's own plugin (`EscScreen`). It hears the page come back into view itself. **Two differences, both repairs:** a pause before the browser has given the lock now gives it back (before, the screen stayed on), and the page shows "playing" without a wait for the lock (some ms).
 - `sound-start` out of `engine/main.js`: `openSound(hint)` gives `{ ctx, wake, sleep }`. The chain of the sound stays in `engine/pan.js`. When the browser refuses to wake the sound, a press of play still does nothing, but without an error in the console. A browser that has only the old name of Safari gets the sound too.
+- `clock` out of `engine/main.js`: `clock(ctx, { ahead, every }, tick)` gives windows of audio time; esc puts the steps of the breath's cycle into them. New against the plan: `fill()`, the next window at once, for the first notes after a touch; and `start(at)` while it runs moves the next window, for a new breath pattern. **A repair:** two presses of play before the browser has woken the sound started two timers, and one of them never stopped; there is one now.
 
 ## 2026-12-23 · the record brought up to date (restructure row CL, no app change)
 
