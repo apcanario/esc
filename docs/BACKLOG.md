@@ -147,17 +147,6 @@ Paste: the names ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_AL
 You see: the four names in the list of repository secrets
 Minutes: 10
 
-### 18-take-hidden-controls-js-from-the-toolkit-with-th · Take hidden-controls.js from the toolkit with the lock (S · waits for toolkit: the two repairs of hidden-controls.js in main (step LIB-SWIPE))
-
-lib/hidden-controls.js is the one file of lib/ that lib/lock.json does not name. The file in the toolkit (81103dd) does not have the two repairs of row ESC-4: the touch that brings the controls back in See presses nothing, and nothing goes away under a finger that is down. When main of the toolkit has them (its step LIB-SWIPE): python3 <toolkit>/ui/take.py hidden-controls --into lib, after a delete of the file here if the call says that it was edited by hand. Then docs/plans/esc-2/lib/ and its two tests in test/lib.test.mjs go, and the texts in README.md, docs/SPEC.md and AGENTS.md that name the exception. In the same step: draws() in engine/main.js can go when noThrow() of the library does the same. It must keep a finger that went away until it lifts, also when it comes back to its start; it must work for a part with data-controlled; and a pan with touch-action: none on its shell must have it there too. The strokes of npm run front say if it can.
-
-**Prepared in row ESC-6 (25 December), not begun.** At 5acf253 the file of the toolkit still has none of the two repairs; noThrow() has a new third argument (side) and still lets a finger go that comes back.
-1. `python3 <toolkit>/ui/take.py hidden-controls --into lib` with the merge commit; the call stops at the file here, so delete lib/hidden-controls.js first. core.js and the other parts come with it. Then `python3 <toolkit>/ui/take.py --check lib`: no line.
-2. Compare: `git diff lib/hidden-controls.js` must keep `fingers`, `lift` and `noClick`, or the same by other names; the cases 'see: the touch', 'see: with a card' and 'see: a finger that stays' say it.
-3. Delete docs/plans/esc-2/lib/hidden-controls.js with its two tests in test/lib.test.mjs, and the exception in AGENTS.md, README.md and docs/SPEC.md. docs/plans/esc-2/check.mjs reads that folder: look at it in the same step.
-4. Take the two calls of draws() out of engine/main.js, then the function, and run `npm run front -- --what strokes` (all 7: 0 lost) and `npm run front -- plant --only 'a stroke,the pan speaks,nobody speaks,a finger that comes back'`. Those four plants name draws(): they need the new place of the repair. If one stroke is lost, draws() stays for that place.
-5. `npm test`, `npm run front`: EQUAL, no record written.
-
 ### 20-choose-three-questions-of-row-esc-6-the-recordin · Choose: three questions of row ESC-6 (the recordings, the light of a note, the memory) (S · needs Pedro)
 
 What a person hears or sees in another way is Pedro's to choose. Measured in the row ESC-6 (docs/CHANGELOG.md, 2026-12-25; the scripts in docs/archive/2026-12-25-esc-6/).
@@ -224,6 +213,17 @@ Section: Carried
 ### 19-the-case-of-the-mouse-wheel-is-red-by-chance-on · The case of the mouse wheel is red by chance on a loaded machine (S · closed 2026-12-25)
 
 Found in row ESC-5. The case 'sheet: the wheel of a mouse' in test/front/cases.mjs waits at most 3 s of real time for the first scroll. With 32 pages at once the app of main (66823ad) missed it 3 times of 126, the app of ESC-5 0 times of 134; one full run of ESC-5 was red with other browsers beside it. It is the test and not the app. The test was not changed in that row.
+
+### 18-take-hidden-controls-js-from-the-toolkit-with-th · Take hidden-controls.js from the toolkit with the lock (S · closed 2026-12-25)
+
+lib/hidden-controls.js is the one file of lib/ that lib/lock.json does not name. The file in the toolkit (81103dd) does not have the two repairs of row ESC-4: the touch that brings the controls back in See presses nothing, and nothing goes away under a finger that is down. When main of the toolkit has them (its step LIB-SWIPE): python3 <toolkit>/ui/take.py hidden-controls --into lib, after a delete of the file here if the call says that it was edited by hand. Then docs/plans/esc-2/lib/ and its two tests in test/lib.test.mjs go, and the texts in README.md, docs/SPEC.md and AGENTS.md that name the exception. In the same step: draws() in engine/main.js can go when noThrow() of the library does the same. It must keep a finger that went away until it lifts, also when it comes back to its start; it must work for a part with data-controlled; and a pan with touch-action: none on its shell must have it there too. The strokes of npm run front say if it can.
+
+**Prepared in row ESC-6 (25 December), not begun.** At 5acf253 the file of the toolkit still has none of the two repairs; noThrow() has a new third argument (side) and still lets a finger go that comes back.
+1. `python3 <toolkit>/ui/take.py hidden-controls --into lib` with the merge commit; the call stops at the file here, so delete lib/hidden-controls.js first. core.js and the other parts come with it. Then `python3 <toolkit>/ui/take.py --check lib`: no line.
+2. Compare: `git diff lib/hidden-controls.js` must keep `fingers`, `lift` and `noClick`, or the same by other names; the cases 'see: the touch', 'see: with a card' and 'see: a finger that stays' say it.
+3. Delete docs/plans/esc-2/lib/hidden-controls.js with its two tests in test/lib.test.mjs, and the exception in AGENTS.md, README.md and docs/SPEC.md. docs/plans/esc-2/check.mjs reads that folder: look at it in the same step.
+4. Take the two calls of draws() out of engine/main.js, then the function, and run `npm run front -- --what strokes` (all 7: 0 lost) and `npm run front -- plant --only 'a stroke,the pan speaks,nobody speaks,a finger that comes back'`. Those four plants name draws(): they need the new place of the repair. If one stroke is lost, draws() stays for that place.
+5. `npm test`, `npm run front`: EQUAL, no record written.
 
 ### 17-choose-the-answers-of-row-esc-4-four-small-quest · Choose the answers of row ESC-4: four small questions (S · closed 2026-12-24)
 

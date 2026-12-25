@@ -137,18 +137,6 @@ async function touch(n, v = 0.8) { // a note from the pad
 }
 
 // ---------- screen ----------
-// A finger that leaves the glass while it still moves is a throw for the browser, and the next tap, on any button, then only ends the throw: no click. So a place where a finger
-// draws takes its moves for itself, from the first 5 px until it lifts, also when it comes back to where it began. noThrow() of lib/core.js does less than esc needs: it lets
-// a finger go that came back, the pan says it for its fields and not for its shell, and the bands not at all when the app draws them (data-controlled).
-function draws(el) {
-  const from = new Map(); // finger -> where it came down; null: it went away from there
-  el.addEventListener('touchstart', e => { for (const t of e.changedTouches) from.set(t.identifier, t); }, { passive: true });
-  for (const end of ['touchend', 'touchcancel']) el.addEventListener(end, e => { for (const t of e.changedTouches) from.delete(t.identifier); }, { passive: true });
-  el.addEventListener('touchmove', e => {
-    for (const t of e.changedTouches) { const at = from.get(t.identifier); if (at && Math.hypot(t.clientX - at.clientX, t.clientY - at.clientY) > 5) from.set(t.identifier, null); }
-    if (e.cancelable && [...e.changedTouches].some(t => !from.get(t.identifier))) e.preventDefault();
-  }, { passive: false });
-}
 function buildPan() {
   const pan = $('#pan');
   // The pan is the handpan of the library (lib/instruments/handpan.js, and its layout handpan.css): low notes at the bottom, left and right in
@@ -157,7 +145,6 @@ function buildPan() {
   // The slide view is a part of the library (lib/instruments/bands.js): nine fields, the high notes at the top. It hears the fingers and says
   // each hit; esc makes the sound, and shows the hit at the time of the sound (data-controlled in index.html, and light() in flash()).
   const slide = $('#slide');
-  draws(pan); draws(slide);
   for (let i = 7; i >= -1; i--) { const d = document.createElement('div'); d.className = 'band'; d.dataset.el = 'field'; d.dataset.value = String(i); slide.append(d); }
   // the user's own touch: sound first, then the vibration (engine notes never vibrate)
   const feel = (n, v) => { touch(n, v); buzz(n === -1 ? 'ding' : 'note', v); };

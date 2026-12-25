@@ -21,6 +21,22 @@
 - A screen reader says "Play" or "Pause" on the play button, for what a tap does.
 - After a quick stroke on the pan or on the slide view, the next tap is heard. Before, it could do nothing.
 - On a slow connection the page is ready for a tap sooner.
+- On a computer, the controls in See go away by themselves also after a right click.
+
+## 2026-12-25 · the repaired library, and esc's own copies of the repairs go (restructure row ESC-7)
+
+Model: in the commit trailer. A worker session of the restructure run, by the conductor's order. Row 18.
+
+- **`lib/` is of the toolkit at `da3b95a`, with the lock:** `hidden-controls.js` is in the lock now, with its contract and its guide, so each file of `lib/` is. `take.py --check lib` has no line.
+- **`draws()` of `engine/main.js` is gone.** `noThrow()` of `lib/core.js` does it now: it keeps a finger that comes back, it takes the shell of the pan, and it runs for the slide view, which the app draws (`data-controlled`). The source of esc's own `hidden-controls.js` in `docs/plans/esc-2/lib/` is gone too.
+- **What came with the lock and does nothing here:** the shared code of `field` and `select` in `core.js`, one line for a search field in `lib.css`, words in guides and contracts. esc shows no radar, no bloom and no sphere, and takes none.
+- **Proof:** `npm run front` is EQUAL: 388 pictures, 130 cases, 14 long runs, 7 of 7 strokes. No record written, nothing new in `test/front/known.json`.
+- **The two cases are red on the old library** (81103dd, without `draws()`; `docs/archive/2026-12-25-esc-7/proof.md`): five of the seven strokes lose 8 of 8 taps, and "see: the touch that brings the controls back presses nothing" and "see: with a card" are DIFFERENT. They are the cases of ESC-4 and ESC-5; no new one was needed. The four planted faults of the strokes named `draws()`; they plant the same faults in `lib/core.js` now, and all are found.
+- **Two differences that the proof does not see**, found by a fresh agent (`docs/archive/2026-12-25-esc-7/reader.md`), both from the library. Two fingers that start slowly on the pan and then draw: the next tap was lost 4 of 4, now 0 of 4. On a computer in See: after a right click whose release the browser's menu keeps, the controls stayed; now they go after 5 s.
+- Known, old and new: when a second finger, outside the pan, ends a stroke of two fingers, the next tap can be lost (3 of 3). The page does not listen there.
+- Ruling: the row said that the two tests of `test/lib.test.mjs` for a part made here go. They stay: the way to make a part here stays in `AGENTS.md`, and no test is removed. Cost if wrong: two tests with nothing to look at.
+- Ruling: the contract, guide and bare markup of hidden-controls in `docs/plans/esc-2/lib/parts/` stay, as those of the other parts did: `docs/plans/esc-2/check.mjs` plays them (8 checks passed).
+- Not verified: a phone, the APK, Safari, Firefox, a real menu of a browser.
 
 ## 2026-12-25 · sooner ready, less memory, a shorter proof (restructure row ESC-6)
 

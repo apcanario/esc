@@ -1,6 +1,6 @@
 // The five parts that were made here, each in a page of its own with its bare markup, in a real browser on real time: what esc does not use of them
 // (keys, a click of a screen reader, roles, a hit that the part shows itself) and what frozen time does not see.   node docs/plans/esc-2/check.mjs
-// It reads the copies in lib/ (test/lib.test.mjs holds them to the sources in docs/plans/esc-2/lib/). Not a part of npm test: it needs Chromium.
+// It reads the copies in lib/, which come from the toolkit with the lock (test/lib.test.mjs), and the bare markup in docs/plans/esc-2/lib/. Not a part of npm test: it needs Chromium.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
