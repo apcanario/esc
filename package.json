@@ -7,6 +7,9 @@
     "gate": "python3 .agent/gate.py run --base origin/main",
     "test": "node --test test/gen.test.mjs test/haptic.test.mjs test/breath.test.mjs test/store.test.mjs test/theme.test.mjs test/visual.test.mjs test/capture.test.mjs test/tokens.test.mjs test/lib.test.mjs test/look.test.mjs test/types.test.mjs test/engines.test.mjs && node test/taken.mjs engines && node tools/tokens.mjs",
     "front": "node test/front/front.mjs",
+    "front:looks-1": "node test/front/front.mjs --what looks --part 1/2",
+    "front:looks-2": "node test/front/front.mjs --what looks --part 2/2",
+    "front:rest": "node test/front/front.mjs --what cases,runs,strokes",
     "tokens": "node tools/tokens.mjs --write",
     "build": "node tools/build.mjs",
     "build:android": "npm run build && cap sync android"

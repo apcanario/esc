@@ -20,6 +20,26 @@
 - After a phone call, one tap on play brings the music back.
 - A screen reader says "Play" or "Pause" on the play button, for what a tap does.
 - After a quick stroke on the pan or on the slide view, the next tap is heard. Before, it could do nothing.
+- On a slow connection the page is ready for a tap sooner.
+
+## 2026-12-25 · sooner ready, less memory, a shorter proof (restructure row ESC-6)
+
+Model: in the commit trailer. A worker session of the restructure run, by the conductor's order. Nothing that a person sees, hears or feels under the finger changes. All numbers: before and after on the same machine (4 cores), the scripts in `docs/archive/2026-12-25-esc-6/`.
+
+- **First load** (`measure.mjs`: the built site over HTTP/2 with gzip, a phone on slow 4G, a processor 4 times slower; the median of 7): ready for a tap after 1.32 s, before 1.53 s; the last font after 1.69 s, before 1.80 s; the first picture the same (0.60 s), 51 requests and 201 KB the same. The browser found the scripts step by step, in four turns. `tools/build.mjs` writes one small script into the page that asks for all 37 when the styles are there.
+- **Memory while it plays:** the page takes 279 MB, before 325 MB (the mean of minutes 1 to 10). A layer that plays its synthesised stand-in never changes to its recording, but the recordings of rain and of waves stood decoded in the memory all the same (51 MB). Now they are let go (`engine/ambient.js`). They are loaded and decoded as before, so the same sources start at the same time, also on the next visit, which has them from the cache.
+- **Ten minutes of use** (`memory.mjs`: notes, settings, moods, See): from 255 to 317 MB, before from 304 to 340 MB. Right after play the two are the same, until the browser collects by itself. In both the page grows from minute 5 to minute 10 (257 to 317, before 306 to 338) and the JavaScript heap does not (3 to 4 MB). If that goes on in an hour was not measured.
+- **Frames** (`frames.mjs`): not changed. What it found is question 2 of row 20.
+- **The proof of the front end** takes about 330 s, before 365 s, on one machine. The picture comes from the browser itself and not from `page.screenshot()`, and the layout in another size before it is not drawn any more. All 388 pictures are equal to the record, which is not touched.
+- **The proof can be shared over machines** (`--part 1/2`; `npm run front:looks-1`, `front:looks-2`, `front:rest`): 109 s for each half of the looks, 108 to 124 s for the rest. A test holds that the shares leave nothing out. The check of a pull request took 7 min 52 s, 7 min 15 s of them this proof on one machine; the lines that start the shares are in a guarded file, so they are not in this change (row 21).
+- **Row 19, the wheel of a mouse:** the case waits for the scroll, and a limit of 30 s only ends a sheet that never scrolls. With 32 pages at once the scroll came in 96 of 96, the last one after 1.4 s: it is late and never lost. A planted fault, a sheet that does not scroll, is found.
+- **Row 14** is done to the end: no case of the record has "TODAY: FAULT" any more.
+- **A fresh agent tried to break it** (`docs/archive/2026-12-25-esc-6/reader.md`) and did. The first version did not fetch the recordings that nobody would hear: 2.6 MB less at play. But then they are not in the cache either, and on the next visit the synthesised waves played in place of the recording. That version is out.
+- **A picture that was red by chance:** in forced colours the browser takes the mark of the pointer from the settings button behind the open sheet on its own time. 1 of 24 pictures had it before, 9 of 24 with the faster picture. The picture waits for that state now: 48 of 48 equal. The built page has a test too (`test/engines.test.mjs`).
+- **Tried and not taken.** To ask for the scripts in the head: ready after 1.07 s, but the first picture 0.4 s later. To ask for the fonts early as well: ready and the first picture both later than that. A new page in a kept browser context for each state of the proof: 10 to 20 % of the opening, for less isolation. `will-change` on the tone fields: a third of the drawing, but the fields stand up to half a pixel elsewhere (`transform`), or their edges differ by more than the proof forgives (`opacity`); the proof was not made softer.
+- **For Pedro, row 20:** three questions. The largest: when play is the first touch, the rain and the waves that one hears are the synthesised ones, always. On 20 December this was written down as "may"; it is each time, also when the files are there at once.
+- Row 18 has its steps prepared. The toolkit has not the two repairs yet (`5acf253`).
+- Known: the numbers of the load are of a simulated line, which shares itself evenly between all files. A real line, and the live site, were not measured.
 
 ## 2026-12-24 · the parts come from the toolkit with the lock, and a quick stroke takes no tap away (restructure row ESC-5)
 

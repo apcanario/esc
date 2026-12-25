@@ -2,7 +2,7 @@
 id: 19-the-case-of-the-mouse-wheel-is-red-by-chance-on
 type: code
 size: S
-state: inbox
+state: done
 blocked_by: []
 touches: test/front/cases.mjs
 needs_pedro:
@@ -10,6 +10,7 @@ place:
 model:
 done_when: the case waits for the scroll itself and not for 3 s, and is still red with a sheet that does not scroll
 claim:
+closed: 2026-12-25
 ---
 
 # The case of the mouse wheel is red by chance on a loaded machine

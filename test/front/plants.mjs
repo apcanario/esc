@@ -83,6 +83,7 @@ export const PLANTS = [
   { name: 'the cards lie on each other on a phone on its side', files: { 'style.css': t => t.replace('@container (max-height:250px)', '@container (max-height:25px)') }, feel: ['breathe: the four cards'] },
   { name: 'the cards do not scroll on a very low screen', files: { 'style.css': t => t.replace('@container (max-height:106px)', '@container (max-height:1px)') }, feel: ['breathe: the four cards'] },
   { name: 'an old value that comes after the script stays in a slider', files: main('() => { own(); sync(', '() => { sync('), feel: ['slider: the browser'] },
+  { name: 'the wheel of a mouse does not scroll the sheet', files: add('#sheet{overflow:hidden!important}'), feel: ['sheet: the wheel'] },
   // a tap after a quick stroke (strokes.mjs)
   { name: 'a stroke on the pan takes the next tap', files: { 'lib/core.js': t => t.replace('if (goes && e.cancelable', 'if (0 && e.cancelable'), ...main('draws(pan);', '') }, tap: ['stroke: from a tone field', 'stroke: from the ding'] },
   { name: 'the pan speaks for its fields alone and not for its shell', files: main('draws(pan);', ''), tap: ['stroke: from the shell'] },

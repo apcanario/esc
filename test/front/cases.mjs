@@ -193,7 +193,8 @@ async function play(b, url, { name, fault, go, ...how }, names) {
     focus: async s => { await a.page.focus(s); await a.run(0); await after(`focus ${s}`, 0); }, off: async s => { await a.page.evaluate(q => { document.querySelector(q).disabled = true; }, s); await after(`disable ${s}`, 400); },
     click: async s => { await a.page.evaluate(q => document.querySelector(q).click(), s); await a.page.evaluate(() => window.__still.frames()); await a.run(0); await after(`click ${s}`, 400); },
     scroll: async y => { await a.page.evaluate(v => { document.querySelector('#sheet').scrollTop = v; }, y); await after(`the sheet at ${y}`, 0); },
-    wheel: async (s, y) => { await a.move(s); await a.page.mouse.wheel(0, y); await a.page.waitForFunction(() => document.querySelector('#sheet').scrollTop > 0, undefined, { polling: 50, timeout: 3000 }).catch(() => {}); await after(`wheel ${y > 0 ? 'down' : 'up'}`, 0); },
+    // the browser scrolls on its own time, late on a loaded machine: the case waits for the scroll. The limit only ends a sheet that never scrolls, and then the record says so
+    wheel: async (s, y) => { await a.move(s); await a.page.mouse.wheel(0, y); await a.page.waitForFunction(() => document.querySelector('#sheet').scrollTop > 0, undefined, { polling: 50, timeout: 30000 }).catch(() => {}); await after(`wheel ${y > 0 ? 'down' : 'up'}`, 0); },
     turn: async (width, height) => { await a.page.setViewportSize({ width, height }); await a.page.evaluate(() => window.__still.frames()); await after(`the screen is ${width} x ${height}`, 400); },
     taken: async () => { await a.page.evaluate(() => window.__take()); await after('a phone call takes the audio', 400); },
     seen: async () => { await a.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await after('the page is in view again', 400); },

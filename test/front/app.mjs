@@ -81,8 +81,12 @@ export async function open(b, url, screen, { saved, low, media, script, names = 
     look: () => page.evaluate(() => window.__still.look()), state: () => page.evaluate(() => window.__still.state()), log: async () => [...await page.evaluate(() => window.__still.log()), ...extra.splice(0)],
     // getComputedStyle gives the style of the input for the thumb and the track: a wrong answer with no error
     ranges: async () => { const out = {}, skip = new RegExp(await page.evaluate(() => window.__still.skip)); await inside(async (n, input, part) => { out[`${input}::${part}`] = (await cdp.send('CSS.getComputedStyleForNode', { nodeId: n.nodeId })).computedStyle.filter(p => !skip.test(p.name)); }); return out; },
-    // One full layout first: a letter that was drawn on the way to the state can stand on another half pixel
-    picture: async () => { await page.evaluate(async () => { const e = document.documentElement; for (const z of ['1.01', '']) { e.style.zoom = z; await window.__still.frames(); } }); return page.screenshot(); },
+    // One full layout first: a letter that was drawn on the way to the state can stand on another half pixel. It is laid out in the other size and not drawn in it.
+    // The picture comes from the browser itself: page.screenshot() gives the same pixels in 0.2 s and not in 0.03 s
+    picture: async () => { await page.evaluate(async () => { const e = document.documentElement; e.style.zoom = '1.01'; void e.offsetWidth; e.style.zoom = ''; await window.__still.frames(); });
+      // After a layout the browser looks again at what is under the pointer, on its own time: a button that opened the modal sheet has none. Only forced colours show that, so there the picture waits for it
+      await page.waitForFunction(() => { const d = document.querySelector('dialog:modal'); return !d || !matchMedia('(forced-colors: active)').matches || ![...document.querySelectorAll('button:hover')].some(x => !d.contains(x)); }, undefined, { polling: 10, timeout: 10000 });
+      await page.evaluate(() => window.__still.frames()); return Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true })).data, 'base64'); },
     close: () => context.close() };
   await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
   const ready = async () => { await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load()))); await page.evaluate(() => window.__still.frames()); await run(1000); app.loaded = (await app.log()).filter(l => l[0] !== 'motion');
