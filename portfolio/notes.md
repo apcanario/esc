@@ -180,3 +180,4 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-25: ESC-6, the first repair of the load was wrong: ready sooner, but the first picture 0.4 s later. The measure showed both numbers, so the scripts wait for the styles now.
 - 2026-12-25: ESC-7, the two repairs that esc had made for itself came back from the shared library, and esc's own copies went. The proof was equal in all 388 pictures and 130 cases.
 - 2026-12-25: ESC-7, who caught what: the proof said equal, and a fresh agent with two fingers and a right mouse button found two small differences that it does not look at. Both are better than before, and both are named (`docs/archive/2026-12-25-esc-7/reader.md`).
+- 2026-12-25: the proof of the front end now runs in three shares on several machines, about 4 minutes instead of 7 to 8 by calculation. No test went away. Not measured on GitHub yet (`backlog/21-run-the-proof-of-the-front-end-on-three-machines.md`).
