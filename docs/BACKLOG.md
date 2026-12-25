@@ -163,7 +163,7 @@ Paste: esc, answers of row ESC-6: 1 <a/b>, 2 <a/b>, 3 <a/b>
 You see: The three questions above this line, each with its recommended answer.
 Minutes: 3
 
-### 21-run-the-proof-of-the-front-end-on-three-machines · Run the proof of the front end on three machines (S · waits for esc: a yes to a change of .agent/gate.toml, which is a guarded file)
+### 21-run-the-proof-of-the-front-end-on-three-machines · Run the proof of the front end on three machines (S · waits for esc: the next pull request that changes the app, to read the minutes of its check)
 
 The check of a pull request took 7 min 52 s (run 51663704867), and 7 min 15 s of it are `npm run front` on one machine. Since row ESC-6 the proof has three shares, `npm run front:looks-1`, `front:looks-2` and `front:rest`, 109 to 124 s each on the machine of that row; a test holds that they leave nothing out (test/look.test.mjs). The gate runs them side by side with these lines in `.agent/gate.toml`:
 
@@ -181,6 +181,8 @@ parts = ["release", "front:looks-1", "front:looks-2", "front:rest"]
 ```
 
 Tried in a copy: `gate.py split --public` shares them over three machines. The seconds come from the check of pull request #23 on one machine (run of 5859bf5: 250 s for the looks, 195 s for the rest, 8 min 13 s from the start to the end). So the whole check would take about 4 minutes, an estimate; the log of the first run prints the measured seconds.
+
+The lines are in `.agent/gate.toml` since 25 December 2026, on Pedro's yes. A change of that file alone starts no test, so the minutes on GitHub are not measured yet: read them in the next pull request that changes the app.
 
 ## Inbox
 

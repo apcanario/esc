@@ -19,11 +19,20 @@ slow = []
 [smoke]
 command = "python3 scripts/release/release.py part"
 parts_env = "GATE_PART"
-parts = ["release", "front"]     # release.py runs `npm run <part>` for each part that is not its own
+parts = ["release", "front:looks-1", "front:looks-2", "front:rest"]     # release.py runs `npm run <part>` for each part that is not its own
 
 # A change of the store listing starts the Play length checks (toolkit release/README.md).
 [smoke.map]
 "fastlane/**" = ["release"]
+
+# Seconds on GitHub, from the check of pull request 23 (25 Dec 2026) on one machine; the job `gate` prints the new ones.
+[split.seconds]
+"typecheck" = 1
+"unit" = 2
+"release" = 1
+"front:looks-1" = 125
+"front:looks-2" = 125
+"front:rest" = 195
 
 [seed]
 small = {}

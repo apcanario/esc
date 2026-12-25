@@ -23,6 +23,10 @@
 - On a slow connection the page is ready for a tap sooner.
 - On a computer, the controls in See go away by themselves also after a right click.
 
+## 2026-12-25 · the proof of the front end on several machines (row 21)
+- `.agent/gate.toml`: `front:looks-1`, `front:looks-2` and `front:rest` in place of `front`, with their seconds. Pedro said yes to these lines. The same states and cases; `test/look.test.mjs` holds that the shares leave nothing out.
+- Not measured on GitHub yet: a change of this file alone starts no test. By calculation about 4 minutes, before 7 to 8. Row 21 stays open for the measure.
+
 ## 2026-12-25 · the repaired library, and esc's own copies of the repairs go (restructure row ESC-7)
 
 Model: in the commit trailer. A worker session of the restructure run, by the conductor's order. Row 18.

@@ -10,7 +10,7 @@ place:
 model:
 done_when: the check gate of a pull request that changes the app ends within 5 minutes
 claim:
-waits_for: esc: a yes to a change of .agent/gate.toml, which is a guarded file
+waits_for: esc: the next pull request that changes the app, to read the minutes of its check
 ---
 
 # Run the proof of the front end on three machines
@@ -31,3 +31,5 @@ parts = ["release", "front:looks-1", "front:looks-2", "front:rest"]
 ```
 
 Tried in a copy: `gate.py split --public` shares them over three machines. The seconds come from the check of pull request #23 on one machine (run of 5859bf5: 250 s for the looks, 195 s for the rest, 8 min 13 s from the start to the end). So the whole check would take about 4 minutes, an estimate; the log of the first run prints the measured seconds.
+
+The lines are in `.agent/gate.toml` since 25 December 2026, on Pedro's yes. A change of that file alone starts no test, so the minutes on GitHub are not measured yet: read them in the next pull request that changes the app.
