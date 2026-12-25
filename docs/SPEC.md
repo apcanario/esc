@@ -36,7 +36,7 @@ A pattern is a list of phases. A phase has a kind (`in`, `hold`, `out`), a lengt
 - `box` and `478` carry the label "optional".
 - The module answers, for a pattern and a time: the phase index, the progress in the phase (0 to 1), the kind, the word, and a "size" from 0 to 1 (rises in `in`, stays in a hold, falls in `out`).
 - The melody phrase is one cycle. Steps in a cycle = the mood's steps × cycle ÷ 10, rounded to the nearest multiple of the mood's group (3 or 4, §12), at least two groups. With no group given the old rule holds: rounded to an even number. Loudness follows "size". In a hold phase only a ding at its start may sound.
-- The ambient swell follows "size".
+- The ambient swell follows "size": the drawn waves do. The recorded waves keep their own pace, and since 25 December 2026 they are what one hears after the first seconds (§14.3).
 
 ## 4. Breathe (third state of the bottom switch: Listen · Play · Breathe)
 - The tone fields leave the stage. One ring grows and shrinks with "size". The word of the phase and a count of its seconds sit in the centre.
@@ -243,10 +243,16 @@ His words after the phone test of 0.22: "either the ambient sounds are lower bec
 
 ### 14.2 Clean sound
 - A note of the engine never starts in the past: its time is at least 20 ms after the clock's now. The engine schedules 0.6 s ahead (was 0.3 s).
-- A recording's loop never starts in the past.
+- A recording is a ring: its last 2 s are laid over its first 2 s with equal power, and the browser loops it. No timer has to be on time.
 - At most 16 notes are alive at once (`MAX_VOICES`); the oldest fades in 30 ms and stops.
 - `tools/look.py` renders each mood for 60 s with all layers at Background 100 and fails on a peak over 0.9, a sample over 0.98 or a step over 0.3 between two samples.
 - What the check cannot show: a fault that only a phone has (a slow processor, its speaker, its audio driver). Rain and leaves are also sounds that crackle by nature.
+
+### 14.3 The recordings fade in (Pedro, 25 Dec 2026: "Fade in the real ones")
+- At play the drawn (synthesised) rain and waves start at once. When a recording is loaded and decoded, it fades in over 10 s while the drawn sound fades out, with equal power, and it stays. The drawn sound stops after the fade.
+- The fade is before the gain of the layer, so a mood, a sound that goes or comes, and a pause in the middle change nothing in it.
+- With no net the drawn sounds stay, as before.
+- Leaves, birds and river are loaded when the settings open the first time (decided by the run, not by Pedro). One that is chosen before its recording is there starts drawn and fades over too.
 
 ## 15. Three hands, 16th-note grooves (Pedro, 20 Dec 2026, 21:27)
 Pedro took the melody to Gemini a second time and ordered its second brief to be worked: `docs/archive/2026-12-20-gemini-groove-brief.md`. That brief is the specification of this section; each mood's numbers are in `engine/moods.js`. It names four faults of 0.23: the steps were too slow for a groove (625 to 833 ms), the Euclidean rhythm fell on the beat, almost nothing was played with two hands, and the moods differed too little. This section replaces the Rhythm and Gestures lines of §12 and the note pace of row M1. The rest of §12 (chords, contour, interval weights, semitone guard, A, A', A, B) and all of §13 and §14 stay.

@@ -7,5 +7,8 @@
     { "states": ".*", "where": "#sheet::backdrop", "what": "place", "why": "the browser gives an open dialog a backdrop; it has no background, #scrim is the scrim as before. The pictures hold it" },
     { "states": "p390 forced-colours", "where": "#menu", "what": "border-(top|right|bottom|left|block-start|block-end|inline-start|inline-end)-color", "why": "the browser marks a button under the pointer in forced colours, and a touch leaves that mark. The page behind a modal dialog has no pointer, so the settings button under the scrim has its usual border" },
     { "states": ".*", "where": "#pan", "what": "container-type", "why": "data-room=none: the pan of the library measures itself, and no longer the stage round it. Each picture, each box and each other value is equal" }
+  ],
+  "pictures": [
+    { "states": "(p360|p390|p412|tablet) (playing|low-playing|see-controls|press-ding)", "pixels": 200, "by": 40, "why": "while a note is lit (1.4 s) its field is a layer of its own (opacity in @keyframes hit, style.css), and the browser rounds the edge of a layer in another way. Measured on 25 December 2026: at most 146 pixels (tablet), by at most 32 of 255; on a phone 56 and 16. At rest each pixel is equal" }
   ]
 }

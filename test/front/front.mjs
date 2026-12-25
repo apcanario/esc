@@ -25,7 +25,10 @@ const what = opt('--what')?.split(',') ?? ['looks', 'cases', 'runs', 'strokes'],
 const LOOKS = join(HERE, 'record/looks.json.gz'), WORDS = join(HERE, 'record/behaviour.txt'), RUN = join(HERE, 'record/run.txt.gz'), WORKERS = 2 * availableParallelism();
 const known = JSON.parse(readFileSync(join(HERE, 'known.json'), 'utf8')); // { names: { old: selector }, looks: [{ states, where, what, why }] }, each a whole regular expression
 const RULES = known.looks.map(r => { if (Object.keys(r).sort().join() !== 'states,what,where,why' || Object.values(r).some(v => typeof v !== 'string' || !v)) throw new Error(`known.json: a rule needs states, where, what and why: ${JSON.stringify(r)}`);
+  if (new RegExp(`^(?:${r.what})$`).test('picture')) throw new Error(`known.json: a picture needs a limit, so it goes under pictures: ${JSON.stringify(r)}`);
   const [s, w, x] = [r.states, r.where, r.what].map(v => new RegExp(`^(?:${v})$`)); return (id, k, p) => s.test(id) && w.test(k) && x.test(p); });
+// pictures: [{ states, pixels, by, why }]: in these states at most so many pixels differ by more than NEAR, and none of them by more than `by` of 255
+const EDGES = (known.pictures ?? []).map(r => { if (Object.keys(r).sort().join() !== 'by,pixels,states,why' || !(r.pixels > 0 && r.by > 0) || !r.why) throw new Error(`known.json: a rule of pictures needs states, pixels, by and why: ${JSON.stringify(r)}`); const s = new RegExp(`^(?:${r.states})$`); return { ...r, has: id => s.test(id) }; });
 const NEAR = 2; // of 255: other rounding when a layer is put together in another order. Nobody sees it
 const sha = b => createHash('sha256').update(b).digest('hex').slice(0, 16), wanted = n => !only || only.some(o => n.startsWith(o));
 // The pixels of a PNG of the browser (8 bits, RGB or RGBA), without the alpha: the same picture can come as the one or the other.
@@ -141,7 +144,8 @@ try {
     // Another machine can draw other edge pixels. Then the app of the record, from its commit, is drawn here too, and the two are compared.
     const drawn = jobs.filter(j => got[j.id].picture), p = drawn.filter(j => was[j.id]?.picture !== got[j.id].picture);
     if (p.length) { const o = await serve(`git:${app}`), old = await looks(o.url, p, b, false, shots && join(shots, 'record'), {}); o.close();
-      const far = j => old[j.id].px.reduce((m, v, i) => Math.max(m, Math.abs(v - got[j.id].px[i])), 0), q = p.filter(j => old[j.id].picture !== got[j.id].picture && far(j) > NEAR && !RULES.some(r => r(j.id, '-', 'picture'))); if (q.length) fail(`${q.length} pictures: ${q.slice(0, 12).map(j => j.id).join(', ')}`); }
+      const far = j => { const x = old[j.id].px, y = got[j.id].px; let by = 0, pixels = x.length === y.length ? 0 : Infinity; for (let i = 0; i < x.length; i += 3) { const d = Math.max(Math.abs(x[i] - y[i]), Math.abs(x[i + 1] - y[i + 1]), Math.abs(x[i + 2] - y[i + 2])); if (d > NEAR) pixels++; by = Math.max(by, d); } return { id: j.id, pixels, by }; };
+      const q = p.filter(j => old[j.id].picture !== got[j.id].picture).map(far).filter(d => d.pixels && !EDGES.some(r => r.has(d.id) && d.pixels <= r.pixels && d.by <= r.by)); if (q.length) fail(`${q.length} pictures: ${q.slice(0, 12).map(d => `${d.id} (${d.pixels} pixels, by ${d.by})`).join(', ')}`); }
     const w = kept('cases', readFileSync(WORDS, 'utf8')), now = await said(s.url), h = kept('runs', gunzipSync(readFileSync(RUN)).toString()), heard = await ran(s.url);
     const after = what.includes('strokes') ? await strokes(b, s.url, only) : [], gone = told(after); s.close(); // the last: it is on real time, and nothing else runs beside it
     if (gone.length) fail(`a tap after a quick stroke is lost\n${gone.join('\n')}`);

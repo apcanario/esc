@@ -22,10 +22,33 @@
 - After a quick stroke on the pan or on the slide view, the next tap is heard. Before, it could do nothing.
 - On a slow connection the page is ready for a tap sooner.
 - On a computer, the controls in See go away by themselves also after a right click.
+- The real rain and waves play now. At play the drawn ones start at once, and the recordings fade in over 10 seconds and stay.
+- The recordings loop with no dip in loudness at the seam.
+- Less to load at play, and less memory: leaves, birds and river load when you open the settings.
+- A lit note is lighter work for the phone.
 
 ## 2026-12-25 · the proof of the front end on several machines (row 21)
 - `.agent/gate.toml`: `front:looks-1`, `front:looks-2` and `front:rest` in place of `front`, with their seconds. Pedro said yes to these lines. The same states and cases; `test/look.test.mjs` holds that the shares leave nothing out.
 - Not measured on GitHub yet: a change of this file alone starts no test. By calculation about 4 minutes, before 7 to 8. Row 21 stays open for the measure.
+
+## 2026-12-25 · the real rain and waves fade in (restructure row ESC-7, second part)
+
+Model: in the commit trailer. A worker session of the restructure run, by the conductor's order. Row 20, and the answers to rows 03, 05, 06 and 08.
+
+**Pedro's answers**, on question cards, 25 December 2026, 21:49 UTC, through the conductor. "Is esc clean when you use it for 5 minutes?" (See, the Breathe cards, the background slider): "All good". "Should esc play the real rain and wave recordings?": "Fade in the real ones". Nothing else in this entry is his word.
+
+- **The recordings fade in** (`engine/ambient.js`). The drawn rain and waves start at once, as before. When a recording is there, it comes in over 10 s while the drawn sound goes, with equal power, and it stays; then the drawn sound stops. With no net the drawn sounds stay. The drawn sound is not moved to another wire, for that can click: a second way with the gain 0 to -1 takes it away.
+- **Measured** (`docs/archive/2026-12-25-esc-7-answers/fade.mjs`, its answer in `fade.txt`: the app's own module, rendered offline). The level of each second is within 0.2 dB of what the two sounds give with the weights of the fade, so the fade adds no dip and no jump of its own. In loudness the two are near each other without a new number: rain -35.8 LUFS drawn and -34.7 recorded, waves -29.9 and -29.6 (`loudness.mjs`). The colour goes over step by step: the share of the waves above 1 kHz is 8 % drawn and about 35 % recorded. No click: the largest bend of the wave in the fade is not above that of the recording alone. After the fade it is the recording alone.
+- **A change in the middle** (the same script; and `page.mjs`, the page in Chromium with real audio, eight cases): a mood, See and back, rain off and on, pause and play. The levels follow the change and the fade alike, within 0.3 dB. The fade is before the gain of the layer, so nothing can cut it.
+- **The recorded waves move more than the drawn ones, and not with the breath.** Real waves arrive: up to 11 dB from one second to the next, the drawn ones 6 dB. The drawn waves swell with the breath clock; the recording has its own pace. That was so whenever it played (portfolio notes, 20 December), and now it is what one hears after the first seconds. `docs/SPEC.md` §3 and §14.3 say it.
+- **The loop of a recording has no timer any more.** Its last 2 s are laid over its first 2 s with equal power, and the browser loops it. Before, two linear ramps crossed, which for two sounds that are not alike is a dip of 3 dB in the middle (by calculation), and a timer had to be on time. Rain is 43 s long, so its seam comes each 41 s. Measured now: the seam of rain is as level as the rest, and so are the other four.
+- **Decided by the run, not by Pedro, easy to undo: leaves, birds and river load when the settings open** the first time. At play 2.7 MB are loaded and not 8. The page after play takes 164 MB, before 215 MB (one run each, after a forced collection). After the settings were open it is 275 MB, before 254 MB: the recordings of rain and waves are in use now. One that is chosen before its recording is there starts drawn and fades over; row 20 said it would come in later. This way no choice is silent, and there is one rule for all. A drawn river or drawn leaves are 7 to 9 LU quieter than the recording, so there the fade also gets louder.
+- **Decided by the run, not by Pedro, easy to undo: the lighter drawing of a lit note** (`opacity:1` in `@keyframes hit`, style.css). While the music plays the browser draws 0.14 s in each second, before 0.41 s (`docs/archive/2026-12-25-esc-6/frames.mjs`, one run each). At rest each pixel is equal. **Row 20 said at most 50 pixels by at most 10 of 255; that was too low.** Over all the screens it is at most 146 pixels by at most 32 (a tablet), and on a phone 56 by at most 16, all on the edges of lit fields.
+- **The proof has a rule for these pictures** (`pictures` in `test/front/known.json`): four states on four screens, at most 200 pixels, by at most 40. Every other picture is held as before, and a rule for a whole picture with no limit is refused now. A lit field that is a tenth less bright was tried: found in each of 12 pictures (3,711 to 10,631 pixels).
+- **Proof:** `npm run front` is EQUAL: 388 states and pictures (17 of them drawn again, inside the limits), 130 cases, 14 long runs, 7 of 7 strokes. `tools/look.py`: no script error, the largest peak 0.66, no click. No record written. `test/ambient.test.mjs` is new: six tests of the fade, the change in the middle, no net, a broken file, and what is loaded when.
+- Ruling: a recording that the net did not bring is asked for again when the settings open; a missing or broken one is not. Cost if wrong: a request.
+- Not verified: a phone, the APK, Safari, Firefox, and how it sounds. Only Pedro's ears say that.
+- **A fresh agent tried to break it** (`docs/archive/2026-12-25-esc-7-answers/reader.md`): the fade held, sample by sample, and so did the seams of all five recordings. It found two faults, both repaired: one call that a WebView from before 2023 does not have would have stopped the whole app there, and a file that is missing or broken was loaded again each time the settings opened.
 
 ## 2026-12-25 · the repaired library, and esc's own copies of the repairs go (restructure row ESC-7)
 
