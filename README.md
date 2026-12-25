@@ -22,7 +22,7 @@ Run: serve the folder (`python3 -m http.server`) and open `index.html`. Test: `n
 | `engine/pan.js` | Handpan voice (modal synthesis, tuned to one measured real note), six scales, reverb and limiter bus |
 | `engine/breath.js` | The breath clock (SPEC §3): five patterns; phase, word and "size" for any time; the four Breathe cards (SPEC §11.3). Pure, tested in node |
 | `engine/gen.js` | Generative melody: each mood's formula read into a phrase (A, A', A, B), phrase clock. Pure data, tested in node |
-| `engine/ambient.js` | Six ambient layers, any mix: recordings from `audio/`, or synthesised stand-ins |
+| `engine/ambient.js` | Six ambient layers, any mix. A synthesised stand-in plays at once; its recording from `audio/` fades in over 10 s when it is loaded, and stays. Leaves, birds and river load when the settings open |
 | `engine/moods.js` | The melody moods: one scale each, the mood's formula (chords, contour, gestures), tone, scene |
 | `engine/theme.js` | Colour (SPEC §11.5): nine palettes of three or four colours, each with its own two base colours; follow mood or one palette. Pure, tested in node |
 | `engine/store.js` | Settings in one `localStorage` key, inside try/catch. Tested in node |

@@ -56,7 +56,8 @@ h1 i{opacity:var(--muted-opacity)}
 #ding:not([data-el]){position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);touch-action:none}
 #ding{font-family:var(--font-display);font-style:italic;font-size:24px;
   background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.6),rgba(255,255,255,.12) 70%)}
-@keyframes hit{0%{background:rgba(225,255,246,.95);box-shadow:0 0 36px 10px rgba(180,255,235,.6)}100%{}}
+/* opacity: a lit field is a layer of its own while it is lit, so the browser does not draw the page round it again in each frame */
+@keyframes hit{0%{opacity:1;background:rgba(225,255,246,.95);box-shadow:0 0 36px 10px rgba(180,255,235,.6)}100%{}}
 .hit{animation:hit 1.4s ease-out}
 /* the slide view: its fields and their sizes are the layout of the part (lib/instruments/bands.css). Here: where it is, and its look */
 #slide{pointer-events:none;position:absolute;inset:0;border-radius:34px;--bands-gap:var(--gap)}

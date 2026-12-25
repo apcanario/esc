@@ -48,8 +48,12 @@ function boot() {
   sound = openSound('playback'); ctx = sound.ctx; bus = makeBus(ctx);
   panGain = ctx.createGain(); panGain.connect(bus.input);
   amb = new Ambient(ctx, bus.master); amb.level(C.bg, 0); stream = new Stream(Date.now(), mood()); beat = clock(ctx, { ahead: AHEAD, every: EVERY }, tick);
-  amb.load().then(found => { document.body.dataset.files = found.join(' '); applyAmb(0.5); });
+  amb.load(opened ? LAYERS : [...S.amb]).then(found => { there(found); applyAmb(0.5); });
 }
+// The recordings of the sounds that play from the start. The others take 94 MB of memory and 5 MB of line: they come when the settings, where
+// they are chosen, open the first time (also when that is before the audio is there).
+let opened = false;
+const there = found => { document.body.dataset.files = found.join(' '); };
 function applyMood(sec = 3) {
   const m = mood(), t = ctx.currentTime;
   bus.tone.frequency.setTargetAtTime(m.tone, t, 0.5); panGain.gain.setTargetAtTime(m.pan, t, 0.5);
@@ -282,7 +286,7 @@ function buildSheet(chip, key) {
   // goes to the top of a dialog that it opens: the last listener of the same tap puts the place back. closedby="none" in
   // index.html leaves the back button of Android alone (it leaves the app, as before); with it Escape is the app's to hear.
   const told = open => { moved(); document.body.classList.toggle('sheet', open); sheet.setAttribute('aria-hidden', !open); $('#menu').setAttribute('aria-expanded', open); $('#menu').classList.toggle('on', open); buzz(open ? 'open' : 'close'); };
-  $('#menu').addEventListener('click', () => { told(true); const y = sheet.scrollTop; addEventListener('click', () => { sheet.scrollTop = y; }, { once: true }); });
+  $('#menu').addEventListener('click', () => { told(true); opened = true; amb?.load().then(there); const y = sheet.scrollTop; addEventListener('click', () => { sheet.scrollTop = y; }, { once: true }); });
   const shut = () => { if (!document.body.classList.contains('sheet')) return; cut = moving; told(false); void sheet.offsetWidth; stay(document.body); }; // offsetWidth: the motion begins before the dialog leaves the top layer, or the sheet waits 2 frames
   sheet.addEventListener('click', e => { if (e.target.closest('#done')) shut(); });
   sheet.addEventListener('cancel', shut); // a tap on the scrim

@@ -1,0 +1,10 @@
+rain drawn -35.8 LRA 2.7 rms -40.0436
+rain file -34.7 LRA 1.6 rms -39.68715
+waves drawn -29.9 LRA 9.8 rms -31.308062
+waves file -29.6 LRA 10.9 rms -33.668965
+leaves drawn -37.7 LRA 8.7 rms -40.378902
+leaves file -30.7 LRA 10.2 rms -35.204739000000004
+birds drawn -90 LRA 0.0 rms NaN
+birds file -28.6 LRA 4.2 rms -33.104087
+river drawn -41.1 LRA 1.5 rms -45.947728999999995
+river file -32 LRA 0.6 rms -36.483021

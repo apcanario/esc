@@ -51,20 +51,6 @@ Paste: In esc, too weak / too strong / too slow: <what, or nothing> (send it in 
 You see: Each control sinks when pressed and the phone vibrates.
 Minutes: 5
 
-### 03-after-bundle-4-use-see-on-the-phone-for-5-minute · After bundle 4: use See on the phone for 5 minutes with sound (S · needs Pedro)
-
-After bundle 4: use See on the phone for 5 minutes with sound. Report any crackle. Bundle 5 adds four more scenes on the same engine.
-
-Section: For Pedro
-
-#### For Pedro
-Device: phone
-App: Chrome
-Button: Open https://apcanario.github.io/esc/ then press play. Press the eye button, top right.
-Paste: In esc See, crackle: <no, or when> (send it in a chat on apcanario/esc)
-You see: The controls fade out and a slow scene moves.
-Minutes: 6
-
 ### 04-after-bundle-7-check-on-the-phone-that-the-setti · After bundle 7: check on the phone that the settings button is (S · needs Pedro)
 
 After bundle 7: check on the phone that the settings button is found at once and that the note pulse is seen.
@@ -78,34 +64,6 @@ Button: Open https://apcanario.github.io/esc/ then press play. Find the settings
 Paste: In esc, settings button found at once: <yes or no>. Note pulse seen: <yes or no> (send it in a chat on apcanario/esc)
 You see: A thin ring of light leaves a tone field at each note.
 Minutes: 2
-
-### 05-after-bundle-8-run-each-of-the-four-breathe-card · After bundle 8: run each of the four Breathe cards once (S · needs Pedro)
-
-After bundle 8: run each of the four Breathe cards once. Report any card whose words or pace feel wrong.
-
-Section: For Pedro
-
-#### For Pedro
-Device: phone
-App: Chrome
-Button: Open https://apcanario.github.io/esc/ then press Breathe, then each of the four cards.
-Paste: In esc Breathe, wrong words or pace: <card and what, or none> (send it in a chat on apcanario/esc)
-You see: A ring grows and shrinks with a word in its centre.
-Minutes: 30
-
-### 06-after-bundle-10-use-see-on-the-phone-for-5-minut · After bundle 10: use See on the phone for 5 minutes on each (S · needs Pedro)
-
-After bundle 10: use See on the phone for 5 minutes on each scene. Report any that stutters, heats the phone or does not hold the eye.
-
-Section: For Pedro
-
-#### For Pedro
-Device: phone
-App: Chrome
-Button: Open https://apcanario.github.io/esc/ then press play. Choose a mood, then press the eye button.
-Paste: In esc scenes, stutter / heat / weak: <scene, or none> (send it in a chat on apcanario/esc)
-You see: One moving scene for each of the six moods.
-Minutes: 30
 
 ### 07-now-listen-to-0-24-the-voice · Now: listen to 0.24 (the voice (S · needs Pedro)
 
@@ -121,20 +79,6 @@ Paste: esc voice. Thump: <ok/more/less>. Twang: <ok/more/less>. Tail: <ok/more/l
 You see: Each note has a dull thump, a short twang and a long ring.
 Minutes: 3
 
-### 08-now-listen-to-0-25-is-the-background-slider-at-a · Now: listen to 0.25. Is the Background slider at a good default (S · needs Pedro)
-
-Now: listen to 0.25. Is the Background slider at a good default (70)? Does any crackle remain? If yes: say which sounds were on, and try once with all sounds off.
-
-Section: For Pedro
-
-#### For Pedro
-Device: phone
-App: Chrome
-Button: Open https://apcanario.github.io/esc/ then press play. Open settings, turn all sounds on, leave Background at 70. If it crackles, turn all sounds off and listen again.
-Paste: esc Background 70: <ok/too loud/too quiet>. Crackle: <no, or which sounds were on> (send it in a chat on apcanario/esc)
-You see: The Background slider in the settings sheet.
-Minutes: 4
-
 ### 13-signing-secrets-under-the-names-release-yml-read · Signing secrets under the names release.yml reads (S · needs Pedro)
 
 `release.yml` signs a bundle only with `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. `apk.yml` reads `ESC_KEYSTORE_B64`, `ESC_KEYSTORE_PASSWORD`, `ESC_KEY_ALIAS`, `ESC_KEY_PASSWORD`. GitHub does not show a saved value: take the values from where you keep the key. An agent could not list the secrets of the repo, so it is not known if the `ESC_*` ones exist. Without the four `ANDROID_*`, a release is made and its bundle is not signed.
@@ -146,22 +90,6 @@ Button: New repository secret (once for each of the four names)
 Paste: the names ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD, each with its value from your own copy of the key
 You see: the four names in the list of repository secrets
 Minutes: 10
-
-### 20-choose-three-questions-of-row-esc-6-the-recordin · Choose: three questions of row ESC-6 (the recordings, the light of a note, the memory) (S · needs Pedro)
-
-What a person hears or sees in another way is Pedro's to choose. Measured in the row ESC-6 (docs/CHANGELOG.md, 2026-12-25; the scripts in docs/archive/2026-12-25-esc-6/).
-
-1. **Rain and waves never play their recordings** when play is the first touch of the page. The synthesised stand-ins start at once, and a layer that has started never changes to its recording, also when it is there after a second. So the rain and the waves that were heard until now are the synthesised ones. Leaves, birds and river do play their recordings when they are chosen after the load. (a, recommended) the recording takes over with a slow cross-fade when it is there. (b) the synthesised rain and waves stay for good, and their two files (2.6 MB) leave the app.
-2. **The light of a struck note** is the largest work of the browser while the music plays: 0.57 s of drawing in each second, for it draws the pan and the page again in each frame. With `opacity:1` in the first step of `@keyframes hit` (style.css) each lit field is a layer of its own while it is lit, and that is 0.18 s. At rest each pixel is equal. While a note is lit, up to 50 pixels at the edges differ by at most 10 of 255. (a, recommended) take it, and the proof gets a rule for these pictures with a limit on how many pixels and how much. (b) leave it.
-3. **Leaves, birds and river stand ready in the memory all the time** (94 MB), also for a person who never chooses them. They can be made ready when the settings open. Then a sound that is chosen in the first moment after that (0.3 s here; about 1 s on a slow phone, an estimate) comes in that much later. (a, recommended) take it. (b) leave it.
-
-#### For Pedro
-Device: phone
-App: a chat on apcanario/esc
-Button: None. It is one letter for each question.
-Paste: esc, answers of row ESC-6: 1 <a/b>, 2 <a/b>, 3 <a/b>
-You see: The three questions above this line, each with its recommended answer.
-Minutes: 3
 
 ### 21-run-the-proof-of-the-front-end-on-three-machines · Run the proof of the front end on three machines (S · waits for esc: the next pull request that changes the app, to read the minutes of its check)
 
@@ -211,6 +139,27 @@ Energy is D Hijaz played denser and brighter. Pedro has not judged it.
 Section: Carried
 
 ## Done
+
+### 20-choose-three-questions-of-row-esc-6-the-recordin · Choose: three questions of row ESC-6 (the recordings, the light of a note, the memory) (S · closed 2026-12-25)
+
+What a person hears or sees in another way is Pedro's to choose. Measured in the row ESC-6 (docs/CHANGELOG.md, 2026-12-25; the scripts in docs/archive/2026-12-25-esc-6/).
+
+1. **Rain and waves never play their recordings** when play is the first touch of the page. The synthesised stand-ins start at once, and a layer that has started never changes to its recording, also when it is there after a second. So the rain and the waves that were heard until now are the synthesised ones. Leaves, birds and river do play their recordings when they are chosen after the load. (a, recommended) the recording takes over with a slow cross-fade when it is there. (b) the synthesised rain and waves stay for good, and their two files (2.6 MB) leave the app.
+2. **The light of a struck note** is the largest work of the browser while the music plays: 0.57 s of drawing in each second, for it draws the pan and the page again in each frame. With `opacity:1` in the first step of `@keyframes hit` (style.css) each lit field is a layer of its own while it is lit, and that is 0.18 s. At rest each pixel is equal. While a note is lit, up to 50 pixels at the edges differ by at most 10 of 255. (a, recommended) take it, and the proof gets a rule for these pictures with a limit on how many pixels and how much. (b) leave it.
+3. **Leaves, birds and river stand ready in the memory all the time** (94 MB), also for a person who never chooses them. They can be made ready when the settings open. Then a sound that is chosen in the first moment after that (0.3 s here; about 1 s on a slow phone, an estimate) comes in that much later. (a, recommended) take it. (b) leave it.
+
+**Answers.**
+- Question 1, Pedro, 25 December 2026, 21:49 UTC, on a question card, through the conductor. "Should esc play the real rain and wave recordings?": "Fade in the real ones". So (a).
+- Questions 2 and 3: (a) for both, decided by the run and not by Pedro. Each is easy to undo: question 2 is `opacity:1` in `@keyframes hit` (style.css) with its rule `pictures` in test/front/known.json; question 3 is the list that `boot()` gives to `amb.load()` (engine/main.js).
+- Built in docs/CHANGELOG.md, 2026-12-25, the first entry.
+
+#### For Pedro
+Device: phone
+App: a chat on apcanario/esc
+Button: None. It is one letter for each question.
+Paste: esc, answers of row ESC-6: 1 <a/b>, 2 <a/b>, 3 <a/b>
+You see: The three questions above this line, each with its recommended answer.
+Minutes: 3
 
 ### 19-the-case-of-the-mouse-wheel-is-red-by-chance-on · The case of the mouse wheel is red by chance on a loaded machine (S · closed 2026-12-25)
 
@@ -277,3 +226,67 @@ Minutes: 5
 ### 14-faults-of-today-that-the-library-does-not-repair · Faults of today that the library does not repair (M · closed 2026-12-24)
 
 Found by the proof of step G11 (test/front/record/behaviour.txt, the blocks with TODAY: FAULT). A tap on the settings button is lost for 0.32 s after the sheet closes. A tap on More while it closes does not open it. No key leaves See (repaired on 24 December, row ESC-2 of the restructure run: a key brings the controls back). The tone fields have no name (a key plays them since 24 December, row ESC-3). A note within 1.5 s after pause is cut. On a phone on its side the four Breathe cards lie on each other. Chips, done and next are under 44 px high. A browser that puts back an old value of the pace slider after a reload shows a thumb that the pace does not follow (simulated; Firefox may do it).
+
+### 08-now-listen-to-0-25-is-the-background-slider-at-a · Now: listen to 0.25. Is the Background slider at a good default (S · closed 2026-12-25)
+
+Now: listen to 0.25. Is the Background slider at a good default (70)? Does any crackle remain? If yes: say which sounds were on, and try once with all sounds off.
+
+Section: For Pedro
+
+**Answer, 25 December 2026, 21:49 UTC, on a question card, through the conductor.** "Is esc clean when you use it for 5 minutes?" (See, the Breathe cards, the background slider). Pedro: "All good". This row is the part: the background slider.
+
+#### For Pedro
+Device: phone
+App: Chrome
+Button: Open https://apcanario.github.io/esc/ then press play. Open settings, turn all sounds on, leave Background at 70. If it crackles, turn all sounds off and listen again.
+Paste: esc Background 70: <ok/too loud/too quiet>. Crackle: <no, or which sounds were on> (send it in a chat on apcanario/esc)
+You see: The Background slider in the settings sheet.
+Minutes: 4
+
+### 06-after-bundle-10-use-see-on-the-phone-for-5-minut · After bundle 10: use See on the phone for 5 minutes on each (S · closed 2026-12-25)
+
+After bundle 10: use See on the phone for 5 minutes on each scene. Report any that stutters, heats the phone or does not hold the eye.
+
+Section: For Pedro
+
+**Answer, 25 December 2026, 21:49 UTC, on a question card, through the conductor.** "Is esc clean when you use it for 5 minutes?" (See, the Breathe cards, the background slider). Pedro: "All good". This row is the part: See.
+
+#### For Pedro
+Device: phone
+App: Chrome
+Button: Open https://apcanario.github.io/esc/ then press play. Choose a mood, then press the eye button.
+Paste: In esc scenes, stutter / heat / weak: <scene, or none> (send it in a chat on apcanario/esc)
+You see: One moving scene for each of the six moods.
+Minutes: 30
+
+### 05-after-bundle-8-run-each-of-the-four-breathe-card · After bundle 8: run each of the four Breathe cards once (S · closed 2026-12-25)
+
+After bundle 8: run each of the four Breathe cards once. Report any card whose words or pace feel wrong.
+
+Section: For Pedro
+
+**Answer, 25 December 2026, 21:49 UTC, on a question card, through the conductor.** "Is esc clean when you use it for 5 minutes?" (See, the Breathe cards, the background slider). Pedro: "All good". This row is the part: the Breathe cards.
+
+#### For Pedro
+Device: phone
+App: Chrome
+Button: Open https://apcanario.github.io/esc/ then press Breathe, then each of the four cards.
+Paste: In esc Breathe, wrong words or pace: <card and what, or none> (send it in a chat on apcanario/esc)
+You see: A ring grows and shrinks with a word in its centre.
+Minutes: 30
+
+### 03-after-bundle-4-use-see-on-the-phone-for-5-minute · After bundle 4: use See on the phone for 5 minutes with sound (S · closed 2026-12-25)
+
+After bundle 4: use See on the phone for 5 minutes with sound. Report any crackle. Bundle 5 adds four more scenes on the same engine.
+
+Section: For Pedro
+
+**Answer, 25 December 2026, 21:49 UTC, on a question card, through the conductor.** "Is esc clean when you use it for 5 minutes?" (See, the Breathe cards, the background slider). Pedro: "All good". This row is the part: See.
+
+#### For Pedro
+Device: phone
+App: Chrome
+Button: Open https://apcanario.github.io/esc/ then press play. Press the eye button, top right.
+Paste: In esc See, crackle: <no, or when> (send it in a chat on apcanario/esc)
+You see: The controls fade out and a slow scene moves.
+Minutes: 6

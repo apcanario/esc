@@ -1,0 +1,45 @@
+
+== rain
+second         5     6     7     8     9    10    11    12    13    14    15    16    17    18    19    20    21
+level dB   -41.2 -40.9 -40.2 -39.5 -39.0 -39.3 -40.1 -40.1 -40.2 -40.3 -39.7 -39.1 -39.0 -40.1 -40.4 -40.3 -40.5
+off by       0.0   0.0   0.0   0.0  -0.0  -0.0   0.0   0.1   0.0  -0.0   0.0  -0.0  -0.0  -0.0   0.0   0.0   0.0
+>1 kHz %    30.3  31.5  39.5  49.2  51.5  50.6  45.4  43.1  43.4  51.1  56.2  51.1  49.9  55.3  57.6  58.0  58.8
+largest change from second to second: drawn alone 1.0 dB, recording alone 2.1 dB, with the fade 1.1 dB
+largest bend of the wave (a click is a bend): drawn 0.0272, recording 0.0911, with the fade 0.0863
+from 19 s on it is the recording alone: 0.000 dB apart, swells left 0
+
+== waves
+second         5     6     7     8     9    10    11    12    13    14    15    16    17    18    19    20    21
+level dB   -29.5 -31.3 -33.5 -36.4 -41.1 -40.2 -35.3 -32.4 -30.1 -29.2 -35.4 -41.3 -41.6 -31.5 -32.6 -40.1 -41.0
+off by       0.0   0.0   0.0   0.0  -0.1  -0.1  -0.1  -0.1  -0.1   0.1  -0.0   0.2   0.1   0.0   0.0   0.0   0.0
+>1 kHz %     8.0   8.1   8.1   8.4  10.7   9.6   9.6  12.3  17.0  25.3  21.8  14.5  31.9  34.9  37.8  37.6  30.6
+largest change from second to second: drawn alone 5.7 dB, recording alone 11.1 dB, with the fade 10.0 dB
+largest bend of the wave (a click is a bend): drawn 0.0135, recording 0.0740, with the fade 0.0740
+from 19 s on it is the recording alone: 0.000 dB apart, swells left 0
+
+== waves + rain
+second         5     6     7     8     9    10    11    12    13    14    15    16    17    18    19    20    21
+level dB   -32.0 -33.6 -35.5 -37.5 -39.9 -39.7 -36.9 -34.6 -32.6 -31.9 -36.9 -40.1 -40.1 -34.0 -34.9 -40.1 -40.7
+off by       0.0   0.0   0.0   0.0  -0.0  -0.0  -0.1  -0.0  -0.1   0.0   0.0   0.1   0.0   0.0   0.0   0.0   0.0
+>1 kHz %     9.2  10.2  13.2  20.9  35.4  32.0  18.1  16.7  18.9  26.9  30.3  37.5  43.5  37.7  40.7  47.3  45.1
+largest change from second to second: drawn alone 4.1 dB, recording alone 7.0 dB, with the fade 6.1 dB
+largest bend of the wave (a click is a bend): drawn 0.0241, recording 0.0649, with the fade 0.0607
+from 19 s on it is the recording alone: 0.000 dB apart, swells left 0
+
+== a change in the middle of the fade, waves + rain; the same change on the recordings alone and on the drawn ones alone beside it
+a mood (the same sounds are set again, 3 s)
+  level dB  -37.5 -39.9 -39.7 -36.9 -34.6 -32.6 -31.9 -36.9 -40.1 -40.1 -34.0 -34.9 -40.1
+  off by      0.0  -0.0  -0.0  -0.1  -0.0  -0.1   0.0   0.0   0.1   0.0   0.0   0.0   0.0
+  largest bend 0.0607
+rain off at 11 s, on at 14 s
+  level dB  -37.5 -39.9 -39.7 -35.8 -32.3 -30.0 -30.5 -36.8 -40.2 -40.1 -34.0 -34.9 -40.1
+  off by      0.0  -0.0  -0.0  -0.1   0.0  -0.0   0.0   0.1   0.1   0.0   0.0   0.0   0.0
+  largest bend 0.0602
+pause at 12 s, play at 15 s
+  level dB  -37.5 -39.9 -39.7 -36.9 -45.4 -86.5-Infinity -43.7 -41.2 -40.3 -34.0 -35.0 -40.1
+  off by      0.0  -0.0  -0.0  -0.1   0.2   0.2   NaN  -0.3   0.0   0.0   0.0   0.0   0.0
+  largest bend 0.0549
+
+== the seam of the loop of rain, at 41 s
+  level dB, 36 to 47 s  -39.1 -39.4 -40.3 -39.8 -40.1 -39.2 -39.6 -39.6 -40.1 -39.5 -39.6 -40.0
+  largest bend at 40 to 43 s 0.0335, elsewhere 0.0911
