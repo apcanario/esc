@@ -5,6 +5,7 @@
 //   node test/front/front.mjs write <commit>  make the record again, from a commit of main (never to make a red check green)
 //   node test/front/front.mjs write-run <commit>  the same for the long runs alone (run.mjs: notes, times, sound values, vibrations, frames)
 //   --what looks,cases,runs,strokes  only these of the four, so that they can run side by side. strokes: a tap after a quick stroke, on real time (strokes.mjs); it has no record
+//   --part 1/2  the first half of the states, for a machine that does only that; the rest of the looks is --part 2/2
 //   --only a,b  states or cases whose name begins with a or b    --screens p390,desk    --shots <dir>  keep every picture; those of the record in <dir>/record
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -13,14 +14,14 @@ import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { gunzipSync, gzipSync, inflateSync } from 'node:zlib';
 import { browser, HERE, open, pool, ROOT, serve } from './app.mjs';
-import { PICTURES, STATES } from './states.mjs';
+import { PICTURES, share, STATES } from './states.mjs';
 import { behaviour } from './cases.mjs';
 import { runs } from './run.mjs';
 import { PLANTS } from './plants.mjs';
 import { STROKES, strokes, told } from './strokes.mjs';
 
 const args = process.argv.slice(2), opt = k => { const i = args.indexOf(k); return i < 0 ? undefined : args.splice(i, 2)[1]; };
-const what = opt('--what')?.split(',') ?? ['looks', 'cases', 'runs', 'strokes'], only = opt('--only')?.split(','), screens = opt('--screens')?.split(','), shots = opt('--shots'), [command = 'check', from] = args;
+const what = opt('--what')?.split(',') ?? ['looks', 'cases', 'runs', 'strokes'], only = opt('--only')?.split(','), screens = opt('--screens')?.split(','), shots = opt('--shots'), part = opt('--part'), [command = 'check', from] = args;
 const LOOKS = join(HERE, 'record/looks.json.gz'), WORDS = join(HERE, 'record/behaviour.txt'), RUN = join(HERE, 'record/run.txt.gz'), WORKERS = 2 * availableParallelism();
 const known = JSON.parse(readFileSync(join(HERE, 'known.json'), 'utf8')); // { names: { old: selector }, looks: [{ states, where, what, why }] }, each a whole regular expression
 const RULES = known.looks.map(r => { if (Object.keys(r).sort().join() !== 'states,what,where,why' || Object.values(r).some(v => typeof v !== 'string' || !v)) throw new Error(`known.json: a rule needs states, where, what and why: ${JSON.stringify(r)}`);
@@ -102,14 +103,14 @@ function lines(was, now, room = 80) {
 }
 
 // ---- the commands ----
-const jobs = JOBS.filter(j => what.includes('looks') && wanted(j.name) && (!screens || screens.includes(j.screen))), t0 = Date.now(), secs = () => Math.round((Date.now() - t0) / 1000);
+const jobs = share(JOBS.filter(j => what.includes('looks') && wanted(j.name) && (!screens || screens.includes(j.screen))), part), t0 = Date.now(), secs = () => Math.round((Date.now() - t0) / 1000);
 const cases = text => text.split(/^## /m).length - 1, ran = async url => (what.includes('runs') ? runs(b, url, WORKERS, only) : ''), notes = text => `${cases(text)} long runs with ${text.split(/^ +[\d.]+ note /m).length - 1} notes`, said = async url => (what.includes('cases') ? behaviour(b, url, WORKERS, known.names, only) : ''), kept = (k, text) => (what.includes(k) ? pick(text, only) : '');
 const b = await browser();
 let bad = 0;
 const fail = text => { bad++; console.log(`DIFFERENT ${text}`); };
 try {
   if (command === 'write') {
-    if (!from || only || screens || what.length < 4) throw new Error('write <commit>: the whole record, from a commit of main');
+    if (!from || only || screens || part || what.length < 4) throw new Error('write <commit>: the whole record, from a commit of main');
     const app = execFileSync('git', ['rev-parse', `${from}^{commit}`], { cwd: ROOT }).toString().trim(), s = await serve(`git:${app}`); mkdirSync(join(HERE, 'record'), { recursive: true });
     const got = await looks(s.url, jobs, b), t = secs(); writeFileSync(LOOKS, pack(got, b.version(), app)); writeFileSync(WORDS, await said(s.url)); s.close();
     console.log(`the record: ${jobs.length} states in ${t} s, the behaviour in ${secs() - t} s, from ${app}`);
@@ -147,7 +148,7 @@ try {
     if (w.trim() !== now.trim()) fail(`behaviour\n${lines(w, now).join('\n')}`);
     if (h.trim() !== heard.trim()) fail(`the long runs\n${lines(h, heard).join('\n')}`);
     if (!jobs.length && !cases(now) && !cases(heard) && !after.length) fail('nothing was compared: no state, no case and no stroke has this name');
-    console.log(`${bad ? 'DIFFERENT' : 'EQUAL'}: ${jobs.length} states (${t} s), ${drawn.length} pictures${p.length ? `, ${p.length} of them drawn again from ${app.slice(0, 7)}` : ' as in the record'}, ${cases(now)} cases of behaviour, ${notes(heard)}, ${after.length} of ${STROKES.length} strokes with a tap after each; ${secs()} s; Chromium ${b.version()}`);
+    console.log(`${bad ? 'DIFFERENT' : 'EQUAL'}: ${jobs.length} states${part ? `, share ${part} of ${JOBS.length}` : ''} (${t} s), ${drawn.length} pictures${p.length ? `, ${p.length} of them drawn again from ${app.slice(0, 7)}` : ' as in the record'}, ${cases(now)} cases of behaviour, ${notes(heard)}, ${after.length} of ${STROKES.length} strokes with a tap after each; ${secs()} s; Chromium ${b.version()}`);
   } else throw new Error(`no command ${command}`);
 } finally { await b.close(); }
 process.exitCode = bad ? 1 : 0;

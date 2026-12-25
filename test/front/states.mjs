@@ -75,3 +75,5 @@ export const STATES = { p360: EVERY, p390: { ...EVERY, ...COLOURS, ...FOCUS, ...
 // Without the tier each state has its picture.
 export const PICTURES = ['home', 'playing', 'mode-slide', 'breathe-runs', 'breathe', 'see', 'see-low', 'see-controls', 'sheet-opening', 'sheet', 'more-end', 'more-opening', 'slider-held', 'chip-chosen', 'colour-fading', 'pressed-go', 'focus-chip', 'low-sheet']
   .map(n => `p390 ${n}`).concat('p360 more', 'p412 sheet', 'tablet home', 'tablet sheet', 'desk sheet', 'land breathe', 'p390 palette-sunset-sheet', 'p390 palette-night');
+/** The share of one machine: '2/3' is the second of three. Each item is in one share and in no other. */
+export function share(list, part = '1/1') { const [, n, of] = /^([1-9]\d*)\/([1-9]\d*)$/.exec(part)?.map(Number) ?? []; if (!(n <= of)) throw new Error(`--part ${part}: not a share, as 1/2`); return list.filter((_, i) => i % of === n - 1); }

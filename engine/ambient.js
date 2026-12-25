@@ -22,7 +22,8 @@ export class Ambient {
   async load(base = 'audio/') {
     let list = {}; try { const r = await fetch(base + 'files.json'); if (r.ok) list = await r.json(); } catch { /* no files */ }
     await Promise.all(Object.entries(list).filter(([n]) => LAYERS.includes(n)).map(async ([n, file]) => {
-      try { const r = await fetch(base + file); if (r.ok) this.buffers[n] = await this.ctx.decodeAudioData(await r.arrayBuffer()); } catch { /* stand-in plays */ }
+      // A layer that plays its stand-in keeps it (#start runs one time), so its recording is not kept: rain and waves are 51 MB. It is loaded all the same: the next visit has it from the cache.
+      try { const r = await fetch(base + file); if (r.ok) { const b = await this.ctx.decodeAudioData(await r.arrayBuffer()); if (!this.live[n]) this.buffers[n] = b; } } catch { /* stand-in plays */ }
     }));
     return Object.keys(this.buffers);
   }

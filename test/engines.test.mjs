@@ -2,7 +2,8 @@
 // Their interface tests are in the toolkit (engines/<name>/). Here: how a second app would use them, and that the build takes each file that the page loads.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,3 +25,10 @@ test('the build, so the site and the APK, takes each file that the page loads', 
 test('that test finds a file that the build leaves out', () => { const list = shipped(read('tools/build.mjs'));
   assert.deepEqual(missing(loaded('index.html'), list.filter(f => f !== 'engines')).sort(), readdirSync(join(root, 'engines')).filter(f => f.endsWith('.js')).map(f => `engines/${f}`).sort());
   assert.deepEqual(missing(loaded('index.html', f => (f === 'other/new.js' ? '' : read(f) + (f === 'engine/main.js' ? "\nimport '../other/new.js';" : ''))), list), ['other/new.js']); });
+test('the built page asks early for each script that it loads, one time and with the stamp', () => { const dir = mkdtempSync(join(tmpdir(), 'esc-build-'));
+  try { for (const f of ['tools/build.mjs', ...shipped(read('tools/build.mjs'))]) cpSync(join(root, f), join(dir, f), { recursive: true, filter: from => !from.endsWith('.mp3') });
+    const got = spawnSync(process.execPath, ['tools/build.mjs'], { cwd: dir, encoding: 'utf8' }); assert.equal(got.status, 0, got.stderr);
+    const page = readFileSync(join(dir, 'dist/index.html'), 'utf8'), [, list, stamp] = /for \(const f of (\[.*?\])\).*?'\?v=(\w+)'/.exec(page), early = JSON.parse(list);
+    assert.deepEqual([...early].sort(), loaded('index.html').filter(f => f.endsWith('.js') && f !== 'engine/capture.js').sort()); // capture.js comes later, by import()
+    assert.ok(page.includes(`src="engine/main.js?v=${stamp}"`)); assert.ok(readFileSync(join(dir, 'dist/engine/main.js'), 'utf8').includes(`'./pan.js?v=${stamp}'`)); }
+  finally { rmSync(dir, { recursive: true, force: true }); } });

@@ -151,6 +151,48 @@ Minutes: 10
 
 lib/hidden-controls.js is the one file of lib/ that lib/lock.json does not name. The file in the toolkit (81103dd) does not have the two repairs of row ESC-4: the touch that brings the controls back in See presses nothing, and nothing goes away under a finger that is down. When main of the toolkit has them (its step LIB-SWIPE): python3 <toolkit>/ui/take.py hidden-controls --into lib, after a delete of the file here if the call says that it was edited by hand. Then docs/plans/esc-2/lib/ and its two tests in test/lib.test.mjs go, and the texts in README.md, docs/SPEC.md and AGENTS.md that name the exception. In the same step: draws() in engine/main.js can go when noThrow() of the library does the same. It must keep a finger that went away until it lifts, also when it comes back to its start; it must work for a part with data-controlled; and a pan with touch-action: none on its shell must have it there too. The strokes of npm run front say if it can.
 
+**Prepared in row ESC-6 (25 December), not begun.** At 5acf253 the file of the toolkit still has none of the two repairs; noThrow() has a new third argument (side) and still lets a finger go that comes back.
+1. `python3 <toolkit>/ui/take.py hidden-controls --into lib` with the merge commit; the call stops at the file here, so delete lib/hidden-controls.js first. core.js and the other parts come with it. Then `python3 <toolkit>/ui/take.py --check lib`: no line.
+2. Compare: `git diff lib/hidden-controls.js` must keep `fingers`, `lift` and `noClick`, or the same by other names; the cases 'see: the touch', 'see: with a card' and 'see: a finger that stays' say it.
+3. Delete docs/plans/esc-2/lib/hidden-controls.js with its two tests in test/lib.test.mjs, and the exception in AGENTS.md, README.md and docs/SPEC.md. docs/plans/esc-2/check.mjs reads that folder: look at it in the same step.
+4. Take the two calls of draws() out of engine/main.js, then the function, and run `npm run front -- --what strokes` (all 7: 0 lost) and `npm run front -- plant --only 'a stroke,the pan speaks,nobody speaks,a finger that comes back'`. Those four plants name draws(): they need the new place of the repair. If one stroke is lost, draws() stays for that place.
+5. `npm test`, `npm run front`: EQUAL, no record written.
+
+### 20-choose-three-questions-of-row-esc-6-the-recordin · Choose: three questions of row ESC-6 (the recordings, the light of a note, the memory) (S · needs Pedro)
+
+What a person hears or sees in another way is Pedro's to choose. Measured in the row ESC-6 (docs/CHANGELOG.md, 2026-12-25; the scripts in docs/archive/2026-12-25-esc-6/).
+
+1. **Rain and waves never play their recordings** when play is the first touch of the page. The synthesised stand-ins start at once, and a layer that has started never changes to its recording, also when it is there after a second. So the rain and the waves that were heard until now are the synthesised ones. Leaves, birds and river do play their recordings when they are chosen after the load. (a, recommended) the recording takes over with a slow cross-fade when it is there. (b) the synthesised rain and waves stay for good, and their two files (2.6 MB) leave the app.
+2. **The light of a struck note** is the largest work of the browser while the music plays: 0.57 s of drawing in each second, for it draws the pan and the page again in each frame. With `opacity:1` in the first step of `@keyframes hit` (style.css) each lit field is a layer of its own while it is lit, and that is 0.18 s. At rest each pixel is equal. While a note is lit, up to 50 pixels at the edges differ by at most 10 of 255. (a, recommended) take it, and the proof gets a rule for these pictures with a limit on how many pixels and how much. (b) leave it.
+3. **Leaves, birds and river stand ready in the memory all the time** (94 MB), also for a person who never chooses them. They can be made ready when the settings open. Then a sound that is chosen in the first moment after that (0.3 s here; about 1 s on a slow phone, an estimate) comes in that much later. (a, recommended) take it. (b) leave it.
+
+#### For Pedro
+Device: phone
+App: a chat on apcanario/esc
+Button: None. It is one letter for each question.
+Paste: esc, answers of row ESC-6: 1 <a/b>, 2 <a/b>, 3 <a/b>
+You see: The three questions above this line, each with its recommended answer.
+Minutes: 3
+
+### 21-run-the-proof-of-the-front-end-on-three-machines · Run the proof of the front end on three machines (S · waits for esc: a yes to a change of .agent/gate.toml, which is a guarded file)
+
+The check of a pull request took 7 min 52 s (run 51663704867), and 7 min 15 s of it are `npm run front` on one machine. Since row ESC-6 the proof has three shares, `npm run front:looks-1`, `front:looks-2` and `front:rest`, 109 to 124 s each on the machine of that row; a test holds that they leave nothing out (test/look.test.mjs). The gate runs them side by side with these lines in `.agent/gate.toml`:
+
+```
+[smoke]
+parts = ["release", "front:looks-1", "front:looks-2", "front:rest"]
+
+[split.seconds]
+"typecheck" = 1
+"unit" = 2
+"release" = 1
+"front:looks-1" = 125
+"front:looks-2" = 125
+"front:rest" = 195
+```
+
+Tried in a copy: `gate.py split --public` shares them over three machines. The seconds come from the check of pull request #23 on one machine (run of 5859bf5: 250 s for the looks, 195 s for the rest, 8 min 13 s from the start to the end). So the whole check would take about 4 minutes, an estimate; the log of the first run prints the measured seconds.
+
 ## Inbox
 
 ### 09-d-akebono-is-not-fully-verified-docs-scales-md · D Akebono is not fully verified (docs/scales.md)
@@ -177,11 +219,11 @@ Energy is D Hijaz played denser and brighter. Pedro has not judged it.
 
 Section: Carried
 
-### 19-the-case-of-the-mouse-wheel-is-red-by-chance-on · The case of the mouse wheel is red by chance on a loaded machine (S)
+## Done
+
+### 19-the-case-of-the-mouse-wheel-is-red-by-chance-on · The case of the mouse wheel is red by chance on a loaded machine (S · closed 2026-12-25)
 
 Found in row ESC-5. The case 'sheet: the wheel of a mouse' in test/front/cases.mjs waits at most 3 s of real time for the first scroll. With 32 pages at once the app of main (66823ad) missed it 3 times of 126, the app of ESC-5 0 times of 134; one full run of ESC-5 was red with other browsers beside it. It is the test and not the app. The test was not changed in that row.
-
-## Done
 
 ### 17-choose-the-answers-of-row-esc-4-four-small-quest · Choose the answers of row ESC-4: four small questions (S · closed 2026-12-24)
 

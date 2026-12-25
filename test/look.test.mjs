@@ -2,6 +2,7 @@
 // the toolkit and for a reader, and nothing runs it, so these tests hold it to the app.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { share, STATES } from './front/states.mjs';
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8'), bare = t => t.replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, '');
 const parts = bare(read('front/parts.css'));
 const heads = parts.replace(/\{[^{}]*\}/g, '\n').split('\n').map(s => s.trim()).filter(Boolean); // the selectors and the @media lines
@@ -15,3 +16,10 @@ test('each class of the markup is in the app and in the look', () => { for (cons
 test('each class with a rule is in the markup, or is a state that the app sets', () => { const all = new Set(files.flatMap(f => [...words(bare(read('front/markup/' + f)))]));
   const states = ['on', 'down', 'playing'], used = new Set(heads.flatMap(s => [...s.matchAll(/\.([a-z][\w-]*)/g)].map(m => m[1])));
   assert.deepEqual([...used].filter(c => !all.has(c) && !states.includes(c)), ['scenes']); }); // said in a note of choice.html
+
+// The proof of the front end can run on more than one machine (package.json, front:*). Together the shares are the whole proof: each state in one of them, and each other kind of check.
+test('the shares of npm run front leave nothing out', () => { const { front, ...scripts } = Object.fromEntries(Object.entries(JSON.parse(read('package.json')).scripts).filter(([k]) => /^front(:|$)/.test(k)));
+  const ids = Object.entries(STATES).flatMap(([screen, s]) => Object.keys(s).map(n => `${screen} ${n}`)), done = [], kinds = [];
+  for (const s of Object.values(scripts)) { const [, what, part] = /^node test\/front\/front\.mjs --what (\S+)(?: --part (\S+))?$/.exec(s); for (const k of what.split(',')) k === 'looks' ? done.push(...share(ids, part)) : kinds.push(k); }
+  assert.equal(front, 'node test/front/front.mjs'); assert.deepEqual(done.sort(), ids.sort()); assert.deepEqual(kinds.sort(), ['cases', 'runs', 'strokes']);
+  for (const bad of ['0/2', '3/2', '2', 'a']) assert.throws(() => share(ids, bad)); });
