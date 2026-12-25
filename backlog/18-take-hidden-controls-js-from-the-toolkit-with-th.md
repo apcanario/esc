@@ -2,7 +2,7 @@
 id: 18-take-hidden-controls-js-from-the-toolkit-with-th
 type: code
 size: S
-state: waiting
+state: done
 blocked_by: []
 touches: lib/, docs/plans/esc-2/, test/lib.test.mjs, README.md, docs/SPEC.md, AGENTS.md
 needs_pedro:
@@ -10,6 +10,7 @@ place:
 model:
 done_when: python3 <toolkit>/ui/take.py --check lib is green with no line, and npm run front is EQUAL
 claim:
+closed: 2026-12-25
 waits_for: toolkit: the two repairs of hidden-controls.js in main (step LIB-SWIPE)
 ---
 

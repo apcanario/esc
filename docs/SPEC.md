@@ -148,8 +148,7 @@ engine/haptic.js   vibration patterns
 engine/main.js     wiring only: the steps of the breath's cycle, the sound, what each part says
 engines/           clock, sound start, stage, haptics, pitch, wake lock, random: shared with other apps, no look (copies)
 lib/               behaviour with no look (copies): choices, the sheet, sliders with their tenths, the eye, the pan, the breath ring and
-                   the halo, the slide view (bands), the canvas of the scenes, from apcanario/toolkit with its lock; the hidden controls
-                   of See: made here in the form of that library (docs/plans/esc-2/lib/), until the toolkit has its two repairs
+                   the halo, the slide view (bands), the canvas of the scenes, the hidden controls of See, from apcanario/toolkit with its lock
 front/parts.css    the look of the parts; style.css has the look of the page
 ```
 
