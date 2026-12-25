@@ -186,12 +186,12 @@ parts = ["release", "front:looks-1", "front:looks-2", "front:rest"]
 "typecheck" = 1
 "unit" = 2
 "release" = 1
-"front:looks-1" = 130
-"front:looks-2" = 130
-"front:rest" = 150
+"front:looks-1" = 125
+"front:looks-2" = 125
+"front:rest" = 195
 ```
 
-Tried in a copy: `gate.py split --public` shares them over three machines, 150 s for the longest. The seconds are 1.2 times those of that row; the log of the first run prints the measured ones.
+Tried in a copy: `gate.py split --public` shares them over three machines. The seconds come from the check of pull request #23 on one machine (run of 5859bf5: 250 s for the looks, 195 s for the rest, 8 min 13 s from the start to the end). So the whole check would take about 4 minutes, an estimate; the log of the first run prints the measured seconds.
 
 ## Inbox
 
