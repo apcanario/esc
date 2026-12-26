@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The name under the icon after installing is "KS ESC". Inside the app it is still esc.
 - The settings have a link to the privacy policy, at the end.
 - On Android, your settings are no longer copied into the backup of your Google account.
 - The shared library is the newest one (toolkit `1b80b05`). When you come back to the page with Back, each control shows its real value.
@@ -31,6 +32,22 @@
 - Less to load at play, and less memory: leaves, birds and river load when you open the settings.
 - A lit note is lighter work for the phone.
 - Project template updated to v0.27.0-799-g29442dac.
+
+## 2026-12-26 · the installed name is "KS ESC" (row KS-NAME)
+
+KS-NAME · 2026-12-26 · 22:03 to 22:10 UTC · 7 min
+
+Model: in the commit trailer. A worker session of the pipeline, by the conductor's order. Pedro, 26 December: "All app names now carry KS before the name when installed standalone". KS is Kuro Suite.
+
+- **Android:** `app_name` and `title_activity_main` in `strings.xml` (the second is the label of the icon in the launcher), and `appName` in `capacitor.config.json`.
+- **Web:** esc has no web manifest, so the title of the page was the only source of an installed name. The page now has `application-name` and `apple-mobile-web-app-title`, both "KS ESC". The title of the tab stays "esc".
+- **Store:** `title.txt` was "esc" and is "KS ESC". The other texts of the listing are Pedro's and did not change.
+- **The same app as before:** package name, address, storage key, icons and the name inside the page did not change. Chromium gave the same id, start address and scope for the page before and after the change.
+- **Test:** `test/name.test.mjs`, red on three of four before the change (the fourth guards what must stay).
+- **Rejected: a web manifest.** A new one could make the browser see a new app, and the row asks only for the name.
+- **Proof:** `npm test` 115 of 115; `npm run front` equal, the record is not touched; `cap sync` leaves the label alone.
+- **Not proved:** no APK was built here and nothing was installed on a phone. An icon that is already on a home screen from the browser can keep its old name until it is added again.
+- **Review:** a fresh agent, no error and two minor. One is applied (the line on old icons in `docs/INSTALL.md`). The other is a limit: `.agent/gate.toml` counts `fastlane/**` as docs, so a pull request that changes only `title.txt` does not run the new test in the gate.
 
 ## 2026-12-26 · three rows that waited for Pedro are closed (row ES-3)
 

@@ -189,3 +189,4 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-26: PL-8 and PL-21, for Google Play: a link to the privacy policy at the end of the settings, and no Android backup of the settings, so "kept on the phone only" on the privacy page is true.
 - 2026-12-26: PL-8, what was cut: the link on a line of its own. The proof showed that it lifted the whole sheet by 33 px; at the end of the last line nothing else moves.
 - 2026-12-26: ES-3, three questions that waited for Pedro were closed with what he had already said (0.26: "Melody sounds great"; esc approved on 24 December). A fourth stays for one part: nobody has heard from him that he sees the ring that leaves the pan at each note.
+- 2026-12-26: KS-NAME, Pedro: "All app names now carry KS before the name when installed standalone". Under the icon esc is now "KS ESC" (Kuro Suite); inside the app it stays esc. What was cut: a web manifest only to carry the name.
