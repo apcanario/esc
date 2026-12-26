@@ -102,6 +102,10 @@ Section: Carried
 
 ## Done
 
+### 24-ks-name-the-installed-name-is-ks-esc · KS-NAME the installed name is KS ESC (S · closed 2026-12-26)
+
+Pedro, 26 December 2026: "All app names now carry KS before the name when installed standalone". KS is Kuro Suite. Package name, address, storage keys, icons and the name inside the page stay. Built in docs/CHANGELOG.md, 2026-12-26.
+
 ### 23-pl-21-no-android-backup-of-the-settings · PL-21 no Android backup of the settings (S · closed 2026-12-26)
 
 With `allowBackup` true Android can copy the settings into the Google account of the person, and the privacy page says that they stay on the phone. False before the first bundle. Ordered by the conductor of the pipeline, 26 December 2026. Built in docs/CHANGELOG.md, 2026-12-26.

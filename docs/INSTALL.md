@@ -25,6 +25,8 @@ The key is a debug key with the standard public passwords (alias `androiddebugke
 
 The site (https://apcanario.github.io/esc/) runs in the browser with the browser's bars. Chrome can add it to the Home screen; it then opens from its own icon.
 
+The name under the icon is "KS ESC" (KS is Kuro Suite), from the APK and from the web. Inside the app the name is esc.
+
 ## What to expect
 
 - No network needed: the app, its fonts and its recordings are inside the APK.
