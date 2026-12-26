@@ -2,7 +2,8 @@
 
 ## [Unreleased]
 
-- The name under the icon after installing is "KS ESC". Inside the app it is still esc.
+- esc has a new icon: the word "esc" in white and one circle, on a dark ground.
+- The name under the icon after installing is "ks esc". Inside the app it is still esc.
 - The settings have a link to the privacy policy, at the end.
 - On Android, your settings are no longer copied into the backup of your Google account.
 - The shared library is the newest one (toolkit `1b80b05`). When you come back to the page with Back, each control shows its real value.
@@ -32,6 +33,41 @@
 - Less to load at play, and less memory: leaves, birds and river load when you open the settings.
 - A lit note is lighter work for the phone.
 - Project template updated to v0.27.0-799-g29442dac.
+
+## 2026-12-26 · the new icon and the store pictures (rows ICON, STORE)
+
+ICON, STORE · 2026-12-26 · 22:40 to 22:59 UTC · 19 min
+
+Model: in the commit trailer. A worker session of the pipeline, by the conductor's order. Pedro, 26 December: "I wanted a plain font with the circles. Go back to the first ones you drew. Those are the ones." and "Maximize the space of the circles so that they have the same spacing on the left and right."
+
+- **One source:** `design/icon.svg`, the drawing that he chose, byte for byte. `tools/make_icon.py` makes each icon file from it; before, it drew the pan. It now needs Playwright and Chrome too, because the browser draws the SVG. Tools only, nothing of it is in the app.
+- **Android:** the adaptive icon, its one-colour layer, and the old square and round files, in the five densities. The background is the colour `#1c1d1f`; the five background pictures of the gradient are gone.
+- **The size in the adaptive icon:** the 96 units of the drawing take 88 of 108 dp, the same in each app of the family. Only the middle circle of 66 dp is never cut; the drawing ends 32.4 dp from the centre, inside the 33.
+- **Store icon:** `icon.png`, 512 x 512, 32 bit, as Play asks (it was 24 bit).
+- **Not added:** a favicon, a web manifest or an apple-touch-icon. The site had none, and the row adds no new kind of file.
+- **The launch screen keeps its colour** (`#0B3558`); on Android 12 and later it shows the new icon on it.
+- **Test:** `test/icon.test.mjs`, red before the change: the drawing by its sha256, each file in its size, the layers, the ground.
+- **Proof:** `docs/archive/2026-12-26-icon/before-after.png`, at 48 px and larger, in a round and a squircle mask. The script of before is next to it.
+- **Not proved:** no APK was built here, and nobody saw the icon on a phone.
+- **Review of ICON:** a fresh agent, no error and four minor. Three are applied (a number, the line to run the script, the test asks for a clear ground). The fourth was the old pan in the feature graphic, which STORE replaces.
+
+STORE. Pedro, 26 December, through the conductor: "redo all of the Play Store icon sets and showcase images for all of the apps, take new screenshots, update the everything that's needed to match the fonts and colors". The frame is the same in each app of the family.
+
+- **Feature graphic:** the letters of the icon and one circle on `#1c1d1f`. The pan, the gradient and the line "handpan, breath, calm light" are gone, and so is the code that drew them.
+- **Screenshots:** new ones from the app as it is: five for a phone (1080 x 1920), three for a 7-inch tablet (1296 x 2304), three for a 10-inch tablet (1620 x 2880). Each has the ground of the icon, a caption in DM Sans, one circle, and the app's own screen, not changed and not scaled.
+- **Captions:** each stands word for word in the present listing; only the first letter is large now. "A slow handpan melody", "The pan grows", "What do you need?", "A slow scene", "Yours to set".
+- **The 10-inch pictures are upright now;** they were 2560 x 1440. In a wide picture the frame leaves the app a strip more than four times as wide as it is high.
+- **One command:** `npm run store` makes all pictures, in under a minute.
+- **Dependency (why):** `@fontsource/dm-sans` 6.0.0 (OFL), for development only: the font of the captions. The scripts no longer need numpy. Nothing of it is in the app or the APK.
+- **Listing text:** not changed. The title changes only its letters, see the name below; no line names the old look.
+- **Test:** `test/icon.test.mjs` proves the limits of Google (sizes, 32 bit, no alpha, how many, at most 2 to 1) and that each caption stands in the listing.
+- **Proof:** `docs/archive/2026-12-26-store/before-after.jpg`. The script of before is next to it.
+- **Not proved:** nothing was uploaded to the Play Console.
+- **Review of STORE:** a fresh agent, no error and two minor, both applied: the test asks for 8 bits a channel, and for the exact size of each screenshot.
+
+The name. Pedro, 26 December, through the conductor: "And it's all lowercase. It's always been lowercase."
+
+- **The installed name is "ks esc"**, not "KS ESC" as KS-NAME made it an hour before: the two labels of the Android app, `appName`, the two name tags of the page and the store title. `test/name.test.mjs` holds all of them to one constant, `NAME`; it was red on three of four before the change. KS stands in no icon, picture or caption, and on no screen of the app.
 
 ## 2026-12-26 · the installed name is "KS ESC" (row KS-NAME)
 

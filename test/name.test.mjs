@@ -1,7 +1,7 @@
-// The name under the icon after installing is "KS ESC" (row KS-NAME). The name inside the page stays "esc", and the app stays the same app.
+// The name under the icon after installing is "ks esc" (row KS-NAME). The name inside the page stays "esc", and the app stays the same app.
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
 
-const NAME = 'KS ESC', ID = 'com.apcanario.esc', read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+const NAME = 'ks esc', ID = 'com.apcanario.esc', read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const page = read('index.html'), strings = read('android/app/src/main/res/values/strings.xml'), android = read('android/app/src/main/AndroidManifest.xml');
 const string = k => strings.match(new RegExp(`<string name="${k}">([^<]*)</string>`))?.[1];
 const meta = n => [...page.matchAll(/<meta name="([^"]+)" content="([^"]*)">/g)].filter(m => m[1] === n).map(m => m[2]);

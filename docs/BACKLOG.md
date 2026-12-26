@@ -102,6 +102,14 @@ Section: Carried
 
 ## Done
 
+### 26-store-new-pictures-for-the-play-store · STORE new pictures for the Play Store (S · closed 2026-12-26)
+
+Pedro, 26 December 2026, through the conductor: "redo all of the Play Store icon sets and showcase images for all of the apps, take new screenshots, update the everything that's needed to match the fonts and colors". Built in docs/CHANGELOG.md, 2026-12-26.
+
+### 25-icon-the-new-app-icon · ICON the new app icon (S · closed 2026-12-26)
+
+Pedro, 26 December 2026: "I wanted a plain font with the circles. Go back to the first ones you drew. Those are the ones." and "Maximize the space of the circles so that they have the same spacing on the left and right." The drawing is fixed. Built in docs/CHANGELOG.md, 2026-12-26.
+
 ### 24-ks-name-the-installed-name-is-ks-esc · KS-NAME the installed name is KS ESC (S · closed 2026-12-26)
 
 Pedro, 26 December 2026: "All app names now carry KS before the name when installed standalone". KS is Kuro Suite. Package name, address, storage keys, icons and the name inside the page stay. Built in docs/CHANGELOG.md, 2026-12-26.
