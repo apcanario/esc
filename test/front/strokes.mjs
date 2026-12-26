@@ -1,5 +1,5 @@
 // A tap after a quick stroke. Chromium takes a finger that leaves the glass while it still moves for a throw, also with touch-action: none, and the next tap, on any
-// button, then only ends the throw: the finger was on the button and there is no click. noThrow() of lib/core.js stops it. still.js cannot show it: it is the browser's
+// button, then only ends the throw: the finger was on the button and there is no click. noThrow() of lib/strokes.js stops it. still.js cannot show it: it is the browser's
 // own time. So here time is real, the page is busy as on a slow phone, and each place of esc where a finger draws is stroked, with a tap on a mood right after it.
 // The two sliders are not here: the toolkit found the same fault on a native range, and a page can do nothing there (docs/CHANGELOG.md, ESC-5).
 import { pool, SCREENS } from './app.mjs';
