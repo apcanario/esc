@@ -34,6 +34,8 @@
 
 ## 2026-12-26 · three rows that waited for Pedro are closed (row ES-3)
 
+ES-3 · 2026-12-26 · 18:49 to 18:50 UTC · 1 min
+
 Model: in the commit trailer. A worker session of the pipeline, by the conductor's order. Records only; the app is unchanged.
 
 - **Closed: 01, 02, 07.** Each row has its reason and date. 01 is overtaken: 0.4 is long gone. 02 and 07 have his answer: "Melody sounds great" of 20 December, after 0.26, and his approval of esc on 24 December, through the conductor, after the list of what to try on the phone. No fault is recorded with it. That approval is of the app; he said no word on the haptics, the thump, the twang or the tail one by one.
@@ -42,6 +44,8 @@ Model: in the commit trailer. A worker session of the pipeline, by the conductor
 - Rows 03, 05, 06 and 08 were closed on 25 December with "All good". Nothing to do.
 
 ## 2026-12-26 · a link to the privacy policy, and no Android backup (rows PL-8 and PL-21)
+
+PL-8, PL-21 · 2026-12-26 · 17:36 to 17:56 UTC · 20 min
 
 Model: in the commit trailer. A worker session of the pipeline, by the conductor's order.
 
