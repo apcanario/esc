@@ -1,0 +1,5 @@
+$ node test/front/front.mjs check <a copy of the app, the link with style="display:none"> --what looks
+DIFFERENT 388 of 388 states, 776 values
+  #privacy place: none -> there   (388 states: p360 home, p360 playing, p360 play-turning, ...)
+  #privacy/0 place: none -> there   (388 states: p360 home, p360 playing, p360 play-turning, ...)
+DIFFERENT: 388 states (290 s), 388 pictures, 17 of them drawn again from 23d8d51, 0 cases of behaviour, 0 long runs with 0 notes, 0 of 7 strokes with a tap after each; 300 s; Chromium 159.0.8154.112

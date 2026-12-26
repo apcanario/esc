@@ -87,7 +87,9 @@ export const CASES = [
   { name: 'sheet: the other buttons of a mouse', screen: 'desk', go: async r => { await openSheet(r); for (const k of ['middle', 'right']) await r.button(nth('#sScene', 2), k); } },
   { name: 'sheet: Tab from the last control', go: async r => { await openSheet(r); await r.focus('#more'); await tabs(4)(r); } },
   { name: 'sheet: Shift+Tab from the first control', go: async r => { await openSheet(r); await tabs(3, 'Shift+Tab')(r); } },
-  { name: 'sheet: Enter on a control behind it', go: async r => { await openSheet(r); await tabs(1, 'Shift+Tab')(r); await r.key('Enter'); } },
+  { name: 'sheet: Enter on a control behind it', go: async r => { await openSheet(r); await tabs(1, 'Shift+Tab')(r); await r.leaves(() => r.key('Enter')); } },
+  { name: 'sheet: the privacy policy, a tap, the music plays on', go: async r => { await r.tap('#go'); await openSheet(r); await r.leaves(() => r.tap('#privacy')); } },
+  { name: 'sheet: the privacy policy, held', go: async r => { await openSheet(r); await r.down('#privacy'); await r.cancel(); } },
   // ---- the chips of the sheet: one tap on each value ----
   { name: 'chips: sounds, each off and on', go: async r => { await openSheet(r); for (const n of [1, 1, 2, 3, 4, 5, 6]) await r.tap(nth('#amb', n)); } },
   { name: 'chips: sounds while the music plays', go: async r => { await r.tap('#go'); await openSheet(r); await r.tap(nth('#amb', 1)); await r.tap(nth('#amb', 3)); } },
@@ -119,7 +121,7 @@ export const CASES = [
   // ---- the size of a target, and what lies on what ----
   { name: 'targets: the home screen', go: r => r.targets(['#menu', '#eye', '#moods button', '#mode button', '#go']) },
   { name: 'targets: the home screen on its side', screen: 'land', go: r => r.targets(['#menu', '#eye', '#moods button', '#mode button', '#go']) },
-  { name: 'targets: the sheet', go: async r => { await openMore(r); await r.targets(['#done', '#amb button', '#next', '#sColour button', '#sScene button', '#more', '#sPad button', '#sHaptics button', '#sEnd button', '#sStart button', '#sMotion button', '#sHide button']); } },
+  { name: 'targets: the sheet', go: async r => { await openMore(r); await r.targets(['#done', '#amb button', '#next', '#sColour button', '#sScene button', '#more', '#sPad button', '#sHaptics button', '#sEnd button', '#sStart button', '#sMotion button', '#sHide button', '#privacy']); } },
   { name: 'targets: again', go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.tap('#needs [data-need=panic]'); await r.wait(5 * 60000 + 1000); await r.targets(['#again']); } },
   { name: 'targets: a tap 5 px beside done, next and a chip', go: async r => { await openSheet(r); for (const [s, y] of [[nth('#sScene', 2), -5], [nth('#amb', 3), 4], ['#next', -5], ['#done', -5]]) { const [x, mid] = await r.place(s), h = await r.high(s); await r.at([x, mid + Math.sign(y) * h / 2 + y]); } } },
   ...['p390', 'p320', 'land'].map(screen => ({ name: `breathe: the four cards apart, ${screen}`, screen, go: async r => { await r.tap('#mode [data-mode=breathe]'); await r.apart(); } })),
@@ -208,7 +210,7 @@ async function play(b, url, { name, fault, go, ...how }, names) {
     high: s => a.page.evaluate(q => document.querySelector(q).getBoundingClientRect().height, s),
     // how far up and down from its middle a control still gets the touch, and how high it is drawn; one line for each row of equal ones
     targets: async list => { const seen = await a.page.evaluate(rows => rows.map(s => { const all = [...document.querySelectorAll(s)].map(el => { el.scrollIntoView({ block: 'center', behavior: 'instant' }); const b = el.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2;
-      const far = way => { let d = 0; while (d < 60 && document.elementFromPoint(x, y + way * (d + 0.25))?.closest('button') === el) d += 0.25; return d; }; return `${far(-1) + far(1)} px, drawn ${+b.height.toFixed(1)}`; }); return `${s}: ${[...new Set(all)].join(' / ')}`; }), list); out.push(...seen.map(l => `    target ${l}`)); },
+      const far = way => { let d = 0; while (d < 60 && document.elementFromPoint(x, y + way * (d + 0.25))?.closest('button, a') === el) d += 0.25; return d; }; return `${far(-1) + far(1)} px, drawn ${+b.height.toFixed(1)}`; }); return `${s}: ${[...new Set(all)].join(' / ')}`; }), list); out.push(...seen.map(l => `    target ${l}`)); },
     names: async s => { out.push(`    names ${await a.page.evaluate(q => [...document.querySelectorAll(q)].map(x => x.ariaLabel ?? x.textContent.trim()).map(x => x || 'none').join(', '), s)}`); },
     // the cards of Breathe: each one free of the others, its words in it, and each one can be reached
     apart: async () => { out.push(...await a.page.evaluate(() => { const box = document.querySelector('#needs'), cards = [...box.children], r = x => x.getBoundingClientRect(), hits = (p, q) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 0.5 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 0.5;
@@ -216,6 +218,9 @@ async function play(b, url, { name, fault, go, ...how }, names) {
       const wide = cards.filter(c => [...c.children].some(x => r(x).top < r(c).top || r(x).bottom > r(c).bottom || x.scrollWidth > x.clientWidth + 1 && x.clientWidth)).map(c => c.dataset.need);
       const lost = cards.filter(c => { c.scrollIntoView({ block: 'nearest', behavior: 'instant' }); const b = r(c); return document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)?.closest('button') !== c; }).map(c => c.dataset.need); box.scrollTop = 0;
       return [`    on each other: ${on.join(', ') || 'none'}`, `    words out of their card: ${wide.join(', ') || 'none'}`, `    cannot be touched: ${lost.join(', ') || 'none'}`, `    under the row of moods: ${cards.some(c => hits(r(c), r(document.querySelector('#moods'))) && getComputedStyle(box).overflowY === 'visible') ? 'yes' : 'no'}`, `    the cards scroll: ${box.scrollHeight > box.clientHeight + 1 ? 'yes' : 'no'}`]; })); },
+    // a link that leaves the app: the page opens in a tab of its own and the app stays. The net is not asked: the answer is empty
+    leaves: async act => { const context = a.page.context(); await context.route('https://**', x => x.fulfill({ contentType: 'text/html', body: '' })); const next = context.waitForEvent('page', { timeout: 10000 }); next.catch(() => {}); // the act can fail first
+      await act(); const p = await next; await p.waitForURL(/^https:/); out.push(`    opens ${p.url()} in a new page, the app is ${a.page.url().endsWith('/esc/index.html') ? 'still there' : 'gone'}`); await p.close(); },
     reload: async () => { await a.reload(); await after('reload', 0); }, tree: async () => { out.push(...(await a.page.locator('body').ariaSnapshot()).split('\n').map(l => `    ${l}`)); // the tree prints the number of a slider and not its words
       out.push(...await a.page.evaluate(() => [...document.querySelectorAll('[aria-valuetext]')].filter(x => x.checkVisibility({ visibilityProperty: true })).map(x => `    ${x.ariaLabel} is told as "${x.getAttribute('aria-valuetext')}"`))); } };
   try { await go(r); return out.join('\n'); } catch (e) { throw new Error(`case "${name}": ${e.message}`); } finally { await a.close(); }

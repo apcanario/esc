@@ -140,6 +140,14 @@ Section: Carried
 
 ## Done
 
+### 23-pl-21-no-android-backup-of-the-settings · PL-21 no Android backup of the settings (S · closed 2026-12-26)
+
+With `allowBackup` true Android can copy the settings into the Google account of the person, and the privacy page says that they stay on the phone. False before the first bundle. Ordered by the conductor of the pipeline, 26 December 2026. Built in docs/CHANGELOG.md, 2026-12-26.
+
+### 22-pl-8-a-link-to-the-privacy-policy-in-the-setting · PL-8 a link to the privacy policy in the settings (S · closed 2026-12-26)
+
+Google Play asks each app for a way to its privacy page inside the app. The page is there: https://apcanario.github.io/esc/privacy.html. The last line of the settings ends with the link "Privacy policy". Ordered by the conductor of the pipeline, 26 December 2026. Built in docs/CHANGELOG.md, 2026-12-26.
+
 ### 20-choose-three-questions-of-row-esc-6-the-recordin · Choose: three questions of row ESC-6 (the recordings, the light of a note, the memory) (S · closed 2026-12-25)
 
 What a person hears or sees in another way is Pedro's to choose. Measured in the row ESC-6 (docs/CHANGELOG.md, 2026-12-25; the scripts in docs/archive/2026-12-25-esc-6/).

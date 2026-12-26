@@ -136,6 +136,10 @@ button.more.on::after{opacity:1}
 .more-box{display:flex;flex-direction:column;gap:var(--gap)}
 .more-box[hidden]{display:none}
 dialog.sheet .note{font-size:var(--text-s);opacity:.8;margin:10px 4px 0;line-height:1.4}
+/* a link in a note: its target grows down, so that it takes nothing from the control above */
+.note a{position:relative;display:inline-block;color:inherit;scale:1;transition:scale var(--motion-release)}
+.note a.down{scale:var(--press-scale);transition:scale var(--time-press) ease-out}
+.note .reach{top:-10px;transform:none}
 @media (prefers-reduced-motion:reduce){
   dialog.sheet{transform:none;opacity:0;transition:opacity var(--time-state) ease,visibility 0s var(--time-state)}
   body.sheet dialog.sheet{opacity:1;transition:opacity var(--time-state) ease,visibility 0s}
@@ -147,4 +151,4 @@ dialog.sheet .note{font-size:var(--text-s);opacity:.8;margin:10px 4px 0;line-hei
 button.round.on::before{opacity:0}
 button.round.on::after{opacity:1}
 .round.on svg{stroke:var(--accent)}
-@media (prefers-reduced-motion:reduce){.more .chev{transition:none}}
+@media (prefers-reduced-motion:reduce){.more .chev{transition:none}.note a.down{scale:1}}

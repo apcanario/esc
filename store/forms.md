@@ -17,7 +17,7 @@ Play Console: **Monitor and improve > Policy and programs > App content**. The w
 | News app, if asked | **No** |
 | Permissions | `VIBRATE`, for the short buzzes, and `INTERNET`, from the framework; nothing uses the second |
 | Health, see above | esc guides breathing for calm, and its text has a card for panic. Google asks each app what health features it has: tick **Stress management, relaxation, mental acuity**. The listing ends with "It is not a medical device", which Google asks for |
-| Backup | `allowBackup` is **true** in the manifest: Android can copy the storage of the app (the settings) into the Google account of the person. That is not data that I collect. But the privacy page says that they stay on the phone only: set it to `false`, as grv has it, before the first bundle |
+| Backup | `allowBackup` is **false** in the manifest (row PL-21): Android does not copy the storage of the app (the settings) into the Google account of the person |
 | Type, price | App, **Free**, no purchases in the app |
 | Category | **Music & Audio** (the other choice: Health & Fitness) |
 | Tags | relaxation, ambient, breathing |
@@ -46,7 +46,7 @@ Music, breathing and slow pictures. The card "Panic" is a slow breath, and nothi
 
 | Claim | How it was checked |
 |---|---|
-| No request to a server | `engine/ambient.js` fetches the recordings of the app itself (`audio/`). No other way to make a request in `dist/`, and no address with http |
+| No request to a server | `engine/ambient.js` fetches the recordings of the app itself (`audio/`). No other way to make a request in `dist/`. One address with http: the link "Privacy policy" in the settings, which opens the browser when the person taps it (row PL-8) |
 | No request in use | The built page, played on a phone and two tablet sizes in a browser: each request was for a file of the app |
 | What is stored | `localStorage`, one key with the settings. No database, no cookie |
 

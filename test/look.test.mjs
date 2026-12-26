@@ -17,6 +17,13 @@ test('each class with a rule is in the markup, or is a state that the app sets',
   const states = ['on', 'down', 'playing'], used = new Set(heads.flatMap(s => [...s.matchAll(/\.([a-z][\w-]*)/g)].map(m => m[1])));
   assert.deepEqual([...used].filter(c => !all.has(c) && !states.includes(c)), ['scenes']); }); // said in a note of choice.html
 
+// Google Play asks for a way to the privacy page inside the app (row PL-8), and the page says that the settings stay on the phone (row PL-21)
+test('the settings have one link, to the privacy page that the store names', () => { const page = read('index.html'), links = page.match(/<a [^>]*>/g), to = 'https://apcanario.github.io/esc/privacy.html';
+  assert.equal(links.length, 1); assert.ok(page.indexOf(links[0]) > page.indexOf('<dialog id="sheet"') && page.indexOf(links[0]) < page.indexOf('</dialog>'));
+  assert.match(links[0], new RegExp(`href="${to}" target="_blank" rel="noopener"`)); assert.ok(page.includes('>Privacy policy<')); assert.ok(read('store/forms.md').includes(`| Privacy policy | \`${to}\` |`)); assert.match(read('privacy.html'), /<h1>esc: privacy policy<\/h1>/);
+  assert.equal(JSON.parse(read('capacitor.config.json')).server?.allowNavigation, undefined, 'Capacitor would open the page inside the app'); });
+test('Android copies nothing of the app into a backup', () => { assert.match(read('android/app/src/main/AndroidManifest.xml'), /android:allowBackup="false"/); assert.match(read('store/forms.md'), /`allowBackup` is \*\*false\*\*/); });
+
 // The proof of the front end can run on more than one machine (package.json, front:*). Together the shares are the whole proof: each state in one of them, and each other kind of check.
 test('the shares of npm run front leave nothing out', () => { const { front, ...scripts } = Object.fromEntries(Object.entries(JSON.parse(read('package.json')).scripts).filter(([k]) => /^front(:|$)/.test(k)));
   const ids = Object.entries(STATES).flatMap(([screen, s]) => Object.keys(s).map(n => `${screen} ${n}`)), done = [], kinds = [];

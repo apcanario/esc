@@ -2056,13 +2056,13 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
 - focus #more
     focus: #done -> #more
 - key Tab
-    focus: #more -> #done (ring)
+    focus: #more -> #privacy (ring)
+- key Tab
+    focus: #privacy (ring) -> #done (ring)
 - key Tab
     focus: #done (ring) -> #amb/0 (ring)
 - key Tab
     focus: #amb/0 (ring) -> #amb/1 (ring)
-- key Tab
-    focus: #amb/1 (ring) -> #amb/2 (ring)
 
 ## sheet: Shift+Tab from the first control
 - tap #menu
@@ -2074,11 +2074,11 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
     told: settings expanded: false -> true
     moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
 - key Shift+Tab
-    focus: #done -> #more (ring)
+    focus: #done -> #privacy (ring)
+- key Shift+Tab
+    focus: #privacy (ring) -> #more (ring)
 - key Shift+Tab
     focus: #more (ring) -> #sScene/0 (ring)
-- key Shift+Tab
-    focus: #sScene/0 (ring) -> #sColour/0 (ring)
 
 ## sheet: Enter on a control behind it
 - tap #menu
@@ -2090,14 +2090,48 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
     told: settings expanded: false -> true
     moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
 - key Shift+Tab
-    focus: #done -> #more (ring)
+    focus: #done -> #privacy (ring)
 - key Enter
+    vibrates 10
+    opens https://apcanario.github.io/esc/privacy.html in a new page, the app is still there
+
+## sheet: the privacy policy, a tap, the music plays on
+- tap #go
+    vibrates 20 after the sound
+    sound: off -> plays
+    focus: nothing -> #go
+    moves #go scale 120ms ease-out · #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #go/2 ring · #go::after opacity 120ms ease · #go::before opacity 120ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out
+    notes light up 4 places
+    wake on
+    audio 177 calls, 7902f2b446
+- tap #menu
     vibrates 12
-    more: closed -> open
-    scrolled: 0 -> 326
-    told: More expanded: false -> true
-    moves #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 260ms ease · #more::before opacity 260ms ease · #moreBox unfold
-    scroll #sheet smooth
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #go -> #done
+    told: sheet hidden: true -> false
+    told: settings expanded: false -> true
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #privacy
+    vibrates 10 before the sound
+    focus: #done -> #privacy
+    moves #privacy scale 120ms ease-out
+    audio 80 calls, afc79ad13b
+    opens https://apcanario.github.io/esc/privacy.html in a new page, the app is still there
+
+## sheet: the privacy policy, held
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    told: sheet hidden: true -> false
+    told: settings expanded: false -> true
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- press #privacy
+    moves #privacy scale 120ms ease-out
+- the system takes the touch
+    moves #privacy scale 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2)
 
 ## chips: sounds, each off and on
 - tap #menu
@@ -2768,7 +2802,9 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
 - key Tab
     focus: #sMotion/0 (ring) -> #sHide/0 (ring)
 - key Tab
-    focus: #sHide/0 (ring) -> #done (ring)
+    focus: #sHide/0 (ring) -> #privacy (ring)
+- key Tab
+    focus: #privacy (ring) -> #done (ring)
     scrolled: 366 -> 0
 - key Tab
     focus: #done (ring) -> #amb/0 (ring)
@@ -2809,7 +2845,9 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
 - key Tab
     focus: #sMotion/0 (ring) -> #sHide/0 (ring)
 - key Tab
-    focus: #sHide/0 (ring) -> #done (ring)
+    focus: #sHide/0 (ring) -> #privacy (ring)
+- key Tab
+    focus: #privacy (ring) -> #done (ring)
     scrolled: 366 -> 0
 - key Tab
     focus: #done (ring) -> #amb/0 (ring)
@@ -2823,10 +2861,6 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
     focus: #amb/3 (ring) -> #amb/4 (ring)
 - key Tab
     focus: #amb/4 (ring) -> #amb/5 (ring)
-- key Tab
-    focus: #amb/5 (ring) -> #bg (ring)
-- key Tab
-    focus: #bg (ring) -> #next (ring)
 
 ## keys: arrows on a row of chips (desk, mouse)
 - tap #menu
@@ -3296,6 +3330,7 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
     target #sStart button: 44.5 px, drawn 35.2
     target #sMotion button: 44.5 px, drawn 35.2
     target #sHide button: 44.5 px, drawn 35.2
+    target #privacy: 44.75 px, drawn 16.8
 
 ## targets: again
 - tap #mode [data-mode=breathe]
@@ -4423,7 +4458,10 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
       - radiogroup "Auto-hide in See":
         - radio "On, 5 s" [checked]
         - radio "Off"
-      - paragraph: esc guides a pace. It is not a medical device.
+      - paragraph:
+        - text: esc guides a pace. It is not a medical device.
+        - link "Privacy policy":
+          - /url: https://apcanario.github.io/esc/privacy.html
     Background level is told as "present"
     Pace of change is told as "unhurried"
 

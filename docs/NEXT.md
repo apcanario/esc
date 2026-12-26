@@ -1,9 +1,9 @@
-ESC-7, second part (the real rain and waves fade in; row 20, and Pedro's "All good" for rows 03, 05, 06, 08): DONE on `restructure/ESC-7`, one pull request.
+PL-8 and PL-21 (a link to the privacy policy in the settings; no Android backup): DONE on `sprint/PL-8`, one pull request.
 Ran in: C-cloud
-Did: the drawn rain and waves start at once and the recordings fade in over 10 s and stay; leaves, birds and river load when the settings open; a lit note is a layer of its own.
-Evidence: docs/CHANGELOG.md, 2026-12-25, the first entry; docs/archive/2026-12-25-esc-7-answers/; test/ambient.test.mjs; `npm run front`.
-Not verified: a phone, the APK, Safari, Firefox, how it sounds.
-Rulings: in the changelog entry. Two decisions are the run's and not Pedro's (row 20, questions 2 and 3).
+Did: the last line of the settings ends with "Privacy policy", which opens the published page in the browser; `android:allowBackup` is false; the store notes agree.
+Evidence: docs/CHANGELOG.md, 2026-12-26, the first entry; docs/archive/2026-12-26-pl-8/; test/look.test.mjs; `npm run front`.
+Not verified: a phone, the APK, the real Android backup.
+Rulings: the record of the front end is written again from the commit of the link (in the changelog entry). That commit must stay in the history of main: merge with a merge commit, not a squash.
 For Pedro: rows 01, 02, 04, 07 and 13, as before.
 NEXT: row 21: read the minutes of the check in this pull request; it changes the app. Close the row when the check ends within 5.
 Where: C-cloud | Model: strong | Other place: none

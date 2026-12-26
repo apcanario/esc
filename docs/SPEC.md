@@ -164,7 +164,7 @@ His words: "Someone in panic needs a simple fix, not a circuit board." Mock-ups 
 - The stage takes the freed space in all three states. The Play layout of §8 stays.
 
 ### 11.2 Settings sheet
-Order: Sounds (six chips, any mix) · Background (slider, its word; §14) · Pace of change (slider, word, "next") · Colour (swatches, 11.5) · Scene. Then one row "More" that unfolds: Pad (Tap, Slide), Haptics, Stop after, Play starts, Motion, Auto-hide in See. Removed: Breath pattern, Breath length, Breath guide. The medical-device line stays as the last line.
+Order: Sounds (six chips, any mix) · Background (slider, its word; §14) · Pace of change (slider, word, "next") · Colour (swatches, 11.5) · Scene. Then one row "More" that unfolds: Pad (Tap, Slide), Haptics, Stop after, Play starts, Motion, Auto-hide in See. Removed: Breath pattern, Breath length, Breath guide. The medical-device line stays as the last line, and ends with a link, "Privacy policy" (row PL-8): it opens https://apcanario.github.io/esc/privacy.html in the browser, for Google asks for a way to it inside the app.
 
 ### 11.3 Breathe by need
 Breathe shows one question, "What do you need?", and four cards. One tap on a card starts it. No pattern names, no length choice.
