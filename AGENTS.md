@@ -38,7 +38,7 @@ Plain JavaScript modules and the Web Audio API. Canvas 2D for the visuals. No fr
 - A new file that the page loads must be under a name in the list of `tools/build.mjs`.
 - `front/parts.css` is the look of the parts, `style.css` that of the page. No rule in `front/` names an id. A new class of a part goes in `front/markup/` too (`test/look.test.mjs`).
 - Lean is the point. rdr's rule applies: a new number in an existing formula goes in; a new formula is a new module, or it waits.
-- A place where a finger draws is a part of the library that calls `noThrow()` of `lib/core.js` (the pan and the slide view do), or the app calls it for a place of its own; and it has a line in `test/front/strokes.mjs`. Without it a quick stroke takes the next tap away, on any button.
+- A place where a finger draws is a part of the library that calls `noThrow()` of `lib/strokes.js` (the pan and the slide view do), or the app calls it for a place of its own; and it has a line in `test/front/strokes.mjs`. Without it a quick stroke takes the next tap away, on any button.
 - One breath clock (`engine/breath.js`) drives the melody, the ambient swell, the visuals and the guide. Nothing keeps its own timer for a breath.
 - Pure modules (`gen.js`, `breath.js`, each scene's maths) have no audio, no DOM and no clock. Random choices in them come from the seed, never `Math.random()`.
 - A scene that fails must not stop the sound. The sound never waits for a frame.
