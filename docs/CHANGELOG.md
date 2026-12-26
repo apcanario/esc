@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+
 - With a keyboard, the arrow keys move in each row of choices, and Tab goes from row to row.
 - A screen reader says which mood, mode and setting is chosen.
 - With a keyboard, the focus stays in the open settings.
@@ -26,6 +27,7 @@
 - The recordings loop with no dip in loudness at the seam.
 - Less to load at play, and less memory: leaves, birds and river load when you open the settings.
 - A lit note is lighter work for the phone.
+- Project template updated to v0.27.0-799-g29442dac.
 
 ## 2026-12-26 · the kit for Google Play (restructure run)
 
