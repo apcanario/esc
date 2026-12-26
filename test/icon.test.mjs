@@ -11,7 +11,7 @@ test('Android: each launcher picture is there in its size, and no other', () => 
   for (const [name, k] of Object.entries(DENSITY)) {
     const dp = { ic_launcher: 48, ic_launcher_round: 48, ic_launcher_foreground: 108, ic_launcher_monochrome: 108 };
     assert.deepEqual(readdirSync(new URL(`../${RES}/mipmap-${name}/`, import.meta.url)).sort(), Object.keys(dp).map(f => `${f}.png`).sort(), name);
-    for (const [f, side] of Object.entries(dp)) assert.deepEqual(png(`${RES}/mipmap-${name}/${f}.png`).size, [side * k, side * k], `${name} ${f}`); } });
+    for (const [f, side] of Object.entries(dp)) assert.deepEqual(png(`${RES}/mipmap-${name}/${f}.png`), { size: [side * k, side * k], alpha: true }, `${name} ${f}`); } });
 test('Android: the adaptive icon is the ground, the drawing and the one-colour layer', () => {
   for (const f of ['ic_launcher', 'ic_launcher_round']) {
     const xml = String(read(`${RES}/mipmap-anydpi-v26/${f}.xml`));

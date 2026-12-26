@@ -36,19 +36,20 @@
 
 ## 2026-12-26 · the new icon (row ICON)
 
-ICON · 2026-12-26 · 22:40 to @@ UTC · @@ min
+ICON · 2026-12-26 · 22:40 to 22:44 UTC · 4 min
 
 Model: in the commit trailer. A worker session of the pipeline, by the conductor's order. Pedro, 26 December: "I wanted a plain font with the circles. Go back to the first ones you drew. Those are the ones." and "Maximize the space of the circles so that they have the same spacing on the left and right."
 
 - **One source:** `design/icon.svg`, the drawing that he chose, byte for byte. `tools/make_icon.py` makes each icon file from it; before, it drew the pan. It now needs Playwright and Chrome too, because the browser draws the SVG. Tools only, nothing of it is in the app.
 - **Android:** the adaptive icon, its one-colour layer, and the old square and round files, in the five densities. The background is the colour `#1c1d1f`; the five background pictures of the gradient are gone.
-- **The size in the adaptive icon:** the 96 units of the drawing take 88 of 108 dp, the same in each app of the family. Only the middle circle of 66 dp is never cut; the drawing ends 32.5 dp from the centre, inside the 33.
+- **The size in the adaptive icon:** the 96 units of the drawing take 88 of 108 dp, the same in each app of the family. Only the middle circle of 66 dp is never cut; the drawing ends 32.4 dp from the centre, inside the 33.
 - **Store:** `icon.png`, 512 x 512.
 - **Not added:** a favicon, a web manifest or an apple-touch-icon. The site had none, and the row adds no new kind of file.
 - **Not changed: the feature graphic.** It is the store's banner with the pan, the instrument of the app, on the lagoon gradient. The old icon had the same pan, but the row has no drawing for a new banner. The script gives the same file as before. The launch screen keeps its colour also (`#0B3558`); on Android 12 and later it shows the new icon on it.
 - **Test:** `test/icon.test.mjs`, red before the change: the drawing by its sha256, each file in its size, the layers, the ground.
 - **Proof:** `docs/archive/2026-12-26-icon/before-after.png`, at 48 px and larger, in a round and a squircle mask. The script of before is next to it.
 - **Not proved:** no APK was built here, and nobody saw the icon on a phone.
+- **Review:** a fresh agent, no error and four minor. Three are applied (a number, the line to run the script, the test asks for a clear ground). The fourth is the feature graphic: it is named in the pull request for Pedro.
 
 ## 2026-12-26 · the installed name is "KS ESC" (row KS-NAME)
 

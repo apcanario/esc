@@ -1,6 +1,6 @@
 # esc on Google Play
 
-Everything the Play Console asks for in the store listing, ready to paste or upload. Method of `apcanario/rdr`'s `store/`. The icon and the feature graphic are written by `python3 tools/make_icon.py`; the screenshots by `python3 tools/make_store.py` after `npm run build`, from the built app in `dist/`. Rerun them when the look changes.
+Everything the Play Console asks for in the store listing, ready to paste or upload. Method of `apcanario/rdr`'s `store/`. The icon and the feature graphic are written by `tools/make_icon.py` (the line to run it is at its top); the screenshots by `python3 tools/make_store.py` after `npm run build`, from the built app in `dist/`. Rerun them when the look changes.
 
 esc is free: no price, no ads, no in-app purchases, no account, no data leaving the phone.
 
