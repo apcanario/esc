@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The settings have a link to the privacy policy, at the end.
+- On Android, your settings are no longer copied into the backup of your Google account.
 - The shared library is the newest one (toolkit `1b80b05`). When you come back to the page with Back, each control shows its real value.
 - With a keyboard, the arrow keys move in each row of choices, and Tab goes from row to row.
 - A screen reader says which mood, mode and setting is chosen.
@@ -29,6 +31,17 @@
 - Less to load at play, and less memory: leaves, birds and river load when you open the settings.
 - A lit note is lighter work for the phone.
 - Project template updated to v0.27.0-799-g29442dac.
+
+## 2026-12-26 · a link to the privacy policy, and no Android backup (rows PL-8 and PL-21)
+
+Model: in the commit trailer. A worker session of the pipeline, by the conductor's order.
+
+- **PL-8.** The last line of the settings ends with one link, "Privacy policy", to https://apcanario.github.io/esc/privacy.html (it answers 200). Google asks for a way to the page inside the app. On the web it opens in a new tab, so the music plays on. In the Android app, Capacitor gives an address of another host to the phone's browser (`launchIntent` in its `Bridge.java`, read, not run on a phone). It has the vibration and the press motion of the other controls, a target 44 px high, and the keyboard reaches it after More.
+- **PL-21.** `android:allowBackup` is `false`: Android no longer copies the settings into the account of the person. `store/forms.md` and `store/README.md` say so.
+- **Rejected: the link on a line of its own.** It lifted the whole sheet by 33 px. In the last line nothing else moves; on a phone 360 px wide or less it takes a second line there, 17 px.
+- **The proof of the front end.** The record of the looks and of the behaviour is written again from the commit of the link: a meant difference that is too wide for `known.json`, as in ESC-3 and ESC-4. The record of the long runs is not written again. The whole difference of the behaviour was read first: the Tab order has one stop more, the tree of names has the link, and "Enter on a control behind it" now lands on the link. For the looks, the app with the link hidden was compared with the old record, all 388 states and pictures: the two new places (the link and its target) are the only difference (`docs/archive/2026-12-26-pl-8/link-hidden.txt`). So the link alone makes each other difference.
+- New: two tests in `test/look.test.mjs`, two cases (a tap while the music plays, a press), a line for the link in the case of the targets, two planted faults.
+- Not verified: a phone, the APK, and with it the real Android backup.
 
 ## 2026-12-26 · the kit for Google Play (restructure run)
 

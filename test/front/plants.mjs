@@ -19,6 +19,8 @@ export const PLANTS = [
   { name: 'one palette colour, one step', files: { 'engine/theme.js': t => t.replace("'#5a4fa6'", "'#5a4fa7'") }, see: ['p390 palette-dusk'] },
   { name: 'the drawing of the eye', files: { 'index.html': t => t.replace('M2 12c2.6-4.4', 'M2 12c2.6-4.6') }, see: ['p390 home'] },
   { name: 'a scene draws another line', files: { 'engine/scenes/tide.js': t => t.replace(/lineWidth = /, 'lineWidth = 0.5 + ') }, see: ['p390 see'] },
+  { name: 'the privacy policy takes the place of the app', files: { 'index.html': t => t.replace(' target="_blank"', '') }, feel: ['sheet: the privacy policy, a tap'], breaks: true },
+  { name: 'the privacy policy does not vibrate', files: main("addEventListener('click', () => buzz('tap'));", "addEventListener('click', () => {});"), feel: ['sheet: the privacy policy, a tap'] },
   { name: 'Escape does nothing', files: main("e.key === 'Escape'", "e.key === 'Esc'"), feel: ['sheet: Escape closes'] },
   { name: 'a slider does not store its value', files: main('C.bg = v; save(C);', 'C.bg = v;'), feel: ['slider: a tap'] },
   { name: 'a sound does not change until play', files: main('applyAmb(1.5);', ''), feel: ['chips: sounds while'] },

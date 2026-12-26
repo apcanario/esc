@@ -28,7 +28,7 @@ The text is in `../fastlane/metadata/android/en-US/`, one file each: `title.txt`
 
 ## Privacy
 
-The privacy text is `privacy.md`. Play needs it at a public address, and that is the page that the site serves: https://apcanario.github.io/esc/privacy.html (`privacy.html`, made from this text).
+The privacy text is `privacy.md`. Play needs it at a public address, and that is the page that the site serves: https://apcanario.github.io/esc/privacy.html (`privacy.html`, made from this text). The app has a link to it, "Privacy policy", at the end of the settings (row PL-8).
 
 The answers for each form, with the proof from the code, are in `forms.md`: data safety, content rating, target age, health, ads, app access, category.
 
@@ -37,9 +37,7 @@ The answers for each form, with the proof from the code, are in `forms.md`: data
 ## What is missing
 
 - **A signed bundle.** The APK on GitHub is debug-signed (`android/app/debug.keystore`, public) and must not go to the store. `release.yml` makes the bundle as soon as the four secrets are there (backlog row 13).
-- **`android:allowBackup` is `true`** (`forms.md`, Backup). Set it to `false` before the first bundle.
 - **The short description says "Free, no ads".** Google's rules for a listing advise against the price in it. A version without: `Handpan, slow breathing and calm visuals, one tap away.` The words are Pedro's to change. The feature graphic had a line of the same kind; it is out.
-- **A way to the privacy page inside the app.** Google asks for it from every app. A line in the settings that opens the page is enough. Not built: this kit changes nothing in the app.
 
 ## Pedro's steps
 

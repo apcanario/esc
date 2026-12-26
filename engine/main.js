@@ -289,6 +289,7 @@ function buildSheet(chip, key) {
   $('#menu').addEventListener('click', () => { told(true); opened = true; amb?.load().then(there); const y = sheet.scrollTop; addEventListener('click', () => { sheet.scrollTop = y; }, { once: true }); });
   const shut = () => { if (!document.body.classList.contains('sheet')) return; cut = moving; told(false); void sheet.offsetWidth; stay(document.body); }; // offsetWidth: the motion begins before the dialog leaves the top layer, or the sheet waits 2 frames
   sheet.addEventListener('click', e => { if (e.target.closest('#done')) shut(); });
+  $('#privacy').addEventListener('click', () => buzz('tap')); // the browser opens it: a new tab on the web, the phone's browser from the app
   sheet.addEventListener('cancel', shut); // a tap on the scrim
   sheet.addEventListener('close', () => { shut(); if (cut) toMore(); }); // the browser stops a scroll in a dialog that closes: it goes on
   addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.open) { shut(); sheet.close(); } });
@@ -393,7 +394,7 @@ function init() {
   buildSheet(chip, key);
   // press and release: the pressed control sinks; it springs back on release (front/parts.css)
   const held = new Map();
-  addEventListener('pointerdown', e => { const b = over(e).closest?.('button'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
+  addEventListener('pointerdown', e => { const b = over(e).closest?.('button, a'); if (b) { b.classList.add('down'); held.set(e.pointerId, b); } }, true);
   for (const ev of /** @type {const} */ (['pointerup', 'pointercancel'])) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); }, true);
   // a browser lets the audio begin when a finger lifts, not when it comes down: the note of the first touch waits for that
   for (const ev of ['pointerup', 'touchend']) addEventListener(ev, () => { if (waiting) sound.wake(); }, true);
