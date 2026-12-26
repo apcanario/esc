@@ -27,6 +27,12 @@
 - Less to load at play, and less memory: leaves, birds and river load when you open the settings.
 - A lit note is lighter work for the phone.
 
+## 2026-12-26 · the kit for Google Play (restructure run)
+
+- **Done.** Store pictures of 0.29 in place of 0.22: five for phones, two for 7 inch and three for 10 inch tablets (`tools/make_store.py`). `store/forms.md`: the answers for each form, with the health form and the proof from the code. `store/README.md`: what is missing, and the steps. The app is unchanged.
+- **Changed.** The feature graphic has no line about the price any more: Google advises against it, and the text was small.
+- **Found.** `android:allowBackup` is `true`, so Android can copy the settings into the account of the person, and the privacy page says that they stay on the phone. It should be `false` before the first bundle. Not changed here.
+
 ## 2026-12-25 · the proof of the front end on several machines (row 21)
 - `.agent/gate.toml`: `front:looks-1`, `front:looks-2` and `front:rest` in place of `front`, with their seconds. Pedro said yes to these lines. The same states and cases; `test/look.test.mjs` holds that the shares leave nothing out.
 - Not measured on GitHub yet: a change of this file alone starts no test. By calculation about 4 minutes, before 7 to 8. Row 21 stays open for the measure.

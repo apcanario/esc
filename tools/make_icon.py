@@ -144,10 +144,8 @@ def feature_graphic():
     try:  # the app's own fonts: the wordmark in Inter 600, the line in Instrument Serif italic
         word = ImageFont.truetype("fonts/inter-latin-600-normal.woff2", 150)
         line = ImageFont.truetype("fonts/instrument-serif-latin-400-italic.woff2", 40)
-        small = ImageFont.truetype("fonts/inter-latin-500-normal.woff2", 24)
         d.text((560, 110), "esc", font=word, fill=WHITE)
         d.text((566, 290), "handpan, breath, calm light", font=line, fill=WHITE)
-        d.text((568, 356), "Free. No ads. No account.", font=small, fill=(226, 244, 240))
     except OSError:
         pass  # no font file: the graphic is the pan alone
     return img
