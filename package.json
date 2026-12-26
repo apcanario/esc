@@ -12,12 +12,14 @@
     "front:rest": "node test/front/front.mjs --what cases,runs,strokes",
     "tokens": "node tools/tokens.mjs --write",
     "build": "node tools/build.mjs",
+    "store": "npm run build && uvx --from python --with playwright,pillow python tools/make_icon.py && uvx --from python --with playwright,pillow python tools/make_store.py",
     "build:android": "npm run build && cap sync android"
   },
   "devDependencies": {
     "@capacitor/android": "8.6.3",
     "@capacitor/cli": "8.6.3",
     "@capacitor/core": "8.6.3",
+    "@fontsource/dm-sans": "6.0.0",
     "playwright-core": "1.63.0",
     "typescript": "7.1.2"
   }

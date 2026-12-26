@@ -18,4 +18,14 @@ test('Android: the adaptive icon is the ground, the drawing and the one-colour l
     assert.deepEqual([...xml.matchAll(/<(\w+) android:drawable="([^"]+)"/g)].map(m => [m[1], m[2]]),
       [['background', '@color/ic_launcher_background'], ['foreground', '@mipmap/ic_launcher_foreground'], ['monochrome', '@mipmap/ic_launcher_monochrome']], f); }
   assert.match(String(read(`${RES}/values/ic_launcher_background.xml`)), new RegExp(`<color name="ic_launcher_background">${GROUND}</color>`, 'i')); });
-test('store: the icon is 512 x 512 with no alpha', () => assert.deepEqual(png(`${STORE}/icon.png`), { size: [512, 512], alpha: false }));
+test('store: the icon and the feature graphic are as Play asks', () => {
+  assert.deepEqual(png(`${STORE}/icon.png`), { size: [512, 512], alpha: true }); assert.ok(read(`${STORE}/icon.png`).length < 1024 * 1024); // 32 bit, under 1 MB
+  assert.deepEqual(png(`${STORE}/featureGraphic.png`), { size: [1024, 500], alpha: false }); });
+test('store: 2 to 8 screenshots of each kind, each side 320 to 3840, at most 2 to 1, no alpha', () => {
+  for (const [kind, least] of [['phoneScreenshots', 4], ['sevenInchScreenshots', 2], ['tenInchScreenshots', 2]]) {
+    const files = readdirSync(new URL(`../${STORE}/${kind}/`, import.meta.url)); assert.ok(files.length >= least && files.length <= 8, `${kind}: ${files.length}`);
+    for (const f of files) { const { size, alpha } = png(`${STORE}/${kind}/${f}`), [a, b] = size.sort((x, y) => x - y);
+      assert.ok(a >= 320 && b <= 3840 && b <= 2 * a && !alpha, `${kind} ${f}: ${size}`); } } });
+test('store: each caption has at most 4 words and stands word for word in the listing', () => {
+  const shots = [...String(read('tools/make_store.py')).matchAll(/^ {4}\("\d\d-\w+", "([^"]+)"/gm)].map(m => m[1]), text = String(read('fastlane/metadata/android/en-US/full_description.txt')).toLowerCase();
+  assert.equal(shots.length, 5); for (const c of shots) { assert.ok(c.split(' ').length <= 4, c); assert.ok(text.includes(c.toLowerCase()), c); } });
