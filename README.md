@@ -38,7 +38,7 @@ Run: serve the folder (`python3 -m http.server`) and open `index.html`. Test: `n
 | `front/` | The look of the parts: `parts.css` (lagoon glass + soft relief; press, slide and sweep motion); the markup of each part, for the board of the toolkit |
 | `tools/tokens.mjs` | Copy of `tokens/check.mjs` of `apcanario/toolkit`: writes `tokens.css`, and fails `npm test` when it is not what the token file gives |
 | `tools/build.mjs` | Copies the app's files into `dist/` for Pages and the APK. Not a build step: it only gives each address of a script or a style one stamp (`?v=`), so that a browser with old files in its cache gets the new ones together |
-| `tools/make_icon.py`, `tools/make_store.py` | The launcher icons, store icon and feature graphic; the store screenshots from `dist/` |
+| `tools/make_icon.py`, `tools/make_store.py` | The launcher icons and the store icon, from `design/icon.svg`, and the feature graphic; the store screenshots from `dist/` |
 | `fastlane/metadata/android/` | The Play Store listing: text and pictures |
 | `store/` | Play Store notes and `privacy.md` |
 | `android/` | The Capacitor wrap: full screen, upright on phones, vibration permission, `ScreenPlugin.java` (screen on while playing) |

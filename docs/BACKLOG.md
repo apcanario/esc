@@ -102,6 +102,10 @@ Section: Carried
 
 ## Done
 
+### 25-icon-the-new-app-icon · ICON the new app icon (S · closed 2026-12-26)
+
+Pedro, 26 December 2026: "I wanted a plain font with the circles. Go back to the first ones you drew. Those are the ones." and "Maximize the space of the circles so that they have the same spacing on the left and right." The drawing is fixed. Built in docs/CHANGELOG.md, 2026-12-26.
+
 ### 24-ks-name-the-installed-name-is-ks-esc · KS-NAME the installed name is KS ESC (S · closed 2026-12-26)
 
 Pedro, 26 December 2026: "All app names now carry KS before the name when installed standalone". KS is Kuro Suite. Package name, address, storage keys, icons and the name inside the page stay. Built in docs/CHANGELOG.md, 2026-12-26.

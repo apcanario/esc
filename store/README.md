@@ -16,7 +16,7 @@ esc is free: no price, no ads, no in-app purchases, no account, no data leaving 
 
 The screenshots (0.29, 26 December 2026; the tablets show 01, 03 and 04): 01 Listen (Calm on Lagoon, the pan), 02 Play (Relax on Reef, the pan grown), 03 Breathe ("What do you need?" and the four cards, Happy on Sunset), 04 See (Energy, Wind, the controls hidden), 05 the settings sheet (sounds, background, pace of change, the colour swatches, scene; Mystic on Aurora). The scene shows only in See (SPEC §11.4), so 01 to 03 have the still gradient behind the glass.
 
-The launcher icon in the APK is the same art: adaptive background (the lagoon gradient) and foreground (the pan), monochrome for themed icons, legacy square and round, every density, under `android/app/src/main/res/mipmap-*`.
+The icon is `design/icon.svg`, the word and one circle on `#1c1d1f`. The launcher icon in the APK is the same drawing: adaptive background (the ground) and foreground (the word and the circle), monochrome for themed icons, legacy square and round, every density, under `android/app/src/main/res/mipmap-*`.
 
 ## Store listing
 

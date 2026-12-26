@@ -35,7 +35,7 @@ The name under the icon is "KS ESC" (KS is Kuro Suite), from the APK and from th
 - The screen stays on while esc plays. Paused, it may sleep as usual.
 - No background audio: the sound stops when you leave the app or lock the phone (SPEC §9).
 - Vibration: the app asks Android for the vibration permission, which needs no prompt. The strength is the phone's own short buzz; the app sets only the lengths (SPEC §8).
-- The launcher icon is esc's own: the pan seen from above, with a monochrome layer for themed icons.
+- The launcher icon is esc's own: the word "esc" and one circle on a dark ground, with a monochrome layer for themed icons.
 
 ## How it is built
 
