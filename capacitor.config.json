@@ -1,6 +1,6 @@
 {
   "appId": "com.apcanario.esc",
-  "appName": "KS ESC",
+  "appName": "ks esc",
   "webDir": "dist",
   "android": { "backgroundColor": "#0b3558" }
 }
