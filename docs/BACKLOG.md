@@ -23,61 +23,23 @@ Known and not a row of its own.
 
 ## Waiting
 
-### 01-listen-to-version-0-4-on-the-phone · Listen to version 0.4 on the phone (S · needs Pedro)
-
-Listen to version 0.4 on the phone. Report what sounds wrong (voice, a recording, a mood). No agent can hear.
-
-Section: For Pedro
-
-#### For Pedro
-Device: phone
-App: Chrome
-Button: Open https://apcanario.github.io/esc/ then press play. Try each mood.
-Paste: What sounds wrong in esc: <voice, recording, mood, or nothing> (send it in a chat on apcanario/esc)
-You see: The six moods under the pan; each one plays.
-Minutes: 5
-
-### 02-after-bundle-1-feel-the-haptics-and-the-motion-o · After bundle 1: feel the haptics and the motion on the phone (S · needs Pedro)
-
-After bundle 1: feel the haptics and the motion on the phone. Use the live page in the phone browser: https://apcanario.github.io/esc/ Report what is too weak, too strong or too slow.
-
-Section: For Pedro
-
-#### For Pedro
-Device: phone
-App: Chrome
-Button: Open https://apcanario.github.io/esc/ then press play. Touch the pan, the moods, the switch and the slider.
-Paste: In esc, too weak / too strong / too slow: <what, or nothing> (send it in a chat on apcanario/esc)
-You see: Each control sinks when pressed and the phone vibrates.
-Minutes: 5
-
 ### 04-after-bundle-7-check-on-the-phone-that-the-setti · After bundle 7: check on the phone that the settings button is (S · needs Pedro)
 
 After bundle 7: check on the phone that the settings button is found at once and that the note pulse is seen.
 
 Section: For Pedro
 
+**The settings button: answered.** Pedro found and used the settings sheet on 20 December (his remark on its "done" and "next" buttons, `docs/CHANGELOG.md`), and approved esc on 24 December (through the conductor). That he found it "at once" is not in his words.
+
+**The note pulse: open.** No answer of his names it. This part of the row stays.
+
 #### For Pedro
 Device: phone
 App: Chrome
-Button: Open https://apcanario.github.io/esc/ then press play. Find the settings button.
-Paste: In esc, settings button found at once: <yes or no>. Note pulse seen: <yes or no> (send it in a chat on apcanario/esc)
+Button: Open https://apcanario.github.io/esc/ then press play. Look at the pan.
+Paste: In esc, note pulse seen: <yes or no> (send it in a chat on apcanario/esc)
 You see: A thin ring of light leaves a tone field at each note.
-Minutes: 2
-
-### 07-now-listen-to-0-24-the-voice · Now: listen to 0.24 (the voice (S · needs Pedro)
-
-Now: listen to 0.24 (the voice: thump, twang, longer tail). Say what is too much or too little: thump, twang, tail.
-
-Section: For Pedro
-
-#### For Pedro
-Device: phone
-App: Chrome
-Button: Open https://apcanario.github.io/esc/ then press play. Listen for 2 minutes.
-Paste: esc voice. Thump: <ok/more/less>. Twang: <ok/more/less>. Tail: <ok/more/less> (send it in a chat on apcanario/esc)
-You see: Each note has a dull thump, a short twang and a long ring.
-Minutes: 3
+Minutes: 1
 
 ### 13-signing-secrets-under-the-names-release-yml-read · Signing secrets under the names release.yml reads (S · needs Pedro)
 
@@ -251,6 +213,22 @@ Paste: esc Background 70: <ok/too loud/too quiet>. Crackle: <no, or which sounds
 You see: The Background slider in the settings sheet.
 Minutes: 4
 
+### 07-now-listen-to-0-24-the-voice · Now: listen to 0.24 (the voice (S · closed 2026-12-26)
+
+Now: listen to 0.24 (the voice: thump, twang, longer tail). Say what is too much or too little: thump, twang, tail.
+
+Section: For Pedro
+
+**Closed 26 December 2026.** The voice of 0.24 is in 0.26: its thump, twang and two-stage tail were kept, and the length of the tail now follows the mood. Pedro heard 0.26 on 20 December: "Melody sounds great" (`docs/CHANGELOG.md`). On 24 December he approved esc (through the conductor). No word of his that one is too much or too little is recorded.
+
+#### For Pedro
+Device: phone
+App: Chrome
+Button: Open https://apcanario.github.io/esc/ then press play. Listen for 2 minutes.
+Paste: esc voice. Thump: <ok/more/less>. Twang: <ok/more/less>. Tail: <ok/more/less> (send it in a chat on apcanario/esc)
+You see: Each note has a dull thump, a short twang and a long ring.
+Minutes: 3
+
 ### 06-after-bundle-10-use-see-on-the-phone-for-5-minut · After bundle 10: use See on the phone for 5 minutes on each (S · closed 2026-12-25)
 
 After bundle 10: use See on the phone for 5 minutes on each scene. Report any that stutters, heats the phone or does not hold the eye.
@@ -298,3 +276,35 @@ Button: Open https://apcanario.github.io/esc/ then press play. Press the eye but
 Paste: In esc See, crackle: <no, or when> (send it in a chat on apcanario/esc)
 You see: The controls fade out and a slow scene moves.
 Minutes: 6
+
+### 02-after-bundle-1-feel-the-haptics-and-the-motion-o · After bundle 1: feel the haptics and the motion on the phone (S · closed 2026-12-26)
+
+After bundle 1: feel the haptics and the motion on the phone. Use the live page in the phone browser: https://apcanario.github.io/esc/ Report what is too weak, too strong or too slow.
+
+Section: For Pedro
+
+**Pedro, 24 December 2026, through the conductor,** after the list of what to try on the phone: he approved esc. No word of his that something is too weak, too strong or too slow is recorded. Closed on 26 December with that answer; it is an approval of the app, not a word on each control.
+
+#### For Pedro
+Device: phone
+App: Chrome
+Button: Open https://apcanario.github.io/esc/ then press play. Touch the pan, the moods, the switch and the slider.
+Paste: In esc, too weak / too strong / too slow: <what, or nothing> (send it in a chat on apcanario/esc)
+You see: Each control sinks when pressed and the phone vibrates.
+Minutes: 5
+
+### 01-listen-to-version-0-4-on-the-phone · Listen to version 0.4 on the phone (S · closed 2026-12-26)
+
+Listen to version 0.4 on the phone. Report what sounds wrong (voice, a recording, a mood). No agent can hear.
+
+Section: For Pedro
+
+**Closed 26 December 2026: overtaken.** Version 0.4 is gone; 0.29 or later is live. Pedro heard 0.26 on the phone on 20 December and said "Melody sounds great" (`docs/CHANGELOG.md`). On 24 December he approved esc (through the conductor). No fault in a voice, a recording or a mood is recorded after that.
+
+#### For Pedro
+Device: phone
+App: Chrome
+Button: Open https://apcanario.github.io/esc/ then press play. Try each mood.
+Paste: What sounds wrong in esc: <voice, recording, mood, or nothing> (send it in a chat on apcanario/esc)
+You see: The six moods under the pan; each one plays.
+Minutes: 5

@@ -32,6 +32,15 @@
 - A lit note is lighter work for the phone.
 - Project template updated to v0.27.0-799-g29442dac.
 
+## 2026-12-26 · three rows that waited for Pedro are closed (row ES-3)
+
+Model: in the commit trailer. A worker session of the pipeline, by the conductor's order. Records only; the app is unchanged.
+
+- **Closed: 01, 02, 07.** Each row has its reason and date. 01 is overtaken: 0.4 is long gone. 02 and 07 have his answer: "Melody sounds great" of 20 December, after 0.26, and his approval of esc on 24 December, through the conductor, after the list of what to try on the phone. No fault is recorded with it. That approval is of the app; he said no word on the haptics, the thump, the twang or the tail one by one.
+- **Row 04 stays open for one part.** The settings button is answered: he used the sheet on 20 December. The note pulse is not: no answer of his names it. The row now asks only that, 1 minute.
+- **Rejected: to close 04 with the approval too.** The row asks if a thing is seen, and an approval does not say so.
+- Rows 03, 05, 06 and 08 were closed on 25 December with "All good". Nothing to do.
+
 ## 2026-12-26 · a link to the privacy policy, and no Android backup (rows PL-8 and PL-21)
 
 Model: in the commit trailer. A worker session of the pipeline, by the conductor's order.
