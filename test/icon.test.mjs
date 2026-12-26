@@ -3,7 +3,7 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import { 
 
 const read = f => readFileSync(new URL(`../${f}`, import.meta.url)), RES = 'android/app/src/main/res', STORE = 'fastlane/metadata/android/en-US/images';
 const GROUND = '#1c1d1f', DENSITY = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 }; // px for each dp
-const png = f => { const b = read(f); assert.equal(b.toString('latin1', 1, 4), 'PNG', f); return { size: [b.readUInt32BE(16), b.readUInt32BE(20)], alpha: b[25] === 6 }; };
+const png = f => { const b = read(f); assert.equal(b.toString('latin1', 1, 4), 'PNG', f); assert.equal(b[24], 8, `${f}: 8 bits a channel`); return { size: [b.readUInt32BE(16), b.readUInt32BE(20)], alpha: b[25] === 6 }; };
 
 test('the drawing is the one that Pedro chose', () => {
   assert.equal(createHash('sha256').update(read('design/icon.svg')).digest('hex'), 'f778a3a1256ec406e72532bbc264d59d8cccf1f573c1478a3326618c7fb0dc7f'); });
@@ -22,9 +22,9 @@ test('store: the icon and the feature graphic are as Play asks', () => {
   assert.deepEqual(png(`${STORE}/icon.png`), { size: [512, 512], alpha: true }); assert.ok(read(`${STORE}/icon.png`).length < 1024 * 1024); // 32 bit, under 1 MB
   assert.deepEqual(png(`${STORE}/featureGraphic.png`), { size: [1024, 500], alpha: false }); });
 test('store: 2 to 8 screenshots of each kind, each side 320 to 3840, at most 2 to 1, no alpha', () => {
-  for (const [kind, least] of [['phoneScreenshots', 4], ['sevenInchScreenshots', 2], ['tenInchScreenshots', 2]]) {
+  for (const [kind, least, want] of [['phoneScreenshots', 4, [1080, 1920]], ['sevenInchScreenshots', 2, [1296, 2304]], ['tenInchScreenshots', 2, [1620, 2880]]]) {
     const files = readdirSync(new URL(`../${STORE}/${kind}/`, import.meta.url)); assert.ok(files.length >= least && files.length <= 8, `${kind}: ${files.length}`);
-    for (const f of files) { const { size, alpha } = png(`${STORE}/${kind}/${f}`), [a, b] = size.sort((x, y) => x - y);
+    for (const f of files) { const { size, alpha } = png(`${STORE}/${kind}/${f}`), [a, b] = [...size].sort((x, y) => x - y); assert.deepEqual(size, want, `${kind} ${f}`);
       assert.ok(a >= 320 && b <= 3840 && b <= 2 * a && !alpha, `${kind} ${f}: ${size}`); } } });
 test('store: each caption has at most 4 words and stands word for word in the listing', () => {
   const shots = [...String(read('tools/make_store.py')).matchAll(/^ {4}\("\d\d-\w+", "([^"]+)"/gm)].map(m => m[1]), text = String(read('fastlane/metadata/android/en-US/full_description.txt')).toLowerCase();

@@ -36,7 +36,7 @@
 
 ## 2026-12-26 · the new icon and the store pictures (rows ICON, STORE)
 
-ICON, STORE · 2026-12-26 · 22:40 to @@ UTC · @@ min
+ICON, STORE · 2026-12-26 · 22:40 to 22:53 UTC · 13 min
 
 Model: in the commit trailer. A worker session of the pipeline, by the conductor's order. Pedro, 26 December: "I wanted a plain font with the circles. Go back to the first ones you drew. Those are the ones." and "Maximize the space of the circles so that they have the same spacing on the left and right."
 
@@ -63,6 +63,7 @@ STORE. Pedro, 26 December, through the conductor: "redo all of the Play Store ic
 - **Test:** `test/icon.test.mjs` proves the limits of Google (sizes, 32 bit, no alpha, how many, at most 2 to 1) and that each caption stands in the listing.
 - **Proof:** `docs/archive/2026-12-26-store/before-after.jpg`. The script of before is next to it.
 - **Not proved:** nothing was uploaded to the Play Console.
+- **Review of STORE:** a fresh agent, no error and two minor, both applied: the test asks for 8 bits a channel, and for the exact size of each screenshot.
 
 ## 2026-12-26 · the installed name is "KS ESC" (row KS-NAME)
 
