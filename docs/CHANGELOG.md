@@ -35,7 +35,7 @@
 
 ## 2026-12-26 · the installed name is "KS ESC" (row KS-NAME)
 
-KS-NAME · 2026-12-26 · 22:03 to READY UTC · MIN min
+KS-NAME · 2026-12-26 · 22:03 to 22:10 UTC · 7 min
 
 Model: in the commit trailer. A worker session of the pipeline, by the conductor's order. Pedro, 26 December: "All app names now carry KS before the name when installed standalone". KS is Kuro Suite.
 
@@ -47,6 +47,7 @@ Model: in the commit trailer. A worker session of the pipeline, by the conductor
 - **Rejected: a web manifest.** A new one could make the browser see a new app, and the row asks only for the name.
 - **Proof:** `npm test` 115 of 115; `npm run front` equal, the record is not touched; `cap sync` leaves the label alone.
 - **Not proved:** no APK was built here and nothing was installed on a phone. An icon that is already on a home screen from the browser can keep its old name until it is added again.
+- **Review:** a fresh agent, no error and two minor. One is applied (the line on old icons in `docs/INSTALL.md`). The other is a limit: `.agent/gate.toml` counts `fastlane/**` as docs, so a pull request that changes only `title.txt` does not run the new test in the gate.
 
 ## 2026-12-26 · three rows that waited for Pedro are closed (row ES-3)
 
