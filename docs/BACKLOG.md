@@ -74,15 +74,6 @@ Tried in a copy: `gate.py split --public` shares them over three machines. The s
 
 The lines are in `.agent/gate.toml` since 25 December 2026, on Pedro's yes. A change of that file alone starts no test, so the minutes on GitHub are not measured yet: read them in the next pull request that changes the app.
 
-### 28-pv-5-the-promise-on-the-privacy-page · PV-5 the promise on the privacy page (S · waits for esc: the words or the places for a page that has no heading "What I collect" and no heading "Changes")
-
-Pedro, 27 December 2026: "the app developer will never gather user data nor use the app to train AI and LLMS. This is for everything i publish". The approved words:
-
-1. Under "What I collect", a paragraph of its own after the first one: "I will never gather your data. I will never use this app, or anything that you make with it, to train AI or large language models. This holds for everything that I publish."
-2. Under "Changes", in place of the sentence that says that a new text comes when something changes: "That promise does not change. If another part of this page changes, the new text comes to this address with a new date."
-
-The page here has "What the app collects", and no "Changes". The check of the code is done, and the promise is true: docs/CHANGELOG.md, 2026-12-27.
-
 ## Inbox
 
 ### 09-d-akebono-is-not-fully-verified-docs-scales-md · D Akebono is not fully verified (docs/scales.md)
@@ -110,6 +101,15 @@ Energy is D Hijaz played denser and brighter. Pedro has not judged it.
 Section: Carried
 
 ## Done
+
+### 28-pv-5-the-promise-on-the-privacy-page · PV-5 the promise on the privacy page (S · closed 2026-12-27)
+
+Pedro, 27 December 2026: "the app developer will never gather user data nor use the app to train AI and LLMS. This is for everything i publish". The approved words:
+
+1. Under "What I collect", a paragraph of its own after the first one: "I will never gather your data. I will never use this app, or anything that you make with it, to train AI or large language models. This holds for everything that I publish."
+2. Under "Changes", in place of the sentence that says that a new text comes when something changes: "That promise does not change. If another part of this page changes, the new text comes to this address with a new date."
+
+The page had other headings. The conductor gave the places: the first text under "What the app collects", the second under a new heading "Changes" before the contact. Built in docs/CHANGELOG.md, 2026-12-27.
 
 ### 27-es-9-the-download-link-and-the-store-checks · ES-9 the download link and the store checks (S · closed 2026-12-27)
 

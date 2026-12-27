@@ -33,17 +33,19 @@
 - Less to load at play, and less memory: leaves, birds and river load when you open the settings.
 - A lit note is lighter work for the phone.
 - Project template updated to v0.27.0-799-g29442dac.
+- The privacy policy now promises that your data is never gathered, and that the app is never used to train AI.
 
-## 2026-12-27 · the promise on the privacy page (row PV-5): blocked, the page is not changed
+## 2026-12-27 · the promise on the privacy page (row PV-5)
 
-PV-5 · 2026-12-27 · 19:26 to 19:28 UTC · 2 min
+PV-5 · 2026-12-27 · 19:26 to 19:31 UTC · 5 min
 
 Model: in the commit trailer. A worker session, by the conductor's order. Pedro, 27 December, through the conductor: "the app developer will never gather user data nor use the app to train AI and LLMS. This is for everything i publish".
 
-- **Blocked.** The approved words go under "What I collect", and under "Changes" in place of a sentence there. `privacy.html` has neither heading and no such sentence: the first heading is "What the app collects" (line 23), and the last one is "Contact" (line 38). The order allows no words of our own, so the page and its source `store/privacy.md` stay as they were.
+- **The page.** The two texts that he approved are in `privacy.html`, word for word: the first under "What the app collects", after the paragraph there; the second under a new heading "Changes", before "Contact". The date is 27 December 2026. `store/privacy.md`, the source of the page, has the same two texts, without the heading, because it has none.
+- **The places.** The row was blocked first: the order named the headings "What I collect" and "Changes", and the page had neither. The conductor then gave the places above. No other word of the page changes.
 - **The check: no user data leaves the app.** No account, analytics, crash report or advertising. The only request code is in `engine/ambient.js` (lines 35 and 37), and it reads the app's own recordings. In Chromium, with play and each of the 72 controls used two times: no request to another origin, no cookie, no database; one key in `localStorage`. In the APK the files are inside, the libraries are Capacitor and androidx, and the plugin for Google services is off because its file is not there. The link "Privacy policy" opens a page when a person taps it.
 - **Found, not changed:** the page lists the saved settings and says "Nothing else is saved", but the level of Background (`bg`, `engine/store.js` line 16) is saved too and is not in the list. It stays on the phone. "esc makes no network request" is true of the APK; the web version loads its own files from GitHub Pages.
-- **Review:** a fresh agent tried to prove the finding wrong: it holds. One detail repaired: on the live site the link stays on the same origin; only from the APK does it go to the net.
+- **Review:** a fresh agent tried to prove the finding wrong: it holds. One detail repaired: on the live site the link stays on the same origin; only from the APK does it go to the net. A second fresh agent compared the page with the approved words, byte for byte: no error, nothing to repair.
 - **Not proved:** no APK was built or listened to on a phone; what the Android System WebView itself sends to Google was not measured, and the manifest does not opt out of it.
 
 ## 2026-12-27 · the download link and the store checks (row ES-9)
