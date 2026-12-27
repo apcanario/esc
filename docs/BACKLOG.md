@@ -111,6 +111,8 @@ Pedro, 27 December 2026: "the app developer will never gather user data nor use 
 
 The page had other headings. The conductor gave the places: the first text under "What the app collects", the second under a new heading "Changes" before the contact. Built in docs/CHANGELOG.md, 2026-12-27.
 
+Added by his order on the same day: the paragraph "Copyright" in `privacy.html` and `store/privacy.md`, and the tag `tdm-reservation` in `index.html` and `privacy.html`.
+
 ### 27-es-9-the-download-link-and-the-store-checks · ES-9 the download link and the store checks (S · closed 2026-12-27)
 
 A change of the store listing alone ran only a part of its checks, and its merge deployed the page and built the APK for nothing. And the APK build deleted the release `latest` with its tag on each run: in groovebox the likely cause of a release that became a draft, so that the download gave 404. The pattern is pull request 36 of `apcanario/rdr`.

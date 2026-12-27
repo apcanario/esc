@@ -17,4 +17,6 @@ esc guides a pace. It is not a medical device.
 
 That promise does not change. If another part of this page changes, the new text comes to this address with a new date.
 
+All rights reserved. You may not use my work, or any part of it, to train, test or improve AI or machine learning models, and you may not mine it for text and data. This reserves my rights under Article 4(3) of Directive (EU) 2019/790. Parts that come with their own licence keep it.
+
 Questions: pedro.canario.92@gmail.com. The page served for Google Play: https://apcanario.github.io/esc/privacy.html

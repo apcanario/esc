@@ -4,7 +4,7 @@ type: text
 size: S
 state: done
 blocked_by: []
-touches: privacy.html, store/privacy.md
+touches: privacy.html, store/privacy.md, index.html
 needs_pedro:
 place: C-cloud
 model:
@@ -21,3 +21,5 @@ Pedro, 27 December 2026: "the app developer will never gather user data nor use 
 2. Under "Changes", in place of the sentence that says that a new text comes when something changes: "That promise does not change. If another part of this page changes, the new text comes to this address with a new date."
 
 The page had other headings. The conductor gave the places: the first text under "What the app collects", the second under a new heading "Changes" before the contact. Built in docs/CHANGELOG.md, 2026-12-27.
+
+Added by his order on the same day: the paragraph "Copyright" in `privacy.html` and `store/privacy.md`, and the tag `tdm-reservation` in `index.html` and `privacy.html`.

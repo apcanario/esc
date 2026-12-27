@@ -34,19 +34,20 @@
 - A lit note is lighter work for the phone.
 - Project template updated to v0.27.0-799-g29442dac.
 - The privacy policy now promises that your data is never gathered, and that the app is never used to train AI.
+- The privacy policy has a copyright notice: the work may not be used to train AI, and not be mined for text and data.
 
 ## 2026-12-27 · the promise on the privacy page (row PV-5)
 
-PV-5 · 2026-12-27 · 19:26 to 19:33 UTC · 7 min
+PV-5 · 2026-12-27 · 19:26 to 19:44 UTC · 18 min
 
 Model: in the commit trailer. A worker session, by the conductor's order. Pedro, 27 December, through the conductor: "the app developer will never gather user data nor use the app to train AI and LLMS. This is for everything i publish".
 
 - **The page.** The two texts that he approved are in `privacy.html`, word for word: the first under "What the app collects", after the paragraph there; the second under a new heading "Changes", before "Contact". The date is 27 December 2026. `store/privacy.md`, the source of the page, has the same two texts, without the heading, because it has none.
-- **The places.** The row was blocked first: the order named the headings "What I collect" and "Changes", and the page had neither. The conductor then gave the places above. No other word of the page changes.
+- **The places.** The row was blocked first: the order named the headings "What I collect" and "Changes", and the page had neither. The conductor then gave the places above.
 - **The check: no user data leaves the app.** No account, analytics, crash report or advertising. The only request code is in `engine/ambient.js` (lines 35 and 37), and it reads the app's own recordings. In Chromium, with play and each of the 72 controls used two times: no request to another origin, no cookie, no database; one key in `localStorage`. In the APK the files are inside, the libraries are Capacitor and androidx, and the plugin for Google services is off because its file is not there. The link "Privacy policy" opens a page when a person taps it.
 - **Found, not changed:** the page lists the saved settings and says "Nothing else is saved", but the level of Background (`bg`, `engine/store.js` line 16) is saved too and is not in the list. It stays on the phone. "esc makes no network request" is true of the APK; the web version loads its own files from GitHub Pages.
-- **Copyright, blocked, not added.** A second order came through the conductor: a paragraph "Copyright" ("All rights reserved", no use to train AI models, no text and data mining) and the tag `tdm-reservation` in the head of `privacy.html` and `index.html`, unless a licence file here already gives others more rights. `lib/LICENSE` does: it is the MIT licence of Pedro himself, for the parts from the toolkit, it allows use "without restriction", and the build publishes it. The paragraph excepts only the parts made by others, so the page and that file would say opposite things. Pedro must choose.
-- **Review:** a fresh agent tried to prove the finding wrong: it holds. One detail repaired: on the live site the link stays on the same origin; only from the APK does it go to the net. A second fresh agent compared the page with the approved words, byte for byte: no error, nothing to repair.
+- **Copyright.** Added by Pedro's order, through the conductor: a paragraph under a new heading "Copyright", after "Changes" and before "Contact", in his approved words, and in `store/privacy.md` without the heading. Both published pages, `index.html` and `privacy.html`, have the tag `tdm-reservation` in the head (TDMRep, the signal for machines). It was blocked for a time: `lib/LICENSE` is the MIT licence in his own name, and the first text excepted only parts made by others. His answer: "yes, use the new sentence everywhere". The new last sentence is "Parts that come with their own licence keep it.", so the MIT parts stay MIT.
+- **Review:** a fresh agent tried to prove the finding wrong: it holds. One detail repaired: on the live site the link stays on the same origin; only from the APK does it go to the net. A second one compared the promise with the approved words, byte for byte: no error. A third one did the same for the copyright text and the tag, also in the build: no error in the pages, two lines of these records repaired.
 - **Not proved:** no APK was built or listened to on a phone; what the Android System WebView itself sends to Google was not measured, and the manifest does not opt out of it.
 
 ## 2026-12-27 · the download link and the store checks (row ES-9)
