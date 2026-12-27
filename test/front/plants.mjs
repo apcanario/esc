@@ -14,6 +14,13 @@ export const PLANTS = [
   { name: 'the focus mark of a chip is gone', files: add('.chips button:focus-visible{outline:0}'), see: ['p390 focus-chip'] },
   { name: 'a hover rule for a mouse', files: add('@media (hover:hover){.chips button:hover{border-color:#fff}}'), see: ['desk hover-mood'] },
   { name: 'a rule for wide screens alone', files: add('@media (min-width:700px){#sheet{padding-top:17px}}'), see: ['tablet sheet'] },
+  // the desktop layout: `breaks`, for the grid of a case stops the run
+  { name: 'a word of 13 px on a desktop', files: css('.need span{font-size:17px', '.need span{font-size:13px'), feel: ['desktop: d1440, each'], breaks: true },
+  { name: 'the pan of a desktop lies under the title', files: { 'style.css': t => t.replace('100cqh - 32px,100cqw - 400px,800px', '100cqh,100cqw,800px') }, feel: ['desktop: d1024, each'], breaks: true },
+  { name: 'the stage of a desktop lies over the settings button', files: { 'style.css': t => t.replace('position:relative;z-index:1;pointer-events:none}', 'pointer-events:none}') }, feel: ['desktop: d1440, each'], breaks: true },
+  { name: 'the right edge of a desktop is 4 px out', files: { 'style.css': t => t.replace('footer{grid-area:5/2;margin:0}', 'footer{grid-area:5/2;margin:0 4px 0 0}') }, feel: ['desktop: d1920, each'], breaks: true },
+  { name: 'the desktop layout begins at 890 px', files: { 'style.css': t => t.replace('min-width:900px', 'min-width:890px') }, feel: ['desktop: where'] },
+  { name: 'the bands have no keys', files: main("b.className = 'band'; b.dataset.el", "b.className = 'band'; b.disabled = true; b.dataset.el"), feel: ['pan: Slide, the keys'] },
   { name: 'reduced motion slides the mode bar', files: css('.seg .thumb,.go .tri,.go .bars{transition:opacity', '.go .tri,.go .bars{transition:opacity'), see: ['p390 low-mode-sliding'] },
   { name: 'the thumb of a slider springs back in 300 ms', files: css('transition:transform var(--motion-release)}\ninput[type=range]::-moz', 'transition:transform 300ms}\ninput[type=range]::-moz'), feel: ['slider: a hold'] },
   { name: 'one palette colour, one step', files: { 'engine/theme.js': t => t.replace("'#5a4fa6'", "'#5a4fa7'") }, see: ['p390 palette-dusk'] },

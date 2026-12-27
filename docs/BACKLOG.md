@@ -102,6 +102,12 @@ Section: Carried
 
 ## Done
 
+### 29-dt-4-the-desktop-layout · DT-4 the desktop layout (M · closed 2026-12-27)
+
+Pedro, 27 December 2026: "add desktop layouts for each app to the plan". Seen: the phone column in the middle, small on the wide scene. On a desktop the handpan is larger and the controls use the width; it stays calm, nothing new on the page. "The ux is the same always, the ui adapts": same tasks, same words, same order; below 900 px nothing changes.
+
+Built in docs/CHANGELOG.md, 2026-12-27; the rule is `docs/SPEC.md` §11.7.
+
 ### 28-pv-5-the-promise-on-the-privacy-page · PV-5 the promise on the privacy page (S · closed 2026-12-27)
 
 Pedro, 27 December 2026: "the app developer will never gather user data nor use the app to train AI and LLMS. This is for everything i publish". The approved words:

@@ -101,7 +101,7 @@ button.down{scale:var(--press-scale);transition:scale var(--time-press) ease-out
 /* The scrim takes no touch: while the sheet is open the browser gives none to what is under it, and while it leaves they are for the page. */
 .scrim{position:fixed;inset:0;z-index:2;pointer-events:none;background:var(--scrim);opacity:0;visibility:hidden;transition:opacity var(--time-state) ease,visibility 0s var(--time-state)}
 dialog.sheet{--c1:inherit;--c2:inherit;--c3:inherit;--c4:inherit;--b1:inherit;--b2:inherit}
-dialog.sheet{position:fixed;z-index:3;left:0;right:0;bottom:0;max-width:var(--page-width);max-height:var(--sheet-height);margin:0 auto;overflow-y:auto;overscroll-behavior:contain;
+dialog.sheet{position:fixed;z-index:3;left:0;right:0;bottom:0;max-width:var(--sheet-width);max-height:var(--sheet-height);margin:0 auto;overflow-y:auto;overscroll-behavior:contain;
   border-radius:var(--sheet-radius);padding:16px 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:var(--gap);
   background:var(--sheet-bg);
   transform:translateY(104%);visibility:hidden;transition:transform var(--motion-sheet),visibility 0s var(--time-state)}
@@ -152,3 +152,22 @@ button.round.on::before{opacity:0}
 button.round.on::after{opacity:1}
 .round.on svg{stroke:var(--accent)}
 @media (prefers-reduced-motion:reduce){.more .chev{transition:none}.note a.down{scale:1}}
+
+/* The desktop layout (SPEC §11.7): the same parts, larger, with no text under 14 px. Below 900 px nothing here applies, and a phone on its side is too low for it */
+@media (min-width:900px) and (min-height:560px){
+  .round{width:48px;height:48px}
+  .round svg{width:25px;height:25px}
+  .need{max-height:none;padding:0 28px 0 32px}
+  .need b{font-size:42px}
+  .need span{font-size:17px;margin-top:8px}
+  .need em{font-size:var(--text-m)}
+  dialog.sheet{padding:24px 32px 32px}
+  dialog.sheet h3{font-size:18px}
+  dialog.sheet .chips button{font-size:var(--text-m);padding:12px 0}
+  dialog.sheet small{font-size:var(--text-m)}
+  /* the seven scenes and the ten colours stand in one row each */
+  .scenes{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .scenes .reach,.scenes button:nth-child(n+5) .reach{top:50%;bottom:auto;height:max(100%,44px);transform:translateY(-50%)}
+  .swatches{grid-template-columns:repeat(10,minmax(0,1fr))}
+  dialog.sheet .swatches button{font-size:var(--text-s);padding:6px 4px 8px}
+}

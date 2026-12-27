@@ -60,6 +60,19 @@ export const CASES = [
   { name: 'play: the page comes back into view', go: async r => { await r.tap('#go'); await r.seen(); } },
   { name: 'pan: a finger slides from field to field, and from the shell into a field', go: async r => { await r.tap('#mode [data-mode=play]'); await r.drag('#pan [data-n="2"]', [[0.5, 0.5], [0.9, 0.5]]); await r.drag('#ding', [[0.5, 0.5]], true); await r.drag('#pan', [[0.5, 0.3]], true); await r.drag('#ding', [[0.5, 0.5]], true); await r.drag('#pan [data-n="5"]', [[0.5, 0.5]], true); await r.up(); await r.drag('#pan', [[0.5, 0.3]]); await r.drag('#pan [data-n="7"]', [[0.5, 0.5]], true); await r.up(); } },
   { name: 'pan: the keys', screen: 'desk', go: async r => { await r.focus('#ding'); for (const k of ['Enter', 'ArrowRight', 'Space', 'ArrowUp', 'Home', 'End', 'ArrowLeft', 'Tab']) await r.key(k); } },
+  { name: 'pan: Slide, the keys', screen: 'desk', go: async r => { await openMore(r); await r.tap(nth('#sPad', 2)); await r.tap('#done'); await r.tap('#mode [data-mode=play]'); await r.focus('#slide [data-value="7"]');
+    for (const k of ['Enter', 'ArrowDown', 'Space', 'Home', 'Enter', 'End', 'Tab']) await r.key(k); } },
+  // ---- the desktop layout (SPEC §11.7), by mouse and by keys: a pan that is larger, the controls on two equal halves ----
+  ...['d1024', 'd1440', 'd1920', 'desk'].flatMap(screen => [
+    { name: `desktop: ${screen}, each view`, screen, go: async r => {
+      for (const n of [1, 2, 3, 4, 5, 6]) { await r.tap(nth('#moods', n)); await r.grid(`mood ${n}`); } await openSheet(r); await r.grid('the settings'); await r.tap('#more'); await r.grid('More'); await r.tap(nth('#sPad', 2)); await r.tap('#done');
+      await r.tap('#mode [data-mode=play]'); await r.grid('the slide view'); await r.tap('#mode [data-mode=breathe]'); await r.grid('the cards'); await r.apart(); await r.tap('#needs [data-need=panic]'); await r.wait(3000); await r.grid('a card runs'); } },
+    { name: `desktop: ${screen}, what a finger holds or drags, by mouse`, screen, go: async r => {
+      await r.drag('#pan [data-n="3"]', [[0.5, 0.5]]); await r.drag('#ding', [[0.5, 0.5]], true); await r.drag('#pan [data-n="4"]', [[0.5, 0.5]], true); await r.up();
+      await openMore(r); await r.drag('#bg', [[0.7, 0.5], [0.4, 0.5]]); await r.up(); await r.tap(nth('#sPad', 2)); await r.tap('#done'); await r.tap('#mode [data-mode=play]'); await r.drag('#slide', [[0.5, 0.05], [0.5, 0.17], [0.5, 0.95]]); await r.up();
+      await r.tap('#eye'); await r.tap('#stage'); await r.tap('#eye'); } },
+  ]),
+  { name: 'desktop: where it begins', screen: 'desk', go: async r => { for (const [w, h] of [[899, 800], [900, 800], [900, 560], [900, 559], [915, 412], [900, 1000]]) { await r.turn(w, h); await r.layout(); } await r.grid('900 x 1000'); await r.turn(900, 560); await r.grid('900 x 560'); await r.tap('#mode [data-mode=breathe]'); await r.grid('900 x 560, the cards'); await r.apart(); } },
   { name: 'pan: two fingers', go: async r => { await r.two('#pan [data-n="2"]', '#pan [data-n="5"]'); } },
   { name: 'fast: two taps in 0.1 s on moods, modes and chips', go: async r => { for (const [x, y] of [[nth('#moods', 2), nth('#moods', 3)], ['#mode [data-mode=play]', '#mode [data-mode=breathe]']]) { await r.tap(x, undefined, 100); await r.tap(y); } await openSheet(r); await r.tap(nth('#sScene', 2), undefined, 100); await r.tap(nth('#sScene', 3), undefined, 100); await r.tap(nth('#amb', 1), undefined, 50); await r.tap(nth('#amb', 1)); } },
   { name: 'click: with no finger and no key, as a screen reader does it', go: async r => { for (const s of [nth('#moods', 2), '#mode [data-mode=play]', '#menu', nth('#sScene', 2), nth('#amb', 1), '#more', nth('#sEnd', 2), '#done', '#eye']) await r.click(s); } },
@@ -157,6 +170,30 @@ export const CASES = [
 ];
 
 // The effects that main.js runs by hand, by name. One that is not exactly this one is written in full.
+// Runs in the page: what is wrong with the desktop layout as it stands now
+function grid() {
+  const $ = s => document.querySelector(s), box = x => x.getBoundingClientRect(), seen = x => x.checkVisibility({ visibilityProperty: true, opacityProperty: true }), sheet = $('#sheet'), open = sheet.open, faults = [], near = (p, q) => Math.abs(p - q) <= 0.5;
+  const say = (ok, text) => { if (!ok) faults.push(text); }, name = x => x.id || x.ariaLabel || x.textContent.trim();
+  const texts = [], walk = document.createTreeWalker(open ? sheet : document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.data.trim() && seen(n.parentElement) && !n.parentElement.closest('script')) texts.push(n);
+  for (const n of texts) { const x = n.parentElement, r = document.createRange(); r.selectNodeContents(n); const w = r.getBoundingClientRect(), own = box(x.closest('button') ?? x);
+    say(parseFloat(getComputedStyle(x).fontSize) >= 14, `"${n.data.trim()}" is ${getComputedStyle(x).fontSize}`); say(w.left >= own.left - 0.5 && w.right <= own.right + 0.5, `"${n.data.trim()}" is wider than its place`);
+    if (x.closest('.chips, .seg')) say(r.getClientRects().length === 1 || !x.closest('button').querySelector(':scope > .sw') && new Set([...r.getClientRects()].map(c => c.top)).size === 1, `"${n.data.trim()}" stands on two lines`); }
+  const edges = open ? [box(sheet), sheet, '#sheet > .row, #sheet > .chips, #sheet > .slider, #sheet > .more, #sheet > .more-box'] : [box($('main')), $('main'), '#stage'];
+  const [out, el, inner] = edges, css = getComputedStyle(el), left = out.left + parseFloat(css.paddingLeft) + parseFloat(css.borderLeftWidth), right = out.right - parseFloat(css.paddingRight) - parseFloat(css.borderRightWidth);
+  say(near(left, innerWidth - right), `${left} px on the left and ${innerWidth - right} on the right`);
+  for (const x of document.querySelectorAll(inner)) if (seen(x)) say(near(box(x).left, left) && near(box(x).right, right), `${name(x)} is not on the two edges`);
+  if (open) return { faults, size: `, the sheet is ${Math.round(out.width)} px wide` };
+  say(['.wm', '#title', '#sub', '#moods'].every(s => near(box($(s)).left, left)), 'the left edge is not one line'); say(['#eye', '#go'].every(s => near(box($(s)).right, right)), 'the right edge is not one line');
+  say(near(box($('#moods')).width, box($('footer')).width) && near(box($('#moods')).height, box($('#mode')).height), 'the two halves of the controls are not equal');
+  const round = [$('#pan'), $('#gring')].find(seen); let size = '';
+  if (round) { const { left: x, width: w } = box(round), full = round.id === 'pan' ? w : round.offsetWidth, o = box($('#stage')), cx = o.left + o.width / 2, cy = o.top + o.height / 2; size = `, ${round.id === 'pan' ? 'the pan' : 'the ring'} is ${Math.round(full)} px`;
+    say(near(x + w / 2, innerWidth / 2) && near(cx, innerWidth / 2), 'the pan is not in the middle'); say(full >= (innerWidth >= 1024 && innerHeight >= 768 ? 500 : 396), `the pan is ${full} px`);
+    for (const n of texts.filter(m => m.parentElement.closest('#title, #sub, header'))) { const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect(); say(Math.hypot(Math.max(0, cx - b.right), Math.max(0, cy - b.bottom)) > full / 2, `"${n.data.trim()}" lies on the pan`); } }
+  const buttons = [...document.querySelectorAll('main button')].filter(seen);
+  for (const x of buttons) { const b = box(x), at = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); say(at?.closest('button') === x, `the pointer does not reach ${name(x)}`); say(b.top >= 0 && b.bottom <= innerHeight, `${name(x)} is out of the window`); say(b.height >= 40, `${name(x)} is ${b.height} px high`); }
+  return { faults, size };
+}
 const EFFECTS = { sweep: '0:opacity 0,transform translateX(-100%) > 0.3:opacity 1 > 1:opacity 0,transform translateX(170%) 400ms ease-in-out', ring: '0:opacity 0.75,transform none > 1:opacity 0,transform scale(1.5) 320ms ease-out',
   'title in': '0:opacity 0,transform translateY(14px) > 1:opacity 1,transform none 300ms ease-out', unfold: '0:opacity 0,transform translateY(-10px) > 1:opacity 1,transform none 320ms ease-out', fold: '0:opacity 1,transform none > 1:opacity 0,transform translateY(-10px) 200ms ease-in' };
 const shorter = moves => { // one place with one time is one entry: "#go opacity+transform 220ms ease"
@@ -218,6 +255,9 @@ async function play(b, url, { name, fault, go, ...how }, names) {
       const wide = cards.filter(c => [...c.children].some(x => r(x).top < r(c).top || r(x).bottom > r(c).bottom || x.scrollWidth > x.clientWidth + 1 && x.clientWidth)).map(c => c.dataset.need);
       const lost = cards.filter(c => { c.scrollIntoView({ block: 'nearest', behavior: 'instant' }); const b = r(c); return document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)?.closest('button') !== c; }).map(c => c.dataset.need); box.scrollTop = 0;
       return [`    on each other: ${on.join(', ') || 'none'}`, `    words out of their card: ${wide.join(', ') || 'none'}`, `    cannot be touched: ${lost.join(', ') || 'none'}`, `    under the row of moods: ${cards.some(c => hits(r(c), r(document.querySelector('#moods'))) && getComputedStyle(box).overflowY === 'visible') ? 'yes' : 'no'}`, `    the cards scroll: ${box.scrollHeight > box.clientHeight + 1 ? 'yes' : 'no'}`]; })); },
+    // the desktop layout (SPEC §11.7). A fault stops the run: it cannot come into the record. The line says how large the pan or the ring is
+    grid: async what => { const { faults, size } = await a.page.evaluate(grid); if (faults.length) throw new Error(`${what}: ${faults.join('; ')}`); out.push(`    ${what}: the grid holds${size}`); },
+    layout: async () => { out.push(`    ${await a.page.evaluate(() => `${getComputedStyle(document.querySelector('main')).display === 'grid' ? 'the desktop layout' : 'the column of the phone'}, the pan is ${Math.round(document.querySelector('#pan').getBoundingClientRect().width)} px`)}`); },
     // a link that leaves the app: the page opens in a tab of its own and the app stays. The net is not asked: the answer is empty
     leaves: async act => { const context = a.page.context(); await context.route('https://**', x => x.fulfill({ contentType: 'text/html', body: '' })); const next = context.waitForEvent('page', { timeout: 10000 }); next.catch(() => {}); // the act can fail first
       await act(); const p = await next; await p.waitForURL(/^https:/); out.push(`    opens ${p.url()} in a new page, the app is ${a.page.url().endsWith('/esc/index.html') ? 'still there' : 'gone'}`); await p.close(); },

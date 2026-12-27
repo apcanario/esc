@@ -63,6 +63,7 @@ h1 i{opacity:var(--muted-opacity)}
 #slide{pointer-events:none;position:absolute;inset:0;border-radius:34px;--bands-gap:var(--gap)}
 .band{border-radius:14px;background:rgba(3,35,50,.26);box-shadow:inset 3px 4px 8px rgba(3,30,45,.4),inset -2px -2px 6px rgba(200,255,245,.14)}
 .band:last-child{background:rgba(3,35,50,.4)}
+.band.down{scale:none} /* the bands are slid across, not pressed */
 /* Circle and Slide cross-fade (SPEC §8 "state or layout change", 320 ms); the hidden one cannot be touched */
 #pan,#slide{transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s}
 #slide,body[data-mode=play][data-layout=slide] #pan{opacity:0;scale:.96;visibility:hidden;transition:opacity var(--time-state) ease,scale var(--time-state) ease,visibility 0s var(--time-state)}
@@ -131,3 +132,28 @@ body[data-need=""] #guide .gring{pointer-events:none}
 body.see :is(header,h1,#sub,#moods,footer){transition:opacity var(--time-state) ease,visibility 0s}
 body.see.hush :is(header,h1,#sub,#moods,footer,#pan,#slide,#halo,#needs,#again){opacity:0;visibility:hidden;transition:opacity var(--time-state) ease,visibility 0s var(--time-state)}
 body.see.hush main{pointer-events:none}
+
+/* The desktop layout (SPEC §11.7): the same parts in the same order on a grid of two equal halves. The stage has the whole height above the
+   controls: what is round stands in its middle, what is a rectangle (the cards, the slide view) begins under the title and takes the width.
+   Below 900 px nothing here applies, and a phone on its side is too low for it. The text sizes and the widths: the set "desktop" of design/tokens.json */
+@media (min-width:900px) and (min-height:560px){
+  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:48px 48px 16px minmax(0,1fr) auto;padding:24px 32px}
+  header{grid-area:1/1/2/-1;margin:0;position:relative;z-index:1;pointer-events:none} /* it lies over the top of the stage */
+  body:not(.hush) header button{pointer-events:auto}
+  .wm{font-size:30px}
+  h1{grid-area:2/1;font-size:48px;white-space:nowrap}
+  #sub{grid-area:3/1;line-height:20px;white-space:nowrap}
+  #stage{grid-area:1/1/5/-1}
+  #moods{grid-area:5/1;align-self:center}
+  footer{grid-area:5/2;margin:0}
+  #moods button,#mode{height:52px}
+  #moods button{padding:0;font-size:var(--text-m)}
+  #mode button{padding:0 4px}
+  /* 400: room beside the pan for the title */
+  #pan,#halo,#guide{width:min(100cqh - 32px,100cqw - 400px,800px)}
+  #guide{inset:0;margin:auto;aspect-ratio:1;container-type:size}
+  #ding{font-size:40px}
+  #slide,#needs{top:160px} /* the top row, the title, the scale line and the gap under them */
+  #needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:16px}
+  #gword{font-size:60px}
+}

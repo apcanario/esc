@@ -70,10 +70,12 @@ export const COLOURS = Object.fromEntries(PALETTES.flatMap(c => [[`palette-${c}`
 const some = names => Object.fromEntries(names.map(k => [k, EVERY[k]]));
 const SMALL = some(['home', 'playing', 'mode-slide', 'breathe', 'breathe-runs', 'breathe-done', 'sheet-opening', 'sheet', 'more-end', 'slider-held', 'focus-chip']);
 const DESK = { ...some(['home', 'playing', 'breathe', 'sheet-opening', 'sheet', 'more', 'chip-chosen', 'slider-held', 'pressed-go']), ...HOVER };
-export const STATES = { p360: EVERY, p390: { ...EVERY, ...COLOURS, ...FOCUS, ...PRESSED, ...WISHES }, p412: EVERY, tablet: EVERY, desk: DESK, p320: SMALL, land: SMALL };
+// the desktop layout at three more sizes (SPEC §11.7)
+const WIDE = some(['home', 'mode-slide', 'breathe', 'breathe-runs', 'sheet', 'more-end']);
+export const STATES = { p360: EVERY, p390: { ...EVERY, ...COLOURS, ...FOCUS, ...PRESSED, ...WISHES }, p412: EVERY, tablet: EVERY, desk: DESK, d1024: WIDE, d1440: WIDE, d1920: WIDE, p320: SMALL, land: SMALL };
 // The gate (GATE_TIER=small) takes a picture of these alone: what the values do not hold (the canvas, a font file, a drawing, what lies over what).
 // Without the tier each state has its picture.
 export const PICTURES = ['home', 'playing', 'mode-slide', 'breathe-runs', 'breathe', 'see', 'see-low', 'see-controls', 'sheet-opening', 'sheet', 'more-end', 'more-opening', 'slider-held', 'chip-chosen', 'colour-fading', 'pressed-go', 'focus-chip', 'low-sheet']
-  .map(n => `p390 ${n}`).concat('p360 more', 'p412 sheet', 'tablet home', 'tablet sheet', 'desk sheet', 'land breathe', 'p390 palette-sunset-sheet', 'p390 palette-night');
+  .map(n => `p390 ${n}`).concat('p360 more', 'p412 sheet', 'tablet home', 'tablet sheet', 'desk sheet', 'd1024 home', 'd1440 breathe', 'land breathe', 'p390 palette-sunset-sheet', 'p390 palette-night');
 /** The share of one machine: '2/3' is the second of three. Each item is in one share and in no other. */
 export function share(list, part = '1/1') { const [, n, of] = /^([1-9]\d*)\/([1-9]\d*)$/.exec(part)?.map(Number) ?? []; if (!(n <= of)) throw new Error(`--part ${part}: not a share, as 1/2`); return list.filter((_, i) => i % of === n - 1); }
