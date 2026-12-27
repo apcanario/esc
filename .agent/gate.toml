@@ -11,24 +11,23 @@ force = ["package.json", "package-lock.json", ".github/**", "design/**", "*.toml
 source = []
 shared = []
 
-[unit]
+[unit]                           # `npm test` is the part `test`: a part can also start for the listing alone
 typecheck = "npx --no-install tsc -p tsconfig.check.json"
-full = "npm test"
 slow = []
 
 [smoke]
 command = "python3 scripts/release/release.py part"
 parts_env = "GATE_PART"
-parts = ["release", "front:looks-1", "front:looks-2", "front:rest"]     # release.py runs `npm run <part>` for each part that is not its own
+parts = ["release", "test", "front:looks-1", "front:looks-2", "front:rest"]     # release.py runs `npm run <part>` for each part that is not its own
 
-# A change of the store listing starts the Play length checks (toolkit release/README.md).
+# A change of the store listing starts the Play length checks (toolkit release/README.md) and `npm test`, no front part.
 [smoke.map]
-"fastlane/**" = ["release"]
+"fastlane/**" = ["release", "test"]
 
 # Seconds on GitHub, from the check of pull request 23 (25 Dec 2026) on one machine; the job `gate` prints the new ones.
 [split.seconds]
 "typecheck" = 1
-"unit" = 2
+"test" = 2
 "release" = 1
 "front:looks-1" = 125
 "front:looks-2" = 125

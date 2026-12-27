@@ -2,7 +2,7 @@
 
 ## Download
 
-Every push to `main` that changes more than docs builds a fresh APK. Get it from the release `latest`:
+A push to `main` that changes more than docs, records, the store listing or the checks' own files builds a fresh APK. Get it from the release `latest`:
 
 https://github.com/apcanario/esc/releases/tag/latest
 
