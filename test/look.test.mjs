@@ -17,6 +17,10 @@ test('each class with a rule is in the markup, or is a state that the app sets',
   const states = ['on', 'down', 'playing'], used = new Set(heads.flatMap(s => [...s.matchAll(/\.([a-z][\w-]*)/g)].map(m => m[1])));
   assert.deepEqual([...used].filter(c => !all.has(c) && !states.includes(c)), ['scenes']); }); // said in a note of choice.html
 
+// The desktop layout (SPEC §11.7) begins at one place, and what is under it is the phone's. That it holds: the cases "desktop:" of npm run front
+test('the desktop layout has one condition, in the page, in the parts and in the tokens', () => { for (const f of ['style.css', 'front/parts.css', 'tokens.css']) {
+  const wide = bare(read(f)).match(/@media[^{]*min-width:\s*900px[^{]*/g).map(m => m.replace(/\s/g, '')); assert.deepEqual(wide, ['@media(min-width:900px)and(min-height:560px)'], f); } });
+
 // Google Play asks for a way to the privacy page inside the app (row PL-8), and the page says that the settings stay on the phone (row PL-21)
 test('the settings have one link, to the privacy page that the store names', () => { const page = read('index.html'), links = page.match(/<a [^>]*>/g), to = 'https://apcanario.github.io/esc/privacy.html';
   assert.equal(links.length, 1); assert.ok(page.indexOf(links[0]) > page.indexOf('<dialog id="sheet"') && page.indexOf(links[0]) < page.indexOf('</dialog>'));

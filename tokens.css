@@ -29,7 +29,8 @@
   --gap: 6px;
   --gap-wide: 12px; /** Not in the kit as a global: the gap between unlike parts of one row. */
   --page-gap: clamp(8px, 1.7vh, 16px); /** Not in the kit: the gap between the parts of the page, less on a low screen. */
-  --page-width: 440px; /** Kit: sheet-width. The page column has the same width. */
+  --page-width: 440px; /** The width of the page column. */
+  --sheet-width: 440px; /** Kit: sheet-width. On a phone the sheet is as wide as the page column. */
   --press-scale: 0.96;
   --disabled-opacity: 0.42;
   --ease-slide: cubic-bezier(.3, .8, .3, 1); /** Not in the kit: the curve of what slides to a new place. */
@@ -66,4 +67,16 @@ body {
 }
 #sheet {
   --sheet-bg: linear-gradient(145deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .05)), linear-gradient(165deg, color-mix(in srgb, var(--c1) 45%, var(--b1)), color-mix(in srgb, var(--c2) 35%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 30%, var(--b2))); /** On the sheet, which takes the slots from body. */
+}
+@media (min-width: 900px) and (min-height: 560px) {
+  :root {
+    --text-s: 14px; /** The desktop layout (SPEC section 11.7): no text under 14 px. */
+    --text-m: 15px;
+    --text-l: 17px;
+    --gap: 8px;
+    --gap-wide: 16px;
+    --page-gap: 16px;
+    --page-width: 1264px; /** 1200 px, and 32 px of padding on each side. */
+    --sheet-width: 880px;
+  }
 }

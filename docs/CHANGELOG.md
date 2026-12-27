@@ -35,6 +35,26 @@
 - Project template updated to v0.27.0-799-g29442dac.
 - The privacy policy now promises that your data is never gathered, and that the app is never used to train AI.
 - The privacy policy has a copyright notice: the work may not be used to train AI, and not be mined for text and data.
+- On a computer, esc uses the window: the pan is larger, the controls stand in one row, and the text is larger. The phone looks the same.
+- With a keyboard, the slide view plays too: the arrows choose a note, Enter and Space play it.
+
+## 2026-12-27 · the desktop layout (row DT-4)
+
+DT-4 · 2026-12-27 · 20:03 to 20:25 UTC · 22 min
+
+Model: in the commit trailer. A worker session, by the conductor's order. Pedro, 27 December: "add desktop layouts for each app to the plan". The rule is `docs/SPEC.md` §11.7.
+
+- **Where it begins:** a window of 900 px by 560 px. The height is a ruling: a phone on its side can be 915 px wide, and there a desktop layout does not fit. Cost if wrong: a very low window on a computer keeps the column of the phone.
+- **The page:** two equal halves, 1200 px at most, the same space on the left and on the right. The moods are the left half of one row, the mode bar and play the right half. The stage has the whole height above that row. The pan was 396 px; now it is 560 px at 1024 x 768, 738 px at 1440 x 900 and 800 px at 1920 x 1080. The four cards stand two by two, and the slide view takes the width.
+- **The settings:** the same sheet, 880 px wide; the ten colours in one row, the seven scenes too. No text is under 14 px. The new values are the set `desktop` of `design/tokens.json`; the sheet has a width of its own, `sheet-width`.
+- **The keys:** the slide view had none, because its nine bands were no buttons. That was left open on 24 December ("One decision with the pan"), and the pan has its keys since then. The row asks for keys, so the bands are buttons now, with the name of their note. This is on the phone too, where a screen reader gains from it and the eye sees no change.
+- **Rejected:** the title over the pan in a row of its own (it takes 130 px from the pan); the settings in two columns (the order would not be plain); cards of a fixed height (an empty half of the window at 1920 x 1080).
+- **The phone is the same.** Against the record of before, all 356 pictures below 900 px are equal, each pixel. The only values that differ are those of a button in place of a `div`, on the bands and the ring of light in them. Of the 132 cases of behaviour 4 differ, all on the desk: how far the wider settings scroll.
+- **The tests:** 10 new cases and 19 new states. A case walks each view at 1024, 1440, 1920 and 1280 px and stops when a text is under 14 px, a word is cut, the two edges are not equal, the title lies on the pan, or the pointer does not reach a button. A mouse plays the pan and the slide view with its button down, and drags a slider. Eight planted faults more, all found.
+- **The record** of the looks and of the behaviour is written again from the commit of the layout, after the whole difference was read: a meant difference that is too wide for `known.json`, as in ESC-3, ESC-4 and PL-8. The record of the long runs is not written again, and is equal.
+- **Review:** a fresh agent: 0 errors, 3 should-fix, 2 minor, all done. A slider showed no focus mark: it has the browser's own on the desktop layout. The right button of a mouse played the slide view: the app stops it, because `lib/` is a copy (the fault of the part is row 30). The longest scale line touched the pan in windows of 900 to 960 px: it is 14 px there, and the case walks all six moods at four small windows. The ring of a note crossed the whole page from a wide band: it grows as far to the sides as up and down now. The pictures were not in the commit yet.
+- **Pictures:** `docs/archive/2026-12-27-dt-4/`, before and after, desktop and phone.
+- **Not proved:** no real computer with a real mouse and no other browser than Chromium. If it looks right is for Pedro's eye.
 
 ## 2026-12-27 · the promise on the privacy page (row PV-5)
 

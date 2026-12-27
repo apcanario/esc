@@ -146,17 +146,19 @@ function buildPan() {
   // The pan is the handpan of the library (lib/instruments/handpan.js, and its layout handpan.css): low notes at the bottom, left and right in
   // turn, as on the instrument. It hears fingers that come down and that slide, keys, and the click of a screen reader, and says each hit.
   for (let i = 0; i < 8; i++) { const b = document.createElement('button'); b.className = 'field sink'; b.dataset.el = 'field'; b.value = b.dataset.n = String(i); pan.append(b); }
-  // The slide view is a part of the library (lib/instruments/bands.js): nine fields, the high notes at the top. It hears the fingers and says
-  // each hit; esc makes the sound, and shows the hit at the time of the sound (data-controlled in index.html, and light() in flash()).
+  // The slide view is a part of the library (lib/instruments/bands.js): nine fields, the high notes at the top. It hears the fingers and the
+  // keys, and says each hit; esc makes the sound, and shows the hit at the time of the sound (light() in flash()).
   const slide = $('#slide');
-  for (let i = 7; i >= -1; i--) { const d = document.createElement('div'); d.className = 'band'; d.dataset.el = 'field'; d.dataset.value = String(i); slide.append(d); }
+  for (let i = 7; i >= -1; i--) { const b = document.createElement('button'); b.className = 'band'; b.dataset.el = 'field'; b.value = b.dataset.value = String(i); slide.append(b); }
   // the user's own touch: sound first, then the vibration (engine notes never vibrate)
   const feel = (n, v) => { touch(n, v); buzz(n === -1 ? 'ding' : 'note', v); };
   // esc shows a hit at the time of its sound (flash()), so the part does not show it itself: preventDefault
   pan.addEventListener('partchange', (/** @type {CustomEvent} */ e) => { e.preventDefault(); feel(+e.detail.value, e.detail.strength); });
   dress(pan, { hit: lit });
-  slide.addEventListener('partchange', (/** @type {CustomEvent} */ e) => feel(+e.detail.value, e.detail.strength));
+  slide.addEventListener('partchange', (/** @type {CustomEvent} */ e) => { e.preventDefault(); feel(+e.detail.value, e.detail.strength); });
   wear(slide, { hit: lit });
+  // the other buttons of a mouse play nothing, as on the pan; the part itself would play them
+  slide.addEventListener('pointerdown', e => { if (e.button) e.stopPropagation(); });
 }
 // A note lights its tone field and its band: the light (style.css, .hit) starts again, and one line ring leaves it.
 function lit(el) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); pulse(el); }
@@ -175,7 +177,8 @@ function ring(el) { // one ring of light leaves the play button
 function pulse(el) {
   if (document.hidden) return;
   const r = document.createElement('i'); r.className = 'pulse'; el.append(r);
-  const frames = slow() ? [{ opacity: 0.9 }, { opacity: 0 }] : [{ opacity: 0.9, transform: 'none' }, { opacity: 0, transform: 'scale(2.4)' }];
+  const { offsetWidth: w, offsetHeight: h } = el; // a band of the desktop layout is wide: its ring goes as far to the sides as up and down
+  const frames = slow() ? [{ opacity: 0.9 }, { opacity: 0 }] : [{ opacity: 0.9, transform: 'none' }, { opacity: 0, transform: `scale(${w > 440 ? `${+(1 + 1.4 * h / w).toFixed(3)}, ` : ''}2.4)` }];
   try { r.animate(frames, { duration: 700, easing: 'ease-out' }).finished.then(() => r.remove(), () => r.remove()); } catch { r.remove(); }
 }
 function sweep(chip) { if (!still.matches) fx(chip.querySelector('.sweep i'),
@@ -322,6 +325,7 @@ function render() {
   if (ready && shownMood !== head) fx($('#title'), still.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 300);
   shownMood = head; say('#sub', `${m.scale} · ${scale().kind}`);
   say('#ding span', NAMES[scale().ding % 12]); $$('#pan .field').forEach((x, i) => set(x, 'aria-label', spoken(scale().notes[i])));
+  $$('#slide .band').forEach(x => set(x, 'aria-label', spoken(midiOf(+x.dataset.value))));
   word('rate', rateWord(S.rate)); word('bg', bgWord(C.bg));
   if (!S.playing) phase($('#halo'), null);
   const mark = (x, on, state = 'aria-checked') => { x.classList.toggle('on', on); set(x, state, on); }; // set: only when it is another value

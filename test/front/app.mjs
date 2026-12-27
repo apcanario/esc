@@ -11,7 +11,8 @@ export const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = resolve(HERE
 const STILL = readFileSync(join(HERE, 'still.js'), 'utf8');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const phone = (width, height) => ({ viewport: { width, height }, isMobile: true, hasTouch: true });
-export const SCREENS = { p320: phone(320, 568), land: phone(844, 390), p360: phone(360, 740), p390: phone(390, 844), p412: phone(412, 915), tablet: phone(820, 1180), desk: { viewport: { width: 1280, height: 800 } } };
+const mouse = (width, height) => ({ viewport: { width, height } });
+export const SCREENS = { p320: phone(320, 568), land: phone(844, 390), p360: phone(360, 740), p390: phone(390, 844), p412: phone(412, 915), tablet: phone(820, 1180), desk: mouse(1280, 800), d1024: mouse(1024, 768), d1440: mouse(1440, 900), d1920: mouse(1920, 1080) };
 
 // from: a folder, or 'git:<commit>'. plant: { file: text => text }, a change of the app that is not on the disk.
 export async function serve(from = ROOT, plant = {}) {

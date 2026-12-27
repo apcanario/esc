@@ -209,6 +209,16 @@ Rule for all six: the scene fills the screen; every mark is born, lives and fade
 | Ink (Mystic) | Five lines. Each draws itself for 60 % of its life, rests, then fades out; a new one is born as an old one ends. Width follows speed, like a brush; the head glows |
 | Drift (Sleep) | About 150 stars and five aurora curtains that sway very slowly |
 
+### 11.7 Desktop (row DT-4, 27 Dec 2026)
+Pedro, 27 December: "add desktop layouts for each app to the plan". "The ux is the same always, the ui adapts": the same tasks, words and order as on a phone, and nothing new on the page.
+- It begins at a window 900 px wide and 560 px high. Below that nothing changes. A phone on its side is wider than 900 px at times, but lower than 560, so it keeps its own view.
+- The page is 1200 px wide at most, with an equal space on the left and on the right, on a grid of two equal halves. The controls stand in one row: the moods in the left half, the mode bar and play in the right half.
+- The stage has the whole height above the controls. What is round (the pan, the ring) stands in its middle, 800 px at most, and never lies under the title. What is a rectangle (the four cards two by two, the slide view) begins under the title and takes the width.
+- The settings are the same sheet from below, 880 px wide. The ten colours stand in one row, and the seven scenes too.
+- No text is under 14 px.
+- A mouse does what a finger does: it taps, slides over the pan and the slide view, and drags the sliders. All of it has keys too. The bands of the slide view are buttons now, as the fields of the pan: one stop of Tab, the arrows choose a note, Enter and Space play it. The other buttons of a mouse play nothing.
+- The ring of a note (§11.4) leaves a wide band as far to the sides as up and down, so that it does not cross the whole page.
+
 ## 12. A formula for each mood (Pedro, 20 Dec 2026, 20:38)
 Pedro was not satisfied with the melodies of 0.22, asked Gemini for a way to improve them, and ordered its brief to be followed as written: `docs/archive/2026-12-20-gemini-melody-brief.md`. That brief is the specification of this section; the numbers of each mood are in `engine/moods.js` (`formula`). This section replaces the melody line of §2 ("it repeats, mutates").
 

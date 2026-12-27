@@ -1244,6 +1244,1169 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
 - key Tab
     focus: #pan/7 (ring) -> #moods/0 (ring)
 
+## pan: Slide, the keys (desk, mouse)
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: nothing -> #done
+    told: sheet hidden: true -> false
+    told: settings expanded: false -> true
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: 0 -> 446
+    told: More expanded: false -> true
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
+    scroll #sheet smooth
+- tap #sPad button:nth-child(2)
+    vibrates 10
+    pad: Tap -> Slide
+    focus: #more -> #sPad/1
+    moves #sPad/0::after opacity 260ms ease · #sPad/0::before opacity 260ms ease · #sPad/1 scale 120ms ease-out · #sPad/1/0/0 sweep · #sPad/1::after opacity 120ms ease · #sPad/1::before opacity 120ms ease · #sPad/1::before opacity 260ms ease
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #sPad/1 -> #menu
+    scrolled: 446 -> 0
+    told: sheet hidden: false -> true
+    told: settings expanded: true -> false
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #mode [data-mode=play]
+    vibrates 15
+    mode: Listen -> Play
+    focus: #menu -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #slide opacity+scale 320ms ease
+- focus #slide [data-value="7"]
+    focus: #mode/2 -> #slide/0
+- key Enter
+    vibrates 16 after the sound
+    focus: #slide/0 -> #slide/0 (ring)
+    notes light up 4 places
+    audio 112 calls, 1045b0a9a3
+- key ArrowDown
+    focus: #slide/0 (ring) -> #slide/1 (ring)
+- key Space
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, 8f1029f488
+- key Home
+    focus: #slide/1 (ring) -> #slide/8 (ring)
+- key Enter
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 80 calls, 0ef18ad113
+- key End
+    focus: #slide/8 (ring) -> #slide/0 (ring)
+- key Tab
+    focus: #slide/0 (ring) -> #moods/0 (ring)
+
+## desktop: d1024, each view
+- tap #moods button:nth-child(1)
+    vibrates 10
+    focus: nothing -> #moods/0
+    moves #moods/0 scale 120ms ease-out
+    mood 1: the grid holds, the pan is 560 px
+- tap #moods button:nth-child(2)
+    vibrates 10
+    mood: Calm -> Relax
+    title: Slow water -> Low tide
+    sub: D Kurd · natural minor -> D Celtic · minor, six notes
+    focus: #moods/0 -> #moods/1
+    theme: #0b3558 -> #12285e
+    moves #moods/0::after opacity 260ms ease · #moods/0::before opacity 260ms ease · #moods/1 scale 120ms ease-out · #moods/1/0/0 sweep · #moods/1::after opacity 120ms ease · #moods/1::before opacity 120ms ease · #moods/1::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 2: the grid holds, the pan is 560 px
+- tap #moods button:nth-child(3)
+    vibrates 10
+    mood: Relax -> Happy
+    title: Low tide -> First light
+    sub: D Celtic · minor, six notes -> D SaBye · major
+    focus: #moods/1 -> #moods/2
+    theme: #12285e -> #2a1040
+    moves #moods/1::after opacity 260ms ease · #moods/1::before opacity 260ms ease · #moods/2 scale 120ms ease-out · #moods/2/0/0 sweep · #moods/2::after opacity 120ms ease · #moods/2::before opacity 120ms ease · #moods/2::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 3: the grid holds, the pan is 560 px
+- tap #moods button:nth-child(4)
+    vibrates 10
+    mood: Happy -> Energy
+    title: First light -> Desert wind
+    sub: D SaBye · major -> D Hijaz · Middle Eastern
+    focus: #moods/2 -> #moods/3
+    theme: #2a1040 -> #1c1a40
+    moves #moods/2::after opacity 260ms ease · #moods/2::before opacity 260ms ease · #moods/3 scale 120ms ease-out · #moods/3/0/0 sweep · #moods/3::after opacity 120ms ease · #moods/3::before opacity 120ms ease · #moods/3::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 4: the grid holds, the pan is 560 px
+- tap #moods button:nth-child(5)
+    vibrates 10
+    mood: Energy -> Mystic
+    title: Desert wind -> Quiet dawn
+    sub: D Hijaz · Middle Eastern -> D Akebono · Japanese, five notes
+    focus: #moods/3 -> #moods/4
+    theme: #1c1a40 -> #0a2433
+    moves #moods/3::after opacity 260ms ease · #moods/3::before opacity 260ms ease · #moods/4 scale 120ms ease-out · #moods/4/0/0 sweep · #moods/4::after opacity 120ms ease · #moods/4::before opacity 120ms ease · #moods/4::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 5: the grid holds, the pan is 560 px
+- tap #moods button:nth-child(6)
+    vibrates 10
+    mood: Mystic -> Sleep
+    title: Quiet dawn -> Night swell
+    sub: D Akebono · Japanese, five notes -> F Low Pygmy · five notes
+    focus: #moods/4 -> #moods/5
+    theme: #0a2433 -> #05070d
+    moves #moods/4::after opacity 260ms ease · #moods/4::before opacity 260ms ease · #moods/5 scale 120ms ease-out · #moods/5/0/0 sweep · #moods/5::after opacity 120ms ease · #moods/5::before opacity 120ms ease · #moods/5::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 6: the grid holds, the pan is 560 px
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #moods/5 -> #done
+    told: sheet hidden: true -> false
+    told: settings expanded: false -> true
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+    the settings: the grid holds, the sheet is 880 px wide
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: 0 -> 475
+    told: More expanded: false -> true
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
+    scroll #sheet smooth
+    More: the grid holds, the sheet is 880 px wide
+- tap #sPad button:nth-child(2)
+    vibrates 10
+    pad: Tap -> Slide
+    focus: #more -> #sPad/1
+    moves #sPad/0::after opacity 260ms ease · #sPad/0::before opacity 260ms ease · #sPad/1 scale 120ms ease-out · #sPad/1/0/0 sweep · #sPad/1::after opacity 120ms ease · #sPad/1::before opacity 120ms ease · #sPad/1::before opacity 260ms ease
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #sPad/1 -> #menu
+    scrolled: 475 -> 0
+    told: sheet hidden: false -> true
+    told: settings expanded: true -> false
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #mode [data-mode=play]
+    vibrates 15
+    mode: Listen -> Play
+    focus: #menu -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #slide opacity+scale 320ms ease
+    the slide view: the grid holds
+- tap #mode [data-mode=breathe]
+    vibrates 15
+    mode: Play -> Breathe
+    title: Night swell -> What do you need?
+    focus: #mode/2 -> #mode/3
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/2 opacity 280ms ease · #mode/3 opacity 280ms ease · #mode/3 scale 120ms ease-out · #needs opacity+transform 320ms ease · #slide opacity+scale 320ms ease · #slide visibility 0ms after 320ms ease · #title title in
+    the cards: the grid holds
+    on each other: none
+    words out of their card: none
+    cannot be touched: none
+    under the row of moods: no
+    the cards scroll: no
+- tap #needs [data-need=panic]
+    vibrates 10 before the sound
+    sound: off -> plays
+    need: - -> run
+    word:  -> small in
+    left:  -> Panic · 5:00 left
+    focus: #mode/3 -> nothing
+    moves #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #guide opacity 320ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out · #needs opacity+transform 320ms ease · #needs visibility 0ms after 320ms ease · #needs/0 scale 120ms ease-out · #needs/0::after opacity 120ms ease · #needs/0::before opacity 120ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease
+    notes light up 16 places
+    wake on
+    audio 393 calls, f91812613e
+- wait 3 s
+    vibrates 15 after the sound
+    word: small in -> slow out
+    left: Panic · 5:00 left -> Panic · 4:57 left
+    moves #halo opacity 6000ms ease · #halo transform 5192.92778138272ms ease-in-out
+    notes light up 8 places
+    audio 152 calls, 6c639a335b
+    a card runs: the grid holds, the ring is 560 px
+
+## desktop: d1024, what a finger holds or drags, by mouse
+- press #pan [data-n="3"] at 0.5,0.5
+    vibrates 16 after the sound
+    focus: nothing -> #pan/4
+    notes light up 4 places
+    audio 112 calls, 3646e73f63
+- move to #ding at 0.5,0.5
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 80 calls, 846770e3ba
+- move to #pan [data-n="4"] at 0.5,0.5
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, acb4b9708f
+- let go
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #pan/4 -> #done
+    told: sheet hidden: true -> false
+    told: settings expanded: false -> true
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: 0 -> 475
+    told: More expanded: false -> true
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
+    scroll #sheet smooth
+- press #bg at 0.7,0.5
+    held: - -> #bgSlider
+    focus: #more -> #bg
+    scrolled: 475 -> 0
+    moves #bg::thumb transform 120ms ease-out · #bgSlider/1 opacity 120ms ease
+- move to #bg at 0.4,0.5
+    vibrates 5 after the sound
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":40}
+    background: 70 present -> 40 soft
+    fill: 70% 30% -> 40% 30%
+    audio 1 calls, d2f02642d4
+- let go
+    held: #bgSlider -> -
+    moves #bg::thumb transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #bgSlider/1 opacity 260ms ease
+- tap #sPad button:nth-child(2)
+    vibrates 10
+    pad: Tap -> Slide
+    focus: #bg -> #sPad/1
+    moves #sPad/0::after opacity 260ms ease · #sPad/0::before opacity 260ms ease · #sPad/1 scale 120ms ease-out · #sPad/1/0/0 sweep · #sPad/1::after opacity 120ms ease · #sPad/1::before opacity 120ms ease · #sPad/1::before opacity 260ms ease
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #sPad/1 -> #menu
+    told: sheet hidden: false -> true
+    told: settings expanded: true -> false
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #mode [data-mode=play]
+    vibrates 15
+    mode: Listen -> Play
+    focus: #menu -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #slide opacity+scale 320ms ease
+- press #slide at 0.5,0.05
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, 7ed458eb2c
+- move to #slide at 0.5,0.17
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, e266ef0b75
+- move to #slide at 0.5,0.95
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 80 calls, 357ea605c0
+- let go
+- right button on #slide [data-value="3"]
+    focus: #mode/2 -> #slide/4
+- tap #eye
+    vibrates 12
+    see: false/false -> true/true
+    focus: #slide/4 -> nothing
+    told: See pressed: false -> true
+    moves #eye scale 120ms ease-out · #eye::after opacity 120ms ease · #eye::before opacity 120ms ease · #eye::before opacity 260ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #scene opacity 320ms ease · #slide opacity 320ms ease · #slide visibility 0ms after 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
+- tap #stage
+    see: true/true -> true/false
+    moves #moods opacity 320ms ease · #scene opacity 320ms ease · #slide opacity 320ms ease · #sub opacity 320ms ease · #title opacity 320ms ease · body/1/0 opacity 320ms ease · body/1/5 opacity 320ms ease
+- tap #eye
+    vibrates 8
+    see: true/false -> false/false
+    focus: nothing -> #eye
+    told: See pressed: true -> false
+    moves #eye scale 120ms ease-out · #eye::after opacity 260ms ease · #eye::before opacity 260ms ease
+
+## desktop: d1440, each view
+- tap #moods button:nth-child(1)
+    vibrates 10
+    focus: nothing -> #moods/0
+    moves #moods/0 scale 120ms ease-out
+    mood 1: the grid holds, the pan is 738 px
+- tap #moods button:nth-child(2)
+    vibrates 10
+    mood: Calm -> Relax
+    title: Slow water -> Low tide
+    sub: D Kurd · natural minor -> D Celtic · minor, six notes
+    focus: #moods/0 -> #moods/1
+    theme: #0b3558 -> #12285e
+    moves #moods/0::after opacity 260ms ease · #moods/0::before opacity 260ms ease · #moods/1 scale 120ms ease-out · #moods/1/0/0 sweep · #moods/1::after opacity 120ms ease · #moods/1::before opacity 120ms ease · #moods/1::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 2: the grid holds, the pan is 738 px
+- tap #moods button:nth-child(3)
+    vibrates 10
+    mood: Relax -> Happy
+    title: Low tide -> First light
+    sub: D Celtic · minor, six notes -> D SaBye · major
+    focus: #moods/1 -> #moods/2
+    theme: #12285e -> #2a1040
+    moves #moods/1::after opacity 260ms ease · #moods/1::before opacity 260ms ease · #moods/2 scale 120ms ease-out · #moods/2/0/0 sweep · #moods/2::after opacity 120ms ease · #moods/2::before opacity 120ms ease · #moods/2::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 3: the grid holds, the pan is 738 px
+- tap #moods button:nth-child(4)
+    vibrates 10
+    mood: Happy -> Energy
+    title: First light -> Desert wind
+    sub: D SaBye · major -> D Hijaz · Middle Eastern
+    focus: #moods/2 -> #moods/3
+    theme: #2a1040 -> #1c1a40
+    moves #moods/2::after opacity 260ms ease · #moods/2::before opacity 260ms ease · #moods/3 scale 120ms ease-out · #moods/3/0/0 sweep · #moods/3::after opacity 120ms ease · #moods/3::before opacity 120ms ease · #moods/3::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 4: the grid holds, the pan is 738 px
+- tap #moods button:nth-child(5)
+    vibrates 10
+    mood: Energy -> Mystic
+    title: Desert wind -> Quiet dawn
+    sub: D Hijaz · Middle Eastern -> D Akebono · Japanese, five notes
+    focus: #moods/3 -> #moods/4
+    theme: #1c1a40 -> #0a2433
+    moves #moods/3::after opacity 260ms ease · #moods/3::before opacity 260ms ease · #moods/4 scale 120ms ease-out · #moods/4/0/0 sweep · #moods/4::after opacity 120ms ease · #moods/4::before opacity 120ms ease · #moods/4::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 5: the grid holds, the pan is 738 px
+- tap #moods button:nth-child(6)
+    vibrates 10
+    mood: Mystic -> Sleep
+    title: Quiet dawn -> Night swell
+    sub: D Akebono · Japanese, five notes -> F Low Pygmy · five notes
+    focus: #moods/4 -> #moods/5
+    theme: #0a2433 -> #05070d
+    moves #moods/4::after opacity 260ms ease · #moods/4::before opacity 260ms ease · #moods/5 scale 120ms ease-out · #moods/5/0/0 sweep · #moods/5::after opacity 120ms ease · #moods/5::before opacity 120ms ease · #moods/5::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 6: the grid holds, the pan is 738 px
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #moods/5 -> #done
+    told: sheet hidden: true -> false
+    told: settings expanded: false -> true
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+    the settings: the grid holds, the sheet is 880 px wide
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: 0 -> 354
+    told: More expanded: false -> true
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
+    scroll #sheet smooth
+    More: the grid holds, the sheet is 880 px wide
+- tap #sPad button:nth-child(2)
+    vibrates 10
+    pad: Tap -> Slide
+    focus: #more -> #sPad/1
+    moves #sPad/0::after opacity 260ms ease · #sPad/0::before opacity 260ms ease · #sPad/1 scale 120ms ease-out · #sPad/1/0/0 sweep · #sPad/1::after opacity 120ms ease · #sPad/1::before opacity 120ms ease · #sPad/1::before opacity 260ms ease
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #sPad/1 -> #menu
+    scrolled: 354 -> 0
+    told: sheet hidden: false -> true
+    told: settings expanded: true -> false
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #mode [data-mode=play]
+    vibrates 15
+    mode: Listen -> Play
+    focus: #menu -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #slide opacity+scale 320ms ease
+    the slide view: the grid holds
+- tap #mode [data-mode=breathe]
+    vibrates 15
+    mode: Play -> Breathe
+    title: Night swell -> What do you need?
+    focus: #mode/2 -> #mode/3
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/2 opacity 280ms ease · #mode/3 opacity 280ms ease · #mode/3 scale 120ms ease-out · #needs opacity+transform 320ms ease · #slide opacity+scale 320ms ease · #slide visibility 0ms after 320ms ease · #title title in
+    the cards: the grid holds
+    on each other: none
+    words out of their card: none
+    cannot be touched: none
+    under the row of moods: no
+    the cards scroll: no
+- tap #needs [data-need=panic]
+    vibrates 10 before the sound
+    sound: off -> plays
+    need: - -> run
+    word:  -> small in
+    left:  -> Panic · 5:00 left
+    focus: #mode/3 -> nothing
+    moves #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #guide opacity 320ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out · #needs opacity+transform 320ms ease · #needs visibility 0ms after 320ms ease · #needs/0 scale 120ms ease-out · #needs/0::after opacity 120ms ease · #needs/0::before opacity 120ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease
+    notes light up 16 places
+    wake on
+    audio 393 calls, f91812613e
+- wait 3 s
+    vibrates 15 after the sound
+    word: small in -> slow out
+    left: Panic · 5:00 left -> Panic · 4:57 left
+    moves #halo opacity 6000ms ease · #halo transform 5192.92778138272ms ease-in-out
+    notes light up 8 places
+    audio 152 calls, 6c639a335b
+    a card runs: the grid holds, the ring is 738 px
+
+## desktop: d1440, what a finger holds or drags, by mouse
+- press #pan [data-n="3"] at 0.5,0.5
+    vibrates 16 after the sound
+    focus: nothing -> #pan/4
+    notes light up 4 places
+    audio 112 calls, 3646e73f63
+- move to #ding at 0.5,0.5
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 80 calls, 846770e3ba
+- move to #pan [data-n="4"] at 0.5,0.5
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, acb4b9708f
+- let go
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #pan/4 -> #done
+    told: sheet hidden: true -> false
+    told: settings expanded: false -> true
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: 0 -> 354
+    told: More expanded: false -> true
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
+    scroll #sheet smooth
+- press #bg at 0.7,0.5
+    held: - -> #bgSlider
+    focus: #more -> #bg
+    scrolled: 354 -> 0
+    moves #bg::thumb transform 120ms ease-out · #bgSlider/1 opacity 120ms ease
+- move to #bg at 0.4,0.5
+    vibrates 5 after the sound
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":40}
+    background: 70 present -> 40 soft
+    fill: 70% 30% -> 40% 30%
+    audio 1 calls, d2f02642d4
+- let go
+    held: #bgSlider -> -
+    moves #bg::thumb transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #bgSlider/1 opacity 260ms ease
+- tap #sPad button:nth-child(2)
+    vibrates 10
+    pad: Tap -> Slide
+    focus: #bg -> #sPad/1
+    moves #sPad/0::after opacity 260ms ease · #sPad/0::before opacity 260ms ease · #sPad/1 scale 120ms ease-out · #sPad/1/0/0 sweep · #sPad/1::after opacity 120ms ease · #sPad/1::before opacity 120ms ease · #sPad/1::before opacity 260ms ease
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #sPad/1 -> #menu
+    told: sheet hidden: false -> true
+    told: settings expanded: true -> false
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #mode [data-mode=play]
+    vibrates 15
+    mode: Listen -> Play
+    focus: #menu -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #slide opacity+scale 320ms ease
+- press #slide at 0.5,0.05
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, 7ed458eb2c
+- move to #slide at 0.5,0.17
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, e266ef0b75
+- move to #slide at 0.5,0.95
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 80 calls, 357ea605c0
+- let go
+- right button on #slide [data-value="3"]
+    focus: #mode/2 -> #slide/4
+- tap #eye
+    vibrates 12
+    see: false/false -> true/true
+    focus: #slide/4 -> nothing
+    told: See pressed: false -> true
+    moves #eye scale 120ms ease-out · #eye::after opacity 120ms ease · #eye::before opacity 120ms ease · #eye::before opacity 260ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #scene opacity 320ms ease · #slide opacity 320ms ease · #slide visibility 0ms after 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
+- tap #stage
+    see: true/true -> true/false
+    moves #moods opacity 320ms ease · #scene opacity 320ms ease · #slide opacity 320ms ease · #sub opacity 320ms ease · #title opacity 320ms ease · body/1/0 opacity 320ms ease · body/1/5 opacity 320ms ease
+- tap #eye
+    vibrates 8
+    see: true/false -> false/false
+    focus: nothing -> #eye
+    told: See pressed: true -> false
+    moves #eye scale 120ms ease-out · #eye::after opacity 260ms ease · #eye::before opacity 260ms ease
+
+## desktop: d1920, each view
+- tap #moods button:nth-child(1)
+    vibrates 10
+    focus: nothing -> #moods/0
+    moves #moods/0 scale 120ms ease-out
+    mood 1: the grid holds, the pan is 800 px
+- tap #moods button:nth-child(2)
+    vibrates 10
+    mood: Calm -> Relax
+    title: Slow water -> Low tide
+    sub: D Kurd · natural minor -> D Celtic · minor, six notes
+    focus: #moods/0 -> #moods/1
+    theme: #0b3558 -> #12285e
+    moves #moods/0::after opacity 260ms ease · #moods/0::before opacity 260ms ease · #moods/1 scale 120ms ease-out · #moods/1/0/0 sweep · #moods/1::after opacity 120ms ease · #moods/1::before opacity 120ms ease · #moods/1::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 2: the grid holds, the pan is 800 px
+- tap #moods button:nth-child(3)
+    vibrates 10
+    mood: Relax -> Happy
+    title: Low tide -> First light
+    sub: D Celtic · minor, six notes -> D SaBye · major
+    focus: #moods/1 -> #moods/2
+    theme: #12285e -> #2a1040
+    moves #moods/1::after opacity 260ms ease · #moods/1::before opacity 260ms ease · #moods/2 scale 120ms ease-out · #moods/2/0/0 sweep · #moods/2::after opacity 120ms ease · #moods/2::before opacity 120ms ease · #moods/2::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 3: the grid holds, the pan is 800 px
+- tap #moods button:nth-child(4)
+    vibrates 10
+    mood: Happy -> Energy
+    title: First light -> Desert wind
+    sub: D SaBye · major -> D Hijaz · Middle Eastern
+    focus: #moods/2 -> #moods/3
+    theme: #2a1040 -> #1c1a40
+    moves #moods/2::after opacity 260ms ease · #moods/2::before opacity 260ms ease · #moods/3 scale 120ms ease-out · #moods/3/0/0 sweep · #moods/3::after opacity 120ms ease · #moods/3::before opacity 120ms ease · #moods/3::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 4: the grid holds, the pan is 800 px
+- tap #moods button:nth-child(5)
+    vibrates 10
+    mood: Energy -> Mystic
+    title: Desert wind -> Quiet dawn
+    sub: D Hijaz · Middle Eastern -> D Akebono · Japanese, five notes
+    focus: #moods/3 -> #moods/4
+    theme: #1c1a40 -> #0a2433
+    moves #moods/3::after opacity 260ms ease · #moods/3::before opacity 260ms ease · #moods/4 scale 120ms ease-out · #moods/4/0/0 sweep · #moods/4::after opacity 120ms ease · #moods/4::before opacity 120ms ease · #moods/4::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 5: the grid holds, the pan is 800 px
+- tap #moods button:nth-child(6)
+    vibrates 10
+    mood: Mystic -> Sleep
+    title: Quiet dawn -> Night swell
+    sub: D Akebono · Japanese, five notes -> F Low Pygmy · five notes
+    focus: #moods/4 -> #moods/5
+    theme: #0a2433 -> #05070d
+    moves #moods/4::after opacity 260ms ease · #moods/4::before opacity 260ms ease · #moods/5 scale 120ms ease-out · #moods/5/0/0 sweep · #moods/5::after opacity 120ms ease · #moods/5::before opacity 120ms ease · #moods/5::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 6: the grid holds, the pan is 800 px
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #moods/5 -> #done
+    told: sheet hidden: true -> false
+    told: settings expanded: false -> true
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+    the settings: the grid holds, the sheet is 880 px wide
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: 0 -> 188
+    told: More expanded: false -> true
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
+    scroll #sheet smooth
+    More: the grid holds, the sheet is 880 px wide
+- tap #sPad button:nth-child(2)
+    vibrates 10
+    pad: Tap -> Slide
+    focus: #more -> #sPad/1
+    moves #sPad/0::after opacity 260ms ease · #sPad/0::before opacity 260ms ease · #sPad/1 scale 120ms ease-out · #sPad/1/0/0 sweep · #sPad/1::after opacity 120ms ease · #sPad/1::before opacity 120ms ease · #sPad/1::before opacity 260ms ease
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #sPad/1 -> #menu
+    scrolled: 188 -> 0
+    told: sheet hidden: false -> true
+    told: settings expanded: true -> false
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #mode [data-mode=play]
+    vibrates 15
+    mode: Listen -> Play
+    focus: #menu -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #slide opacity+scale 320ms ease
+    the slide view: the grid holds
+- tap #mode [data-mode=breathe]
+    vibrates 15
+    mode: Play -> Breathe
+    title: Night swell -> What do you need?
+    focus: #mode/2 -> #mode/3
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/2 opacity 280ms ease · #mode/3 opacity 280ms ease · #mode/3 scale 120ms ease-out · #needs opacity+transform 320ms ease · #slide opacity+scale 320ms ease · #slide visibility 0ms after 320ms ease · #title title in
+    the cards: the grid holds
+    on each other: none
+    words out of their card: none
+    cannot be touched: none
+    under the row of moods: no
+    the cards scroll: no
+- tap #needs [data-need=panic]
+    vibrates 10 before the sound
+    sound: off -> plays
+    need: - -> run
+    word:  -> small in
+    left:  -> Panic · 5:00 left
+    focus: #mode/3 -> nothing
+    moves #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #guide opacity 320ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out · #needs opacity+transform 320ms ease · #needs visibility 0ms after 320ms ease · #needs/0 scale 120ms ease-out · #needs/0::after opacity 120ms ease · #needs/0::before opacity 120ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease
+    notes light up 16 places
+    wake on
+    audio 393 calls, f91812613e
+- wait 3 s
+    vibrates 15 after the sound
+    word: small in -> slow out
+    left: Panic · 5:00 left -> Panic · 4:57 left
+    moves #halo opacity 6000ms ease · #halo transform 5192.92778138272ms ease-in-out
+    notes light up 8 places
+    audio 152 calls, 6c639a335b
+    a card runs: the grid holds, the ring is 800 px
+
+## desktop: d1920, what a finger holds or drags, by mouse
+- press #pan [data-n="3"] at 0.5,0.5
+    vibrates 16 after the sound
+    focus: nothing -> #pan/4
+    notes light up 4 places
+    audio 112 calls, 3646e73f63
+- move to #ding at 0.5,0.5
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 80 calls, 846770e3ba
+- move to #pan [data-n="4"] at 0.5,0.5
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, acb4b9708f
+- let go
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #pan/4 -> #done
+    told: sheet hidden: true -> false
+    told: settings expanded: false -> true
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: 0 -> 188
+    told: More expanded: false -> true
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
+    scroll #sheet smooth
+- press #bg at 0.7,0.5
+    held: - -> #bgSlider
+    focus: #more -> #bg
+    moves #bg::thumb transform 120ms ease-out · #bgSlider/1 opacity 120ms ease
+- move to #bg at 0.4,0.5
+    vibrates 5 after the sound
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":40}
+    background: 70 present -> 40 soft
+    fill: 70% 30% -> 40% 30%
+    audio 1 calls, d2f02642d4
+- let go
+    held: #bgSlider -> -
+    moves #bg::thumb transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #bgSlider/1 opacity 260ms ease
+- tap #sPad button:nth-child(2)
+    vibrates 10
+    pad: Tap -> Slide
+    focus: #bg -> #sPad/1
+    moves #sPad/0::after opacity 260ms ease · #sPad/0::before opacity 260ms ease · #sPad/1 scale 120ms ease-out · #sPad/1/0/0 sweep · #sPad/1::after opacity 120ms ease · #sPad/1::before opacity 120ms ease · #sPad/1::before opacity 260ms ease
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #sPad/1 -> #menu
+    scrolled: 188 -> 0
+    told: sheet hidden: false -> true
+    told: settings expanded: true -> false
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #mode [data-mode=play]
+    vibrates 15
+    mode: Listen -> Play
+    focus: #menu -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #slide opacity+scale 320ms ease
+- press #slide at 0.5,0.05
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, 7ed458eb2c
+- move to #slide at 0.5,0.17
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, e266ef0b75
+- move to #slide at 0.5,0.95
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 80 calls, 357ea605c0
+- let go
+- right button on #slide [data-value="3"]
+    focus: #mode/2 -> #slide/4
+- tap #eye
+    vibrates 12
+    see: false/false -> true/true
+    focus: #slide/4 -> nothing
+    told: See pressed: false -> true
+    moves #eye scale 120ms ease-out · #eye::after opacity 120ms ease · #eye::before opacity 120ms ease · #eye::before opacity 260ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #scene opacity 320ms ease · #slide opacity 320ms ease · #slide visibility 0ms after 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
+- tap #stage
+    see: true/true -> true/false
+    moves #moods opacity 320ms ease · #scene opacity 320ms ease · #slide opacity 320ms ease · #sub opacity 320ms ease · #title opacity 320ms ease · body/1/0 opacity 320ms ease · body/1/5 opacity 320ms ease
+- tap #eye
+    vibrates 8
+    see: true/false -> false/false
+    focus: nothing -> #eye
+    told: See pressed: true -> false
+    moves #eye scale 120ms ease-out · #eye::after opacity 260ms ease · #eye::before opacity 260ms ease
+
+## desktop: desk, each view (desk, mouse)
+- tap #moods button:nth-child(1)
+    vibrates 10
+    focus: nothing -> #moods/0
+    moves #moods/0 scale 120ms ease-out
+    mood 1: the grid holds, the pan is 638 px
+- tap #moods button:nth-child(2)
+    vibrates 10
+    mood: Calm -> Relax
+    title: Slow water -> Low tide
+    sub: D Kurd · natural minor -> D Celtic · minor, six notes
+    focus: #moods/0 -> #moods/1
+    theme: #0b3558 -> #12285e
+    moves #moods/0::after opacity 260ms ease · #moods/0::before opacity 260ms ease · #moods/1 scale 120ms ease-out · #moods/1/0/0 sweep · #moods/1::after opacity 120ms ease · #moods/1::before opacity 120ms ease · #moods/1::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 2: the grid holds, the pan is 638 px
+- tap #moods button:nth-child(3)
+    vibrates 10
+    mood: Relax -> Happy
+    title: Low tide -> First light
+    sub: D Celtic · minor, six notes -> D SaBye · major
+    focus: #moods/1 -> #moods/2
+    theme: #12285e -> #2a1040
+    moves #moods/1::after opacity 260ms ease · #moods/1::before opacity 260ms ease · #moods/2 scale 120ms ease-out · #moods/2/0/0 sweep · #moods/2::after opacity 120ms ease · #moods/2::before opacity 120ms ease · #moods/2::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 3: the grid holds, the pan is 638 px
+- tap #moods button:nth-child(4)
+    vibrates 10
+    mood: Happy -> Energy
+    title: First light -> Desert wind
+    sub: D SaBye · major -> D Hijaz · Middle Eastern
+    focus: #moods/2 -> #moods/3
+    theme: #2a1040 -> #1c1a40
+    moves #moods/2::after opacity 260ms ease · #moods/2::before opacity 260ms ease · #moods/3 scale 120ms ease-out · #moods/3/0/0 sweep · #moods/3::after opacity 120ms ease · #moods/3::before opacity 120ms ease · #moods/3::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 4: the grid holds, the pan is 638 px
+- tap #moods button:nth-child(5)
+    vibrates 10
+    mood: Energy -> Mystic
+    title: Desert wind -> Quiet dawn
+    sub: D Hijaz · Middle Eastern -> D Akebono · Japanese, five notes
+    focus: #moods/3 -> #moods/4
+    theme: #1c1a40 -> #0a2433
+    moves #moods/3::after opacity 260ms ease · #moods/3::before opacity 260ms ease · #moods/4 scale 120ms ease-out · #moods/4/0/0 sweep · #moods/4::after opacity 120ms ease · #moods/4::before opacity 120ms ease · #moods/4::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 5: the grid holds, the pan is 638 px
+- tap #moods button:nth-child(6)
+    vibrates 10
+    mood: Mystic -> Sleep
+    title: Quiet dawn -> Night swell
+    sub: D Akebono · Japanese, five notes -> F Low Pygmy · five notes
+    focus: #moods/4 -> #moods/5
+    theme: #0a2433 -> #05070d
+    moves #moods/4::after opacity 260ms ease · #moods/4::before opacity 260ms ease · #moods/5 scale 120ms ease-out · #moods/5/0/0 sweep · #moods/5::after opacity 120ms ease · #moods/5::before opacity 120ms ease · #moods/5::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    mood 6: the grid holds, the pan is 638 px
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #moods/5 -> #done
+    told: sheet hidden: true -> false
+    told: settings expanded: false -> true
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+    the settings: the grid holds, the sheet is 880 px wide
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: 0 -> 446
+    told: More expanded: false -> true
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
+    scroll #sheet smooth
+    More: the grid holds, the sheet is 880 px wide
+- tap #sPad button:nth-child(2)
+    vibrates 10
+    pad: Tap -> Slide
+    focus: #more -> #sPad/1
+    moves #sPad/0::after opacity 260ms ease · #sPad/0::before opacity 260ms ease · #sPad/1 scale 120ms ease-out · #sPad/1/0/0 sweep · #sPad/1::after opacity 120ms ease · #sPad/1::before opacity 120ms ease · #sPad/1::before opacity 260ms ease
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #sPad/1 -> #menu
+    scrolled: 446 -> 0
+    told: sheet hidden: false -> true
+    told: settings expanded: true -> false
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #mode [data-mode=play]
+    vibrates 15
+    mode: Listen -> Play
+    focus: #menu -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #slide opacity+scale 320ms ease
+    the slide view: the grid holds
+- tap #mode [data-mode=breathe]
+    vibrates 15
+    mode: Play -> Breathe
+    title: Night swell -> What do you need?
+    focus: #mode/2 -> #mode/3
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/2 opacity 280ms ease · #mode/3 opacity 280ms ease · #mode/3 scale 120ms ease-out · #needs opacity+transform 320ms ease · #slide opacity+scale 320ms ease · #slide visibility 0ms after 320ms ease · #title title in
+    the cards: the grid holds
+    on each other: none
+    words out of their card: none
+    cannot be touched: none
+    under the row of moods: no
+    the cards scroll: no
+- tap #needs [data-need=panic]
+    vibrates 10 before the sound
+    sound: off -> plays
+    need: - -> run
+    word:  -> small in
+    left:  -> Panic · 5:00 left
+    focus: #mode/3 -> nothing
+    moves #go/0 opacity+transform 220ms ease · #go/1 opacity+transform 220ms ease · #guide opacity 320ms ease · #halo opacity 4000ms ease · #halo transform 4000ms ease-in-out · #needs opacity+transform 320ms ease · #needs visibility 0ms after 320ms ease · #needs/0 scale 120ms ease-out · #needs/0::after opacity 120ms ease · #needs/0::before opacity 120ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease
+    notes light up 16 places
+    wake on
+    audio 393 calls, f91812613e
+- wait 3 s
+    vibrates 15 after the sound
+    word: small in -> slow out
+    left: Panic · 5:00 left -> Panic · 4:57 left
+    moves #halo opacity 6000ms ease · #halo transform 5192.92778138272ms ease-in-out
+    notes light up 8 places
+    audio 152 calls, 6c639a335b
+    a card runs: the grid holds, the ring is 638 px
+
+## desktop: desk, what a finger holds or drags, by mouse (desk, mouse)
+- press #pan [data-n="3"] at 0.5,0.5
+    vibrates 16 after the sound
+    focus: nothing -> #pan/4
+    notes light up 4 places
+    audio 112 calls, 3646e73f63
+- move to #ding at 0.5,0.5
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 80 calls, 846770e3ba
+- move to #pan [data-n="4"] at 0.5,0.5
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, acb4b9708f
+- let go
+- tap #menu
+    vibrates 12
+    sheet: closed -> open
+    scrim: none -> shown
+    focus: #pan/4 -> #done
+    told: sheet hidden: true -> false
+    told: settings expanded: false -> true
+    moves #menu scale 120ms ease-out · #menu::after opacity 120ms ease · #menu::before opacity 120ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1)
+- tap #more
+    vibrates 12
+    more: closed -> open
+    focus: #done -> #more
+    scrolled: 0 -> 446
+    told: More expanded: false -> true
+    moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
+    scroll #sheet smooth
+- press #bg at 0.7,0.5
+    held: - -> #bgSlider
+    focus: #more -> #bg
+    scrolled: 446 -> 0
+    moves #bg::thumb transform 120ms ease-out · #bgSlider/1 opacity 120ms ease
+- move to #bg at 0.4,0.5
+    vibrates 5 after the sound
+    stores esc {"start":"sound","haptics":"full","end":0,"colour":"mood","scene":"mood","motion":"normal","autohide":true,"bg":40}
+    background: 70 present -> 40 soft
+    fill: 70% 30% -> 40% 30%
+    audio 1 calls, d2f02642d4
+- let go
+    held: #bgSlider -> -
+    moves #bg::thumb transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) · #bgSlider/1 opacity 260ms ease
+- tap #sPad button:nth-child(2)
+    vibrates 10
+    pad: Tap -> Slide
+    focus: #bg -> #sPad/1
+    moves #sPad/0::after opacity 260ms ease · #sPad/0::before opacity 260ms ease · #sPad/1 scale 120ms ease-out · #sPad/1/0/0 sweep · #sPad/1::after opacity 120ms ease · #sPad/1::before opacity 120ms ease · #sPad/1::before opacity 260ms ease
+- tap #done
+    vibrates 8
+    sheet: open -> closed
+    scrim: shown -> none
+    focus: #sPad/1 -> #menu
+    told: sheet hidden: false -> true
+    told: settings expanded: true -> false
+    moves #done scale 120ms ease-out · #done::after opacity 120ms ease · #done::before opacity 120ms ease · #menu::after opacity 260ms ease · #menu::before opacity 260ms ease · #scrim opacity 320ms ease · #scrim visibility 0ms after 320ms ease · #sheet transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1) · #sheet visibility 0ms after 320ms ease
+- tap #mode [data-mode=play]
+    vibrates 15
+    mode: Listen -> Play
+    focus: #menu -> #mode/2
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/2 opacity 280ms ease · #mode/2 scale 120ms ease-out · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #slide opacity+scale 320ms ease
+- press #slide at 0.5,0.05
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, 7ed458eb2c
+- move to #slide at 0.5,0.17
+    vibrates 16 after the sound
+    notes light up 4 places
+    audio 72 calls, e266ef0b75
+- move to #slide at 0.5,0.95
+    vibrates 22 after the sound
+    notes light up 4 places
+    audio 80 calls, 357ea605c0
+- let go
+- right button on #slide [data-value="3"]
+    focus: #mode/2 -> #slide/4
+- tap #eye
+    vibrates 12
+    see: false/false -> true/true
+    focus: #slide/4 -> nothing
+    told: See pressed: false -> true
+    moves #eye scale 120ms ease-out · #eye::after opacity 120ms ease · #eye::before opacity 120ms ease · #eye::before opacity 260ms ease · #moods opacity 320ms ease · #moods visibility 0ms after 320ms ease · #scene opacity 320ms ease · #slide opacity 320ms ease · #slide visibility 0ms after 320ms ease · #sub opacity 320ms ease · #sub visibility 0ms after 320ms ease · #title opacity 320ms ease · #title visibility 0ms after 320ms ease · body/1/0 opacity 320ms ease · body/1/0 visibility 0ms after 320ms ease · body/1/5 opacity 320ms ease · body/1/5 visibility 0ms after 320ms ease
+- tap #stage
+    see: true/true -> true/false
+    moves #moods opacity 320ms ease · #scene opacity 320ms ease · #slide opacity 320ms ease · #sub opacity 320ms ease · #title opacity 320ms ease · body/1/0 opacity 320ms ease · body/1/5 opacity 320ms ease
+- tap #eye
+    vibrates 8
+    see: true/false -> false/false
+    focus: nothing -> #eye
+    told: See pressed: true -> false
+    moves #eye scale 120ms ease-out · #eye::after opacity 260ms ease · #eye::before opacity 260ms ease
+
+## desktop: where it begins (desk, mouse)
+- the screen is 899 x 800
+    the column of the phone, the pan is 396 px
+- the screen is 900 x 800
+    the desktop layout, the pan is 436 px
+- the screen is 900 x 560
+    the desktop layout, the pan is 398 px
+- the screen is 900 x 559
+    the column of the phone, the pan is 273 px
+- the screen is 915 x 412
+    the column of the phone, the pan is 133 px
+- the screen is 900 x 1000
+    the desktop layout, the pan is 436 px
+- the screen is 900 x 560
+- tap #moods button:nth-child(1)
+    vibrates 10
+    focus: nothing -> #moods/0
+    moves #moods/0 scale 120ms ease-out
+    900 x 560, mood 1: the grid holds, the pan is 398 px
+- tap #moods button:nth-child(2)
+    vibrates 10
+    mood: Calm -> Relax
+    title: Slow water -> Low tide
+    sub: D Kurd · natural minor -> D Celtic · minor, six notes
+    focus: #moods/0 -> #moods/1
+    theme: #0b3558 -> #12285e
+    moves #moods/0::after opacity 260ms ease · #moods/0::before opacity 260ms ease · #moods/1 scale 120ms ease-out · #moods/1/0/0 sweep · #moods/1::after opacity 120ms ease · #moods/1::before opacity 120ms ease · #moods/1::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 560, mood 2: the grid holds, the pan is 398 px
+- tap #moods button:nth-child(3)
+    vibrates 10
+    mood: Relax -> Happy
+    title: Low tide -> First light
+    sub: D Celtic · minor, six notes -> D SaBye · major
+    focus: #moods/1 -> #moods/2
+    theme: #12285e -> #2a1040
+    moves #moods/1::after opacity 260ms ease · #moods/1::before opacity 260ms ease · #moods/2 scale 120ms ease-out · #moods/2/0/0 sweep · #moods/2::after opacity 120ms ease · #moods/2::before opacity 120ms ease · #moods/2::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 560, mood 3: the grid holds, the pan is 398 px
+- tap #moods button:nth-child(4)
+    vibrates 10
+    mood: Happy -> Energy
+    title: First light -> Desert wind
+    sub: D SaBye · major -> D Hijaz · Middle Eastern
+    focus: #moods/2 -> #moods/3
+    theme: #2a1040 -> #1c1a40
+    moves #moods/2::after opacity 260ms ease · #moods/2::before opacity 260ms ease · #moods/3 scale 120ms ease-out · #moods/3/0/0 sweep · #moods/3::after opacity 120ms ease · #moods/3::before opacity 120ms ease · #moods/3::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 560, mood 4: the grid holds, the pan is 398 px
+- tap #moods button:nth-child(5)
+    vibrates 10
+    mood: Energy -> Mystic
+    title: Desert wind -> Quiet dawn
+    sub: D Hijaz · Middle Eastern -> D Akebono · Japanese, five notes
+    focus: #moods/3 -> #moods/4
+    theme: #1c1a40 -> #0a2433
+    moves #moods/3::after opacity 260ms ease · #moods/3::before opacity 260ms ease · #moods/4 scale 120ms ease-out · #moods/4/0/0 sweep · #moods/4::after opacity 120ms ease · #moods/4::before opacity 120ms ease · #moods/4::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 560, mood 5: the grid holds, the pan is 398 px
+- tap #moods button:nth-child(6)
+    vibrates 10
+    mood: Mystic -> Sleep
+    title: Quiet dawn -> Night swell
+    sub: D Akebono · Japanese, five notes -> F Low Pygmy · five notes
+    focus: #moods/4 -> #moods/5
+    theme: #0a2433 -> #05070d
+    moves #moods/4::after opacity 260ms ease · #moods/4::before opacity 260ms ease · #moods/5 scale 120ms ease-out · #moods/5/0/0 sweep · #moods/5::after opacity 120ms ease · #moods/5::before opacity 120ms ease · #moods/5::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 560, mood 6: the grid holds, the pan is 398 px
+- the screen is 900 x 640
+- tap #moods button:nth-child(1)
+    vibrates 10
+    mood: Sleep -> Calm
+    title: Night swell -> Slow water
+    sub: F Low Pygmy · five notes -> D Kurd · natural minor
+    focus: #moods/5 -> #moods/0
+    theme: #05070d -> #0b3558
+    moves #moods/0 scale 120ms ease-out · #moods/0/0/0 sweep · #moods/0::after opacity 120ms ease · #moods/0::before opacity 120ms ease · #moods/0::before opacity 260ms ease · #moods/5::after opacity 260ms ease · #moods/5::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 640, mood 1: the grid holds, the pan is 436 px
+- tap #moods button:nth-child(2)
+    vibrates 10
+    mood: Calm -> Relax
+    title: Slow water -> Low tide
+    sub: D Kurd · natural minor -> D Celtic · minor, six notes
+    focus: #moods/0 -> #moods/1
+    theme: #0b3558 -> #12285e
+    moves #moods/0::after opacity 260ms ease · #moods/0::before opacity 260ms ease · #moods/1 scale 120ms ease-out · #moods/1/0/0 sweep · #moods/1::after opacity 120ms ease · #moods/1::before opacity 120ms ease · #moods/1::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 640, mood 2: the grid holds, the pan is 436 px
+- tap #moods button:nth-child(3)
+    vibrates 10
+    mood: Relax -> Happy
+    title: Low tide -> First light
+    sub: D Celtic · minor, six notes -> D SaBye · major
+    focus: #moods/1 -> #moods/2
+    theme: #12285e -> #2a1040
+    moves #moods/1::after opacity 260ms ease · #moods/1::before opacity 260ms ease · #moods/2 scale 120ms ease-out · #moods/2/0/0 sweep · #moods/2::after opacity 120ms ease · #moods/2::before opacity 120ms ease · #moods/2::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 640, mood 3: the grid holds, the pan is 436 px
+- tap #moods button:nth-child(4)
+    vibrates 10
+    mood: Happy -> Energy
+    title: First light -> Desert wind
+    sub: D SaBye · major -> D Hijaz · Middle Eastern
+    focus: #moods/2 -> #moods/3
+    theme: #2a1040 -> #1c1a40
+    moves #moods/2::after opacity 260ms ease · #moods/2::before opacity 260ms ease · #moods/3 scale 120ms ease-out · #moods/3/0/0 sweep · #moods/3::after opacity 120ms ease · #moods/3::before opacity 120ms ease · #moods/3::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 640, mood 4: the grid holds, the pan is 436 px
+- tap #moods button:nth-child(5)
+    vibrates 10
+    mood: Energy -> Mystic
+    title: Desert wind -> Quiet dawn
+    sub: D Hijaz · Middle Eastern -> D Akebono · Japanese, five notes
+    focus: #moods/3 -> #moods/4
+    theme: #1c1a40 -> #0a2433
+    moves #moods/3::after opacity 260ms ease · #moods/3::before opacity 260ms ease · #moods/4 scale 120ms ease-out · #moods/4/0/0 sweep · #moods/4::after opacity 120ms ease · #moods/4::before opacity 120ms ease · #moods/4::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 640, mood 5: the grid holds, the pan is 436 px
+- tap #moods button:nth-child(6)
+    vibrates 10
+    mood: Mystic -> Sleep
+    title: Quiet dawn -> Night swell
+    sub: D Akebono · Japanese, five notes -> F Low Pygmy · five notes
+    focus: #moods/4 -> #moods/5
+    theme: #0a2433 -> #05070d
+    moves #moods/4::after opacity 260ms ease · #moods/4::before opacity 260ms ease · #moods/5 scale 120ms ease-out · #moods/5/0/0 sweep · #moods/5::after opacity 120ms ease · #moods/5::before opacity 120ms ease · #moods/5::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 640, mood 6: the grid holds, the pan is 436 px
+- the screen is 960 x 640
+- tap #moods button:nth-child(1)
+    vibrates 10
+    mood: Sleep -> Calm
+    title: Night swell -> Slow water
+    sub: F Low Pygmy · five notes -> D Kurd · natural minor
+    focus: #moods/5 -> #moods/0
+    theme: #05070d -> #0b3558
+    moves #moods/0 scale 120ms ease-out · #moods/0/0/0 sweep · #moods/0::after opacity 120ms ease · #moods/0::before opacity 120ms ease · #moods/0::before opacity 260ms ease · #moods/5::after opacity 260ms ease · #moods/5::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    960 x 640, mood 1: the grid holds, the pan is 478 px
+- tap #moods button:nth-child(2)
+    vibrates 10
+    mood: Calm -> Relax
+    title: Slow water -> Low tide
+    sub: D Kurd · natural minor -> D Celtic · minor, six notes
+    focus: #moods/0 -> #moods/1
+    theme: #0b3558 -> #12285e
+    moves #moods/0::after opacity 260ms ease · #moods/0::before opacity 260ms ease · #moods/1 scale 120ms ease-out · #moods/1/0/0 sweep · #moods/1::after opacity 120ms ease · #moods/1::before opacity 120ms ease · #moods/1::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    960 x 640, mood 2: the grid holds, the pan is 478 px
+- tap #moods button:nth-child(3)
+    vibrates 10
+    mood: Relax -> Happy
+    title: Low tide -> First light
+    sub: D Celtic · minor, six notes -> D SaBye · major
+    focus: #moods/1 -> #moods/2
+    theme: #12285e -> #2a1040
+    moves #moods/1::after opacity 260ms ease · #moods/1::before opacity 260ms ease · #moods/2 scale 120ms ease-out · #moods/2/0/0 sweep · #moods/2::after opacity 120ms ease · #moods/2::before opacity 120ms ease · #moods/2::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    960 x 640, mood 3: the grid holds, the pan is 478 px
+- tap #moods button:nth-child(4)
+    vibrates 10
+    mood: Happy -> Energy
+    title: First light -> Desert wind
+    sub: D SaBye · major -> D Hijaz · Middle Eastern
+    focus: #moods/2 -> #moods/3
+    theme: #2a1040 -> #1c1a40
+    moves #moods/2::after opacity 260ms ease · #moods/2::before opacity 260ms ease · #moods/3 scale 120ms ease-out · #moods/3/0/0 sweep · #moods/3::after opacity 120ms ease · #moods/3::before opacity 120ms ease · #moods/3::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    960 x 640, mood 4: the grid holds, the pan is 478 px
+- tap #moods button:nth-child(5)
+    vibrates 10
+    mood: Energy -> Mystic
+    title: Desert wind -> Quiet dawn
+    sub: D Hijaz · Middle Eastern -> D Akebono · Japanese, five notes
+    focus: #moods/3 -> #moods/4
+    theme: #1c1a40 -> #0a2433
+    moves #moods/3::after opacity 260ms ease · #moods/3::before opacity 260ms ease · #moods/4 scale 120ms ease-out · #moods/4/0/0 sweep · #moods/4::after opacity 120ms ease · #moods/4::before opacity 120ms ease · #moods/4::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    960 x 640, mood 5: the grid holds, the pan is 478 px
+- tap #moods button:nth-child(6)
+    vibrates 10
+    mood: Mystic -> Sleep
+    title: Quiet dawn -> Night swell
+    sub: D Akebono · Japanese, five notes -> F Low Pygmy · five notes
+    focus: #moods/4 -> #moods/5
+    theme: #0a2433 -> #05070d
+    moves #moods/4::after opacity 260ms ease · #moods/4::before opacity 260ms ease · #moods/5 scale 120ms ease-out · #moods/5/0/0 sweep · #moods/5::after opacity 120ms ease · #moods/5::before opacity 120ms ease · #moods/5::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    960 x 640, mood 6: the grid holds, the pan is 478 px
+- the screen is 900 x 1000
+- tap #moods button:nth-child(1)
+    vibrates 10
+    mood: Sleep -> Calm
+    title: Night swell -> Slow water
+    sub: F Low Pygmy · five notes -> D Kurd · natural minor
+    focus: #moods/5 -> #moods/0
+    theme: #05070d -> #0b3558
+    moves #moods/0 scale 120ms ease-out · #moods/0/0/0 sweep · #moods/0::after opacity 120ms ease · #moods/0::before opacity 120ms ease · #moods/0::before opacity 260ms ease · #moods/5::after opacity 260ms ease · #moods/5::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 1000, mood 1: the grid holds, the pan is 436 px
+- tap #moods button:nth-child(2)
+    vibrates 10
+    mood: Calm -> Relax
+    title: Slow water -> Low tide
+    sub: D Kurd · natural minor -> D Celtic · minor, six notes
+    focus: #moods/0 -> #moods/1
+    theme: #0b3558 -> #12285e
+    moves #moods/0::after opacity 260ms ease · #moods/0::before opacity 260ms ease · #moods/1 scale 120ms ease-out · #moods/1/0/0 sweep · #moods/1::after opacity 120ms ease · #moods/1::before opacity 120ms ease · #moods/1::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 1000, mood 2: the grid holds, the pan is 436 px
+- tap #moods button:nth-child(3)
+    vibrates 10
+    mood: Relax -> Happy
+    title: Low tide -> First light
+    sub: D Celtic · minor, six notes -> D SaBye · major
+    focus: #moods/1 -> #moods/2
+    theme: #12285e -> #2a1040
+    moves #moods/1::after opacity 260ms ease · #moods/1::before opacity 260ms ease · #moods/2 scale 120ms ease-out · #moods/2/0/0 sweep · #moods/2::after opacity 120ms ease · #moods/2::before opacity 120ms ease · #moods/2::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 1000, mood 3: the grid holds, the pan is 436 px
+- tap #moods button:nth-child(4)
+    vibrates 10
+    mood: Happy -> Energy
+    title: First light -> Desert wind
+    sub: D SaBye · major -> D Hijaz · Middle Eastern
+    focus: #moods/2 -> #moods/3
+    theme: #2a1040 -> #1c1a40
+    moves #moods/2::after opacity 260ms ease · #moods/2::before opacity 260ms ease · #moods/3 scale 120ms ease-out · #moods/3/0/0 sweep · #moods/3::after opacity 120ms ease · #moods/3::before opacity 120ms ease · #moods/3::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 1000, mood 4: the grid holds, the pan is 436 px
+- tap #moods button:nth-child(5)
+    vibrates 10
+    mood: Energy -> Mystic
+    title: Desert wind -> Quiet dawn
+    sub: D Hijaz · Middle Eastern -> D Akebono · Japanese, five notes
+    focus: #moods/3 -> #moods/4
+    theme: #1c1a40 -> #0a2433
+    moves #moods/3::after opacity 260ms ease · #moods/3::before opacity 260ms ease · #moods/4 scale 120ms ease-out · #moods/4/0/0 sweep · #moods/4::after opacity 120ms ease · #moods/4::before opacity 120ms ease · #moods/4::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 1000, mood 5: the grid holds, the pan is 436 px
+- tap #moods button:nth-child(6)
+    vibrates 10
+    mood: Mystic -> Sleep
+    title: Quiet dawn -> Night swell
+    sub: D Akebono · Japanese, five notes -> F Low Pygmy · five notes
+    focus: #moods/4 -> #moods/5
+    theme: #0a2433 -> #05070d
+    moves #moods/4::after opacity 260ms ease · #moods/4::before opacity 260ms ease · #moods/5 scale 120ms ease-out · #moods/5/0/0 sweep · #moods/5::after opacity 120ms ease · #moods/5::before opacity 120ms ease · #moods/5::before opacity 260ms ease · #title title in · body --b1+--b2+--c1+--c2+--c3+--c4 2500ms ease
+    900 x 1000, mood 6: the grid holds, the pan is 436 px
+- the screen is 900 x 560
+- tap #mode [data-mode=breathe]
+    vibrates 15
+    mode: Listen -> Breathe
+    title: Night swell -> What do you need?
+    focus: #moods/5 -> #mode/3
+    moves #mode/0 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #mode/1 opacity 280ms ease · #mode/3 opacity 280ms ease · #mode/3 scale 120ms ease-out · #needs opacity+transform 320ms ease · #pan opacity+scale 320ms ease · #pan visibility 0ms after 320ms ease · #title title in
+    900 x 560, the cards: the grid holds
+    on each other: none
+    words out of their card: none
+    cannot be touched: none
+    under the row of moods: no
+    the cards scroll: no
+
 ## pan: two fingers
 - two fingers on #pan [data-n="2"] and #pan [data-n="5"]
     vibrates 2 times: 16
@@ -1863,12 +3026,12 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
     vibrates 12
     more: closed -> open
     focus: #done -> #more
-    scrolled: 0 -> 366
+    scrolled: 0 -> 446
     told: More expanded: false -> true
     moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
     scroll #sheet smooth
 - the sheet at 0
-    scrolled: 366 -> 0
+    scrolled: 446 -> 0
 - wheel down
     scrolled: 0 -> 200
 
@@ -2684,7 +3847,7 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
     vibrates 12
     more: closed -> open
     focus: #done -> #more
-    scrolled: 0 -> 366
+    scrolled: 0 -> 446
     told: More expanded: false -> true
     moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
     scroll #sheet smooth
@@ -2756,13 +3919,13 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
     vibrates 12
     more: closed -> open
     focus: #done -> #more
-    scrolled: 0 -> 366
+    scrolled: 0 -> 446
     told: More expanded: false -> true
     moves #more scale 120ms ease-out · #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 120ms ease · #more::before opacity 120ms ease · #moreBox unfold
     scroll #sheet smooth
 - focus #done
     focus: #more -> #done
-    scrolled: 366 -> 0
+    scrolled: 446 -> 0
 - key Tab
     focus: #done -> #amb/0 (ring)
 - key Tab
@@ -2791,10 +3954,10 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
     focus: #more (ring) -> #sPad/0 (ring)
 - key Tab
     focus: #sPad/0 (ring) -> #sHaptics/2 (ring)
-    scrolled: 0 -> 30
+    scrolled: 0 -> 27
 - key Tab
     focus: #sHaptics/2 (ring) -> #sEnd/0 (ring)
-    scrolled: 30 -> 366
+    scrolled: 27 -> 446
 - key Tab
     focus: #sEnd/0 (ring) -> #sStart/0 (ring)
 - key Tab
@@ -2805,7 +3968,7 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
     focus: #sHide/0 (ring) -> #privacy (ring)
 - key Tab
     focus: #privacy (ring) -> #done (ring)
-    scrolled: 366 -> 0
+    scrolled: 446 -> 0
 - key Tab
     focus: #done (ring) -> #amb/0 (ring)
 - key Tab
@@ -2834,10 +3997,10 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
     focus: #more (ring) -> #sPad/0 (ring)
 - key Tab
     focus: #sPad/0 (ring) -> #sHaptics/2 (ring)
-    scrolled: 0 -> 30
+    scrolled: 0 -> 27
 - key Tab
     focus: #sHaptics/2 (ring) -> #sEnd/0 (ring)
-    scrolled: 30 -> 366
+    scrolled: 27 -> 446
 - key Tab
     focus: #sEnd/0 (ring) -> #sStart/0 (ring)
 - key Tab
@@ -2848,7 +4011,7 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
     focus: #sHide/0 (ring) -> #privacy (ring)
 - key Tab
     focus: #privacy (ring) -> #done (ring)
-    scrolled: 366 -> 0
+    scrolled: 446 -> 0
 - key Tab
     focus: #done (ring) -> #amb/0 (ring)
 - key Tab
@@ -3005,14 +4168,14 @@ begins: sheet closed, scrim none, more closed, mood Calm, sounds Rain+Waves, col
 - key Enter
     vibrates 12
     more: closed -> open
-    scrolled: 0 -> 366
+    scrolled: 0 -> 446
     told: More expanded: false -> true
     moves #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 260ms ease · #more::before opacity 260ms ease · #moreBox unfold
     scroll #sheet smooth
 - key Space
     vibrates 8
     more: open -> closed
-    scrolled: 366 -> 0
+    scrolled: 446 -> 0
     told: More expanded: true -> false
     moves #more/1 transform 280ms cubic-bezier(0.3, 0.8, 0.3, 1) · #more::after opacity 260ms ease · #more::before opacity 260ms ease · #moreBox fold
 - focus #done

@@ -100,7 +100,17 @@ Energy is D Hijaz played denser and brighter. Pedro has not judged it.
 
 Section: Carried
 
+### 30-the-bands-of-the-toolkit-play-the-right-button · The bands of the toolkit play the right button (S)
+
+Found by the review of DT-4, 27 December 2026. The part `handpan` leaves the other buttons of a mouse alone (`if (!part || e.button) return`) and ends a stroke when no button is down (`if (!e.buttons) return lift(e)`). The part `bands` has neither: a right press plays a note, and when the menu of the browser takes the release, moves with no button down go on playing (simulated, not seen with a real menu). esc stops the press itself in `buildPan()` of `engine/main.js`; another app that takes the part does not.
+
 ## Done
+
+### 29-dt-4-the-desktop-layout · DT-4 the desktop layout (M · closed 2026-12-27)
+
+Pedro, 27 December 2026: "add desktop layouts for each app to the plan". Seen: the phone column in the middle, small on the wide scene. On a desktop the handpan is larger and the controls use the width; it stays calm, nothing new on the page. "The ux is the same always, the ui adapts": same tasks, same words, same order; below 900 px nothing changes.
+
+Built in docs/CHANGELOG.md, 2026-12-27; the rule is `docs/SPEC.md` §11.7.
 
 ### 28-pv-5-the-promise-on-the-privacy-page · PV-5 the promise on the privacy page (S · closed 2026-12-27)
 

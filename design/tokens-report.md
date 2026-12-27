@@ -42,7 +42,8 @@ The kit is `ui/` of `apcanario/toolkit` (`contract.json`). A name with an equal 
 | `gap` | semantic | --k-gap | 5 |
 | `gap-wide` | semantic | new | 3 |
 | `page-gap` | semantic | new | 1 |
-| `page-width` | semantic | --k-sheet-width | 2 |
+| `page-width` | semantic | new | 1 |
+| `sheet-width` | semantic | --k-sheet-width | 1 |
 | `press-scale` | semantic | --k-press-scale | 2 |
 | `disabled-opacity` | semantic | --k-disabled-opacity | 1 |
 | `ease-slide` | semantic | new | 2 |
@@ -76,7 +77,7 @@ The kit is `ui/` of `apcanario/toolkit` (`contract.json`). A name with an equal 
 | `bg` | semantic | --ks-bg | 1 |
 | `sheet-bg` | semantic | --k-sheet-bg | 1 |
 
-63 tokens. The kit's names with no value in esc: `--ks-on-accent`, `--ks-danger`, `--k-hit` and the focus ring (esc has no text on its accent, no error, no least size of a control, and the browser's own focus ring).
+64 tokens. The set `desktop` gives eight of them another value from 900 px by 560 px (SPEC §11.7): the three text sizes, `gap`, `gap-wide`, `page-gap`, `page-width`, `sheet-width`. The kit's names with no value in esc: `--ks-on-accent`, `--ks-danger`, `--k-hit` and the focus ring (esc has no text on its accent, no error, no least size of a control, and the browser's own focus ring).
 
 Not tokens: `--at`, `--n` and `--i` (the slider's place, the count and the place of the mode bar). `lib/slider.js` sets the first, `engine/main.js` the others; they are state.
 
