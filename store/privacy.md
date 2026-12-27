@@ -1,8 +1,10 @@
 # esc: privacy
 
-Last changed: 20 December 2026.
+Last changed: 27 December 2026.
 
 esc collects no data. No data leaves the phone.
+
+I will never gather your data. I will never use this app, or anything that you make with it, to train AI or large language models. This holds for everything that I publish.
 
 - No account, no sign-in, no name, no email.
 - No analytics, no tracking, no advertising, no crash reports, no third-party code that talks to a server.
@@ -12,5 +14,9 @@ esc collects no data. No data leaves the phone.
 - esc has no price, no ads and no purchases.
 
 esc guides a pace. It is not a medical device.
+
+That promise does not change. If another part of this page changes, the new text comes to this address with a new date.
+
+All rights reserved. You may not use my work, or any part of it, to train, test or improve AI or machine learning models, and you may not mine it for text and data. This reserves my rights under Article 4(3) of Directive (EU) 2019/790. Parts that come with their own licence keep it.
 
 Questions: pedro.canario.92@gmail.com. The page served for Google Play: https://apcanario.github.io/esc/privacy.html
