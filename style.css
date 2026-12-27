@@ -156,4 +156,5 @@ body.see.hush main{pointer-events:none}
   #slide,#needs{top:160px} /* the top row, the title, the scale line and the gap under them */
   #needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:16px}
   #gword{font-size:60px}
+  @media (max-width:1023px){#sub{font-size:var(--text-s)}} /* the longest line stays beside the pan */
 }

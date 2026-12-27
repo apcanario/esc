@@ -216,7 +216,8 @@ Pedro, 27 December: "add desktop layouts for each app to the plan". "The ux is t
 - The stage has the whole height above the controls. What is round (the pan, the ring) stands in its middle, 800 px at most, and never lies under the title. What is a rectangle (the four cards two by two, the slide view) begins under the title and takes the width.
 - The settings are the same sheet from below, 880 px wide. The ten colours stand in one row, and the seven scenes too.
 - No text is under 14 px.
-- A mouse does what a finger does: it taps, slides over the pan and the slide view, and drags the sliders. All of it has keys too. The bands of the slide view are buttons now, as the fields of the pan: one stop of Tab, the arrows choose a note, Enter and Space play it.
+- A mouse does what a finger does: it taps, slides over the pan and the slide view, and drags the sliders. All of it has keys too. The bands of the slide view are buttons now, as the fields of the pan: one stop of Tab, the arrows choose a note, Enter and Space play it. The other buttons of a mouse play nothing.
+- The ring of a note (§11.4) leaves a wide band as far to the sides as up and down, so that it does not cross the whole page.
 
 ## 12. A formula for each mood (Pedro, 20 Dec 2026, 20:38)
 Pedro was not satisfied with the melodies of 0.22, asked Gemini for a way to improve them, and ordered its brief to be followed as written: `docs/archive/2026-12-20-gemini-melody-brief.md`. That brief is the specification of this section; the numbers of each mood are in `engine/moods.js` (`formula`). This section replaces the melody line of §2 ("it repeats, mutates").

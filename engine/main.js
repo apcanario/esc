@@ -157,6 +157,8 @@ function buildPan() {
   dress(pan, { hit: lit });
   slide.addEventListener('partchange', (/** @type {CustomEvent} */ e) => { e.preventDefault(); feel(+e.detail.value, e.detail.strength); });
   wear(slide, { hit: lit });
+  // the other buttons of a mouse play nothing, as on the pan; the part itself would play them
+  slide.addEventListener('pointerdown', e => { if (e.button) e.stopPropagation(); });
 }
 // A note lights its tone field and its band: the light (style.css, .hit) starts again, and one line ring leaves it.
 function lit(el) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); pulse(el); }
@@ -175,7 +177,8 @@ function ring(el) { // one ring of light leaves the play button
 function pulse(el) {
   if (document.hidden) return;
   const r = document.createElement('i'); r.className = 'pulse'; el.append(r);
-  const frames = slow() ? [{ opacity: 0.9 }, { opacity: 0 }] : [{ opacity: 0.9, transform: 'none' }, { opacity: 0, transform: 'scale(2.4)' }];
+  const { offsetWidth: w, offsetHeight: h } = el; // a band of the desktop layout is wide: its ring goes as far to the sides as up and down
+  const frames = slow() ? [{ opacity: 0.9 }, { opacity: 0 }] : [{ opacity: 0.9, transform: 'none' }, { opacity: 0, transform: `scale(${w > 440 ? `${+(1 + 1.4 * h / w).toFixed(3)}, ` : ''}2.4)` }];
   try { r.animate(frames, { duration: 700, easing: 'ease-out' }).finished.then(() => r.remove(), () => r.remove()); } catch { r.remove(); }
 }
 function sweep(chip) { if (!still.matches) fx(chip.querySelector('.sweep i'),

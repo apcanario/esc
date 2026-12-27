@@ -69,7 +69,7 @@ export const COLOURS = Object.fromEntries(PALETTES.flatMap(c => [[`palette-${c}`
 // the smallest phone, and a phone on its side: what a short page does to each view
 const some = names => Object.fromEntries(names.map(k => [k, EVERY[k]]));
 const SMALL = some(['home', 'playing', 'mode-slide', 'breathe', 'breathe-runs', 'breathe-done', 'sheet-opening', 'sheet', 'more-end', 'slider-held', 'focus-chip']);
-const DESK = { ...some(['home', 'playing', 'breathe', 'sheet-opening', 'sheet', 'more', 'chip-chosen', 'slider-held', 'pressed-go']), ...HOVER };
+const DESK = { ...some(['home', 'playing', 'breathe', 'sheet-opening', 'sheet', 'more', 'chip-chosen', 'slider-held', 'pressed-go', 'focus-slider']), ...HOVER };
 // the desktop layout at three more sizes (SPEC §11.7)
 const WIDE = some(['home', 'mode-slide', 'breathe', 'breathe-runs', 'sheet', 'more-end']);
 export const STATES = { p360: EVERY, p390: { ...EVERY, ...COLOURS, ...FOCUS, ...PRESSED, ...WISHES }, p412: EVERY, tablet: EVERY, desk: DESK, d1024: WIDE, d1440: WIDE, d1920: WIDE, p320: SMALL, land: SMALL };

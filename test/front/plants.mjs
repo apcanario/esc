@@ -20,6 +20,8 @@ export const PLANTS = [
   { name: 'the stage of a desktop lies over the settings button', files: { 'style.css': t => t.replace('position:relative;z-index:1;pointer-events:none}', 'pointer-events:none}') }, feel: ['desktop: d1440, each'], breaks: true },
   { name: 'the right edge of a desktop is 4 px out', files: { 'style.css': t => t.replace('footer{grid-area:5/2;margin:0}', 'footer{grid-area:5/2;margin:0 4px 0 0}') }, feel: ['desktop: d1920, each'], breaks: true },
   { name: 'the desktop layout begins at 890 px', files: { 'style.css': t => t.replace('min-width:900px', 'min-width:890px') }, feel: ['desktop: where'] },
+  { name: 'the right button of a mouse plays a band', files: main('if (e.button) e.stopPropagation();', ''), feel: ['desktop: d1440, what'] },
+  { name: 'a slider of a desktop has no focus mark', files: css('outline:auto;', 'outline:0;'), see: ['desk focus-slider'] },
   { name: 'the bands have no keys', files: main("b.className = 'band'; b.dataset.el", "b.className = 'band'; b.disabled = true; b.dataset.el"), feel: ['pan: Slide, the keys'] },
   { name: 'reduced motion slides the mode bar', files: css('.seg .thumb,.go .tri,.go .bars{transition:opacity', '.go .tri,.go .bars{transition:opacity'), see: ['p390 low-mode-sliding'] },
   { name: 'the thumb of a slider springs back in 300 ms', files: css('transition:transform var(--motion-release)}\ninput[type=range]::-moz', 'transition:transform 300ms}\ninput[type=range]::-moz'), feel: ['slider: a hold'] },

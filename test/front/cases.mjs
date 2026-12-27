@@ -69,10 +69,10 @@ export const CASES = [
       await r.tap('#mode [data-mode=play]'); await r.grid('the slide view'); await r.tap('#mode [data-mode=breathe]'); await r.grid('the cards'); await r.apart(); await r.tap('#needs [data-need=panic]'); await r.wait(3000); await r.grid('a card runs'); } },
     { name: `desktop: ${screen}, what a finger holds or drags, by mouse`, screen, go: async r => {
       await r.drag('#pan [data-n="3"]', [[0.5, 0.5]]); await r.drag('#ding', [[0.5, 0.5]], true); await r.drag('#pan [data-n="4"]', [[0.5, 0.5]], true); await r.up();
-      await openMore(r); await r.drag('#bg', [[0.7, 0.5], [0.4, 0.5]]); await r.up(); await r.tap(nth('#sPad', 2)); await r.tap('#done'); await r.tap('#mode [data-mode=play]'); await r.drag('#slide', [[0.5, 0.05], [0.5, 0.17], [0.5, 0.95]]); await r.up();
+      await openMore(r); await r.drag('#bg', [[0.7, 0.5], [0.4, 0.5]]); await r.up(); await r.tap(nth('#sPad', 2)); await r.tap('#done'); await r.tap('#mode [data-mode=play]'); await r.drag('#slide', [[0.5, 0.05], [0.5, 0.17], [0.5, 0.95]]); await r.up(); await r.button('#slide [data-value="3"]', 'right');
       await r.tap('#eye'); await r.tap('#stage'); await r.tap('#eye'); } },
   ]),
-  { name: 'desktop: where it begins', screen: 'desk', go: async r => { for (const [w, h] of [[899, 800], [900, 800], [900, 560], [900, 559], [915, 412], [900, 1000]]) { await r.turn(w, h); await r.layout(); } await r.grid('900 x 1000'); await r.turn(900, 560); await r.grid('900 x 560'); await r.tap('#mode [data-mode=breathe]'); await r.grid('900 x 560, the cards'); await r.apart(); } },
+  { name: 'desktop: where it begins', screen: 'desk', go: async r => { for (const [w, h] of [[899, 800], [900, 800], [900, 560], [900, 559], [915, 412], [900, 1000]]) { await r.turn(w, h); await r.layout(); } for (const [w, h] of [[900, 560], [900, 640], [960, 640], [900, 1000]]) { await r.turn(w, h); for (const n of [1, 2, 3, 4, 5, 6]) { await r.tap(nth('#moods', n)); await r.grid(`${w} x ${h}, mood ${n}`); } } await r.turn(900, 560); await r.tap('#mode [data-mode=breathe]'); await r.grid('900 x 560, the cards'); await r.apart(); } },
   { name: 'pan: two fingers', go: async r => { await r.two('#pan [data-n="2"]', '#pan [data-n="5"]'); } },
   { name: 'fast: two taps in 0.1 s on moods, modes and chips', go: async r => { for (const [x, y] of [[nth('#moods', 2), nth('#moods', 3)], ['#mode [data-mode=play]', '#mode [data-mode=breathe]']]) { await r.tap(x, undefined, 100); await r.tap(y); } await openSheet(r); await r.tap(nth('#sScene', 2), undefined, 100); await r.tap(nth('#sScene', 3), undefined, 100); await r.tap(nth('#amb', 1), undefined, 50); await r.tap(nth('#amb', 1)); } },
   { name: 'click: with no finger and no key, as a screen reader does it', go: async r => { for (const s of [nth('#moods', 2), '#mode [data-mode=play]', '#menu', nth('#sScene', 2), nth('#amb', 1), '#more', nth('#sEnd', 2), '#done', '#eye']) await r.click(s); } },
@@ -211,7 +211,7 @@ async function play(b, url, { name, fault, go, ...how }, names) {
   const after = async (text, ms) => {
     out.push(`- ${text}`);
     const begun = await a.log(); await a.run(ms); const log = [...begun, ...await a.log()], of = k => log.filter(l => l[0] === k).map(l => l[1]), now = await a.state();
-    const buzz = of('buzz'), sound = of('audio'), hits = l => / hit 1400ms|scale\(2\.4\)|0:opacity 0\.9 > 1:opacity 0 700ms/.test(l), moves = [...new Set(of('motion'))];
+    const buzz = of('buzz'), sound = of('audio'), hits = l => / hit 1400ms|scale\((?:[\d.]+, )?2\.4\)|0:opacity 0\.9 > 1:opacity 0 700ms/.test(l), moves = [...new Set(of('motion'))];
     if (buzz.length) out.push(`    vibrates ${buzz.length > 1 ? `${buzz.length} times: ` : ''}${buzz.every(x => x === buzz[0]) ? buzz[0] : buzz.join(', ')}${buzz.length === 1 && sound.length ? (log.findIndex(l => l[0] === 'audio') < log.findIndex(l => l[0] === 'buzz') ? ' after the sound' : ' before the sound') : ''}`);
     for (const s of of('stored')) { const next = JSON.parse(s.slice(4)), diff = kept ? Object.keys(next).filter(k => next[k] !== kept[k]).map(k => `${k} ${next[k]}`).join(', ') || 'the same again' : s; out.push(`    stores ${diff}`); kept = next; }
     for (const k of Object.keys(now)) if (now[k] !== was[k]) out.push(`    ${k}: ${was[k]} -> ${now[k]}`);
