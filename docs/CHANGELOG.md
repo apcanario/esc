@@ -37,7 +37,7 @@
 
 ## 2026-12-27 · the promise on the privacy page (row PV-5)
 
-PV-5 · 2026-12-27 · 19:26 to 19:31 UTC · 5 min
+PV-5 · 2026-12-27 · 19:26 to 19:33 UTC · 7 min
 
 Model: in the commit trailer. A worker session, by the conductor's order. Pedro, 27 December, through the conductor: "the app developer will never gather user data nor use the app to train AI and LLMS. This is for everything i publish".
 
@@ -45,6 +45,7 @@ Model: in the commit trailer. A worker session, by the conductor's order. Pedro,
 - **The places.** The row was blocked first: the order named the headings "What I collect" and "Changes", and the page had neither. The conductor then gave the places above. No other word of the page changes.
 - **The check: no user data leaves the app.** No account, analytics, crash report or advertising. The only request code is in `engine/ambient.js` (lines 35 and 37), and it reads the app's own recordings. In Chromium, with play and each of the 72 controls used two times: no request to another origin, no cookie, no database; one key in `localStorage`. In the APK the files are inside, the libraries are Capacitor and androidx, and the plugin for Google services is off because its file is not there. The link "Privacy policy" opens a page when a person taps it.
 - **Found, not changed:** the page lists the saved settings and says "Nothing else is saved", but the level of Background (`bg`, `engine/store.js` line 16) is saved too and is not in the list. It stays on the phone. "esc makes no network request" is true of the APK; the web version loads its own files from GitHub Pages.
+- **Copyright, blocked, not added.** A second order came through the conductor: a paragraph "Copyright" ("All rights reserved", no use to train AI models, no text and data mining) and the tag `tdm-reservation` in the head of `privacy.html` and `index.html`, unless a licence file here already gives others more rights. `lib/LICENSE` does: it is the MIT licence of Pedro himself, for the parts from the toolkit, it allows use "without restriction", and the build publishes it. The paragraph excepts only the parts made by others, so the page and that file would say opposite things. Pedro must choose.
 - **Review:** a fresh agent tried to prove the finding wrong: it holds. One detail repaired: on the live site the link stays on the same origin; only from the APK does it go to the net. A second fresh agent compared the page with the approved words, byte for byte: no error, nothing to repair.
 - **Not proved:** no APK was built or listened to on a phone; what the Android System WebView itself sends to Google was not measured, and the manifest does not opt out of it.
 
