@@ -40,7 +40,7 @@
 
 ## 2026-12-27 · the desktop layout (row DT-4)
 
-DT-4 · 2026-12-27 · 20:03 to @@END@@ UTC · @@MIN@@ min
+DT-4 · 2026-12-27 · 20:03 to 20:25 UTC · 22 min
 
 Model: in the commit trailer. A worker session, by the conductor's order. Pedro, 27 December: "add desktop layouts for each app to the plan". The rule is `docs/SPEC.md` §11.7.
 
