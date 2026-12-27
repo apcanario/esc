@@ -102,6 +102,10 @@ Section: Carried
 
 ## Done
 
+### 27-es-9-the-download-link-and-the-store-checks · ES-9 the download link and the store checks (S · closed 2026-12-27)
+
+A change of the store listing alone ran only a part of its checks, and its merge deployed the page and built the APK for nothing. And the APK build deleted the release `latest` with its tag on each run: in groovebox the likely cause of a release that became a draft, so that the download gave 404. The pattern is pull request 36 of `apcanario/rdr`.
+
 ### 26-store-new-pictures-for-the-play-store · STORE new pictures for the Play Store (S · closed 2026-12-26)
 
 Pedro, 26 December 2026, through the conductor: "redo all of the Play Store icon sets and showcase images for all of the apps, take new screenshots, update the everything that's needed to match the fonts and colors". Built in docs/CHANGELOG.md, 2026-12-26.

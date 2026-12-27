@@ -34,6 +34,20 @@
 - A lit note is lighter work for the phone.
 - Project template updated to v0.27.0-799-g29442dac.
 
+## 2026-12-27 · the download link and the store checks (row ES-9)
+
+ES-9 · 2026-12-27 · 11:13 to @READY@
+
+Model: in the commit trailer. A worker session, led by Conductor 16. The guarded lines are a proposal; authorization reported by Conductor 16.
+
+- **The gate.** A change of `fastlane/` alone now runs `npm test` and the listing check, and no part of the front. `test` is a part of the gate, and `unit.full` is gone, so an app change still runs `npm test` one time, and the typecheck still runs with it. Rejected: `unit.full` kept next to the new part, which runs `npm test` twice on each app change.
+- **The workflows.** `apk.yml` and `pages.yml` ignore `fastlane/**`: a merge of the listing alone builds no APK and deploys nothing.
+- **The download.** The step "Publish release latest" deleted the release and its tag and made both again. Now the release stays: its tag moves, its file is replaced, and the step is red when the download does not answer 200 or the release is a draft. The lines are those of rdr (pull request 36), with the names of esc. That the delete made the draft in groovebox is likely, not proved; the release of esc was no draft on 27 December, and its download answered 200.
+- **Test.** `test/latest.test.mjs`, in `npm test`: it runs the step as it stands in `apk.yml` with a stand-in for `gh` and `curl`, in 17 cases. Red with the old lines (12 or 13 of 17, by the timing of two runs at once), green with the new ones. Node and bash only, because the deploy of the site installs no package.
+- **Left:** while the new file goes up, or after an upload that fails, the release has no file: `--clobber` deletes the old one first. The run is then red, and the next one repairs it.
+- **Proof of the gate:** a wrong name in `title.txt` alone was green with the old lines and is red with the new ones.
+- **Not proved:** the step at GitHub itself. Only a real run of `apk.yml` shows it; the merge of this row starts one.
+
 ## 2026-12-26 · the new icon and the store pictures (rows ICON, STORE)
 
 ICON, STORE · 2026-12-26 · 22:40 to 22:59 UTC · 19 min
