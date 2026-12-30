@@ -44,7 +44,7 @@ HK-42.5 · 2026-12-30 · 10:18 to 10:40 UTC · 22 min
 
 Pedro, 29 December 2026: "I update the app and both the standalone and hikite get the ui updated". A person who uses esc sees no change.
 - **`engine/look.js` says all that a theme can say,** and has the answer of esc for each thing. `front/theme.js` is the theme of esc and is empty. Another home of the app puts its own sheets and its own `front/theme.js` there, and copies no line of the app.
-- **Named places in `index.html`** (`data-slot`: `bar-start`, `bar-end`, `play`, `opening`, `sounds`, `over`), hidden until a theme fills them.
+- **Named places in `index.html`** (`data-slot`: `bar-start`, `bar-end`, `play`, `opening`, `sounds`), hidden until a theme fills them.
 - **`engine/rows.js`:** the settings as rows with what is chosen, for a theme that asks for it.
 - **`tools/build.mjs --theme <folder> --out <folder> --name <name>`** builds the app with another theme, from any folder. Without these words it builds the site of esc as before.
 - **The settings of people:** the key `esc` is as before. A theme can have a key of its own; it reads the first settings from `esc` and never writes there.

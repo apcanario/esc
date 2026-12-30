@@ -1,7 +1,7 @@
 // One app, more than one theme. A theme is a folder with the sheets of the page and front/theme.js; tools/build.mjs --theme lays it over the app. What a theme can say stands here, and
 // each thing has the answer of esc, so an empty theme is esc. A theme gives values and draws; it never makes a sound, saves nothing itself and keeps no clock of the breath.
 //   key, from       the name of its settings in the storage; from: where the first ones are read, when it has none of its own yet
-//   slots           { name: html } for the empty places in index.html (data-slot): bar-start, bar-end, play, opening, over. A place that gets nothing is not on the page
+//   slots           { name: html } for the empty places in index.html (data-slot): bar-start, bar-end, play, opening. A place that gets nothing is not on the page
 //   sounds          'sheet': the sounds, the background and the pace stand in the settings. 'side': in the place `sounds` of the page
 //   rows            the settings as rows, each with what is chosen; one is open at a time (engine/rows.js)
 //   cards           a card of Breathe that runs has its name in the title, and only the time under the word

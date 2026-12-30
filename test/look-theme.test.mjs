@@ -7,7 +7,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url)), read = f => readFile
 
 test('the theme of esc is empty, and each named place in the page is hidden until a theme fills it', () => {
   assert.deepEqual(esc, {});
-  const places = read('index.html').match(/<[^>]*data-slot="[^"]*"[^>]*>/g); assert.equal(places.length, 6);
+  const places = read('index.html').match(/<[^>]*data-slot="[^"]*"[^>]*>/g); assert.equal(places.length, 5);
   for (const p of places) assert.match(p, / hidden>/);
 });
 test('each word that a theme can say is written in the head of engine/look.js', () => {
