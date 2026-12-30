@@ -29,11 +29,11 @@ const DRAW = Object.fromEntries(Object.entries(SCENES).map(([id, scene]) => [id,
 // the scene, and drops a scene that fails. Here: which scenes esc has, and what its look() gives.
 export class Visual {
   // look(): the frame's inputs from the app, { t, size, c: the palette's three or four hex colours, notes, speed, drift, scene }
-  constructor(canvas, look) {
+  constructor(canvas, look, theme = {}) { // theme: other drawings, and what the canvas takes (engine/look.js)
     this.look = look; let hex = '', list = null;
     const read = () => { const L = this.look(), key = L.c.join(); if (key !== hex) { hex = key; list = L.c.map(rgb); } L.name = L.scene; L.colours = list; return L; };
     const part = scenes(canvas, { stage, read, drawings: DRAW, under: [bokeh.draw], fade: FADE, scale: 0.5, fps: FPS, box: () => [innerWidth, innerHeight], // the window, not the canvas: the two differ while the bar of a browser moves
-      failed: (name, e) => console.warn('esc: scene stopped', name, e) });
+      failed: (name, e) => console.warn('esc: scene stopped', name, e), ...theme });
     if (!part) throw new Error('no canvas');
     // run(shown, live): shown is See with the controls hidden, live is the sound that plays. draw(now): one frame at once. cut(): the next colours with no fade.
     // stats: the script time of each drawn frame, for the changelog's measure. failed: the scenes that were dropped.

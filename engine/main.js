@@ -7,6 +7,8 @@ import { load, save, CHOICES } from './store.js';
 import * as B from './breath.js';
 import { PALETTES, colours, slots } from './theme.js';
 import { Visual, sceneFor, NOTES } from './visual.js';
+import { LOOK } from './look.js';
+import { rows } from './rows.js';
 import '../lib/button.js';
 import '../lib/choice.js';
 import '../lib/sheet.js';
@@ -25,7 +27,7 @@ const over = e => /** @type {Element} */ (e.target);
 // C: the saved settings (SPEC §5, engine/store.js). S: the state now. breath: the pattern the clock runs (Settle, or the
 // running card's). need: the Breathe card chosen (SPEC §11.3), null = the four cards show; done: its time is over and
 // "again" shows; held: seconds of the session already run when play was paused.
-const C = load(); setLevel(C.haptics);
+const C = load(undefined, LOOK.key, LOOK.from), keep = () => save(C, undefined, LOOK.key); setLevel(C.haptics);
 const S = { breath: B.DEFAULT, mood: 'calm', mode: 'listen', layout: 'circle', rate: 0.3, playing: false, amb: new Set(['waves', 'rain']),
   need: null, done: false, held: 0, see: false, hush: false }; // see: See is on; hush: in See, the controls are hidden
 let sound, ctx, bus, panGain, amb, stream, beat, step = 0, cycleT = 0, events = [], ready = false, shownMood, cur; // cur: the mood of the running cycle
@@ -53,6 +55,7 @@ function boot() {
 // The recordings of the sounds that play from the start. The others take 94 MB of memory and 5 MB of line: they come when the settings, where
 // they are chosen, open the first time (also when that is before the audio is there).
 let opened = false;
+const allSounds = () => { opened = true; amb?.load().then(there); };
 const there = found => { document.body.dataset.files = found.join(' '); };
 function applyMood(sec = 3) {
   const m = mood(), t = ctx.currentTime;
@@ -61,11 +64,11 @@ function applyMood(sec = 3) {
   stream.set(m); applyAmb(sec);
 }
 function applyAmb(sec = 2) { if (amb) amb.set(S.playing ? S.amb : [], sec); }
-function hit(n, t, v, decay = 1) {
+function hit(n, t, v, decay = 1, hand = false) {
   const m = mood(); // a tone field sounds on its own side of the shell: even fields left, odd fields right
   if (n === -2) tap(ctx, panGain, t, v);
   else strike(ctx, panGain, midiOf(n), t, v, { ding: n === -1, bright: m.bright, pan: n < 0 ? 0 : (n % 2 ? 1 : -1) * 0.32, attack: m.formula.attack, tapGain: m.formula.tapGain, decay });
-  setTimeout(() => flash(n), Math.max(0, (t - ctx.currentTime) * 1000));
+  setTimeout(() => flash(n, hand), Math.max(0, (t - ctx.currentTime) * 1000));
   notes.push({ n, t, v }); if (notes.length > NOTES) notes.shift();
 }
 // The next window of the clock (engines/clock.js): the steps of the breath's cycle that fall before `to`.
@@ -137,7 +140,7 @@ async function touch(n, v = 0.8) { // a note from the pad
     if (!woke || asked - t > 250) return; // of a long wait only the last notes sound (a chord, a roll), and not all in one heap
     rest = 0; master(0.9, 0.05);
   }
-  hit(n, ctx.currentTime + 0.005, v);
+  hit(n, ctx.currentTime + 0.005, v, 1, true);
 }
 
 // ---------- screen ----------
@@ -161,13 +164,14 @@ function buildPan() {
   slide.addEventListener('pointerdown', e => { if (e.button) e.stopPropagation(); });
 }
 // A note lights its tone field and its band: the light (style.css, .hit) starts again, and one line ring leaves it.
-function lit(el) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); pulse(el); }
+let byHand = false;
+function lit(el) { if (LOOK.hit) return LOOK.hit(el, byHand); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); pulse(el); }
 // what a screen reader calls a tone field: "A 3", "B flat 3"
 const spoken = midi => `${NAMES[midi % 12].replace('♯', ' sharp').replace('♭', ' flat')} ${Math.floor(midi / 12) - 1}`;
-function flash(n) { if (n === -2) return; strike1($('#pan'), n); light($('#slide'), n); }
+function flash(n, hand = false) { if (n === -2) return; byHand = hand; strike1($('#pan'), n); light($('#slide'), n); }
 // ---------- motion (SPEC §8): one-shot effects, transform and opacity only; reduced motion keeps the fades ----------
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-function fx(el, frames, ms, easing = 'ease-out') { try { el?.animate(frames, { duration: ms, easing }); } catch { /* no motion */ } }
+function fx(el, frames, ms, easing = 'ease-out') { if (LOOK.effects) try { el?.animate(frames, { duration: ms, easing }); } catch { /* no motion */ } }
 function ring(el) { // one ring of light leaves the play button
   fx(el.querySelector('.ring'), still.matches ? [{ opacity: 0.7 }, { opacity: 0 }] : [{ opacity: 0.75, transform: 'none' }, { opacity: 0, transform: 'scale(1.5)' }], 320);
 }
@@ -197,12 +201,13 @@ function breathe(t0) { // one cycle of the breath clock from t0: the ambient swe
 // words always show). The session end is checked in tick(), so it does not wait for a frame; a guide that fails stops nothing else.
 let runs = 0; // each new run of the ring has its own number: the first phase of a run does not vibrate
 const left = sec => { const s = Math.max(0, Math.ceil(sec)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const who = n => LOOK.cards ? '' : `${n.name} · `; // else the name stands in the title
 function breath() { // where the breath is now, for the ring
   const n = S.need && B.NEEDS[S.need];
   // at rest: the ring rests; paused, the time left holds; at the end, the card's name
-  if (!running() || !S.playing || !ctx) return { text: !n ? '' : S.done ? n.name : `${n.name} · ${left(n.min * 60 - S.held)} left` };
+  if (!running() || !S.playing || !ctx) return { text: !n ? '' : S.done ? n.name : `${who(n)}${left(n.min * 60 - S.held)} left` };
   const t = Math.max(0, ctx.currentTime - origin), a = B.at(S.breath, t);
-  return { at: a.size, key: Math.floor(t / B.cycle(S.breath)) + ':' + a.index, word: a.word, text: `${n.name} · ${left(sessEnd() - ctx.currentTime)} left`, run: runs };
+  return { at: a.size, key: Math.floor(t / B.cycle(S.breath)) + ':' + a.index, word: a.word, text: `${who(n)}${left(sessEnd() - ctx.currentTime)} left`, run: runs };
 }
 // One tap on a card starts it (and the sound, if it is off); "again" restarts the same card. Sleep turns to Night (render).
 async function startNeed(id) {
@@ -233,29 +238,30 @@ function now() { // the audio clock at the speaker: the output timestamp, moved 
 function look(t = now(), played = notes) {
   let size = 0.5;
   if (S.playing) { const s = B.at(S.breath, Math.max(0, t - origin)).size; size = running() ? s : 0.5 + (s - 0.5) * DEPTH; }
-  return { t, size, c: colours(C.colour, S.mood).c, notes: played, speed: slow() ? 0.5 : 1, drift: !slow(), scene: sceneFor(C.scene, MOODS[S.mood].scene) };
+  return { t, size, c: colours(C.colour, S.mood).c, notes: played, speed: slow() ? 0.5 : 1, drift: !slow(), scene: LOOK.scenes[C.scene] ? C.scene : sceneFor(C.scene, MOODS[S.mood].scene) };
 }
 // See: the eye hides the controls and starts the scene; a tap brings them back and stops it (the last frame fades out,
 // style.css); with auto-hide the controls fade again 5 s after the last touch and the scene runs again. The body is a part of
 // the library (lib/hidden-controls.js): it hears the touches and counts the seconds, render() writes what it reads.
-function see(on) { S.see = on; S.hush = on; render(); buzz(on ? 'on' : 'off'); }
+function see(on) { S.see = on; S.hush = on && !LOOK.stay(); render(); if (on && !S.hush) stay(document.body); buzz(on ? 'on' : 'off'); }
 // ---------- Settings sheet (SPEC §11.2), opened from the settings button. Every saved setting is saved at once. ----------
 // Order: sounds · pace of change · colour · scene, then "More" unfolds: pad, haptics, stop after, play starts, motion,
 // auto-hide in See. The sounds, the pace and the pad stay in S (not saved), as on the home screen before.
 const LABEL = { start: { sound: 'Sound', breathe: '+ Breathe', see: '+ See' }, haptics: { off: 'Off', light: 'Light', full: 'Full' },
-  scene: { mood: 'Mood', tide: 'Tide', rings: 'Rings', light: 'Light', wind: 'Wind', ink: 'Ink', drift: 'Drift' }, motion: { normal: 'Normal', low: 'Low' },
+  scene: { mood: 'Mood', tide: 'Tide', rings: 'Rings', light: 'Light', wind: 'Wind', ink: 'Ink', drift: 'Drift', ...LOOK.scenes }, motion: { normal: 'Normal', low: 'Low' },
   autohide: { true: 'On, 5 s', false: 'Off' } };
 // The Colour setting is a grid of swatches (SPEC §11.5): each palette's gradient, its name under it. Follow mood shows the
 // ring of colours of the approved mock-up (docs/archive/2026-12-20-mock-simplify/mock.html).
 const swatch = c => `linear-gradient(135deg,${c.join(',')})`;
 const MOOD_SW = 'conic-gradient(#2a7fd0,#35c48e,#ff9a4a,#e8457a,#6a2c91,#2a7fd0)';
+let written = () => {}; // the rows of the settings say what is chosen
 function buildSheet(chip, key) {
-  const sheet = $('#sheet'), rows = { colour: '#sColour', scene: '#sScene', haptics: '#sHaptics', end: '#sEnd', start: '#sStart', motion: '#sMotion', autohide: '#sHide' };
-  for (const [k, sel] of Object.entries(rows)) for (const v of CHOICES[k]) {
+  const sheet = $('#sheet'), lists = { colour: '#sColour', scene: '#sScene', haptics: '#sHaptics', end: '#sEnd', start: '#sStart', motion: '#sMotion', autohide: '#sHide' };
+  for (const [k, sel] of Object.entries(lists)) for (const v of CHOICES[k]) {
     const text = k === 'end' ? (v ? v + ' min' : 'Off')
       : k === 'colour' ? (v === 'mood' ? 'Mood' : PALETTES[v].name) : LABEL[k][v];
     chip($(sel), 'k', k, text); const b = $(sel).lastChild; b.dataset.v = String(v);
-    if (k === 'colour') b.insertAdjacentHTML('afterbegin', `<i class="sw" style="background:${v === 'mood' ? MOOD_SW : swatch(PALETTES[v].c)}"></i>`);
+    if (k === 'colour') b.insertAdjacentHTML('afterbegin', LOOK.swatch(v, PALETTES, MOODS) ?? `<i class="sw" style="background:${v === 'mood' ? MOOD_SW : swatch(PALETTES[v].c)}"></i>`);
   }
   for (const [v, text] of [['circle', 'Tap'], ['slide', 'Slide']]) chip($('#sPad'), 'pad', v, text);
   $('#sPad').addEventListener('partchange', e => { S.layout = key(e, 'pad'); render(); buzz('tap'); });
@@ -275,10 +281,12 @@ function buildSheet(chip, key) {
     try { const own = fold = box.animate([...frames].reverse(), { duration: 200, easing: 'ease-in' }), end = () => { if (fold === own) { fold = null; box.hidden = true; } }; own.finished.then(end, end); }
     catch { box.hidden = true; }
   });
+  if (LOOK.rows) { more.hidden = true; box.hidden = false; written = rows(sheet); sheet.addEventListener('click', e => { if (over(e).closest('.set > button')) { moved(); buzz('tap'); } }); }
+  for (const where of [sheet, $('[data-slot=sounds]')]) where.addEventListener('partchange', (/** @type {CustomEvent} */ e) => { if ('tick' in e.detail) buzz('step'); }); // a slider came into another tenth (lib/slider.js)
   sheet.addEventListener('partchange', e => {
-    if ('tick' in e.detail) return buzz('step'); // a slider came into another tenth (lib/slider.js)
+    if ('tick' in e.detail) return;
     const k = key(e, 'k'); if (!k) return;
-    const v = CHOICES[k].find(x => String(x) === key(e, 'v')); C[k] = v; save(C);
+    const v = CHOICES[k].find(x => String(x) === key(e, 'v')); C[k] = v; keep();
     if (k === 'haptics') setLevel(v); // the tap below already feels the new level
     if (k === 'end') plan();
     render(); buzz('tap');
@@ -289,7 +297,7 @@ function buildSheet(chip, key) {
   // goes to the top of a dialog that it opens: the last listener of the same tap puts the place back. closedby="none" in
   // index.html leaves the back button of Android alone (it leaves the app, as before); with it Escape is the app's to hear.
   const told = open => { moved(); document.body.classList.toggle('sheet', open); sheet.setAttribute('aria-hidden', !open); $('#menu').setAttribute('aria-expanded', open); $('#menu').classList.toggle('on', open); buzz(open ? 'open' : 'close'); };
-  $('#menu').addEventListener('click', () => { told(true); opened = true; amb?.load().then(there); const y = sheet.scrollTop; addEventListener('click', () => { sheet.scrollTop = y; }, { once: true }); });
+  $('#menu').addEventListener('click', () => { told(true); if (LOOK.sounds === 'sheet') allSounds(); const y = sheet.scrollTop; addEventListener('click', () => { sheet.scrollTop = y; }, { once: true }); });
   const shut = () => { if (!document.body.classList.contains('sheet')) return; cut = moving; told(false); void sheet.offsetWidth; stay(document.body); }; // offsetWidth: the motion begins before the dialog leaves the top layer, or the sheet waits 2 frames
   sheet.addEventListener('click', e => { if (e.target.closest('#done')) shut(); });
   $('#privacy').addEventListener('click', () => buzz('tap')); // the browser opens it: a new tab on the web, the phone's browser from the app
@@ -305,22 +313,22 @@ function endSession() { // the ring rests and shows "again"; the sound continues
 const rateWord = r => (r < 0.2 ? 'still' : r < 0.45 ? 'unhurried' : r < 0.7 ? 'moving' : 'restless');
 const bgWord = v => (v === 0 ? 'off' : v < 35 ? 'faint' : v < 60 ? 'soft' : v < 85 ? 'present' : 'full');
 // Write only new words: a slider calls render() for each step, and the library looks again at each part that is written in.
-const say = (sel, w) => { const el = $(sel); if (el.textContent !== w) el.textContent = w; };
+const say = (sel, w) => { const el = $(sel); if (LOOK.say) LOOK.say(el, w, !ready); else if (el.textContent !== w) el.textContent = w; };
 const word = (id, w) => { say(`#${id}Word`, w); set($('#' + id), 'aria-valuetext', w); }; // of a slider: for the eye and for a screen reader
 function render() {
   const m = mood(), b = document.body;
   b.dataset.mood = S.mood; b.dataset.mode = S.mode; b.dataset.layout = S.layout; b.classList.toggle('playing', S.playing);
   b.classList.toggle('see', S.see); b.classList.toggle('hush', S.see && S.hush); $('#eye').classList.toggle('on', S.see);
   b.toggleAttribute('data-armed', S.see); b.toggleAttribute('data-hidden', S.see && S.hush); C.autohide ? set(b, 'data-after', 5) : b.removeAttribute('data-after'); // for lib/hidden-controls.js
-  $('#eye').setAttribute('aria-pressed', String(S.see)); set($('#go'), 'aria-label', S.playing ? 'Pause' : 'Play');
-  vis?.run(S.see && S.hush, S.playing); // SPEC §11.4: the scene runs only in See with the controls hidden; paused, one still frame
+  $('#eye').setAttribute('aria-pressed', String(S.see)); set($('#go'), 'aria-label', LOOK.play[+S.playing]);
+  const on = LOOK.shown(S); vis?.run(!!on, S.playing && on !== 'still'); // SPEC §11.4: the scene runs only in See with the controls hidden; paused, one still frame
   // Colour (SPEC §11.5): the mood's palette, or one palette; Sleep's card: Night. Four slots --c1 to --c4 take c[i % c.length];
   // --b1, --b2 are the palette's own base. The colours cross-fade (style.css).
   const col = colours(S.mode === 'breathe' && S.need === 'sleep' ? 'night' : C.colour, S.mood);
   slots(col.c).forEach((c, i) => b.style.setProperty('--c' + (i + 1), c)); col.b.forEach((c, i) => b.style.setProperty('--b' + (i + 1), c));
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', col.b[0]);
   const ask = S.mode === 'breathe', head = ask ? 'need' : S.mood; // Breathe asks one question
-  if (shownMood !== head) $('#title').innerHTML = ask ? 'What do you <i>need?</i>' : `${m.title[0]} <i>${m.title[1]}</i>`;
+  if (LOOK.say) say('#title', ask ? (LOOK.cards && S.need ? B.NEEDS[S.need].name : 'What do you need?') : m.title.join(' ')); else if (shownMood !== head) $('#title').innerHTML = ask ? 'What do you <i>need?</i>' : `${m.title[0]} <i>${m.title[1]}</i>`;
   b.dataset.need = S.need ? (S.done ? 'done' : 'run') : '';
   if (ready && shownMood !== head) fx($('#title'), still.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 300);
   shownMood = head; say('#sub', `${m.scale} · ${scale().kind}`);
@@ -338,6 +346,7 @@ function render() {
   const modes = [...$$('#mode button')];
   modes.forEach(x => mark(x, x.dataset.mode === S.mode));
   $('#mode').style.setProperty('--n', modes.length); $('#mode').style.setProperty('--i', modes.findIndex(x => x.dataset.mode === S.mode));
+  written(); LOOK.drawn(S, C);
 }
 // A double tap. When a tap moved something (the sheet, More, a card), another control can stand under the finger: a second tap at that place within
 // 0.35 s is not for it. The same control hears each tap.
@@ -350,7 +359,7 @@ function guard() {
   const stop = e => { if (!second || on(e) === second.on) return false; e.preventDefault(); e.stopImmediatePropagation(); return true; };
   listen(window, 'pointerdown', e => { const b = before; second = b && performance.now() - b.t < 350 && Math.hypot(e.clientX - b.x, e.clientY - b.y) < 20 ? b : null; stop(e); });
   listen(window, 'mousedown', stop);
-  $$('#sheet input').forEach(x => listen(x, 'touchstart', stop)); // a slider moves by the touch itself
+  $$('input').forEach(x => listen(x, 'touchstart', stop)); // a slider moves by the touch itself
   listen(window, 'click', e => { if (e.detail && stop(e)) return; tapped = e.detail ? { t: performance.now(), x: e.clientX, y: e.clientY, on: on(e) } : null; }); // detail 0: a key or a screen reader
 }
 function init() {
@@ -384,7 +393,7 @@ function init() {
   const bind = (input, on) => input.addEventListener('input', () => { on(+input.value); render(); });
   bind($('#rate'), v => { S.rate = v / 100; });
   // Background (SPEC §14): one level for all ambient layers; saved
-  bind($('#bg'), v => { C.bg = v; save(C); amb?.level(v); });
+  bind($('#bg'), v => { C.bg = v; keep(); amb?.level(v); });
   $('#next').addEventListener('click', () => { stream?.skip(); buzz('tap'); });
   // while the music plays the system can take the audio (a phone call): then the tap brings it back, and the one after it pauses
   $('#go').addEventListener('click', () => { const was = S.playing && ctx.state === 'running'; was ? pause() : S.playing ? sound.wake() : play(true); buzz(was ? 'pause' : 'play'); ring($('#go')); });
@@ -395,6 +404,7 @@ function init() {
   document.body.addEventListener('partchange', (/** @type {CustomEvent} */ e) => { if (e.target !== document.body) return;
     if (e.detail.by === 'time' && document.body.classList.contains('sheet')) return e.preventDefault();
     S.hush = e.detail.hidden; render(); });
+  if (LOOK.sounds === 'side') { const side = $('[data-slot=sounds]'); side.append(...$$('[data-in=sounds]')); side.hidden = false; }
   buildSheet(chip, key);
   // press and release: the pressed control sinks; it springs back on release (front/parts.css)
   const held = new Map();
@@ -402,10 +412,11 @@ function init() {
   for (const ev of /** @type {const} */ (['pointerup', 'pointercancel'])) addEventListener(ev, e => { held.get(e.pointerId)?.classList.remove('down'); held.delete(e.pointerId); }, true);
   // a browser lets the audio begin when a finger lifts, not when it comes down: the note of the first touch waits for that
   for (const ev of ['pointerup', 'touchend']) addEventListener(ev, () => { if (waiting) sound.wake(); }, true);
-  try { vis = new Visual($('#scene'), look); } catch { /* no canvas: the sound goes on */ }
+  try { vis = new Visual($('#scene'), look, LOOK.visual); } catch { /* no canvas: the sound goes on */ }
   // The browser can put the values of before a reload into the sliders, before this script or after it (Back): the app's own values are the right ones
   const own = () => { $('#bg').value = C.bg; $('#rate').value = Math.round(S.rate * 100); };
-  own(); addEventListener('pageshow', () => { own(); sync($('#sheet')); });
+  own(); addEventListener('pageshow', () => { own(); sync(document.body); });
+  LOOK.start({ S, C, MOODS, PALETTES, slow, buzz, moved, see, render, sounds: allSounds, draw: () => vis?.draw() });
   render(); mount(); ready = true;
   console.log('release: page ready'); // the first screen is drawn (scripts/release/smoke.sh reads it)
   void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade

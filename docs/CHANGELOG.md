@@ -40,9 +40,23 @@
 
 ## 2026-12-30 · the Minto Pyramid Principle (row MP-1)
 
-MP-1 · 2026-12-30 · 13:29 to 13:32 UTC · 3 min
+MP-1 · 2026-12-30 · 13:29 to 14:07 UTC · 3 min, and 35 min parked
 
 `AGENTS.md` has one rule more: all text for Pedro follows the Minto Pyramid Principle.
+
+## 2026-12-30 · one app, two themes (row HK-42.5 of hikite)
+
+HK-42.7 · 2026-12-30 · 10:18 to 10:59 UTC · 41 min
+
+Pedro, 29 December 2026: "I update the app and both the standalone and hikite get the ui updated". A person who uses esc sees no change.
+- **`engine/look.js` says all that a theme can say,** and has the answer of esc for each thing. `front/theme.js` is the theme of esc and is empty. Another home of the app puts its own sheets and its own `front/theme.js` there, and copies no line of the app.
+- **Named places in `index.html`** (`data-slot`: `bar-start`, `bar-end`, `play`, `opening`, `sounds`), hidden until a theme fills them.
+- **`engine/rows.js`:** the settings as rows with what is chosen, for a theme that asks for it.
+- **`tools/build.mjs --theme <folder> --out <folder> --name <name>`** builds the app with another theme, from any folder. Without these words it builds the site of esc as before.
+- **The settings of people:** the key `esc` is as before. A theme can have a key of its own; it reads the first settings from `esc` and never writes there.
+- **Proof:** `npm run front`: 407 pictures, 142 cases, 14 long runs with 4,078 notes and 7 strokes are equal. The new names in `test/front/known.json` are for the hidden places alone. `test/look-theme.test.mjs` is new.
+- **Rejected:** a copy of the page in hikite (two pages to keep), and a switch of the look in the page (each visitor would load both).
+- **Left:** the parts of esc on the base of armory, a row of its own in the backlog.
 
 ## 2026-12-27 · the desktop layout (row DT-4)
 
