@@ -38,6 +38,12 @@
 - On a computer, esc uses the window: the pan is larger, the controls stand in one row, and the text is larger. The phone looks the same.
 - With a keyboard, the slide view plays too: the arrows choose a note, Enter and Space play it.
 
+## 2026-12-30 · the Minto Pyramid Principle (row MP-1)
+
+MP-1 · 2026-12-30 · 13:29 to 14:07 UTC · 3 min, and 35 min parked
+
+`AGENTS.md` has one rule more: all text for Pedro follows the Minto Pyramid Principle.
+
 ## 2026-12-30 · one app, two themes (row HK-42.5 of hikite)
 
 HK-42.7 · 2026-12-30 · 10:18 to 10:59 UTC · 41 min
