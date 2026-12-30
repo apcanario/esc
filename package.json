@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.29.0",
   "type": "module",
+  "files": ["index.html", "tokens.css", "style.css", "front", "lib", "engine", "engines", "fonts", "audio", "tools/build.mjs"],
   "scripts": {
     "gate": "python3 .agent/gate.py run --base origin/main",
     "test": "node --test test/ambient.test.mjs test/gen.test.mjs test/haptic.test.mjs test/breath.test.mjs test/store.test.mjs test/theme.test.mjs test/visual.test.mjs test/capture.test.mjs test/tokens.test.mjs test/lib.test.mjs test/look.test.mjs test/look-theme.test.mjs test/types.test.mjs test/engines.test.mjs test/name.test.mjs test/icon.test.mjs test/latest.test.mjs && node test/taken.mjs engines && node tools/tokens.mjs",
