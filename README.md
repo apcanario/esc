@@ -27,6 +27,8 @@ Run: serve the folder (`python3 -m http.server`) and open `index.html`. Test: `n
 | `engine/theme.js` | Colour (SPEC §11.5): nine palettes of three or four colours, each with its own two base colours; follow mood or one palette. Pure, tested in node |
 | `engine/store.js` | Settings in one `localStorage` key, inside try/catch. Tested in node |
 | `engine/main.js` | Wiring: the steps of the breath's cycle, the sound, and what each part of `lib/` says |
+| `engine/look.js` | All that a theme can say, with the answer of esc for each. `front/theme.js`, the theme of esc, is empty; hikite builds the same app with its own (`tools/build.mjs --theme`) |
+| `engine/rows.js` | The settings as rows that open one at a time, for a theme that asks for it |
 | `engine/visual.js` | The scenes on the canvas (SPEC §7): which six there are, half resolution, 30 frames a second at most, bokeh under each scene. The canvas itself is the part `lib/instruments/scenes.js`: a failing scene is dropped, the sound goes on |
 | `engine/capture.js` | The capture hook, loaded only with `?capture=1`: `window.__capture = { duration, seek(t) }` for `media/motion.py` of `apcanario/toolkit`. The time is the caller's and the melody comes from a fixed seed. The melody part is tested in node |
 | `engine/scenes/` | One file for each scene (Tide, Rings, Light, Wind, Ink, Drift), the bokeh, shared colour maths. Pure functions of the frame, tested in node |

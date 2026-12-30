@@ -104,6 +104,10 @@ Section: Carried
 
 Found by the review of DT-4, 27 December 2026. The part `handpan` leaves the other buttons of a mouse alone (`if (!part || e.button) return`) and ends a stroke when no button is down (`if (!e.buttons) return lift(e)`). The part `bands` has neither: a right press plays a note, and when the menu of the browser takes the release, moves with no button down go on playing (simulated, not seen with a real menu). esc stops the press itself in `buildPan()` of `engine/main.js`; another app that takes the part does not.
 
+### 31-the-parts-of-esc-on-the-base-of-armory · The parts of esc on the base of armory (M)
+
+From HK-42.5 (hikite), 30 December 2026. Large: split it before it starts. esc has two themes now, but its lib/ is of toolkit 1b80b05, before the base: the look of each part stands in classes (front/parts.css), and the theme of hikite draws the same parts again in its style.css. Parts of the work: 1. take lib/ again and mend what changed in the contracts; 2. the markup of button, choice, slider, sheet, handpan, bands and breath-ring without classes; 3. front/parts.css becomes a theme of armory (toolkit ui/fronts/esc is a start); 4. the record of the front end, read difference by difference; 5. what armory lacks: a row of the settings that shows its value (engine/rows.js), a level in the breath ring, a plate as the hit of a field, a choice of many with a picture.
+
 ## Done
 
 ### 29-dt-4-the-desktop-layout · DT-4 the desktop layout (M · closed 2026-12-27)

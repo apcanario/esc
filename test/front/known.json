@@ -1,6 +1,8 @@
 {
-  "names": {},
+  "names": { "body/1/0/0": ".wm", "body/1/5": "main > footer" },
   "looks": [
+    { "states": ".*", "where": "(new )?body/1/0/0|body/1/0/2|body/1/4|body/1/7|#go/3", "what": "place", "why": "the empty places of the layout (data-slot), hidden until a theme fills them (engine/look.js). They take no room: each other box, each value and each picture is equal" },
+    { "states": ".*", "where": "body|body/1|body/1/0|#go", "what": "text", "why": "the same: an empty place has no word, and the list of the words of a box counts it" },
     { "states": ".*", "where": "#(moods|amb|sColour|sScene|sPad|sHaptics|sEnd|sStart|sMotion|sHide)", "what": "tag", "why": "nav to div: the row is a radiogroup or a group now, and a nav may not have these roles. Each computed value and box is equal" },
     { "states": ".*", "where": "#sheet", "what": "tag|unicode-bidi", "why": "section to dialog: the native modal dialog of the library. The browser isolates the direction of a section and not of a dialog; all words here go from left to right" },
     { "states": ".*", "where": "#sheet", "what": "overlay", "why": "the open dialog is in the browser's top layer. It was over everything before too, by z-index" },
