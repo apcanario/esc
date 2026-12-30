@@ -40,7 +40,7 @@
 
 ## 2026-12-30 · one app, two themes (row HK-42.5 of hikite)
 
-HK-42.5 · 2026-12-30 · 10:18 to 10:40 UTC · 22 min
+HK-42.5 · 2026-12-30 · 10:18 to 10:59 UTC · 41 min
 
 Pedro, 29 December 2026: "I update the app and both the standalone and hikite get the ui updated". A person who uses esc sees no change.
 - **`engine/look.js` says all that a theme can say,** and has the answer of esc for each thing. `front/theme.js` is the theme of esc and is empty. Another home of the app puts its own sheets and its own `front/theme.js` there, and copies no line of the app.

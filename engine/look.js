@@ -14,7 +14,7 @@
 //   shown(S)        does the canvas show? 'still': one picture, and a new one after each change. stay(): after a press on See the controls are still there
 //   say(el, html, first)   new words for the title, the scale, the low note and the words of the sliders
 //   hit(el, hand)   a note lights its field; hand: by a finger
-//   start(app)      one time, before the first picture. app: { S, C, MOODS, PALETTES, slow, buzz, see, render, draw, sounds }; sounds(): the recordings of all sounds come
+//   start(app)      one time, before the first picture. app: { S, C, MOODS, PALETTES, slow, buzz, moved, see, render, draw, sounds }; moved(): this tap moved something, so a second one at the same place is not for what is there now; sounds(): the recordings of all sounds come
 //   drawn(S, C)     after each change of the state
 import own from '../front/theme.js';
 import { CHOICES } from './store.js';

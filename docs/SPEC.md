@@ -142,6 +142,9 @@ engine/moods.js    melody moods, scene name
 engine/visual.js   the six scenes, and what a frame of them gets; the canvas loop is lib/instruments/scenes.js
 engine/scenes/     one file for each scene
 engine/capture.js  the capture hook, loaded only with ?capture=1
+engine/look.js     what a theme of the page can say, with the answer of esc for each; a theme can have settings under a key of its own
+engine/rows.js     the settings as rows, for a theme that asks for it
+front/theme.js     the theme of esc: empty
 engine/theme.js    palettes
 engine/store.js    settings
 engine/haptic.js   vibration patterns

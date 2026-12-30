@@ -416,7 +416,7 @@ function init() {
   // The browser can put the values of before a reload into the sliders, before this script or after it (Back): the app's own values are the right ones
   const own = () => { $('#bg').value = C.bg; $('#rate').value = Math.round(S.rate * 100); };
   own(); addEventListener('pageshow', () => { own(); sync(document.body); });
-  LOOK.start({ S, C, MOODS, PALETTES, slow, buzz, see, render, sounds: allSounds, draw: () => vis?.draw() });
+  LOOK.start({ S, C, MOODS, PALETTES, slow, buzz, moved, see, render, sounds: allSounds, draw: () => vis?.draw() });
   render(); mount(); ready = true;
   console.log('release: page ready'); // the first screen is drawn (scripts/release/smoke.sh reads it)
   void document.body.offsetWidth; document.body.classList.remove('boot'); // from here on the colours cross-fade
