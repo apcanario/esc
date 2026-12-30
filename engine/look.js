@@ -11,7 +11,7 @@
 //   scenes          { id: name }, more scenes at the end of the list; visual.drawings has one for each
 //   swatch(id, PALETTES, MOODS)   the html of the picture of a colour; null: the one of esc
 //   visual          the drawings and what the canvas takes (lib/instruments/scenes.js): drawings, under, fade, scale
-//   shown(S)        does the canvas show? 'still': one picture, and a new one after each change. stay(): after a press on See the controls are still there, and a mode leaves See
+//   shown(S)        does the canvas show? 'still': one picture, and a new one after each change. stay(): after a press on See the controls are still there
 //   say(el, html, first)   new words for the title, the scale, the low note and the words of the sliders
 //   hit(el, hand)   a note lights its field; hand: by a finger
 //   start(app)      one time, before the first picture. app: { S, C, MOODS, PALETTES, slow, buzz, see, render, draw, sounds }; sounds(): the recordings of all sounds come

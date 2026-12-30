@@ -386,7 +386,6 @@ function init() {
   $('#again').addEventListener('click', () => { if (!S.need) return; moved(); buzz('tap'); startNeed(S.need); });
   moods.addEventListener('partchange', e => { S.mood = key(e, 'mood'); if (ctx) applyMood(); render(); buzz('tap'); });
   $('#mode').addEventListener('partchange', e => { S.mode = key(e, 'mode');
-    if (LOOK.stay()) S.see = S.hush = false;
     stopNeed(); // Breathe always opens on the four cards; leaving it ends a card
     render(); buzz('state'); });
   // slider: the library writes its place, --at (lib/slider.js), says each tenth that is crossed, and that a finger holds it (
