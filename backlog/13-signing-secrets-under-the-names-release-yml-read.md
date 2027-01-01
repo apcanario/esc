@@ -5,11 +5,12 @@ size: S
 state: waiting
 blocked_by: []
 touches:
-needs_pedro: Will you save the upload key values again under the four ANDROID_* secret names?
+needs_pedro:
 place: phone
 model:
 done_when: The four ANDROID_* secrets are in the repo settings, or Pedro says no signed bundle is wanted
 claim:
+waits_for: hikite: its MVP, then rlx on Google Play
 ---
 
 # Signing secrets under the names release.yml reads
@@ -23,3 +24,5 @@ Button: New repository secret (once for each of the four names)
 Paste: the names ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD, each with its value from your own copy of the key
 You see: the four names in the list of repository secrets
 Minutes: 10
+
+**Answered.** Pedro, 25 December 2026, on a card, "Does an app go on Google Play now?": "rlx first". Pedro, 1 January 2027: the Play Store waits at least until hikiteOS has its MVP. So nothing is asked of him now. Then write again `needs_pedro: Will you save the upload key values again under the four ANDROID_* secret names?`
