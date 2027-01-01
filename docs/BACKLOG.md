@@ -41,7 +41,7 @@ Paste: In esc, note pulse seen: <yes or no> (send it in a chat on apcanario/esc)
 You see: A thin ring of light leaves a tone field at each note.
 Minutes: 1
 
-### 13-signing-secrets-under-the-names-release-yml-read · Signing secrets under the names release.yml reads (S · needs Pedro)
+### 13-signing-secrets-under-the-names-release-yml-read · Signing secrets under the names release.yml reads (S · waits for hikite: its MVP, then rlx on Google Play)
 
 `release.yml` signs a bundle only with `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. `apk.yml` reads `ESC_KEYSTORE_B64`, `ESC_KEYSTORE_PASSWORD`, `ESC_KEY_ALIAS`, `ESC_KEY_PASSWORD`. GitHub does not show a saved value: take the values from where you keep the key. An agent could not list the secrets of the repo, so it is not known if the `ESC_*` ones exist. Without the four `ANDROID_*`, a release is made and its bundle is not signed.
 
@@ -53,44 +53,13 @@ Paste: the names ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_AL
 You see: the four names in the list of repository secrets
 Minutes: 10
 
-### 21-run-the-proof-of-the-front-end-on-three-machines · Run the proof of the front end on three machines (S · waits for esc: the next pull request that changes the app, to read the minutes of its check)
-
-The check of a pull request took 7 min 52 s (run 51663704867), and 7 min 15 s of it are `npm run front` on one machine. Since row ESC-6 the proof has three shares, `npm run front:looks-1`, `front:looks-2` and `front:rest`, 109 to 124 s each on the machine of that row; a test holds that they leave nothing out (test/look.test.mjs). The gate runs them side by side with these lines in `.agent/gate.toml`:
-
-```
-[smoke]
-parts = ["release", "front:looks-1", "front:looks-2", "front:rest"]
-
-[split.seconds]
-"typecheck" = 1
-"unit" = 2
-"release" = 1
-"front:looks-1" = 125
-"front:looks-2" = 125
-"front:rest" = 195
-```
-
-Tried in a copy: `gate.py split --public` shares them over three machines. The seconds come from the check of pull request #23 on one machine (run of 5859bf5: 250 s for the looks, 195 s for the rest, 8 min 13 s from the start to the end). So the whole check would take about 4 minutes, an estimate; the log of the first run prints the measured seconds.
-
-The lines are in `.agent/gate.toml` since 25 December 2026, on Pedro's yes. A change of that file alone starts no test, so the minutes on GitHub are not measured yet: read them in the next pull request that changes the app.
+**Answered.** Pedro, 25 December 2026, on a card, "Does an app go on Google Play now?": "rlx first". Pedro, 1 January 2027: the Play Store waits at least until hikiteOS has its MVP. So nothing is asked of him now. Then write again `needs_pedro: Will you save the upload key values again under the four ANDROID_* secret names?`
 
 ## Inbox
-
-### 09-d-akebono-is-not-fully-verified-docs-scales-md · D Akebono is not fully verified (docs/scales.md)
-
-D Akebono is not fully verified (`docs/scales.md`).
-
-Section: Carried
 
 ### 10-the-freesound-recordings-are-preview-files-about · The Freesound recordings are preview files, about 180 kbps
 
 The Freesound recordings are preview files, about 180 kbps.
-
-Section: Carried
-
-### 11-no-cc0-set-of-handpan-notes-exists-in-the-repo · No CC0 set of handpan notes exists in the repo
-
-No CC0 set of handpan notes exists in the repo. The voice is synthesised.
 
 Section: Carried
 
@@ -107,6 +76,12 @@ Found by the review of DT-4, 27 December 2026. The part `handpan` leaves the oth
 ### 31-the-parts-of-esc-on-the-base-of-armory · The parts of esc on the base of armory (M)
 
 From HK-42.5 (hikite), 30 December 2026. Large: split it before it starts. esc has two themes now, but its lib/ is of toolkit 1b80b05, before the base: the look of each part stands in classes (front/parts.css), and the theme of hikite draws the same parts again in its style.css. Parts of the work: 1. take lib/ again and mend what changed in the contracts; 2. the markup of button, choice, slider, sheet, handpan, bands and breath-ring without classes; 3. front/parts.css becomes a theme of armory (toolkit ui/fronts/esc is a start); 4. the record of the front end, read difference by difference; 5. what armory lacks: a row of the settings that shows its value (engine/rows.js), a level in the breath ring, a plate as the hit of a field, a choice of many with a picture.
+
+**1 January 2027.** The base is there: `apcanario/toolkit` has AR-22.4, and its TK-66 brought the four things of point 5. `lib/` here is still of 1b80b05. This is also row HK-42.6 of hikite: work it here. It comes after the MVP of armory, and item 30 comes first, so that the new copy has it.
+
+### 32-the-privacy-page-does-not-name-background · The privacy page does not name Background
+
+`privacy.html` and `store/privacy.md` list the settings that are kept on the phone and say "Nothing else is saved". The level of Background (`bg` in `engine/store.js`) is saved too and is not in the list. Found 1 January 2027. The text is Pedro's: the repair is one word in the list, after his yes.
 
 ## Done
 
@@ -150,6 +125,29 @@ With `allowBackup` true Android can copy the settings into the Google account of
 ### 22-pl-8-a-link-to-the-privacy-policy-in-the-setting · PL-8 a link to the privacy policy in the settings (S · closed 2026-12-26)
 
 Google Play asks each app for a way to its privacy page inside the app. The page is there: https://apcanario.github.io/esc/privacy.html. The last line of the settings ends with the link "Privacy policy". Ordered by the conductor of the pipeline, 26 December 2026. Built in docs/CHANGELOG.md, 2026-12-26.
+
+### 21-run-the-proof-of-the-front-end-on-three-machines · Run the proof of the front end on three machines (S · closed 2027-01-01)
+
+The check of a pull request took 7 min 52 s (run 51663704867), and 7 min 15 s of it are `npm run front` on one machine. Since row ESC-6 the proof has three shares, `npm run front:looks-1`, `front:looks-2` and `front:rest`, 109 to 124 s each on the machine of that row; a test holds that they leave nothing out (test/look.test.mjs). The gate runs them side by side with these lines in `.agent/gate.toml`:
+
+```
+[smoke]
+parts = ["release", "front:looks-1", "front:looks-2", "front:rest"]
+
+[split.seconds]
+"typecheck" = 1
+"unit" = 2
+"release" = 1
+"front:looks-1" = 125
+"front:looks-2" = 125
+"front:rest" = 195
+```
+
+Tried in a copy: `gate.py split --public` shares them over three machines. The seconds come from the check of pull request #23 on one machine (run of 5859bf5: 250 s for the looks, 195 s for the rest, 8 min 13 s from the start to the end). So the whole check would take about 4 minutes, an estimate; the log of the first run prints the measured seconds.
+
+The lines are in `.agent/gate.toml` since 25 December 2026, on Pedro's yes. A change of that file alone starts no test, so the minutes on GitHub are not measured yet: read them in the next pull request that changes the app.
+
+**Done, 1 January 2027.** Each of the last five checks that ran all shares ended within 5 minutes, each the whole run: 3 min 36 s to 4 min 30 s. DT-4: run 52166678776, 3 min 44 s. HK-42.5: run 52752096026, 3 min 36 s.
 
 ### 20-choose-three-questions-of-row-esc-6-the-recordin · Choose: three questions of row ESC-6 (the recordings, the light of a note, the memory) (S · closed 2026-12-25)
 
@@ -349,3 +347,21 @@ Button: Open https://apcanario.github.io/esc/ then press play. Try each mood.
 Paste: What sounds wrong in esc: <voice, recording, mood, or nothing> (send it in a chat on apcanario/esc)
 You see: The six moods under the pan; each one plays.
 Minutes: 5
+
+## Dropped
+
+### 11-no-cc0-set-of-handpan-notes-exists-in-the-repo · No CC0 set of handpan notes exists in the repo (closed 2027-01-01)
+
+No CC0 set of handpan notes exists in the repo. The voice is synthesised.
+
+Section: Carried
+
+**Dropped, 1 January 2027.** A fact and not a fault: the voice is made by code, and Pedro said of it on 20 December 2026 "Melody sounds great" (`docs/CHANGELOG.md`).
+
+### 09-d-akebono-is-not-fully-verified-docs-scales-md · D Akebono is not fully verified (docs/scales.md) (closed 2027-01-01)
+
+D Akebono is not fully verified (`docs/scales.md`).
+
+Section: Carried
+
+**Dropped, 1 January 2027.** A note and not work: the choice and its gap are written in `docs/scales.md`, "Akebono: the gap".

@@ -38,6 +38,13 @@
 - On a computer, esc uses the window: the pan is larger, the controls stand in one row, and the text is larger. The phone looks the same.
 - With a keyboard, the slide view plays too: the arrows choose a note, Enter and Space play it.
 
+## 2027-01-01 · the records brought up to the truth
+
+Records only; no file of the app. One worker session, no reader.
+- **Closed:** row 21 (the last five checks that ran all shares took under 5 minutes). Dropped: 09 and 11, notes and no work.
+- **Put right:** row 13 waits with Google Play, by Pedro's word; row 31 says what the base of armory has now. `docs/NEXT.md` names row 30.
+- **New:** row 32, the privacy page does not name Background. Its text is Pedro's, so it is not changed here.
+
 ## 2026-12-30 · the Minto Pyramid Principle (row MP-1)
 
 MP-1 · 2026-12-30 · 13:29 to 14:07 UTC · 3 min, and 35 min parked

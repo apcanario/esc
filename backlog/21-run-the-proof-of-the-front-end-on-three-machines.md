@@ -2,7 +2,7 @@
 id: 21-run-the-proof-of-the-front-end-on-three-machines
 type: code
 size: S
-state: waiting
+state: done
 blocked_by: []
 touches: .agent/gate.toml
 needs_pedro:
@@ -11,6 +11,7 @@ model:
 done_when: the check gate of a pull request that changes the app ends within 5 minutes
 claim:
 waits_for: esc: the next pull request that changes the app, to read the minutes of its check
+closed: 2027-01-01
 ---
 
 # Run the proof of the front end on three machines
@@ -33,3 +34,5 @@ parts = ["release", "front:looks-1", "front:looks-2", "front:rest"]
 Tried in a copy: `gate.py split --public` shares them over three machines. The seconds come from the check of pull request #23 on one machine (run of 5859bf5: 250 s for the looks, 195 s for the rest, 8 min 13 s from the start to the end). So the whole check would take about 4 minutes, an estimate; the log of the first run prints the measured seconds.
 
 The lines are in `.agent/gate.toml` since 25 December 2026, on Pedro's yes. A change of that file alone starts no test, so the minutes on GitHub are not measured yet: read them in the next pull request that changes the app.
+
+**Done, 1 January 2027.** Each of the last five checks that ran all shares ended within 5 minutes, each the whole run: 3 min 36 s to 4 min 30 s. DT-4: run 52166678776, 3 min 44 s. HK-42.5: run 52752096026, 3 min 36 s.
