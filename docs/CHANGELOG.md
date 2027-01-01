@@ -38,6 +38,10 @@
 - On a computer, esc uses the window: the pan is larger, the controls stand in one row, and the text is larger. The phone looks the same.
 - With a keyboard, the slide view plays too: the arrows choose a note, Enter and Space play it.
 
+## 2027-01-01 · a smaller download for hikite
+
+- The archive of the repo leaves `docs` and `fastlane` out (`.gitattributes`). hikite takes the app as an archive and needs neither. A clone has all as before, and nothing in the app changes.
+
 ## 2027-01-01 · the records brought up to the truth
 
 Records only; no file of the app. One worker session, no reader.
